@@ -20,3 +20,12 @@ export const clockPosition = (anchorSeconds: number, runningMs: number) => ancho
 
 export const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 2] as const;
 export const SKIP_SECONDS = 10;
+
+/** Index of the transcript segment in force at `position`: the last timed one that has started. */
+export function currentSegmentIndex(starts: readonly (number | null)[], position: number): number | null {
+  let best: number | null = null;
+  starts.forEach((s, i) => {
+    if (s != null && s <= position && (best == null || s >= (starts[best] ?? -1))) best = i;
+  });
+  return best;
+}

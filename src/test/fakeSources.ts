@@ -2,6 +2,7 @@ import type { ItemDetail } from '@/lib/ipc/knowledge';
 import type { Candidate, LearningSourceInput, SourceDetail } from '@/lib/ipc/sources';
 import { emptyItem, type ItemInput } from '@/lib/ipc/knowledge';
 import type { Marker, VideoSourceInput } from '@/lib/ipc/video';
+import type { Segment, Transcript } from '@/lib/ipc/transcripts';
 import { NOT_HANDLED } from './fakeBackend';
 import { installKnowledgeBackend, type KnowledgeExtra } from './fakeKnowledge';
 
@@ -32,6 +33,8 @@ export function sourcesHandler() {
   const videos = new Map<number, VideoSourceInput>();
   const chapters = new Map<number, Marker[]>();
   const videoCalls: { cmd: string; args: Record<string, unknown> }[] = [];
+  const transcripts = new Map<number, Transcript[]>();
+  const attachmentSource = new Map<number, number>();
   let next = 500;
 
   const get = (id: unknown) => {
@@ -109,7 +112,7 @@ export function sourcesHandler() {
         const d = get(args.sourceId);
         const i = args.input as { text: string; chapter: string; page: string; notes: string };
         if (!i.text.trim()) throw invalid('text', 'La cita no puede estar vacía');
-        d.excerpts.push({ id: next++, ...i, createdAt: now, archivedAt: null });
+        d.excerpts.push({ id: next++, ...i, createdAt: now, archivedAt: null, startSeconds: null, endSeconds: null, attachmentId: null });
         return refresh(d);
       }
       case 'add_video_timestamp': {
@@ -238,6 +241,54 @@ export function sourcesHandler() {
         }
         videos.set(id, structuredClone(video));
         return player(id);
+      }
+      case 'get_transcripts':
+        videoCalls.push({ cmd, args });
+        return structuredClone(transcripts.get(Number(args.sourceId)) ?? []);
+      case 'add_transcript': {
+        videoCalls.push({ cmd, args });
+        const d = get(args.sourceId);
+        const i = args.input as { title: string; body: string; origin: Transcript['origin']; originUrl: string };
+        if (i.origin === 'lawful_source' && !i.originUrl.trim()) throw invalid('originUrl', 'Indica la URL de la fuente lícita');
+        const segments: Segment[] = [];
+        for (const line of i.body.split('\n').filter((l) => l.trim())) {
+          const m = /^\[(\d+:\d{2})(?:-(\d+:\d{2}))?\]\s*(?:([A-Z][^:]{0,39}):\s)?(.*)$/.exec(line.trim());
+          const start = m ? parseAt(m[1]!) : null;
+          segments.push({ id: next++, ordinal: segments.length, startSeconds: start, startDisplay: start == null ? '' : fmt(start), endSeconds: m?.[2] ? parseAt(m[2]) : null, speaker: m?.[3] ?? '', section: '', text: (m ? m[4]! : line).trim() });
+        }
+        if (!segments.length) throw invalid('body', 'La transcripción está vacía');
+        segments.forEach((sg, k) => {
+          const nxt = segments.slice(k + 1).find((x) => x.startSeconds != null);
+          sg.endSeconds ??= sg.startSeconds != null && nxt ? nxt.startSeconds : null;
+        });
+        const gaps = segments.flatMap((sg, k) => {
+          const prev = segments[k - 1];
+          const pe = prev?.endSeconds ?? prev?.startSeconds;
+          return sg.startSeconds != null && pe != null && sg.startSeconds - pe > 30
+            ? [{ fromSeconds: pe, toSeconds: sg.startSeconds, label: `Sin transcripción (${fmt(pe)}–${fmt(sg.startSeconds)})` }]
+            : [];
+        });
+        const t: Transcript = { attachmentId: next++, title: i.title, origin: i.origin, originUrl: i.originUrl, createdAt: now, segments, gaps };
+        transcripts.set(d.source.id, [...(transcripts.get(d.source.id) ?? []), t]);
+        attachmentSource.set(t.attachmentId, d.source.id);
+        d.attachments.push({ id: t.attachmentId, kind: 'transcript', title: i.title, body: i.body, origin: i.origin, originUrl: i.originUrl, createdAt: now, archivedAt: null });
+        return structuredClone(t);
+      }
+      case 'create_excerpt_from_segments': {
+        videoCalls.push({ cmd, args });
+        const sid = attachmentSource.get(Number(args.attachmentId))!;
+        const d = get(sid);
+        const t = transcripts.get(sid)!.find((x) => x.attachmentId === args.attachmentId)!;
+        const ords = args.ordinals as number[];
+        if (!ords.length || ords.some((o, k) => k > 0 && o !== ords[k - 1]! + 1)) throw invalid('ordinals', 'Selecciona segmentos contiguos');
+        const segs = ords.map((o) => t.segments[o]!);
+        const text = segs.map((x) => x.text).join(' ');
+        const last = segs[segs.length - 1]!;
+        const ex = { id: next++, text, chapter: segs[0]!.section, page: '', notes: '', createdAt: now, archivedAt: null, startSeconds: segs[0]!.startSeconds, endSeconds: last.endSeconds ?? last.startSeconds, attachmentId: t.attachmentId };
+        d.excerpts.push(ex);
+        const c: Candidate = { id: next++, sourceId: sid, originKind: 'excerpt', excerptId: ex.id, timestampId: null, originLabel: 'Cita', title: text.split(' ').slice(0, 8).join(' '), body: text, status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null };
+        candidates.push(c);
+        return { excerptId: ex.id, candidate: structuredClone(c) };
       }
       case 'get_video_player':
         return player(Number(args.sourceId));

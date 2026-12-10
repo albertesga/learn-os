@@ -16,6 +16,7 @@ import {
   type SourcePart,
 } from '@/lib/ipc/sources';
 import { formatDate, formatTimestamp } from '@/features/knowledge/format';
+import { openVideoAt } from '@/lib/ipc/video';
 import { useAddAttachment, useAddExcerpt, useAddTimestamp, useArchivePart, useArchiveSource, useOpenSource } from './useSources';
 
 type Tab = 'data' | 'excerpts' | 'timestamps' | 'attachments' | 'cards' | 'extract';
@@ -178,8 +179,22 @@ function ExcerptsPanel({ detail }: { detail: SourceDetail }) {
               <div>
                 <blockquote className="italic">«{x.text}»</blockquote>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {[x.chapter && `Cap. ${x.chapter}`, x.page && `p. ${x.page}`, x.notes, x.archivedAt && 'Archivada'].filter(Boolean).join(' · ')}
+                  {[
+                    x.startSeconds != null &&
+                      `${formatTimestamp(x.startSeconds)}${x.endSeconds != null && x.endSeconds !== x.startSeconds ? `–${formatTimestamp(x.endSeconds)}` : ''}`,
+                    x.chapter && (x.startSeconds != null ? x.chapter : `Cap. ${x.chapter}`),
+                    x.page && `p. ${x.page}`,
+                    x.notes,
+                    x.archivedAt && 'Archivada',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </p>
+                {x.startSeconds != null && detail.source.url && (
+                  <Button variant="ghost" size="sm" className="mt-1" onClick={() => void openVideoAt(detail.source.id, x.startSeconds!)}>
+                    <ExternalLink /> Abrir en {formatTimestamp(x.startSeconds)}
+                  </Button>
+                )}
               </div>
               <ArchiveToggle part="excerpt" id={x.id} archived={!!x.archivedAt} label="cita" />
             </li>

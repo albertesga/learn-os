@@ -62,6 +62,10 @@ export const excerptSchema = z.object({
   notes: z.string(),
   createdAt: z.string(),
   archivedAt: z.string().nullable(),
+  /** Video excerpts selected from a transcript: time range and the transcript they come from. */
+  startSeconds: z.number().int().nullable().default(null),
+  endSeconds: z.number().int().nullable().default(null),
+  attachmentId: z.number().int().nullable().default(null),
 });
 export type Excerpt = z.infer<typeof excerptSchema>;
 

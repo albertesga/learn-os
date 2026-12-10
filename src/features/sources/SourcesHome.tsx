@@ -8,6 +8,7 @@ import { emptyLearningSource, learningSourceInputSchema, MEDIA_KIND_LABELS, type
 import { useDebounced } from '@/features/knowledge/useDebounced';
 import { toVideoInput } from '@/lib/ipc/video';
 import { useCreateVideoSource, useUpdateVideoSource, useVideoPlayer } from '@/features/video/useVideo';
+import { TranscriptPanel } from '@/features/video/TranscriptPanel';
 import { VideoPlayerView } from '@/features/video/VideoPlayerView';
 import { SourceDetailView } from './SourceDetailView';
 import { SourceForm } from './SourceForm';
@@ -38,6 +39,7 @@ export function SourcesHome({ onOpenItem, renderExtraction, initialSourceId }: P
           sourceId={view.id}
           onBack={() => setView({ kind: 'detail', id: view.id })}
           onEdit={() => setView({ kind: 'edit', id: view.id })}
+          extras={TranscriptPanel}
         />
       );
     case 'detail':

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { chapterAt, clockPosition } from './video';
+import { chapterAt, clockPosition, currentSegmentIndex } from './video';
 
 const ch = (id: number, seconds: number, label: string) => ({ id, seconds, label });
 
@@ -17,4 +17,12 @@ it('antes del primer capítulo no hay capítulo actual', () => {
 
 it('el reloj suma el tiempo transcurrido al ancla', () => {
   expect(clockPosition(180, 30_400)).toBe(210);
+});
+
+it('el segmento actual es el último con tiempo que ya empezó', () => {
+  const starts = [5, 9, null, 30];
+  expect(currentSegmentIndex(starts, 7)).toBe(0);
+  expect(currentSegmentIndex(starts, 9)).toBe(1);
+  expect(currentSegmentIndex(starts, 100)).toBe(3);
+  expect(currentSegmentIndex(starts, 2)).toBeNull();
 });

@@ -26,29 +26,29 @@ impl serde::Serialize for AppError {
 
 ## Comando fino
 ```rust
-// src-tauri/src/commands/workouts.rs
+// src-tauri/src/commands/knowledge.rs
 #[tauri::command]
-pub async fn log_set(db: tauri::State<'_, crate::db::DbState>, input: LogSetInput) -> Result<SetId, AppError> {
+pub async fn add_custom_domain(db: tauri::State<'_, crate::db::DbState>, input: NewDomainInput) -> Result<DomainId, AppError> {
     input.validate()?;                       // reglas de dominio
-    crate::db::sets::insert(&db, input).await // persistencia
+    crate::db::domains::insert(&db, input).await // persistencia
 }
 ```
 
 ## Wrapper tipado en el front
 ```ts
-// src/lib/ipc/workouts.ts
+// src/lib/ipc/knowledge.ts
 import { invoke } from '@tauri-apps/api/core';
 export type AppError = { kind: 'validation' | 'notFound' | 'db'; message: string };
-export const logSet = (input: LogSetInput) => invoke<SetId>('log_set', { input });
+export const addCustomDomain = (input: NewDomainInput) => invoke<DomainId>('add_custom_domain', { input });
 ```
 
 ## Test del wrapper con IPC mockeado (Vitest)
 ```ts
 import { mockIPC, clearMocks } from '@tauri-apps/api/mocks';
 afterEach(() => clearMocks());
-test('logSet envía el input', async () => {
-  mockIPC((cmd, args) => (cmd === 'log_set' ? 42 : undefined));
-  await expect(logSet({ exerciseId: 'back-squat', reps: 5, loadKg: 100 })).resolves.toBe(42);
+test('addCustomDomain envía el input', async () => {
+  mockIPC((cmd, args) => (cmd === 'add_custom_domain' ? 'philosophy' : undefined));
+  await expect(addCustomDomain({ name: 'Filosofía' })).resolves.toBe('philosophy');
 });
 ```
 

@@ -39,6 +39,10 @@ pub struct Citation {
     pub notes: String,
     pub created_at: String,
     pub removed_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub excerpt_id: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub timestamp_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -392,7 +396,7 @@ pub fn list_sources(conn: &Connection, query: Option<&str>, limit: u32) -> AppRe
 fn citations(conn: &Connection, item_id: i64, include_removed: bool) -> AppResult<Vec<Citation>> {
     let rows = conn
         .prepare(&format!(
-            "SELECT c.id, c.page, c.timestamp_seconds, c.excerpt, c.captured_at, c.notes, c.created_at, c.removed_at, {SOURCE_COLS}
+            "SELECT c.id, c.page, c.timestamp_seconds, c.excerpt, c.captured_at, c.notes, c.created_at, c.removed_at, {SOURCE_COLS}, c.excerpt_id, c.timestamp_id
              FROM knowledge_item_source c JOIN knowledge_source s ON s.id = c.source_id
              WHERE c.item_id = ?1 AND (?2 OR c.removed_at IS NULL) ORDER BY c.id"
         ))?
@@ -407,6 +411,8 @@ fn citations(conn: &Connection, item_id: i64, include_removed: bool) -> AppResul
                 created_at: r.get(6)?,
                 removed_at: r.get(7)?,
                 source: source_row(r, 8)?,
+                excerpt_id: r.get(17)?,
+                timestamp_id: r.get(18)?,
             })
         })?
         .collect::<Result<Vec<_>, _>>()?;
@@ -506,6 +512,8 @@ fn load_content(conn: &Connection, id: i64) -> AppResult<(ItemRow, Vec<Citation>
             excerpt: x.excerpt.clone(),
             captured_at: x.captured_at.clone(),
             notes: x.notes.clone(),
+            excerpt_id: x.excerpt_id,
+            timestamp_id: x.timestamp_id,
         })
         .collect();
     c.related_item_ids = related(conn, id)?.into_iter().map(|r| r.id).collect();
@@ -923,6 +931,8 @@ fn write_citations(tx: &Transaction, item_id: i64, list: &[CitationInput]) -> Ap
                 && c.excerpt == old.excerpt
                 && c.captured_at == old.captured_at
                 && c.notes == old.notes
+                && c.excerpt_id == old.excerpt_id
+                && c.timestamp_id == old.timestamp_id
                 && c.new_source.is_none()
                 && c.source_id.is_none_or(|s| s == old.source.id);
             if same {
@@ -960,10 +970,26 @@ fn write_citations(tx: &Transaction, item_id: i64, list: &[CitationInput]) -> Ap
                 ))
             }
         };
+        check_source_part(
+            tx,
+            pos,
+            source_id,
+            "source_excerpt",
+            "excerptId",
+            c.excerpt_id,
+        )?;
+        check_source_part(
+            tx,
+            pos,
+            source_id,
+            "video_timestamp",
+            "timestampId",
+            c.timestamp_id,
+        )?;
         tx.execute(
-            "INSERT INTO knowledge_item_source (item_id, source_id, page, timestamp_seconds, excerpt, captured_at, notes)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
-            params![item_id, source_id, c.page.trim(), c.timestamp_seconds, c.excerpt, c.captured_at, c.notes],
+            "INSERT INTO knowledge_item_source (item_id, source_id, page, timestamp_seconds, excerpt, captured_at, notes, excerpt_id, timestamp_id)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            params![item_id, source_id, c.page.trim(), c.timestamp_seconds, c.excerpt, c.captured_at, c.notes, c.excerpt_id, c.timestamp_id],
         )?;
     }
     for (id, old) in existing {
@@ -975,6 +1001,31 @@ fn write_citations(tx: &Transaction, item_id: i64, list: &[CitationInput]) -> Ap
         }
     }
     Ok(())
+}
+
+/// A link may point to an excerpt or timestamp only if it belongs to the linked source.
+fn check_source_part(
+    tx: &Transaction,
+    pos: usize,
+    source_id: i64,
+    table: &str,
+    field: &str,
+    id: Option<i64>,
+) -> AppResult<()> {
+    let Some(id) = id else { return Ok(()) };
+    let ok: bool = tx.query_row(
+        &format!("SELECT EXISTS (SELECT 1 FROM {table} WHERE id = ?1 AND source_id = ?2)"),
+        params![id, source_id],
+        |r| r.get(0),
+    )?;
+    if ok {
+        Ok(())
+    } else {
+        Err(invalid(
+            &format!("citations.{pos}.{field}"),
+            "La cita o marca no pertenece a esta fuente",
+        ))
+    }
 }
 
 fn write_relations(tx: &Transaction, item_id: i64, ids: &[i64]) -> AppResult<()> {

@@ -7,3 +7,4 @@ pub mod knowledge_status;
 pub mod methodology;
 pub mod profile;
 pub mod profile_rules;
+pub mod source;

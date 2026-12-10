@@ -280,6 +280,8 @@ fn json_round_trip_into_an_empty_library() {
                 excerpt: String::new(),
                 captured_at: None,
                 notes: String::new(),
+                excerpt_id: None,
+                timestamp_id: None,
             }],
             ..Default::default()
         },

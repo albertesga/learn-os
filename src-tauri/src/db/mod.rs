@@ -6,6 +6,7 @@ pub mod methodology;
 pub mod migrations;
 pub mod practice;
 pub mod profile;
+pub mod sources;
 
 use std::path::Path;
 use std::sync::{Mutex, PoisonError};

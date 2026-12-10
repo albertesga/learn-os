@@ -51,6 +51,8 @@ fn cite(new_source: SourceInput) -> CitationInput {
         excerpt: String::new(),
         captured_at: None,
         notes: String::new(),
+        excerpt_id: None,
+        timestamp_id: None,
     }
 }
 

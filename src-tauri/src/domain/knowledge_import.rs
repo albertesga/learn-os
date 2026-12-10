@@ -282,6 +282,8 @@ impl SourceDraft {
             excerpt: self.excerpt,
             captured_at: None,
             notes: String::new(),
+            excerpt_id: None,
+            timestamp_id: None,
         })
     }
 }
@@ -698,6 +700,8 @@ pub fn parse_json(text: &str) -> Result<(ExportFile, Parsed), String> {
                         excerpt: c.excerpt.clone(),
                         captured_at: c.captured_at.clone(),
                         notes: c.notes.clone(),
+                        excerpt_id: None,
+                        timestamp_id: None,
                     })
                     .collect();
                 parsed.cards.push(RawCard {

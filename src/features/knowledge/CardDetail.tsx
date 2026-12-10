@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore, ArrowLeft, Pencil } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, Pencil, Star } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
@@ -24,6 +24,8 @@ import {
   useRestoreVersion,
   useStatusHistory,
 } from './useKnowledge';
+import { flattenTree } from './tree';
+import { useCollections, useSetFavorite, useTopics } from './useOrganization';
 
 const TABS = ['Contenido', 'Procedencia', 'Evidencia y aplicaciones', 'Historial'] as const;
 type Tab = (typeof TABS)[number];
@@ -51,7 +53,12 @@ function renderValue(kind: string, value: unknown): ReactNode {
 export function CardDetail({ item, domainName, onBack, onEdit }: { item: ItemDetail; domainName: string; onBack: () => void; onEdit: () => void }) {
   const [tab, setTab] = useState<Tab>('Contenido');
   const archive = useArchiveItem();
+  const favorite = useSetFavorite();
+  const topics = useTopics();
+  const collections = useCollections();
   const c = item.content;
+  const topicPaths = flattenTree(topics.data ?? []).filter((t) => c.topicIds.includes(t.id)).map((t) => t.path);
+  const collectionPaths = flattenTree(collections.data ?? []).filter((t) => c.collectionIds.includes(t.id)).map((t) => t.path);
   return (
     <article className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -59,6 +66,15 @@ export function CardDetail({ item, domainName, onBack, onEdit }: { item: ItemDet
           <ArrowLeft /> Biblioteca
         </Button>
         <div className="flex gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            aria-pressed={item.isFavorite}
+            onClick={() => favorite.mutate({ id: item.id, favorite: !item.isFavorite })}
+          >
+            <Star className={cn(item.isFavorite && 'fill-accent text-accent')} />
+            {item.isFavorite ? 'Favorita' : 'Marcar favorita'}
+          </Button>
           <Button variant="outline" size="sm" onClick={() => archive.mutate({ id: item.id, archived: !item.archivedAt })}>
             {item.archivedAt ? <ArchiveRestore /> : <Archive />}
             {item.archivedAt ? 'Desarchivar' : 'Archivar'}
@@ -82,6 +98,13 @@ export function CardDetail({ item, domainName, onBack, onEdit }: { item: ItemDet
                 {t}
               </span>
             ))}
+          </p>
+        )}
+        {(topicPaths.length > 0 || collectionPaths.length > 0) && (
+          <p className="text-xs text-muted-foreground">
+            {topicPaths.length > 0 && <>Temas: {topicPaths.join(' · ')}</>}
+            {topicPaths.length > 0 && collectionPaths.length > 0 && ' — '}
+            {collectionPaths.length > 0 && <>Colecciones: {collectionPaths.join(' · ')}</>}
           </p>
         )}
       </header>

@@ -143,6 +143,8 @@ export const itemInputSchema = z.object({
   questions: z.array(questionInputSchema),
   citations: z.array(citationInputSchema),
   relatedItemIds: z.array(z.number().int()),
+  topicIds: z.array(z.number().int()),
+  collectionIds: z.array(z.number().int()),
 });
 export type ItemInput = z.infer<typeof itemInputSchema>;
 
@@ -332,6 +334,8 @@ export function emptyItem(domainId: string, cardTypeId: number): ItemInput {
     questions: [],
     citations: [],
     relatedItemIds: [],
+    topicIds: [],
+    collectionIds: [],
   };
 }
 

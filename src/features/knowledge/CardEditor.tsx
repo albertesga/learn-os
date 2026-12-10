@@ -14,6 +14,8 @@ import {
 } from '@/lib/ipc/knowledge';
 import type { LearningDomain } from '@/lib/ipc/profile';
 import { formatTimestamp, parseTimestamp } from './format';
+import { flattenTree } from './tree';
+import { useCollections, useTopics } from './useOrganization';
 import { TypeFieldInput } from './TypeFieldInput';
 import { useCardTypes } from './useKnowledge';
 
@@ -62,6 +64,8 @@ export function CardEditor({ initial, domains, citations = [], errors, submittin
   const [draft, setDraft] = useState<ItemInput>(initial);
   const [tagsText, setTagsText] = useState(initial.tags.join(', '));
   const types = useCardTypes(draft.domainId);
+  const topics = useTopics();
+  const collections = useCollections();
   const set = (patch: Partial<ItemInput>) => setDraft((d) => ({ ...d, ...patch }));
   const domain = domains.find((d) => d.id === draft.domainId);
   const cardType = types.data?.find((t) => t.id === draft.cardTypeId);
@@ -144,6 +148,22 @@ export function CardEditor({ initial, domains, citations = [], errors, submittin
         <Field label="Etiquetas" hint="Separadas por comas" error={err('tags')}>
           {(id, d) => <Input id={id} aria-describedby={d} value={tagsText} onChange={(e) => setTagsText(e.target.value)} />}
         </Field>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <MultiPick
+            legend="Temas"
+            empty="Crea temas desde «Organizar»."
+            nodes={flattenTree(topics.data ?? []).filter((t) => !t.domainId || t.domainId === draft.domainId)}
+            value={draft.topicIds}
+            onChange={(topicIds) => set({ topicIds })}
+          />
+          <MultiPick
+            legend="Colecciones"
+            empty="Crea colecciones desde «Organizar»."
+            nodes={flattenTree(collections.data ?? [])}
+            value={draft.collectionIds}
+            onChange={(collectionIds) => set({ collectionIds })}
+          />
+        </div>
       </Section>
 
       {cardType && cardType.fields.length > 0 && (
@@ -324,6 +344,37 @@ export function CardEditor({ initial, domains, citations = [], errors, submittin
         </Button>
       </div>
     </form>
+  );
+}
+
+function MultiPick({
+  legend,
+  empty,
+  nodes,
+  value,
+  onChange,
+}: {
+  legend: string;
+  empty: string;
+  nodes: { id: number; path: string; depth: number }[];
+  value: number[];
+  onChange: (ids: number[]) => void;
+}) {
+  return (
+    <fieldset className="space-y-1 rounded-md border p-3">
+      <legend className="px-1 text-sm font-medium">{legend}</legend>
+      {nodes.length === 0 && <p className="text-xs text-muted-foreground">{empty}</p>}
+      {nodes.map((n) => (
+        <label key={n.id} className="flex items-center gap-2 text-sm" style={{ paddingLeft: `${n.depth}rem` }}>
+          <input
+            type="checkbox"
+            checked={value.includes(n.id)}
+            onChange={(e) => onChange(e.target.checked ? [...value, n.id] : value.filter((v) => v !== n.id))}
+          />
+          {n.path}
+        </label>
+      ))}
+    </fieldset>
   );
 }
 

@@ -106,6 +106,32 @@ export function installKnowledgeBackend() {
       throw { kind: 'validation', message: 'El tipo de tarjeta no existe', issues: [{ path: 'cardTypeId', message: 'El tipo de tarjeta no existe' }] };
   };
 
+  const topics: { id: number; parentId: number | null; name: string; domainId: string | null; description: string; archived: boolean; itemCount: number }[] = [];
+  const collections: typeof topics = [];
+  const norm = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const summary = (d: ItemDetail) => ({
+    id: d.id,
+    uid: d.uid,
+    title: d.content.title,
+    shortDefinition: d.content.shortDefinition,
+    domainId: d.content.domainId,
+    cardTypeId: d.cardType.id,
+    cardTypeLabel: d.cardType.label,
+    status: d.status,
+    isFavorite: d.isFavorite,
+    nextReviewAt: d.content.nextReviewAt ?? null,
+    createdAt: d.createdAt,
+    updatedAt: d.updatedAt,
+    archivedAt: d.archivedAt,
+  });
+  const tagList = () => {
+    const counts = new Map<string, number>();
+    for (const s of items.values()) for (const t of s.detail.content.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+    return [...counts.entries()].sort().map(([name, itemCount], i) => ({ id: i + 1, name, itemCount }));
+  };
+  const counted = (list: typeof topics, key: 'topicIds' | 'collectionIds') =>
+    list.map((n) => ({ ...n, itemCount: [...items.values()].filter((s) => s.detail.content[key].includes(n.id)).length }));
+
   const handler = (cmd: string, args: Record<string, unknown>): unknown => {
     calls.push({ cmd, args: structuredClone(args) });
     switch (cmd) {
@@ -129,26 +155,76 @@ export function installKnowledgeBackend() {
       }
       case 'list_sources':
         return [];
-      case 'list_knowledge_items':
-        return [...items.values()]
+      case 'search_knowledge': {
+        const q = args.query as { text?: string; domainIds?: string[]; statuses?: string[]; tags?: string[]; topicId?: number | null; favoritesOnly?: boolean };
+        const text = q.text ? norm(q.text) : '';
+        const hits = [...items.values()]
           .map((s) => s.detail)
           .filter((d) => !d.archivedAt)
-          .reverse()
-          .map((d) => ({
-            id: d.id,
-            uid: d.uid,
-            title: d.content.title,
-            shortDefinition: d.content.shortDefinition,
-            domainId: d.content.domainId,
-            cardTypeId: d.cardType.id,
-            cardTypeLabel: d.cardType.label,
-            status: d.status,
-            isFavorite: d.isFavorite,
-            nextReviewAt: d.content.nextReviewAt ?? null,
-            createdAt: d.createdAt,
-            updatedAt: d.updatedAt,
-            archivedAt: d.archivedAt,
-          }));
+          .filter((d) => !q.domainIds?.length || q.domainIds.includes(d.content.domainId))
+          .filter((d) => !q.statuses?.length || q.statuses.includes(d.status))
+          .filter((d) => (q.tags ?? []).every((t) => d.content.tags.map(norm).includes(norm(t))))
+          .filter((d) => !q.topicId || d.content.topicIds.includes(q.topicId))
+          .filter((d) => !q.favoritesOnly || d.isFavorite)
+          .map((d) => {
+            if (!text) return { ...summary(d), snippet: null };
+            if (norm(d.content.title).includes(text)) return { ...summary(d), snippet: `\u0002${d.content.title}\u0003` };
+            const ex = d.content.examples.find((e) => norm(e.text).includes(text));
+            if (!ex) return null;
+            const at = norm(ex.text).indexOf(text);
+            const snippet = `${ex.text.slice(0, at)}\u0002${ex.text.slice(at, at + text.length)}\u0003${ex.text.slice(at + text.length)}`;
+            return { ...summary(d), snippet };
+          })
+          .filter((h) => h !== null)
+          .reverse();
+        return { total: hits.length, items: hits };
+      }
+      case 'list_recent_items':
+        return [...items.values()].map((s) => summary(s.detail)).reverse();
+      case 'list_topics':
+        return counted(topics.filter((t) => !t.archived), 'topicIds');
+      case 'list_collections':
+        return counted(collections.filter((t) => !t.archived), 'collectionIds');
+      case 'create_topic':
+      case 'create_collection': {
+        const input = args.input as { name: string; parentId?: number | null; domainId?: string | null };
+        const list = cmd === 'create_topic' ? topics : collections;
+        if (list.some((n) => n.parentId === (input.parentId ?? null) && norm(n.name) === norm(input.name)))
+          throw { kind: 'validation', message: 'Ya existe con ese nombre', issues: [{ path: 'name', message: 'Ya existe con ese nombre' }] };
+        const n = { id: nextRow++, parentId: input.parentId ?? null, name: input.name, domainId: input.domainId ?? null, description: '', archived: false, itemCount: 0 };
+        list.push(n);
+        return n;
+      }
+      case 'update_topic':
+      case 'update_collection': {
+        const list = cmd === 'update_topic' ? topics : collections;
+        const n = list.find((x) => x.id === args.id)!;
+        const u = args.update as { name?: string; parentId?: number | null; archived?: boolean };
+        if (u.parentId === n.id) throw { kind: 'validation', message: 'No puedes mover un tema dentro de sí mismo' };
+        Object.assign(n, { ...(u.name !== undefined && { name: u.name }), ...('parentId' in u && { parentId: u.parentId }), ...(u.archived !== undefined && { archived: u.archived }) });
+        return n;
+      }
+      case 'list_tags':
+        return tagList();
+      case 'rename_tag': {
+        const old = tagList().find((t) => t.id === args.id)!.name;
+        for (const s of items.values()) s.detail.content.tags = s.detail.content.tags.map((t) => (t === old ? String(args.name) : t));
+        return tagList();
+      }
+      case 'merge_tags': {
+        const list = tagList();
+        const from = list.find((t) => t.id === args.sourceId)!.name;
+        const to = list.find((t) => t.id === args.targetId)!.name;
+        for (const s of items.values()) s.detail.content.tags = [...new Set(s.detail.content.tags.map((t) => (t === from ? to : t)))];
+        return tagList();
+      }
+      case 'set_item_favorite': {
+        const s = get(args.id);
+        s.detail.isFavorite = Boolean(args.favorite);
+        return summary(s.detail);
+      }
+      case 'list_knowledge_items':
+        return [...items.values()].map((s) => s.detail).filter((d) => !d.archivedAt).reverse().map(summary);
       case 'create_knowledge_item': {
         const raw = args.input as ItemInput;
         validate(raw);
@@ -245,5 +321,5 @@ export function installKnowledgeBackend() {
   };
 
   const profile = installFakeBackend({ onboardingCompletedAt: '2026-12-10T09:00:00.000Z', onboardingStep: 6 }, handler);
-  return { items, calls, types, profile };
+  return { items, calls, types, profile, topics, collections };
 }

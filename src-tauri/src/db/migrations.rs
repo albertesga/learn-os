@@ -5,6 +5,8 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../../migrations/0001_app_meta.sql"),
     include_str!("../../migrations/0002_learning_profile.sql"),
     include_str!("../../migrations/0003_seed_learning_catalog.sql"),
+    include_str!("../../migrations/0004_knowledge_cards.sql"),
+    include_str!("../../migrations/0005_seed_card_types.sql"),
 ];
 
 pub fn migrations() -> Migrations<'static> {

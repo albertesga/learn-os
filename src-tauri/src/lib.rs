@@ -33,6 +33,22 @@ pub fn run() {
             commands::profile::create_custom_domain,
             commands::profile::add_domain_option,
             commands::profile::list_profile_snapshots,
+            commands::knowledge::list_card_types,
+            commands::knowledge::create_card_type,
+            commands::knowledge::update_card_type,
+            commands::knowledge::list_knowledge_items,
+            commands::knowledge::get_knowledge_item,
+            commands::knowledge::create_knowledge_item,
+            commands::knowledge::update_knowledge_item,
+            commands::knowledge::set_item_archived,
+            commands::knowledge::list_item_versions,
+            commands::knowledge::get_item_version,
+            commands::knowledge::restore_item_version,
+            commands::knowledge::list_sources,
+            commands::knowledge::record_evidence,
+            commands::knowledge::record_application,
+            commands::knowledge::change_item_status,
+            commands::knowledge::list_status_history,
         ])
         .run(tauri::generate_context!())
         .unwrap_or_else(|e| {

@@ -24,6 +24,9 @@ pub enum AppError {
     Validation { message: String, issues: Vec<Issue> },
     #[error("{0}")]
     NotFound(String),
+    /// The record changed since the client read it (optimistic concurrency).
+    #[error("{0}")]
+    Conflict(String),
     #[error("database error: {0}")]
     Db(#[from] rusqlite::Error),
     #[error("migration error: {0}")]
@@ -66,6 +69,7 @@ impl AppError {
         match self {
             Self::Validation { .. } => "validation",
             Self::NotFound(_) => "notFound",
+            Self::Conflict(_) => "conflict",
             Self::Db(_) | Self::Migration(_) | Self::Startup(_) => "db",
             Self::Serde(_) | Self::Internal(_) => "internal",
         }

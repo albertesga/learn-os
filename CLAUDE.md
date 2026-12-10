@@ -5,7 +5,7 @@ LEARN OS es un sistema operativo personal de aprendizaje y consolidación de con
 Dominios iniciales: **Inglés, Historia, Retórica y Humor**; el usuario puede añadir dominios sin cambiar la arquitectura.
 Este archivo fija convenciones, arquitectura y reglas. Si algo aquí entra en conflicto con una skill, manda este archivo; si entra en conflicto con lo que pide el usuario en la conversación, manda el usuario.
 
-> Estado: **Fase 2 (biblioteca y tarjetas de conocimiento)** implementada; Fase 1 (onboarding y perfil) completada. El producto se construye por fases; no empieces una fase sin que la anterior esté implementada y probada.
+> Estado: **Fase 3 (registro de metodologías y cuatro motores de aprendizaje)** implementada; Fases 1 (onboarding y perfil) y 2 (biblioteca y tarjetas) completadas. El producto se construye por fases; no empieces una fase sin que la anterior esté implementada y probada.
 
 ## Principios permanentes del producto
 1. **El conocimiento es el activo principal**; la cantidad de contenido consumido no es la medida del éxito.
@@ -40,7 +40,7 @@ La app funciona **por completo sin OpenAI, Anthropic ni ningún LLM**. Almacenam
 learn-os/
 ├─ src/                      # Frontend React
 │  ├─ app/                   # rutas, layout, providers
-│  ├─ features/<feature>/    # UI + hooks por dominio (onboarding, knowledge, study, review, analytics)
+│  ├─ features/<feature>/    # UI + hooks por dominio (onboarding, knowledge, methods, practice, …)
 │  ├─ lib/ipc/               # ÚNICO punto que llama a invoke(); wrappers tipados por comando
 │  └─ lib/domain/            # tipos y cálculos puros compartidos (sin efectos)
 ├─ src-tauri/

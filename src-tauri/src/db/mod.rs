@@ -2,7 +2,9 @@ pub mod knowledge;
 pub mod knowledge_import;
 pub mod knowledge_organization;
 pub mod knowledge_search;
+pub mod methodology;
 pub mod migrations;
+pub mod practice;
 pub mod profile;
 
 use std::path::Path;

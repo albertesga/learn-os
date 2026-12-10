@@ -61,8 +61,9 @@ fn seeded_card_types_cover_every_domain() {
     let count_for = |d: Option<&str>| all.iter().filter(|t| t.domain_id.as_deref() == d).count();
     assert_eq!(count_for(None), 3);
     assert_eq!(count_for(Some("english")), 10);
-    assert_eq!(count_for(Some("history")), 10);
-    assert_eq!(count_for(Some("rhetoric")), 7);
+    // Phase 3 (0009) adds "period" to History and claim/evidence/warrant/counterargument to Rhetoric.
+    assert_eq!(count_for(Some("history")), 11);
+    assert_eq!(count_for(Some("rhetoric")), 11);
     assert_eq!(count_for(Some("humor")), 9);
     let english = list_card_types(&conn, Some("english")).unwrap();
     assert_eq!(english.len(), 13); // own + generic

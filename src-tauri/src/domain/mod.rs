@@ -2,6 +2,7 @@
 pub mod capture;
 pub mod exercise;
 pub mod extraction;
+pub mod focus;
 pub mod historical_date;
 pub mod knowledge;
 pub mod knowledge_import;

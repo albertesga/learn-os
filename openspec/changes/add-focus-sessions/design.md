@@ -2,9 +2,9 @@
 Reutiliza: tarjetas y evidencia (Fase 2), temas (`knowledge_topic`), registro de métodos y motor de ejercicios (Fase 3: `practice_method`, `exercise::generate`, `practice_attempt` inmutable con evidencia en la tarjeta), perfil (preferencia Focus, minutos semanales por dominio, ranking, disponibilidad diaria, `maxNewConcepts`) y el editor de tarjetas. No hay programador de repasos: la cola usa `knowledge_item.next_review_at` fijado a mano.
 
 ## Decisions
-1. **Etapas y mapa etapa→método como datos** (0015): `focus_stage(key, label, description, weight, offers_methods, sort_order)` con `warm_up, input, understanding, retrieval, application, reflection` y pesos 2/3/2/3/3/1 (convención configurable). `focus_stage_method(stage_key, method_key, sort_order)`. Validación en Rust: calentamiento y recuperación solo admiten métodos con interacción `recall|cloze|choice|ordering`; input y reflexión no tienen métodos. Un dominio sin motor propio ve los métodos del motor genérico (como en la Fase 3).
-2. **Método nuevo `en_grammar_practice`** (0015): interacción `structured`, tipos `grammar_rule` y `common_mistake`, dimensión `en_written`, rúbrica nueva `en_grammar_rubric` (regla con mis palabras, frases correctas, corrijo el error típico, contextos distintos). Evidencia `practical_heuristic` sin cita. Usa `params.fields` existentes; no requiere código de generación nuevo.
-3. **Tablas** (0014):
+1. **Etapas y mapa etapa→método como datos** (0014): `focus_stage(key, label, description, weight, offers_methods, sort_order)` con `warm_up, input, understanding, retrieval, application, reflection` y pesos 2/3/2/3/3/1 (convención configurable). `focus_stage_method(stage_key, method_key, sort_order)`. Validación en Rust: calentamiento y recuperación solo admiten métodos con interacción `recall|cloze|choice|ordering`; input y reflexión no tienen métodos. Un dominio sin motor propio ve los métodos del motor genérico (como en la Fase 3).
+2. **Método nuevo `en_grammar_practice`** (0014): interacción `structured`, tipos `grammar_rule` y `common_mistake`, dimensión `en_written`, rúbrica nueva `en_grammar_rubric` (regla con mis palabras, frases correctas, corrijo el error típico, contextos distintos). Evidencia `practical_heuristic` sin cita. Usa `params.fields` existentes; no requiere código de generación nuevo.
+3. **Tablas** (0015):
    - `focus_session(id, domain_id, origin CHECK IN ('domain','topic','card','review_queue','objective','daily_plan'), topic_id NULL, item_id NULL, objective, planned_minutes CHECK 5..240, scope_item_ids_json, status CHECK IN ('active','paused','completed'), current_stage INTEGER, notes, difficulties, reflection, confidence NULL CHECK 1..5, active_seconds NULL, started_at, ended_at NULL, created_at)`. Trigger: UPDATE rechazado si `OLD.status = 'completed'`; DELETE siempre rechazado. Un índice único parcial garantiza una sola sesión con `status IN ('active','paused')`.
    - `focus_session_stage(session_id, position, stage_key, method_key NULL, planned_minutes ≥1, PRIMARY KEY(session_id, position))`: plan fijado al empezar; inmutable (triggers).
    - `focus_session_event(id, session_id, kind CHECK IN ('start','pause','resume','auto_pause','stage_start','stage_complete','stage_skip','complete'), position NULL, at)`: append-only.
@@ -42,6 +42,10 @@ Reutiliza: tarjetas y evidencia (Fase 2), temas (`knowledge_topic`), registro de
 - Marcar como estudiada no crea evidencia (leer no es practicar), coherente con los estados basados en evidencia.
 - Las plantillas `session_template` de la Fase 3 se mantienen en el registro, sin uso en Focus por ahora.
 - Las tarjetas creadas en sesión usan el editor normal y su comando; después se enlazan con `mark_focus_item(role='created')`.
+- Al completar o saltar la etapa en curso, el backend inicia la siguiente etapa pendiente (un solo evento del usuario). Al empezar la sesión se inicia la primera etapa.
+- "Cambiar de método" durante una etapa es una elección de la interfaz: el plan guardado no cambia, pero cada intento registra el método realmente usado.
+- La etapa Reflexión muestra el mismo formulario que el cierre (qué costó, reflexión, confianza); guardarlo termina la sesión.
+- El modo sin distracciones desmonta la cabecera (navegación y captura rápida, incluido su atajo) sin desmontar la sesión.
 
 ## Risks / Trade-offs
 - Ámbitos pequeños dan ejercicios insuficientes → mensajes de qué falta y opción de saltar o cambiar de método.

@@ -23,7 +23,16 @@ type View =
   | { kind: 'organize' }
   | { kind: 'import'; query: SearchQuery | null };
 
-export function KnowledgeLibrary({ initialItemId }: { initialItemId?: number | null } = {}) {
+export interface FocusStart {
+  itemId: number;
+  itemTitle: string;
+  domainId: string;
+}
+
+export function KnowledgeLibrary({
+  initialItemId,
+  onStartFocus,
+}: { initialItemId?: number | null; onStartFocus?: (start: FocusStart) => void } = {}) {
   const profile = useLearningProfile();
   const [view, setView] = useState<View>(initialItemId ? { kind: 'detail', id: initialItemId } : { kind: 'list' });
   if (profile.isPending) return <p className="text-muted-foreground">Cargando…</p>;
@@ -42,7 +51,15 @@ export function KnowledgeLibrary({ initialItemId }: { initialItemId?: number | n
         />
       );
     case 'detail':
-      return <Detail id={view.id} domains={domains} onBack={() => setView({ kind: 'list' })} onEdit={() => setView({ kind: 'edit', id: view.id })} />;
+      return (
+        <Detail
+          id={view.id}
+          domains={domains}
+          onBack={() => setView({ kind: 'list' })}
+          onEdit={() => setView({ kind: 'edit', id: view.id })}
+          onStartFocus={onStartFocus}
+        />
+      );
     case 'edit':
       return <EditCard id={view.id} domains={domains} onDone={() => setView({ kind: 'detail', id: view.id })} />;
     case 'types':
@@ -116,12 +133,33 @@ function NewCard({
   );
 }
 
-function Detail({ id, domains, onBack, onEdit }: { id: number; domains: LearningDomain[]; onBack: () => void; onEdit: () => void }) {
+function Detail({
+  id,
+  domains,
+  onBack,
+  onEdit,
+  onStartFocus,
+}: {
+  id: number;
+  domains: LearningDomain[];
+  onBack: () => void;
+  onEdit: () => void;
+  onStartFocus?: (start: FocusStart) => void;
+}) {
   const item = useKnowledgeItem(id);
   if (item.isPending) return <p className="text-muted-foreground">Cargando…</p>;
   if (item.isError) return <p role="alert" className="text-destructive">{item.error.message}</p>;
   const domainName = domains.find((d) => d.id === item.data.content.domainId)?.name ?? item.data.content.domainId;
-  return <CardDetail item={item.data} domainName={domainName} onBack={onBack} onEdit={onEdit} />;
+  const d = item.data;
+  return (
+    <CardDetail
+      item={d}
+      domainName={domainName}
+      onBack={onBack}
+      onEdit={onEdit}
+      onStartFocus={onStartFocus && (() => onStartFocus({ itemId: d.id, itemTitle: d.content.title, domainId: d.content.domainId }))}
+    />
+  );
 }
 
 function EditCard({ id, domains, onDone }: { id: number; domains: LearningDomain[]; onDone: () => void }) {

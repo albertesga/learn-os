@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore, ArrowLeft, Pencil, Star } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, Pencil, Star, Timer } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
@@ -51,7 +51,20 @@ function renderValue(kind: string, value: unknown): ReactNode {
   return String(value);
 }
 
-export function CardDetail({ item, domainName, onBack, onEdit }: { item: ItemDetail; domainName: string; onBack: () => void; onEdit: () => void }) {
+export function CardDetail({
+  item,
+  domainName,
+  onBack,
+  onEdit,
+  onStartFocus,
+}: {
+  item: ItemDetail;
+  domainName: string;
+  onBack: () => void;
+  onEdit: () => void;
+  /** Starts a Focus session from this card. */
+  onStartFocus?: () => void;
+}) {
   const [tab, setTab] = useState<Tab>('Contenido');
   const archive = useArchiveItem();
   const favorite = useSetFavorite();
@@ -80,6 +93,11 @@ export function CardDetail({ item, domainName, onBack, onEdit }: { item: ItemDet
             {item.archivedAt ? <ArchiveRestore /> : <Archive />}
             {item.archivedAt ? 'Desarchivar' : 'Archivar'}
           </Button>
+          {onStartFocus && (
+            <Button variant="outline" size="sm" onClick={onStartFocus} disabled={!!item.archivedAt}>
+              <Timer /> Sesión Focus
+            </Button>
+          )}
           <Button size="sm" onClick={onEdit} disabled={!!item.archivedAt}>
             <Pencil /> Editar
           </Button>

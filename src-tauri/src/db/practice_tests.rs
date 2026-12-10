@@ -51,6 +51,7 @@ fn gen(conn: &Connection, domain: &str, method: &str, items: Vec<i64>, seed: u32
                 method_key: method.into(),
                 item_ids: items,
                 seed: Some(seed),
+                focus_session_id: None,
             },
         )
         .unwrap(),
@@ -66,6 +67,8 @@ fn attempt(ex: &Exercise, domain: &str, answer: AttemptAnswer) -> AttemptInput {
         answer,
         duration_seconds: Some(30),
         repeats_attempt_id: None,
+        focus_session_id: None,
+        stage_position: None,
     }
 }
 
@@ -229,6 +232,7 @@ fn timeline_needs_dates_and_is_graded_by_the_backend() {
             method_key: "hi_timeline".into(),
             item_ids: vec![],
             seed: Some(1),
+            focus_session_id: None,
         },
     )
     .unwrap()
@@ -287,6 +291,7 @@ fn method_of_another_engine_is_rejected() {
             method_key: "hi_timeline".into(),
             item_ids: vec![],
             seed: Some(1),
+            focus_session_id: None,
         },
     )
     .unwrap_err();
@@ -490,6 +495,7 @@ fn custom_domain_practices_with_generic_engine() {
             method_key: "en_meaning_recall".into(),
             item_ids: vec![],
             seed: Some(1),
+            focus_session_id: None,
         }
     )
     .is_err());

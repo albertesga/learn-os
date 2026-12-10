@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { FocusHome, type FocusEntry } from '@/features/focus/FocusHome';
 import { KnowledgeLibrary } from '@/features/knowledge/KnowledgeLibrary';
 import { MethodsExplorer } from '@/features/methods/MethodsExplorer';
 import { PracticeHome } from '@/features/practice/PracticeHome';
@@ -14,7 +15,14 @@ function Sections() {
   const profile = useLearningProfile();
   const [chosen, setChosen] = useState<Section | null>(null);
   // Cross-section navigation (e.g. from a source to one of its cards) remounts the target section.
-  const [jump, setJump] = useState<{ itemId?: number; sourceId?: number; n: number }>({ n: 0 });
+  const [jump, setJump] = useState<{ itemId?: number; sourceId?: number; focus?: FocusEntry; n: number }>({ n: 0 });
+  // Distraction-free mode: while a Focus session runs, the shell (navigation, quick capture) is hidden.
+  const [immersive, setImmersive] = useState(false);
+  const onImmersiveChange = useCallback((on: boolean) => setImmersive(on), []);
+  const startFocus = (focus: FocusEntry) => {
+    setJump((j) => ({ focus, n: j.n + 1 }));
+    setChosen('focus');
+  };
   const openItem = (itemId: number) => {
     setJump((j) => ({ itemId, n: j.n + 1 }));
     setChosen('library');
@@ -29,10 +37,11 @@ function Sections() {
   };
   // Until onboarding is finished the profile is the natural starting point.
   const section: Section = chosen ?? (profile.data?.onboardingCompletedAt ? 'library' : 'profile');
+  const focus = section === 'focus' && <FocusHome key={jump.n} entry={jump.focus} onImmersiveChange={onImmersiveChange} />;
   return (
-    <AppShell section={section} onNavigate={navigate}>
+    <AppShell section={section} onNavigate={navigate} bare={immersive && section === 'focus'}>
       {section === 'inbox' && <InboxHome key={jump.n} onOpenItem={openItem} onOpenSource={openSource} />}
-      {section === 'library' && <KnowledgeLibrary key={jump.n} initialItemId={jump.itemId} />}
+      {section === 'library' && <KnowledgeLibrary key={jump.n} initialItemId={jump.itemId} onStartFocus={startFocus} />}
       {section === 'sources' && (
         <SourcesHome
           key={jump.n}
@@ -41,6 +50,7 @@ function Sections() {
           renderExtraction={(d) => <ExtractionPanel detail={d} domains={profile.data?.catalog ?? []} onOpenItem={openItem} />}
         />
       )}
+      {focus}
       {section === 'practice' && <PracticeHome />}
       {section === 'methods' && <MethodsExplorer />}
       {section === 'profile' && <ProfileFlow />}

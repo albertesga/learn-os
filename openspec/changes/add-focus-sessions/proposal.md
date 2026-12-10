@@ -20,10 +20,10 @@ Fuera de alcance: programador automático de repasos (la cola usa el "próximo r
 - `methodology-registry`: requisito nuevo, método de práctica gramatical en el motor de Inglés.
 
 ## Impact
-Migraciones 0014 (tablas de sesión) y 0015 (etapas, mapa etapa→método y método gramatical). Nuevos `src-tauri/src/domain/focus.rs`, `src-tauri/src/db/focus.rs`, `src-tauri/src/commands/focus.rs`; cambios menores en `db/practice.rs` (ámbito de tarjetas y enlace del intento a la sesión). Frontend: `src/lib/ipc/focus.ts`, `src/features/focus/`, sección "Focus" en el shell, botón en la ficha de tarjeta; `ExerciseRunner` acepta un contexto de sesión.
+Migraciones 0014 (etapas, mapa etapa→método y método gramatical) y 0015 (tablas de sesión). Nuevos `src-tauri/src/domain/focus.rs`, `src-tauri/src/db/focus.rs`, `src-tauri/src/commands/focus.rs`; cambios menores en `db/practice.rs` (ámbito de tarjetas y enlace del intento a la sesión). Frontend: `src/lib/ipc/focus.ts`, `src/features/focus/`, sección "Focus" en el shell, botón en la ficha de tarjeta; `ExerciseRunner` acepta un contexto de sesión.
 
 ## Sensibilidad
 - Datos/esquema: sí — tablas nuevas de sesiones, eventos, intentos e ítems de sesión; datos de registro (practice_method) nuevos.
-- Migraciones: sí — 0014 y 0015.
+- Migraciones: sí — 0014 (registro) y 0015 (sesiones).
 - Permisos/capabilities: no — solo comandos propios; sin permisos de ventana ni notificaciones.
 - Seguridad (CSP, updater, secretos, privacidad): no — todo local y offline.

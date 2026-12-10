@@ -19,11 +19,19 @@ import { EvidenceBadge } from '@/features/methods/EvidenceBadge';
 import { localDateTime, mmss, move } from './format';
 import { useAttempts, useExercise, useReveal, useSubmitAttempt } from './usePractice';
 
+/** Runs the exercise inside a Focus session: scoped cards and attempts linked to the stage. */
+export interface FocusContext {
+  sessionId: number;
+  stagePosition: number;
+  onSaved?: () => void;
+}
+
 interface Props {
   domainId: string;
   method: PracticeMethod;
   assessment: Assessment;
-  onBack: () => void;
+  onBack?: () => void;
+  focus?: FocusContext;
 }
 
 const DATE_FLAG: Record<NonNullable<ExerciseItem['dateFlag']>, string> = {
@@ -33,17 +41,20 @@ const DATE_FLAG: Record<NonNullable<ExerciseItem['dateFlag']>, string> = {
 };
 
 /** Runs one exercise of any method. Rendering depends on the interaction kind only. */
-export function ExerciseRunner({ domainId, method, assessment, onBack }: Props) {
+export function ExerciseRunner({ domainId, method, assessment, onBack, focus }: Props) {
   const [nonce, setNonce] = useState(0);
-  const generated = useExercise({ domainId, methodKey: method.key }, nonce);
+  const generated = useExercise({ domainId, methodKey: method.key, focusSessionId: focus?.sessionId }, nonce);
+  const Heading = focus ? 'h2' : 'h1';
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <Button variant="ghost" size="sm" onClick={onBack}>
-            ← Métodos
-          </Button>
-          <h1 className="text-2xl font-semibold tracking-tight">{method.label}</h1>
+          {onBack && (
+            <Button variant="ghost" size="sm" onClick={onBack}>
+              ← Métodos
+            </Button>
+          )}
+          <Heading className={focus ? 'text-lg font-semibold' : 'text-2xl font-semibold tracking-tight'}>{method.label}</Heading>
           <p className="text-sm text-muted-foreground">{method.instructions}</p>
         </div>
         <EvidenceBadge strength={method.evidenceStrength} />
@@ -63,6 +74,7 @@ export function ExerciseRunner({ domainId, method, assessment, onBack }: Props) 
           method={method}
           assessment={assessment}
           exercise={generated.data}
+          focus={focus}
           onNext={() => setNonce((n) => n + 1)}
         />
       )}
@@ -81,12 +93,14 @@ function Attempt({
   method,
   assessment,
   exercise,
+  focus,
   onNext,
 }: {
   domainId: string;
   method: PracticeMethod;
   assessment: Assessment;
   exercise: Exercise;
+  focus?: FocusContext;
   onNext: () => void;
 }) {
   const [answer, setAnswer] = useState<AttemptAnswer>(() => ({
@@ -111,9 +125,11 @@ function Attempt({
         answer: final,
         durationSeconds: Math.round((Date.now() - started) / 1000),
         repeatsAttemptId: repeatOf,
+        ...(focus ? { focusSessionId: focus.sessionId, stagePosition: focus.stagePosition } : {}),
       },
       {
         onSuccess: (r) => {
+          focus?.onSaved?.();
           setResult(r);
           setFeedback(r.feedback);
           setPhase('done');

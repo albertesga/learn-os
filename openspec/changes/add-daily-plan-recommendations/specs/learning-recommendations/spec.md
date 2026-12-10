@@ -31,7 +31,7 @@ El sistema SHALL implementar siete reglas con clave estable y umbrales configura
 - **THEN** se muestra la información en tono neutral sin calificarla como fallo ni mostrar retraso acumulado
 
 ### Requirement: Rule conditions
-`overdue_review`: hay repasos vencidos (con los días del más antiguo). `receptive_only_vocabulary`: tarjetas de Inglés con recuperación de reconocimiento o significado y sin intentos de producción oral. `timeline_reconstruction`: al menos 5 acontecimientos con fecha histórica en un dominio o tema y ningún intento de cronología en 14 días. `skill_stale`: plan de habilidad activo sin práctica en el intervalo esperado más 7 días. `connect_concepts`: tarjetas del mismo tema o con la relación simple de la Fase 2 sin relación tipada en el grafo. `revisit_source`: tarjeta incompleta (sin explicación propia o en "necesita organización") con una fuente citada. `goal_pace`: meta con fecha límite cuyo progreso va por debajo del ritmo necesario.
+Cada regla SHALL activarse solo cuando se cumplan los datos de su condición, documentada en `design.md` (p. ej. `timeline_reconstruction` requiere al menos 5 acontecimientos con fecha y ningún intento de cronología en 14 días).
 
 #### Scenario: Regla sin datos
 - **WHEN** ninguna condición se cumple

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Field, Textarea } from '@/components/ui/field';
 import { useRegistry } from '@/features/methods/useRegistry';
+import { FocusReview } from '@/features/review/FocusReview';
 import { ExerciseRunner } from '@/features/practice/ExerciseRunner';
 import { mmss } from '@/features/practice/format';
 import { IpcError } from '@/lib/ipc/core';
@@ -189,6 +190,9 @@ function StagePanel({ session: s, stage, onCompleted }: { session: FocusSession;
 
   if (stage.stage === 'input') return <InputStage session={s} />;
   if (stage.stage === 'reflection') return <CompletePanel session={s} onDone={onCompleted} onCancel={null} inline />;
+  if (s.origin === 'review_queue' && (stage.stage === 'warm_up' || stage.stage === 'retrieval')) {
+    return <FocusReview domainId={s.domainId} sessionId={s.id} />;
+  }
   if (!methodKey) return <p className="text-sm text-muted-foreground">Esta etapa no tiene actividad.</p>;
   if (registry.isPending) return <p className="text-muted-foreground">Cargando actividad…</p>;
   if (registry.isError) return <p role="alert" className="text-destructive">{registry.error.message}</p>;

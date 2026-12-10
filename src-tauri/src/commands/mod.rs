@@ -8,6 +8,7 @@ pub mod organization;
 pub mod practice;
 pub mod profile;
 pub mod retrieval;
+pub mod review;
 pub mod sources;
 pub mod transcripts;
 pub mod video;

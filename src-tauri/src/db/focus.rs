@@ -257,26 +257,20 @@ pub struct ReviewQueueItem {
     pub next_review_at: String,
 }
 
-/// Active cards whose manual next review is due, most overdue first.
+/// Cards with something to review now: the review engine's queue (questions due or new within the
+/// day's limits), plus cards with a hand-set date and no FSRS question. Most urgent first.
 pub fn review_queue(conn: &Connection, domain_id: &str) -> AppResult<Vec<ReviewQueueItem>> {
-    let now = now(conn)?;
-    Ok(conn
-        .prepare(
-            "SELECT i.id, i.title, t.label, i.next_review_at
-             FROM knowledge_item i JOIN knowledge_card_type t ON t.id = i.card_type_id
-             WHERE i.domain_id = ?1 AND i.archived_at IS NULL AND i.next_review_at IS NOT NULL
-               AND i.next_review_at <= ?2
-             ORDER BY i.next_review_at, i.id LIMIT ?3",
-        )?
-        .query_map(params![domain_id, now, f::MAX_SCOPE_ITEMS as i64], |r| {
-            Ok(ReviewQueueItem {
-                id: r.get(0)?,
-                title: r.get(1)?,
-                type_label: r.get(2)?,
-                next_review_at: r.get(3)?,
+    Ok(
+        crate::db::review::due_cards(conn, domain_id, f::MAX_SCOPE_ITEMS)?
+            .into_iter()
+            .map(|(id, title, type_label, next_review_at)| ReviewQueueItem {
+                id,
+                title,
+                type_label,
+                next_review_at,
             })
-        })?
-        .collect::<Result<Vec<_>, _>>()?)
+            .collect(),
+    )
 }
 
 #[derive(Debug, Clone, Deserialize)]

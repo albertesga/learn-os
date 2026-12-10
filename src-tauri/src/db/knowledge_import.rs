@@ -195,6 +195,7 @@ fn evidence_facts(input: &ItemInput, raw: &RawCard) -> EvidenceFacts {
             })
             .collect(),
         applications: raw.applications.len(),
+        state_policy: None,
     }
 }
 

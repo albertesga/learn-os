@@ -608,6 +608,7 @@ pub(crate) fn facts(
             })
             .collect(),
         applications: apps.iter().filter(|a| !a.corrected).count(),
+        state_policy: None,
     }
 }
 
@@ -616,7 +617,8 @@ pub fn get_item(conn: &Connection, id: i64) -> AppResult<ItemDetail> {
     let card_type = get_card_type(conn, row.content.card_type_id)?;
     let ev = evidence(conn, id)?;
     let apps = applications(conn, id)?;
-    let f = facts(!row.content.own_explanation.trim().is_empty(), &ev, &apps);
+    let mut f = facts(!row.content.own_explanation.trim().is_empty(), &ev, &apps);
+    f.state_policy = super::review::policy_facts(conn, id)?;
     let last_reviewed_at = f.retrievals.iter().map(|r| r.occurred_at.clone()).max();
     Ok(ItemDetail {
         id,
@@ -1197,6 +1199,11 @@ fn update_item_tx(
         ));
     }
     validate_input(tx, input)?;
+    let old_next_review: Option<String> = tx.query_row(
+        "SELECT next_review_at FROM knowledge_item WHERE id = ?1",
+        [id],
+        |r| r.get(0),
+    )?;
     write_columns(tx, Some(id), input)?;
     write_children(tx, id, input)?;
     tx.execute(
@@ -1205,6 +1212,7 @@ fn update_item_tx(
     )?;
     insert_version(tx, id, current + 1, kind, None)?;
     after_item_write(tx, id)?;
+    super::review::on_card_saved(tx, id, old_next_review, input.next_review_at.clone())?;
     Ok(())
 }
 
@@ -1316,11 +1324,13 @@ pub(crate) fn current_facts(conn: &Connection, id: i64) -> AppResult<EvidenceFac
         [id],
         |r| r.get(0),
     )?;
-    Ok(facts(
+    let mut f = facts(
         !own.trim().is_empty(),
         &evidence(conn, id)?,
         &applications(conn, id)?,
-    ))
+    );
+    f.state_policy = super::review::policy_facts(conn, id)?;
+    Ok(f)
 }
 
 pub(crate) fn record_evidence_tx(

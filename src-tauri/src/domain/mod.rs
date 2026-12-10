@@ -11,6 +11,8 @@ pub mod methodology;
 pub mod profile;
 pub mod profile_rules;
 pub mod retrieval_prompt;
+pub mod review;
+pub mod review_queue;
 pub mod source;
 pub mod transcript;
 pub mod video;

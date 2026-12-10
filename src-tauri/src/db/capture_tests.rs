@@ -107,6 +107,8 @@ fn archive_restore_and_delete_rules() {
     .unwrap();
     let input = prepare_card(&conn, b.id, None, None).unwrap();
     create_item_from_capture(&mut conn, b.id, &input).unwrap();
+    // A processed capture cannot be postponed back into the inbox.
+    assert!(postpone(&mut conn, b.id, Some("2000-01-01")).is_err());
     let e = delete(&mut conn, b.id).unwrap_err();
     assert_eq!(e.kind(), "validation");
     // The trigger protects provenance even outside the repository.
@@ -256,6 +258,9 @@ fn duplicates_and_merge() {
     assert!(delete(&mut conn, a.id).is_err());
     assert!(merge_captures(&mut conn, a.id, &[b.id]).is_err());
     assert!(merge_captures(&mut conn, a.id, &[a.id]).is_err());
+    assert!(delete(&mut conn, b.id).is_err());
+    // A text capture does not inherit a timestamp.
+    assert_eq!(get_capture(&conn, a.id).unwrap().timestamp_seconds, None);
     assert_eq!(counts(&conn).unwrap().archived, 1);
 }
 

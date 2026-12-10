@@ -49,6 +49,8 @@ Trigger: `DELETE` de `capture_record` falla si existe `capture_card` para ella o
 - Eliminar es borrado real para capturas sin tarjetas (lo pide el enunciado); con tarjetas solo se archiva (principio de historia del conocimiento).
 - Las ediciones de una captura sobrescriben la captura (es material sin estructurar, no conocimiento); la tarjeta resultante sí tiene versiones.
 - Las capturas de tipo libro/vídeo crean la fuente solo cuando el usuario lo pide.
+- Solo se posponen capturas pendientes sin tarjetas; una procesada no vuelve a la bandeja. Una captura fusionada no se elimina (es historial de la elegida). Una archivada puede convertirse en tarjeta y sigue archivada.
+- La fusión no copia la marca de tiempo a una captura que no es de vídeo; como máximo 50 capturas por fusión.
 
 ## Risks / Trade-offs
 - [Duplicados por igualdad normalizada no detectan paráfrasis] → deliberado: determinista y sin falsos positivos raros.

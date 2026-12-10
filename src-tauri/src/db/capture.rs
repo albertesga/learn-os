@@ -338,6 +338,11 @@ fn ensure_open(c: &Capture) -> AppResult<()> {
 pub fn postpone(conn: &mut Connection, id: i64, until: Option<&str>) -> AppResult<Capture> {
     let c = get_capture(conn, id)?;
     ensure_open(&c)?;
+    if !matches!(c.status, CaptureStatus::Pending | CaptureStatus::Postponed) || c.card_count > 0 {
+        return Err(AppError::validation(
+            "Solo se pueden posponer capturas pendientes",
+        ));
+    }
     if let Some(d) = until {
         let ok = d.len() == 10
             && d.as_bytes()[4] == b'-'
@@ -396,6 +401,11 @@ pub fn delete(conn: &mut Connection, id: i64) -> AppResult<()> {
     if c.card_count > 0 {
         return Err(AppError::validation(
             "Esta captura generó tarjetas: archívala para conservar su procedencia",
+        ));
+    }
+    if c.status == CaptureStatus::Merged {
+        return Err(AppError::validation(
+            "Una captura fusionada se conserva como historial de la captura en la que se fusionó",
         ));
     }
     if merged_in {
@@ -478,6 +488,12 @@ pub fn merge_captures(
     if others.is_empty() || others.contains(&target_id) {
         return Err(invalid("otherIds", "Elige otras capturas para fusionar"));
     }
+    if others.len() > 50 {
+        return Err(invalid(
+            "otherIds",
+            "Fusiona como máximo 50 capturas a la vez",
+        ));
+    }
     let open = |c: &Capture| matches!(c.status, CaptureStatus::Pending | CaptureStatus::Postponed);
     let target = get_capture(conn, target_id)?;
     if !open(&target) {
@@ -497,7 +513,11 @@ pub fn merge_captures(
         }
         list.push(c);
     }
-    let merged = merge(&side(&target), &list.iter().map(side).collect::<Vec<_>>());
+    let mut merged = merge(&side(&target), &list.iter().map(side).collect::<Vec<_>>());
+    // Only video references keep a timestamp (same rule as validate_capture).
+    if target.kind != CaptureKind::VideoReference {
+        merged.timestamp_seconds = target.timestamp_seconds;
+    }
     let tx = conn.transaction()?;
     tx.execute(
         &format!(

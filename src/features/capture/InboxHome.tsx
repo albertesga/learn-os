@@ -308,7 +308,11 @@ function CaptureEditor({
               <Archive /> Archivar
             </Button>
           )}
-          {confirmDelete ? (
+          {c.cardCount > 0 ? (
+            <span className="self-center text-xs text-muted-foreground">
+              Generó tarjetas: no se puede eliminar, solo archivar (conserva su procedencia).
+            </span>
+          ) : confirmDelete ? (
             <span className="flex items-center gap-2 text-sm">
               ¿Eliminar definitivamente?
               <Button size="sm" variant="outline" onClick={() => del.mutate(c.id, { onSuccess: onBack })}>
@@ -325,7 +329,7 @@ function CaptureEditor({
           )}
         </div>
       )}
-      {!merged && c.status !== 'archived' && (
+      {(c.status === 'pending' || c.status === 'postponed') && c.cardCount === 0 && (
         <div className="flex flex-wrap items-end gap-2 rounded-md border p-3">
           <Field label="Posponer hasta (opcional)">
             {(fid) => <Input id={fid} type="date" value={until} onChange={(e) => setUntil(e.target.value)} />}

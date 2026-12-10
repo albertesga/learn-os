@@ -131,7 +131,7 @@ pub fn format_timestamp(seconds: u32) -> String {
 
 /// Only `http`/`https` URLs with a host are accepted.
 pub fn validate_web_url(url: &str) -> bool {
-    if !is_web_url(url) {
+    if !is_web_url(url) || url.chars().any(char::is_control) {
         return false;
     }
     let rest = url.split_once("://").map(|(_, r)| r).unwrap_or("");
@@ -325,6 +325,8 @@ mod tests {
         assert!(!validate_web_url("javascript:alert(1)"));
         assert!(!validate_web_url("https://"));
         assert!(!validate_web_url("https:///path"));
+        assert!(!validate_web_url("https://a.com/\u{0}x"));
+        assert!(!validate_web_url("https://a.com/\u{1b}x"));
     }
 
     #[test]

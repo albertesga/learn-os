@@ -13,4 +13,4 @@
 - [x] 3.3 Convertir en tarjeta con el editor prefijado y "Creada desde captura" en la ficha; tests de componente.
 
 ## 4. Verificación
-- [ ] 4.1 `scripts/verify.sh` en verde y `spec-verifier`.
+- [x] 4.1 `scripts/verify.sh` en verde y `spec-verifier`.

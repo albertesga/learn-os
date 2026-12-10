@@ -256,14 +256,15 @@ pub fn approve(
         return Err(AppError::Conflict("La propuesta ya está aprobada".into()));
     }
     // The card must keep its link to this source.
-    if !input
-        .citations
-        .iter()
-        .any(|x| x.source_id == Some(c.source_id))
-    {
+    let keeps_origin = input.citations.iter().any(|x| {
+        x.source_id == Some(c.source_id)
+            && (c.excerpt_id.is_none() || x.excerpt_id == c.excerpt_id)
+            && (c.timestamp_id.is_none() || x.timestamp_id == c.timestamp_id)
+    });
+    if !keeps_origin {
         return Err(invalid(
             "citations",
-            "La tarjeta debe conservar la referencia a la fuente",
+            "La tarjeta debe conservar la referencia a la fuente (y a su cita o marca de origen)",
         ));
     }
     let tx = conn.transaction()?;

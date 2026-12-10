@@ -20,7 +20,7 @@ Primer cambio de la Fase 4 (de tres). Amplía `knowledge_source` / `knowledge_it
 
 ### Reglas puras (`domain/source.rs`)
 - `parse_timestamp("1:02:03"|"12:30"|"45") -> u32`; minutos/segundos < 60 con más de un componente; formato `format_timestamp`.
-- `validate_web_url`: solo `http`/`https`, host no vacío.
+- `validate_web_url`: solo `http`/`https`, host no vacío, sin espacios ni caracteres de control.
 - `video_url_at(url, seconds) -> Option<String>`: YouTube (`youtube.com/watch`, `youtu.be/…`, `youtube.com/shorts|live`, `m.`/`www.`) añade o sustituye `t=<n>s`; otras plataformas → `None` (la UI abre la URL base y muestra el minuto). No se adivinan formatos de otras plataformas.
 - Validación de `SourceInput` (tipo, subtipo solo para vídeo, conceptos sin vacíos ni duplicados normalizados).
 
@@ -35,9 +35,9 @@ Primer cambio de la Fase 4 (de tres). Amplía `knowledge_source` / `knowledge_it
 | `create_learning_source` / `update_learning_source` | `SourceInput` / `{ id, input }` | `SourceDetail` | validation, not_found, db |
 | `set_source_archived` | `{ id, archived }` | `SourceDetail` | not_found, db |
 | `add_source_excerpt` / `add_video_timestamp` / `add_source_attachment` | `{ sourceId, … }` | `SourceDetail` | validation, not_found, db |
-| `archive_source_part` | `{ part: excerpt\|timestamp\|attachment, id }` | `SourceDetail` | not_found, db |
+| `set_source_part_archived` | `{ part: excerpt\|timestamp\|attachment, id, archived }` | `SourceDetail` | not_found, db |
 | `link_source_to_item` | `{ sourceId, itemId, excerptId?, timestampId?, page?, notes? }` | `SourceDetail` | validation, not_found, db |
-| `open_source_url` | `{ sourceId, timestampId? }` | `{ opened: bool, seekHint?: string }` | validation, not_found, io |
+| `open_source_url` | `{ sourceId, timestampId? }` | `{ seekHint?: string }` | validation, not_found, internal (fallo del navegador) |
 `link_source_to_item` guarda una nueva versión de la tarjeta que añade la cita (misma ruta que el editor), de modo que el enlace queda también en el historial de versiones. Los datos de la cita o marca (texto, página, segundos) se copian en la referencia para que la tarjeta los siga mostrando aunque se archiven. El editor de tarjeta existente sigue funcionando y gana selector opcional de cita/marca.
 
 ### UI

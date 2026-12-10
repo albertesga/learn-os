@@ -259,6 +259,20 @@ fn approval_requires_source_link_and_valid_parts() {
     .unwrap();
     input.citations.clear();
     assert!(approve(&mut conn, r.candidates[0].id, &input).is_err());
+    let ts_cand = r
+        .candidates
+        .iter()
+        .find(|c| c.timestamp_id.is_some())
+        .unwrap();
+    let mut input = prepare_card(
+        &conn,
+        ts_cand.id,
+        "history",
+        type_id(&conn, "history", "event"),
+    )
+    .unwrap();
+    input.citations[0].timestamp_id = None;
+    assert!(approve(&mut conn, ts_cand.id, &input).is_err());
     let copy = sources::get_source(&conn, sid).unwrap().input;
     let other = create_source(&mut conn, &copy).unwrap().source.id;
     let ts: i64 = conn

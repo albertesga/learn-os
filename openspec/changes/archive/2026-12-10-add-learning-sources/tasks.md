@@ -11,4 +11,4 @@
 - [x] 3.2 Ficha y editor de tarjeta: mostrar y elegir cita/marca enlazada; tests de componente.
 
 ## 4. Verificación
-- [ ] 4.1 `scripts/verify.sh` en verde, `spec-verifier` y `tauri-security-auditor` (plugin opener).
+- [x] 4.1 `scripts/verify.sh` en verde, `spec-verifier` y `tauri-security-auditor` (plugin opener).

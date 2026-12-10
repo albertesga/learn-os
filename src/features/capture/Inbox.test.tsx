@@ -76,6 +76,12 @@ describe('captura rápida y bandeja', () => {
     expect(await screen.findByText('Procesada', { exact: false })).toBeInTheDocument();
     expect(backend.cap.links).toHaveLength(1);
 
+    // With cards it can only be archived, and it cannot go back to the inbox by postponing.
+    expect(screen.queryByRole('button', { name: /Eliminar/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/no se puede eliminar, solo archivar/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Archivar/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Posponer/ })).not.toBeInTheDocument();
+
     await userEvent.click(screen.getByRole('button', { name: 'serendipity' }));
     expect(await screen.findByText(/Creada desde captura/)).toBeInTheDocument();
   });

@@ -10,4 +10,4 @@
 - [x] 3.1 Pestaña "Extraer tarjetas" con revisión, aprobación vía editor y descarte; tests de componente.
 
 ## 4. Verificación
-- [ ] 4.1 `scripts/verify.sh` en verde, `spec-verifier`.
+- [x] 4.1 `scripts/verify.sh` en verde, `spec-verifier`.

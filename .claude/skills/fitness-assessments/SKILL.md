@@ -26,7 +26,7 @@ Protocolos y ecuaciones **exactas con su fuente**: `references/formulas.md`. Cri
 - Distingue sexo biológico en ecuaciones que lo requieren y explica por qué se pide; si el usuario no lo indica, no calcules esa ecuación.
 
 ## Ejemplos
-- "Hice 100 kg × 5 en sentadilla" → Epley: 100 × (1 + 5/30) = 116,7 kg; Brzycki: 100 × 36/(37 − 5) = 112,5 kg. Mostrar ambos y que son estimaciones.
+- "Hice 100 kg × 5 en sentadilla" → Epley: 100 × (1 + 5/30) = 116,67 → e1RM ≈ 116,5 kg; Brzycki: 100 × 36/(37 − 5) = 112,5 kg. Mostrar ambos, redondeados a 0,5 kg, como estimaciones.
 - "Corrí 2400 m en el test de Cooper" → VO2max ≈ (2400 − 504,9)/44,73 = 42,4 ml·kg⁻¹·min⁻¹.
 - "Tengo 40 años, ¿FC máx?" → Tanaka: 208 − 0,7 × 40 = 180 lpm (estimación poblacional; error individual amplio).
 - PAR-Q+ con "sí" a dolor torácico → no calcular nada, mostrar derivación.

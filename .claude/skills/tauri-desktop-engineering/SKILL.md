@@ -1,6 +1,6 @@
 ---
 name: tauri-desktop-engineering
-description: Ingeniería de escritorio con Tauri 2 + Rust para LEARN OS. Úsala al crear o modificar comandos #[tauri::command], estado gestionado, errores IPC, capabilities/permisos, CSP, plugins oficiales (sql, store, fs, dialog, updater, log, window-state, single-instance), migraciones SQLite desde Rust, ventanas, empaquetado/firma, CI de builds o tests (cargo test, mocks de IPC, WebdriverIO). También ante errores tipo "state not managed", "not allowed by ACL", comandos que "no hacen nada" o dudas Tauri 1 vs 2.
+description: Ingeniería de escritorio con Tauri 2 + Rust para LEARN OS. Úsala al crear o modificar comandos tauri::command, estado gestionado, errores IPC, capabilities/permisos, CSP, plugins oficiales (sql, store, fs, dialog, updater, log, window-state, single-instance), migraciones SQLite desde Rust, ventanas, empaquetado/firma, CI de builds o tests (cargo test, mocks de IPC, WebdriverIO). También ante errores tipo "state not managed", "not allowed by ACL", comandos que "no hacen nada" o dudas Tauri 1 vs 2.
 ---
 
 # Tauri 2 desktop engineering

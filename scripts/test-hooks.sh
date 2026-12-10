@@ -9,8 +9,9 @@ fails=0
 guard()  { echo "$1" | node "$REPO/.claude/hooks/spec-guard.mjs" >/dev/null 2>&1; echo $?; }
 expect() { if [ "$2" = "$3" ]; then echo "ok   - $1"; else echo "FAIL - $1 (esperado $3, obtenido $2)"; fails=$((fails+1)); fi; }
 edit()   { printf '{"tool_name":"Edit","tool_input":{"file_path":"%s/%s"}}' "$T" "$1"; }
-mkchange() { # nombre, nº tareas, texto
-  mkdir -p "$T/openspec/changes/$1"; printf '## Why\n%s\n' "$3" > "$T/openspec/changes/$1/proposal.md"
+SENS_NO='## Sensibilidad\n- Datos/esquema: no — solo UI\n- Migraciones: no\n- Permisos/capabilities: no\n- Seguridad: no\n'
+mkchange() { # nombre, nº tareas, texto, [sección de sensibilidad]
+  mkdir -p "$T/openspec/changes/$1"; printf "## Why\n%s\n<!-- comentario de plantilla: database, migration, permissions, security -->\n${4-$SENS_NO}" "$3" > "$T/openspec/changes/$1/proposal.md"
   : > "$T/openspec/changes/$1/tasks.md"; for i in $(seq 1 "$2"); do echo "- [ ] $i.1 tarea $i" >> "$T/openspec/changes/$1/tasks.md"; done; }
 
 expect "sin cambios: editar código normal permitido"        "$(guard "$(edit src/App.tsx)")" 0
@@ -18,8 +19,18 @@ expect "sin cambios: editar capability bloqueado"            "$(guard "$(edit sr
 expect "archivo fuera del código (docs) permitido"           "$(guard "$(edit docs/notes.md)")" 0
 
 mkchange add-rest-timer 4 "Cronómetro de descanso entre series en la UI."
-expect "gate auto (4 tareas, UI)" "$(node "$REPO/scripts/spec-gate.mjs" add-rest-timer --json | node -e 'console.log(JSON.parse(require("fs").readFileSync(0))[0].gate)')" auto
+expect "gate auto (4 tareas, UI; comentarios y 'no' ignorados)" "$(node "$REPO/scripts/spec-gate.mjs" add-rest-timer --json | node -e 'console.log(JSON.parse(require("fs").readFileSync(0))[0].gate)')" auto
 expect "cambio auto: editar código permitido"                "$(guard "$(edit src/features/timer.tsx)")" 0
+
+mkchange tmp-declared 2 "Ajuste interno." '## Sensibilidad\n- Datos/esquema: no\n- Migraciones: no\n- Permisos/capabilities: sí — nuevo permiso de diálogo\n- Seguridad: no\n'
+expect "sección Sensibilidad con 'sí' → review" "$(node "$REPO/scripts/spec-gate.mjs" tmp-declared --json | node -e 'console.log(JSON.parse(require("fs").readFileSync(0))[0].gate)')" review
+mkchange tmp-nosection 2 "Ajuste interno." ""
+expect "sin sección Sensibilidad → review"       "$(node "$REPO/scripts/spec-gate.mjs" tmp-nosection --json | node -e 'console.log(JSON.parse(require("fs").readFileSync(0))[0].gate)')" review
+rm -rf "$T/openspec/changes/tmp-declared" "$T/openspec/changes/tmp-nosection"
+
+mkchange tmp-headings 3 "Pantalla de ajustes.\n## Capabilities\n### New Capabilities\n- settings-screen"
+expect "encabezados de plantilla OpenSpec no disparan el gate" "$(node "$REPO/scripts/spec-gate.mjs" tmp-headings --json | node -e 'console.log(JSON.parse(require("fs").readFileSync(0))[0].gate)')" auto
+rm -rf "$T/openspec/changes/tmp-headings"
 
 mkchange add-bodyweight-history 3 "Nueva tabla y migración SQLite para el peso corporal."
 expect "gate review por migración/datos" "$(node "$REPO/scripts/spec-gate.mjs" add-bodyweight-history --json | node -e 'console.log(JSON.parse(require("fs").readFileSync(0))[0].gate)')" review

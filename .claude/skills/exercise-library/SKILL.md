@@ -26,7 +26,7 @@ Define **qué es un ejercicio** en LEARN OS y cómo se redacta su contenido. Esq
 
 ## Ejemplos
 - "Añade el hip thrust con barra" → patrón `hinge`, primarios `glutes`, secundarios `hamstrings`, equipo `barbell`,`bench`, compound, bilateral, sin MET específico → `met: null`.
-- "Alternativas a la sentadilla con barra sin barra" → mismo patrón `squat`, primarios comunes `quadriceps`/`glutes`, equipo ∈ {dumbbell, bodyweight, kettlebell} → goblet squat, split squat búlgaro, sentadilla con peso corporal.
+- "Alternativas a la sentadilla con barra sin barra" → mismo patrón `squat`, primarios comunes `quadriceps`/`glutes`, equipo ∈ {dumbbell, bodyweight, kettlebell} → goblet squat, sentadilla con kettlebell al frente, sentadilla con peso corporal. (El split squat búlgaro es patrón `lunge`: no entra por la regla 6.)
 
 ## Compatibilidad
 `training-programming` referencia ejercicios por `id`; `performance-analytics` agrega por `primaryMuscles` y `movementPattern`. Cambiar un vocabulario afecta a ambas: dilo en la spec.

@@ -8,7 +8,8 @@ description: Programación del entrenamiento en LEARN OS. Úsala al generar, aju
 Convierte objetivos y restricciones del usuario en un plan **trazable a evidencia**. Parámetros por objetivo: `references/prescription-table.md`. Algoritmo de progresión de referencia y casos de prueba: `references/progression.md`.
 
 ## Entradas obligatorias (si faltan, pregunta o usa el valor por defecto marcado)
-objetivo (fuerza | hipertrofia | potencia | resistencia muscular | salud general) · nivel (principiante por defecto) · días/semana · minutos/sesión · equipamiento disponible · resultado del cribado (`fitness-assessments`: si indica derivación, **no generes plan**, muestra la recomendación de consultar a un profesional).
+objetivo (fuerza | hipertrofia | potencia | resistencia muscular | salud general) · nivel (principiante por defecto) · días/semana · minutos/sesión · equipamiento disponible · resultado del cribado (`fitness-assessments`: si no existe, pide el PAR-Q+ primero; si indica derivación, **no generes plan** y muestra la recomendación de consultar a un profesional).
+Valores por defecto (convención de producto, decláralos al usuario): nivel principiante, 60 min/sesión. Objetivo, días/semana y equipamiento no tienen defecto: pregunta.
 
 ## Reglas de prescripción (adultos sanos)
 1. Base: [ACSM-RT-2026] → todos los grandes grupos musculares ≥2 veces/sem; fuerza ≥80 %1RM, 2–3 series/ejercicio; hipertrofia ≥10 series/sem por grupo muscular; potencia 30–70 %1RM a máxima velocidad concéntrica, reps·series ≤24.
@@ -28,7 +29,7 @@ objetivo (fuerza | hipertrofia | potencia | resistencia muscular | salud general
 
 ## Ejemplos
 - "Fuerza, principiante, 3 días, 60 min, gimnasio completo" → full body A/B alterno; sentadilla/peso muerto rumano/press banca/remo/press militar; 2–3 series de 5–8 reps a RIR 2–3 la primera semana, objetivo ≥80 %1RM cuando la técnica sea estable; cada grupo 3×/sem.
-- "Hipertrofia, intermedio, 4 días" → torso/pierna ×2; 10–16 series/sem por grupo, 6–15 reps (cargas 30–100 %1RM válidas) con RIR 0–3.
+- "Hipertrofia, intermedio, 4 días" → torso/pierna ×2; ≥10 series/sem por grupo [ACSM-RT-2026] (tope de 16 = convención de producto), 6–15 reps (cargas 30–100 %1RM válidas) con RIR 0–3.
 - "Solo tengo mancuernas" → sustituye manteniendo patrón y músculos primarios vía `exercise-library`.
 
 ## Compatibilidad

@@ -22,6 +22,7 @@ for s in $EXPECTED; do
     const get=k=>{const r=m[1].match(new RegExp("^"+k+":\\s*(.*)$","m")); return r?r[1].trim():""};
     const name=get("name"), desc=get("description"), wtu=get("when_to_use");
     if(name!==process.argv[2]) {console.error("name="+name); process.exit(1);}
+    if(/\s#/.test(desc)) {console.error("description contiene \" #\" (YAML lo trata como comentario): entrecomíllala"); process.exit(1);}
     if(desc.length<80) {console.error("description corta"); process.exit(1);}
     if((desc+wtu).length>1536) {console.error("description+when_to_use > 1536"); process.exit(1);}
     if(t.split("\n").length>500) {console.error("SKILL.md > 500 líneas"); process.exit(1);}

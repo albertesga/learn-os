@@ -1,5 +1,5 @@
 -- 0014: Focus session stages and the stage → method map (registry data, validated in Rust),
--- plus the English grammar practice method (the grammar_rule card type had no method).
+-- plus the English grammar practice method and its dimension (the grammar_rule card type had no method).
 -- Stage weights are product conventions used to split a session's minutes, not evidence.
 
 CREATE TABLE focus_stage (
@@ -24,10 +24,14 @@ BEGIN SELECT RAISE(ABORT, 'focus_stage cannot be deleted'); END;
 INSERT INTO focus_stage (key, label, description, weight, offers_methods, sort_order) VALUES
   ('warm_up',       'Calentamiento', 'Repasar lo aprendido antes: intenta recordar antes de mirar.', 2, 1, 1),
   ('input',         'Input',         'Estudiar material nuevo de tus tarjetas o crear tarjetas.', 3, 0, 2),
-  ('understanding', 'Comprensión',   'Explicar los conceptos con tus palabras.', 2, 1, 3),
+  ('understanding', 'Comprensión',   'Explicar, analizar o relacionar los conceptos con tus palabras.', 2, 1, 3),
   ('retrieval',     'Recuperación',  'Responder sin consultar la fuente.', 3, 1, 4),
   ('application',   'Aplicación',    'Crear un ejemplo, argumento, explicación u otra producción.', 3, 1, 5),
   ('reflection',    'Reflexión',     'Anotar qué te costó y cómo de seguro te sientes.', 1, 0, 6);
+
+-- Grammar has its own capability dimension (not mixed with vocabulary in written production).
+INSERT INTO capability_dimension (key, engine_id, label, description, sort_order) VALUES
+  ('en_grammar', 'english', 'Gramática', 'Explicar y aplicar reglas gramaticales y corregir errores típicos.', 22);
 
 INSERT INTO assessment_method (key, engine_id, label, kind, description, criteria_json, sort_order) VALUES
   ('en_grammar_rubric', 'english', 'Rúbrica de práctica gramatical', 'rubric', '',
@@ -35,7 +39,7 @@ INSERT INTO assessment_method (key, engine_id, label, kind, description, criteri
    40);
 
 INSERT INTO practice_method (key, engine_id, label, description, instructions, interaction, content_types_json, techniques_json, dimension_key, assessment_key, review_compatible, evidence_strength, evidence_statement, population_limitations, implementation_notes, params_json, sort_order) VALUES
-  ('en_grammar_practice', 'english', 'Práctica gramatical', 'Explicar una regla gramatical, aplicarla en frases propias y corregir el error típico.', 'Sin mirar la tarjeta, explica la regla, escribe dos frases que la apliquen y corrige un error típico; después compara.', 'structured', '["grammar_rule", "common_mistake"]', '["self_explanation", "example_generation"]', 'en_written', 'en_grammar_rubric', 0, 'practical_heuristic', 'Heurística práctica: no hay estudios verificados específicos para este método; se apoya en técnicas generales del núcleo.', '', 'Tras escribir, compara con la explicación y los ejemplos de la tarjeta.',
+  ('en_grammar_practice', 'english', 'Práctica gramatical', 'Explicar una regla gramatical, aplicarla en frases propias y corregir el error típico.', 'Sin mirar la tarjeta, explica la regla, escribe dos frases que la apliquen y corrige un error típico; después compara.', 'structured', '["grammar_rule", "common_mistake"]', '["self_explanation", "example_generation"]', 'en_grammar', 'en_grammar_rubric', 0, 'practical_heuristic', 'Heurística práctica: no hay estudios verificados específicos para este método; se apoya en técnicas generales del núcleo.', '', 'Tras escribir, compara con la explicación y los ejemplos de la tarjeta.',
    '{"fields": [{"key": "rule", "label": "La regla con mis palabras", "kind": "long_text"}, {"key": "sentence_1", "label": "Frase 1", "kind": "long_text"}, {"key": "sentence_2", "label": "Frase 2", "kind": "long_text"}, {"key": "correction", "label": "Error típico y su corrección", "kind": "long_text"}], "promptField": ["title"], "modelFields": ["short_definition", "explanation", "t.english_text"], "showExamples": true}',
    15);
 

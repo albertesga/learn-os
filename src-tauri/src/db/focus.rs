@@ -14,7 +14,9 @@ use crate::domain::focus::{
     AttemptBrief, DailyPlan, Event, EventKind, FocusResults, Origin, PlanDomain, PlanInput,
     PlannedStage, StageDef, StageRequest, StageState,
 };
-use crate::domain::methodology::{EvidenceStrength, Interaction, Registry, GENERIC_ENGINE};
+use crate::domain::methodology::{
+    AssessmentKind, EvidenceStrength, Interaction, Registry, GENERIC_ENGINE,
+};
 use crate::error::{AppError, AppResult, Issue};
 
 fn invalid(path: &str, msg: impl Into<String>) -> AppError {
@@ -609,11 +611,19 @@ pub fn open_session_scope(conn: &Connection, id: i64, domain_id: &str) -> AppRes
     Ok(s.scope)
 }
 
-/// An attempt can be linked only to a running session of the same domain.
-pub fn ensure_running(conn: &Connection, id: i64, domain_id: &str) -> AppResult<()> {
+/// An attempt can be linked only to a running session of the same domain and one of its stages.
+pub fn ensure_running(
+    conn: &Connection,
+    id: i64,
+    domain_id: &str,
+    stage_position: Option<u32>,
+) -> AppResult<()> {
     let s = load_row(conn, id)?;
     if s.domain_id != domain_id {
         return Err(invalid("focusSessionId", "La sesión es de otro dominio"));
+    }
+    if stage_position.is_some_and(|p| p as usize >= stage_count(conn, id).unwrap_or(0)) {
+        return Err(invalid("stagePosition", "Etapa no válida"));
     }
     match s.status.as_str() {
         "active" => Ok(()),
@@ -635,6 +645,11 @@ pub struct EventInput {
 
 pub fn record_event(conn: &mut Connection, input: &EventInput) -> AppResult<FocusSessionDetail> {
     let kind = EventKind::parse(&input.kind).ok_or_else(|| invalid("kind", "Evento no válido"))?;
+    load_row(conn, input.session_id)?;
+    if recover_if_idle(conn, input.session_id)? && kind == EventKind::Pause {
+        // Already paused at the end of the last activity.
+        return get_session(conn, input.session_id);
+    }
     let s = load_row(conn, input.session_id)?;
     let n = stage_count(conn, s.id)?;
     let events = load_events(conn, s.id)?;
@@ -738,6 +753,15 @@ pub fn mark_item(conn: &Connection, input: &MarkItemInput) -> AppResult<()> {
         "INSERT OR IGNORE INTO focus_session_item (session_id, item_id, role, at) VALUES (?1, ?2, ?3, ?4)",
         params![s.id, input.item_id, input.role, at],
     )?;
+    // A card created in the session can be practised in its later stages.
+    if input.role == "created" && !s.scope.contains(&input.item_id) {
+        let mut scope = s.scope.clone();
+        scope.push(input.item_id);
+        conn.execute(
+            "UPDATE focus_session SET scope_item_ids_json = ?2 WHERE id = ?1",
+            params![s.id, serde_json::to_string(&scope)?],
+        )?;
+    }
     Ok(())
 }
 
@@ -829,6 +853,8 @@ pub fn complete_session(
     conn: &mut Connection,
     input: &CompleteInput,
 ) -> AppResult<FocusSessionDetail> {
+    load_row(conn, input.session_id)?;
+    recover_if_idle(conn, input.session_id)?;
     let s = load_row(conn, input.session_id)?;
     if s.status == "completed" {
         return Err(AppError::Conflict("La sesión ya está terminada".into()));
@@ -877,26 +903,42 @@ pub fn complete_session(
     get_session(conn, s.id)
 }
 
-/// The open session, if any. An interrupted session (app closed while running) is paused first
-/// (see `domain::focus::recovery_pause_at`).
+/// Pauses an interrupted session (app closed or computer asleep while it ran; see
+/// `domain::focus::recovery_pause_at`). Returns true if it did.
+fn recover_if_idle(conn: &mut Connection, id: i64) -> AppResult<bool> {
+    let s = load_row(conn, id)?;
+    if s.status != "active" {
+        return Ok(false);
+    }
+    let n = stage_count(conn, id)?;
+    let events = load_events(conn, id)?;
+    let last_attempt: Option<String> = conn.query_row(
+        "SELECT max(a.occurred_at) FROM practice_attempt a JOIN focus_session_attempt fa ON fa.attempt_id = a.id WHERE fa.session_id = ?1",
+        [id],
+        |r| r.get(0),
+    )?;
+    let last_activity = last_attempt.as_deref().and_then(iso_seconds);
+    let now_s = secs(&now(conn)?)?;
+    let Some(at) = recovery_pause_at(&events, n, s.planned_minutes, last_activity, now_s) else {
+        return Ok(false);
+    };
+    let tx = conn.transaction()?;
+    let at = iso_from_secs(&tx, at)?;
+    insert_event(&tx, id, EventKind::AutoPause, None, &at)?;
+    tx.execute(
+        "UPDATE focus_session SET status = 'paused' WHERE id = ?1",
+        [id],
+    )?;
+    tx.commit()?;
+    Ok(true)
+}
+
+/// The open session, if any. An interrupted session is paused first.
 pub fn get_open_session(conn: &mut Connection) -> AppResult<Option<FocusSessionDetail>> {
     let Some(id) = open_session_id(conn)? else {
         return Ok(None);
     };
-    let s = load_row(conn, id)?;
-    let n = stage_count(conn, id)?;
-    let events = load_events(conn, id)?;
-    let now_s = secs(&now(conn)?)?;
-    if let Some(at) = recovery_pause_at(&events, n, s.planned_minutes, now_s) {
-        let tx = conn.transaction()?;
-        let at = iso_from_secs(&tx, at)?;
-        insert_event(&tx, id, EventKind::AutoPause, None, &at)?;
-        tx.execute(
-            "UPDATE focus_session SET status = 'paused' WHERE id = ?1",
-            [id],
-        )?;
-        tx.commit()?;
-    }
+    recover_if_idle(conn, id)?;
     get_session(conn, id).map(Some)
 }
 
@@ -1039,14 +1081,22 @@ fn briefs(reg: &Registry, attempts: &[SessionAttempt]) -> Vec<AttemptBrief> {
                     .map(|d| d.label.clone())
                     .unwrap_or_else(|| a.dimension_key.clone()),
                 item_ids: a.item_ids.clone(),
+                rubric: reg
+                    .assessments
+                    .iter()
+                    .any(|x| x.key == m.assessment_key && x.kind == AssessmentKind::Rubric),
             })
         })
         .collect()
 }
 
 pub fn get_session(conn: &Connection, id: i64) -> AppResult<FocusSessionDetail> {
-    let s = load_row(conn, id)?;
     let sr = load_stage_registry(conn)?;
+    session_detail(conn, &sr, id)
+}
+
+fn session_detail(conn: &Connection, sr: &StageRegistry, id: i64) -> AppResult<FocusSessionDetail> {
+    let s = load_row(conn, id)?;
     let plan: Vec<(u32, String, Option<String>, u32)> = conn
         .prepare("SELECT position, stage_key, method_key, planned_minutes FROM focus_session_stage WHERE session_id = ?1 ORDER BY position")?
         .query_map([id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?
@@ -1163,9 +1213,10 @@ pub fn list_sessions(
         )?
         .query_map(params![filter.domain_id, limit], |r| r.get(0))?
         .collect::<Result<Vec<_>, _>>()?;
+    let sr = load_stage_registry(conn)?;
     ids.into_iter()
         .map(|id| {
-            let d = get_session(conn, id)?;
+            let d = session_detail(conn, &sr, id)?;
             Ok(FocusSessionSummary {
                 id: d.id,
                 stages_done: d

@@ -179,7 +179,11 @@ fn grammar_method_is_registered() {
         .iter()
         .find(|m| m.key == "en_grammar_practice")
         .unwrap();
-    assert_eq!(m.dimension_key, "en_written");
+    assert_eq!(m.dimension_key, "en_grammar");
+    assert!(reg
+        .dimensions
+        .iter()
+        .any(|d| d.key == "en_grammar" && d.engine_id == "english"));
     assert_eq!(m.evidence_strength, EvidenceStrength::PracticalHeuristic);
     assert_eq!(m.content_types, vec!["grammar_rule", "common_mistake"]);
 }
@@ -481,6 +485,12 @@ fn attempts_in_session_are_scoped_linked_and_write_evidence() {
     assert_eq!(d.results.tasks_completed, 0);
     assert_eq!(d.concepts.len(), 1);
     assert_eq!(d.new_concepts.len(), 1, "no evidence before the session");
+    assert!(conn
+        .execute("DELETE FROM focus_session_attempt", [])
+        .is_err());
+    let mut bad_stage = input.clone();
+    bad_stage.stage_position = Some(9);
+    assert!(submit_attempt(&mut conn, &bad_stage).is_err());
 
     // Paused session: attempts are refused.
     event(&mut conn, s.id, "pause", None).unwrap();
@@ -657,4 +667,37 @@ fn daily_plan_without_profile_is_unavailable() {
         daily_plan(&conn).unwrap(),
         DailyPlan::Unavailable { .. }
     ));
+}
+
+#[test]
+fn forgotten_session_is_capped_when_paused_or_completed() {
+    let mut conn = fresh();
+    let s = start_session(&mut conn, &start_input("domain", &["retrieval"])).unwrap();
+    conn.execute_batch("DROP TRIGGER focus_session_event_no_update")
+        .unwrap();
+    conn.execute(
+        "UPDATE focus_session_event SET at = '2026-01-01T10:00:00.000Z' WHERE session_id = ?1",
+        [s.id],
+    )
+    .unwrap();
+    // Pressing "Pausar" after a night: the session was already paused at the cap.
+    let p = event(&mut conn, s.id, "pause", None).unwrap();
+    assert_eq!(p.status, "paused");
+    assert_eq!(p.active_seconds, 25 * 60);
+    event(&mut conn, s.id, "resume", None).unwrap();
+    let done = complete_session(
+        &mut conn,
+        &CompleteInput {
+            session_id: s.id,
+            difficulties: String::new(),
+            reflection: String::new(),
+            confidence: None,
+        },
+    )
+    .unwrap();
+    assert!(
+        done.active_seconds >= 25 * 60 && done.active_seconds < 25 * 60 + 60,
+        "{}",
+        done.active_seconds
+    );
 }

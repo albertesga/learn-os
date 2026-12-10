@@ -434,20 +434,22 @@ pub fn timeline(events: &[Event], stage_count: usize, now: i64) -> Timeline {
     t
 }
 
-/// Convention for an interrupted session (the app was closed while it ran): if the clock is
-/// running and nothing happened for `RECOVERY_IDLE_SECONDS`, the session is paused at
-/// `min(now, last event + planned minutes left at that event)`. Returns that time.
+/// Convention for an interrupted session (the app was closed or the computer slept while it
+/// ran): if the clock is running and there was no activity (session event or saved attempt,
+/// `last_activity`) for `RECOVERY_IDLE_SECONDS`, the session is paused at
+/// `min(now, last activity + planned minutes left at that moment)`. Returns that time.
 pub fn recovery_pause_at(
     events: &[Event],
     stage_count: usize,
     planned_minutes: u32,
+    last_activity: Option<i64>,
     now: i64,
 ) -> Option<i64> {
     let at_now = timeline(events, stage_count, now);
     if !at_now.running {
         return None;
     }
-    let last = at_now.last_event_at?;
+    let last = at_now.last_event_at?.max(last_activity.unwrap_or(i64::MIN));
     if now - last <= RECOVERY_IDLE_SECONDS {
         return None;
     }
@@ -488,6 +490,9 @@ pub fn check_transition(
                 StageState::Current => Err("La etapa ya está en curso".into()),
                 _ => Err("Esa etapa ya terminó".into()),
             }
+        }
+        EventKind::StageComplete | EventKind::StageSkip if status != "active" => {
+            Err("Reanuda la sesión para cambiar de etapa".into())
         }
         EventKind::StageComplete => {
             let p = pos()?;
@@ -645,6 +650,8 @@ pub struct AttemptBrief {
     pub dimension_key: String,
     pub dimension_label: String,
     pub item_ids: Vec<i64>,
+    /// Assessed with a rubric (only those count as complete productions).
+    pub rubric: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -689,7 +696,7 @@ pub fn summarize(attempts: &[AttemptBrief]) -> FocusResults {
             }
         } else {
             r.tasks_completed += 1;
-            if ok {
+            if ok && a.rubric {
                 r.productions_success += 1;
             }
         }

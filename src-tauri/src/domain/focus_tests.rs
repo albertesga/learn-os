@@ -160,7 +160,7 @@ fn closed_app_is_paused_without_the_night() {
         ev(EventKind::StageStart, Some(0), 10),
     ];
     let now = 1_000_000 + 14 * 3600;
-    let at = recovery_pause_at(&e, 1, 25, now).unwrap();
+    let at = recovery_pause_at(&e, 1, 25, None, now).unwrap();
     assert_eq!(at, 1_000_000 + 25 * 60);
     let mut e2 = e.clone();
     e2.push(Event {
@@ -172,10 +172,18 @@ fn closed_app_is_paused_without_the_night() {
     assert_eq!(t.active_seconds, 25 * 60);
     assert!(!t.running);
     // Recent activity: nothing to recover.
-    assert_eq!(recovery_pause_at(&e, 1, 25, 1_000_000 + 12 * 60), None);
+    assert_eq!(
+        recovery_pause_at(&e, 1, 25, None, 1_000_000 + 12 * 60),
+        None
+    );
+    // A saved attempt counts as activity.
+    assert_eq!(
+        recovery_pause_at(&e, 1, 25, Some(1_000_000 + 20 * 60), 1_000_000 + 22 * 60),
+        None
+    );
     // Already paused: nothing to recover.
     let paused = vec![ev(EventKind::Start, None, 0), ev(EventKind::Pause, None, 3)];
-    assert_eq!(recovery_pause_at(&paused, 0, 25, now), None);
+    assert_eq!(recovery_pause_at(&paused, 0, 25, None, now), None);
 }
 
 #[test]
@@ -189,6 +197,7 @@ fn transitions() {
     assert!(check_transition("active", &t, EventKind::StageStart, Some(5), 2).is_err());
     assert!(check_transition("active", &t, EventKind::StageComplete, Some(0), 2).is_err());
     assert!(check_transition("active", &t, EventKind::StageSkip, Some(1), 2).is_ok());
+    assert!(check_transition("paused", &t, EventKind::StageSkip, Some(1), 2).is_err());
     assert!(check_transition("completed", &t, EventKind::Pause, None, 2).is_err());
 }
 
@@ -310,6 +319,7 @@ fn brief(i: Interaction, outcome: &str, delayed: Option<bool>, dim: &str) -> Att
         dimension_key: dim.into(),
         dimension_label: dim.into(),
         item_ids: vec![1],
+        rubric: i == Interaction::Structured,
     }
 }
 

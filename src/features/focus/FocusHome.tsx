@@ -101,7 +101,7 @@ function Home({ entry, onOpen, onSummary }: { entry?: FocusEntry; onOpen: (id: n
                   {h.itemTitle ? ` «${h.itemTitle}»` : ''}
                   <span className="block text-muted-foreground">
                     Tiempo dedicado: {minutesOf(h.activeSeconds)} min · Aprendizaje demostrado: {h.results.reviewsSuccess} de {h.results.reviewsCompleted}{' '}
-                    recuperaciones acertadas, {h.results.productionsSuccess} producciones completas
+                    recuperaciones y reconocimientos acertados, {h.results.productionsSuccess} producciones completas
                   </span>
                 </button>
               </li>

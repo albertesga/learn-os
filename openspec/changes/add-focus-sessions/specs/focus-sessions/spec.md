@@ -165,11 +165,11 @@ El registro de cada sesión SHALL incluir fecha, duración planificada, tiempo d
 - **THEN** ve sus sesiones de la más reciente a la más antigua con fecha, dominio, origen, tiempo dedicado y aprendizaje demostrado
 
 ### Requirement: Time spent versus demonstrated learning
-El resumen SHALL presentar por separado "Tiempo dedicado" y "Aprendizaje demostrado" (recuperaciones acertadas, demoradas acertadas, producciones con rúbrica completa) y SHALL NOT combinarlos en una cifra ni calcular una puntuación global. La confianza SHALL mostrarse como percibida, distinta de lo demostrado.
+El resumen SHALL presentar por separado "Tiempo dedicado" y "Aprendizaje demostrado" (recuperaciones acertadas, demoradas acertadas, producciones con rúbrica completa) y SHALL NOT combinarlos en una cifra ni calcular una puntuación global. La UI SHALL indicar que esos resultados son autoevaluados salvo los corregidos automáticamente. La confianza SHALL mostrarse como valoración global percibida, no ligada a ningún intento.
 
 #### Scenario: Tiempo frente a aprendizaje
 - **WHEN** el usuario dedica 40 minutos y acierta 3 de 8 recuperaciones
-- **THEN** el resumen muestra "40 min dedicados" y, aparte, "3 recuperaciones acertadas de 8", sin porcentaje combinado con el tiempo
+- **THEN** el resumen muestra "40 min dedicados" y, aparte, "3 recuperaciones y reconocimientos acertados de 8", sin porcentaje combinado con el tiempo
 
 ### Requirement: Learning history update
 Los intentos hechos en la sesión SHALL registrar evidencia en sus tarjetas como en la Fase 3 y enlazarse a la sesión en la misma transacción.

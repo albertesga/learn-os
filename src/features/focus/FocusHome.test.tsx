@@ -99,8 +99,9 @@ describe('sesión Focus', () => {
     const time = await screen.findByRole('region', { name: 'Tiempo dedicado' });
     const learned = screen.getByRole('region', { name: 'Aprendizaje demostrado' });
     expect(time).toHaveTextContent('40 min dedicados');
-    expect(learned).toHaveTextContent('3 recuperaciones acertadas de 8');
-    expect(learned).not.toHaveTextContent('min');
+    expect(learned).toHaveTextContent('3 recuperaciones y reconocimientos acertados de 8');
+    expect(learned).toHaveTextContent('autoevaluados');
+    expect(learned).not.toHaveTextContent('min dedicados');
     expect(screen.getByText(/Confianza percibida: 3\/5/)).toBeInTheDocument();
     // Back in the shell.
     expect(screen.getByRole('navigation', { name: 'Principal' })).toBeInTheDocument();
@@ -134,7 +135,7 @@ describe('sesión Focus', () => {
     expect(within(f2).getByRole('checkbox', { name: 'Calentamiento' })).not.toBeChecked();
   });
 
-  it('el objetivo concreto exige texto (validación en Rust) y la duración fuera de rango se rechaza', async () => {
+  it('la duración fuera de rango se rechaza con el mensaje de Rust', async () => {
     install();
     await openFocus();
     const form = await screen.findByRole('form', { name: 'Nueva sesión' });

@@ -50,11 +50,18 @@ export function FocusSummaryView({ session: s, onBack }: { session: FocusSession
 
         <Card className="space-y-2" role="region" aria-label="Aprendizaje demostrado">
           <CardTitle>Aprendizaje demostrado</CardTitle>
+          <p className="text-xs text-muted-foreground">
+            Resultados de tus intentos: autoevaluados al comparar con la tarjeta o con la rúbrica, salvo elección y ordenación, que se corrigen
+            automáticamente.
+          </p>
           <p className="text-sm">
-            {r.reviewsSuccess} recuperaciones acertadas de {r.reviewsCompleted}
+            {r.reviewsSuccess} recuperaciones y reconocimientos acertados de {r.reviewsCompleted}
             {r.reviewsPartial > 0 ? ` (${r.reviewsPartial} parciales)` : ''}
           </p>
-          <p className="text-sm">{r.delayedReviewsSuccess} acertadas en recuerdo demorado</p>
+          <p className="text-sm">
+            {r.delayedReviewsSuccess} acertados en recuerdo demorado{' '}
+            <span className="text-muted-foreground">(al menos un día después del intento anterior; convención del producto)</span>
+          </p>
           <p className="text-sm">
             {r.productionsSuccess} producciones con la rúbrica completa de {r.tasksCompleted} tareas
           </p>
@@ -87,7 +94,7 @@ export function FocusSummaryView({ session: s, onBack }: { session: FocusSession
       <Card className="space-y-2">
         <CardTitle>Conceptos</CardTitle>
         <Refs title="Estudiados" items={s.concepts} />
-        <Refs title="Nuevos" items={s.newConcepts} />
+        <Refs title="Nuevos (sin práctica previa)" items={s.newConcepts} />
         <Refs title="Creados en la sesión" items={s.created} />
       </Card>
 
@@ -95,7 +102,7 @@ export function FocusSummaryView({ session: s, onBack }: { session: FocusSession
         <CardTitle>Reflexión</CardTitle>
         <p className="text-sm">
           Confianza percibida: {s.confidence ? `${s.confidence}/5` : 'sin indicar'}{' '}
-          <span className="text-muted-foreground">(autoevaluación, distinta de lo demostrado)</span>
+          <span className="text-muted-foreground">(valoración global de la sesión, no ligada a ningún intento)</span>
         </p>
         {s.difficulties && <p className="whitespace-pre-wrap text-sm">Qué costó: {s.difficulties}</p>}
         {s.reflection && <p className="whitespace-pre-wrap text-sm">{s.reflection}</p>}

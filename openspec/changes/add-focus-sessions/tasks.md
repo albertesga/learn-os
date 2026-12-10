@@ -18,4 +18,4 @@
 - [x] 4.3 `FocusSummary` con tiempo dedicado frente a aprendizaje demostrado; tests.
 
 ## 5. Verificación
-- [ ] 5.1 `scripts/verify.sh`, `openspec validate --strict`, `spec-verifier` y `learning-evidence-reviewer`.
+- [x] 5.1 `scripts/verify.sh`, `openspec validate --strict`, `spec-verifier` y `learning-evidence-reviewer`.

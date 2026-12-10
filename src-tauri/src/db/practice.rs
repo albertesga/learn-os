@@ -379,7 +379,7 @@ pub(crate) fn submit_attempt_at(
         }
     }
     if let Some(id) = input.focus_session_id {
-        super::focus::ensure_running(conn, id, &input.domain_id)?;
+        super::focus::ensure_running(conn, id, &input.domain_id, input.stage_position)?;
     }
     let cards = load_cards(conn, &input.domain_id, &m)?;
     let ex: Exercise = match exercise::generate(&m, &cards, &input.item_ids, input.seed) {

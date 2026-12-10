@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Field, Textarea } from '@/components/ui/field';
@@ -235,15 +235,21 @@ function Notes({ session: s }: { session: FocusSession }) {
   const [text, setText] = useState(s.notes);
   const save = useSaveNotes();
   const last = useRef(s.notes);
-  const flush = () => {
-    if (text === last.current) return;
-    last.current = text;
-    save.mutate({ sessionId: s.id, notes: text });
-  };
+  const latest = useRef(text);
+  const { mutate } = save;
+  const id = s.id;
+  const flush = useCallback(() => {
+    if (latest.current === last.current) return;
+    last.current = latest.current;
+    mutate({ sessionId: id, notes: latest.current });
+  }, [mutate, id]);
   useEffect(() => {
+    latest.current = text;
     const t = setTimeout(flush, 1500);
     return () => clearTimeout(t);
-  });
+  }, [text, flush]);
+  // Leaving the session view saves pending notes.
+  useEffect(() => () => flush(), [flush]);
   return (
     <Field label="Notas" hint={save.isError ? save.error.message : 'Se guardan solas.'}>
       {(id, d) => <Textarea id={id} aria-describedby={d} rows={8} value={text} onChange={(e) => setText(e.target.value)} onBlur={flush} />}
@@ -288,7 +294,7 @@ function CompletePanel({
             </Button>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground">Es tu sensación, no aprendizaje demostrado.</p>
+        <p className="text-xs text-muted-foreground">Valoración global de la sesión, no ligada a ningún intento.</p>
       </fieldset>
       {error && (
         <p role="alert" className="text-sm text-destructive">

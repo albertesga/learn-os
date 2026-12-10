@@ -125,7 +125,19 @@ function NewCard({ session: s, onDone }: { session: FocusSession; onDone: () => 
   const mark = useMarkItem();
   const profile = useLearningProfile();
   const [initial] = useState(() => ({ ...emptyItem(s.domainId, 0), topicIds: s.topicId ? [s.topicId] : [] }));
+  const [otherDomain, setOtherDomain] = useState<string | null>(null);
   const error = create.error ?? mark.error;
+  if (otherDomain) {
+    return (
+      <Card role="status" className="space-y-2">
+        <CardTitle>Tarjeta creada en otro dominio</CardTitle>
+        <CardDescription>«{otherDomain}» está en la biblioteca, pero no se enlaza a esta sesión porque no es de {s.domainName}.</CardDescription>
+        <div>
+          <Button onClick={onDone}>Volver</Button>
+        </div>
+      </Card>
+    );
+  }
   return (
     <section className="space-y-3" aria-label="Nueva tarjeta">
       <h2 className="text-lg font-semibold">Nueva tarjeta</h2>
@@ -142,7 +154,10 @@ function NewCard({ session: s, onDone }: { session: FocusSession; onDone: () => 
         submitLabel="Crear tarjeta"
         onSubmit={(input) =>
           create.mutate(input, {
-            onSuccess: (d) => mark.mutate({ sessionId: s.id, itemId: d.id, role: 'created' }, { onSuccess: onDone }),
+            onSuccess: (d) =>
+              d.content.domainId === s.domainId
+                ? mark.mutate({ sessionId: s.id, itemId: d.id, role: 'created' }, { onSuccess: onDone })
+                : setOtherDomain(d.content.title),
           })
         }
         onCancel={onDone}

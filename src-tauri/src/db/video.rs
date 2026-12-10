@@ -287,9 +287,17 @@ pub fn add_marker(
             "Texto demasiado largo",
         )]));
     }
+    // A mark captured while a session on this video is open belongs to that session.
+    let session_id: Option<i64> = conn
+        .query_row(
+            "SELECT id FROM video_session WHERE source_id = ?1 AND status IN ('active', 'paused')",
+            [source_id],
+            |r| r.get(0),
+        )
+        .optional()?;
     conn.execute(
-        "INSERT INTO video_timestamp (source_id, seconds, label, notes, kind) VALUES (?1, ?2, ?3, ?4, ?5)",
-        params![source_id, seconds, label.trim(), notes, kind.as_str()],
+        "INSERT INTO video_timestamp (source_id, seconds, label, notes, kind, session_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+        params![source_id, seconds, label.trim(), notes, kind.as_str(), session_id],
     )?;
     get_player(conn, source_id)
 }

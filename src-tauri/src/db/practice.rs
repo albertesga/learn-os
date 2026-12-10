@@ -120,6 +120,9 @@ pub struct GenerateInput {
     pub item_ids: Vec<i64>,
     #[serde(default)]
     pub seed: Option<u32>,
+    /// Picks the main cards within this Focus session's scope.
+    #[serde(default)]
+    pub focus_session_id: Option<i64>,
 }
 
 fn fresh_seed() -> u32 {
@@ -139,7 +142,21 @@ pub fn generate_exercise(conn: &Connection, input: &GenerateInput) -> AppResult<
     let m = method_for(&reg, &input.domain_id, &input.method_key)?;
     let cards = load_cards(conn, &input.domain_id, m)?;
     let seed = input.seed.unwrap_or_else(fresh_seed) & 0x7fff_ffff;
-    Ok(exercise::generate(m, &cards, &input.item_ids, seed))
+    let scope = match input.focus_session_id {
+        Some(id) => Some(super::focus::open_session_scope(
+            conn,
+            id,
+            &input.domain_id,
+        )?),
+        None => None,
+    };
+    Ok(exercise::generate_scoped(
+        m,
+        &cards,
+        &input.item_ids,
+        seed,
+        scope.as_deref(),
+    ))
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -155,6 +172,12 @@ pub struct AttemptInput {
     pub duration_seconds: Option<i64>,
     #[serde(default)]
     pub repeats_attempt_id: Option<i64>,
+    /// Links the attempt to an open Focus session (same transaction).
+    #[serde(default)]
+    pub focus_session_id: Option<i64>,
+    /// Stage of that session in which the attempt was made.
+    #[serde(default)]
+    pub stage_position: Option<u32>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -214,9 +237,9 @@ pub struct AttemptResult {
     pub created_item_id: Option<i64>,
 }
 
-const ATTEMPT_COLS: &str = "a.id, a.method_key, m.label, a.domain_id, a.item_ids_json, a.exercise_json, a.answer_json, a.outcome, a.dimension_key, a.is_delayed, a.response_count, a.duration_seconds, a.repeats_attempt_id, a.occurred_at";
+pub(crate) const ATTEMPT_COLS: &str = "a.id, a.method_key, m.label, a.domain_id, a.item_ids_json, a.exercise_json, a.answer_json, a.outcome, a.dimension_key, a.is_delayed, a.response_count, a.duration_seconds, a.repeats_attempt_id, a.occurred_at";
 
-fn attempt_row(r: &rusqlite::Row) -> rusqlite::Result<AttemptRecord> {
+pub(crate) fn attempt_row(r: &rusqlite::Row) -> rusqlite::Result<AttemptRecord> {
     let ex: Value = json(r.get(5)?)?;
     let outcome: Option<String> = r.get(7)?;
     Ok(AttemptRecord {
@@ -355,6 +378,9 @@ pub(crate) fn submit_attempt_at(
             return Err(invalid("durationSeconds", "Duración no válida"));
         }
     }
+    if let Some(id) = input.focus_session_id {
+        super::focus::ensure_running(conn, id, &input.domain_id, input.stage_position)?;
+    }
     let cards = load_cards(conn, &input.domain_id, &m)?;
     let ex: Exercise = match exercise::generate(&m, &cards, &input.item_ids, input.seed) {
         Generated::Ready(ex) => ex,
@@ -444,6 +470,12 @@ pub(crate) fn submit_attempt_at(
         ],
     )?;
     let attempt_id = tx.last_insert_rowid();
+    if let Some(sid) = input.focus_session_id {
+        tx.execute(
+            "INSERT INTO focus_session_attempt (session_id, attempt_id, position) VALUES (?1, ?2, ?3)",
+            params![sid, attempt_id, input.stage_position],
+        )?;
+    }
     let retrieval = matches!(
         m.interaction,
         Interaction::Recall | Interaction::Cloze | Interaction::Choice | Interaction::Ordering

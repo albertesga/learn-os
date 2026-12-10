@@ -630,3 +630,25 @@ fn regenerating_from_selected_ids_gives_the_same_exercise() {
         assert_eq!(random, again);
     }
 }
+
+#[test]
+fn focus_scope_restricts_main_card_but_not_distractors() {
+    let cards = fallacies();
+    let m = fallacy_method();
+    let target = cards[0].id;
+    for seed in 1..20 {
+        let ex = ready(generate_scoped(&m, &cards, &[], seed, Some(&[target])));
+        assert_eq!(ex.item_ids, vec![target]);
+        assert_eq!(
+            ex.options.len(),
+            4,
+            "distractors come from the whole domain"
+        );
+        // Regenerating from the chosen ids (as submit does) gives the same exercise.
+        assert_eq!(ready(generate(&m, &cards, &ex.item_ids, seed)), ex);
+    }
+    assert!(matches!(
+        generate_scoped(&m, &cards, &[], 1, Some(&[])),
+        Generated::Insufficient { .. }
+    ));
+}

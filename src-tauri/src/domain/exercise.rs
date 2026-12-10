@@ -334,6 +334,18 @@ pub fn generate(
     requested: &[i64],
     seed: u32,
 ) -> Generated {
+    generate_scoped(method, candidates, requested, seed, None)
+}
+
+/// Like `generate`, but when no cards are requested the main cards are picked only among
+/// `focus` (a Focus session's scope). Distractors still come from every candidate.
+pub fn generate_scoped(
+    method: &PracticeMethod,
+    candidates: &[CardData],
+    requested: &[i64],
+    seed: u32,
+    focus: Option<&[i64]>,
+) -> Generated {
     let p = &method.params;
     // Two streams: card selection and option/display shuffling. Regenerating an exercise from
     // its own card ids (no selection) must give the same options and order.
@@ -374,7 +386,11 @@ pub fn generate(
         if !chosen.is_empty() {
             return chosen.iter().all(|c| eligible(c)).then(|| chosen.clone());
         }
-        let mut e: Vec<&CardData> = pool.iter().copied().filter(|c| eligible(c)).collect();
+        let mut e: Vec<&CardData> = pool
+            .iter()
+            .copied()
+            .filter(|c| eligible(c) && focus.is_none_or(|f| f.contains(&c.id)))
+            .collect();
         e.sort_by_key(|c| c.id);
         pick_rng.shuffle(&mut e);
         e.truncate(n);

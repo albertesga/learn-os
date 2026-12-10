@@ -126,6 +126,8 @@ export interface GenerateInput {
   methodKey: string;
   itemIds?: number[];
   seed?: number;
+  /** Picks the main cards within this Focus session's scope. */
+  focusSessionId?: number;
 }
 
 export function generateExercise(input: GenerateInput): Promise<Generated> {
@@ -140,6 +142,9 @@ export interface AttemptInput {
   answer: AttemptAnswer;
   durationSeconds: number | null;
   repeatsAttemptId: number | null;
+  /** Links the attempt to a running Focus session and its stage. */
+  focusSessionId?: number;
+  stagePosition?: number;
 }
 
 export function submitPracticeAttempt(input: AttemptInput): Promise<AttemptResult> {

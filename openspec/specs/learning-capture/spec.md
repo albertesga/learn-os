@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-quick-capture-inbox. Update Purpose after archive.
+Captura rápida de mínima fricción desde cualquier sección y bandeja de aprendizaje separada del conocimiento estructurado, donde las capturas se organizan, fusionan, posponen, archivan, eliminan o convierten en tarjetas revisadas por el usuario.
 
 ## Requirements
 

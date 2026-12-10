@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-learning-sources. Update Purpose after archive.
+Fuentes de aprendizaje (libros, artículos, vídeos) como registros propios: citas literales, varias marcas de tiempo por vídeo, adjuntos de texto con origen declarado y enlaces a muchas tarjetas, sin descargar contenido con copyright; apertura en el navegador del sistema.
 
 ## Requirements
 

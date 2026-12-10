@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-knowledge-extraction. Update Purpose after archive.
+Propuestas deterministas de tarjetas a partir de lo que el usuario escribió en una fuente (conceptos, citas, marcas), sin LLM ni texto inventado; cada tarjeta se crea solo tras la aprobación expresa del usuario.
 
 ## Requirements
 

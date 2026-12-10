@@ -1,0 +1,24 @@
+import js from '@eslint/js';
+import globals from 'globals';
+import reactHooks from 'eslint-plugin-react-hooks';
+import tseslint from 'typescript-eslint';
+
+export default tseslint.config(
+  { ignores: ['dist', 'src-tauri', 'node_modules', 'coverage'] },
+  {
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: { ecmaVersion: 2023, globals: globals.browser },
+    plugins: { 'react-hooks': reactHooks },
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      'no-restricted-imports': ['error', {
+        paths: [{ name: '@tauri-apps/api/core', importNames: ['invoke'], message: 'Usa los wrappers de src/lib/ipc/.' }],
+      }],
+    },
+  },
+  {
+    files: ['src/lib/ipc/**/*.ts'],
+    rules: { 'no-restricted-imports': 'off' },
+  },
+);

@@ -9,7 +9,7 @@ Referencia detallada y enlaces: `references/tauri2-best-practices.md`. Ejemplos 
 Versión de referencia: Tauri **2.13** (dic-2026). Antes de usar una API que no esté ya en el repo, verifica en https://v2.tauri.app (no confíes en memoria).
 
 ## Reglas núcleo
-1. **Un solo `invoke_handler`** con un único `tauri::generate_handler![...]`; comandos en `src-tauri/src/commands/<dominio>.rs` (`pub`), registrados como `commands::workouts::log_set`.
+1. **Un solo `invoke_handler`** con un único `tauri::generate_handler![...]`; comandos en `src-tauri/src/commands/<dominio>.rs` (`pub`), registrados como `commands::profile::save_learning_profile`.
 2. **Comandos finos y `async`**: validan, delegan en `domain/`/`db/` y devuelven `Result<T, AppError>`. Si un comando async recibe `State<'_, T>` debe devolver `Result`.
 3. **Errores**: `AppError` con `thiserror` + `Serialize` manual en forma `{ kind, message }`; el front lo tipa como unión discriminada. Nada de `unwrap()`/`expect()` en rutas IPC.
 4. **Estado**: `app.manage(...)` en `setup`; alias de tipo (`type DbState = …`) para evitar el pánico "state not managed"; no envuelvas en `Arc` (Tauri ya lo hace). `std::sync::Mutex` salvo que el lock cruce un `.await`.
@@ -32,4 +32,4 @@ Versión de referencia: Tauri **2.13** (dic-2026). Antes de usar una API que no 
 - Si un comando "no hace nada", primero revisa capabilities/ACL y la consola de la webview antes de cambiar código.
 
 ## Compatibilidad con otras skills
-Implementa lo que definen `training-programming`, `fitness-assessments` y `performance-analytics` en `src-tauri/src/domain/` como funciones puras con los tests de ejemplo que esas skills proponen. El flujo de cambio lo gobierna `spec-autopilot`.
+Implementa lo que definen `learning-domains`, `cefr-english` y `progress-analytics` en `src-tauri/src/domain/` como funciones puras con tests. El flujo de cambio lo gobierna `spec-autopilot`.

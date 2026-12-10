@@ -163,7 +163,7 @@ export function sourcesHandler() {
       }
       case 'generate_candidates': {
         const d = get(args.sourceId);
-        const drafts: Omit<Candidate, 'id' | 'status' | 'itemId' | 'itemTitle' | 'createdAt' | 'decidedAt' | 'sourceId'>[] = [
+        const drafts: Omit<Candidate, 'id' | 'status' | 'itemId' | 'itemTitle' | 'createdAt' | 'decidedAt' | 'sourceId' | 'suggestedDomainId' | 'suggestedTypeKey' | 'videoSessionId'>[] = [
           ...d.source.mainConcepts.map((c) => ({ originKind: 'concept' as const, excerptId: null, timestampId: null, originLabel: 'Concepto principal', title: c, body: '' })),
           ...d.excerpts.filter((e) => !e.archivedAt).map((e) => ({ originKind: 'excerpt' as const, excerptId: e.id, timestampId: null, originLabel: 'Cita', title: e.text.split(' ').slice(0, 8).join(' '), body: e.text })),
           ...d.timestamps.filter((t) => !t.archivedAt && t.label).map((t) => ({ originKind: 'timestamp' as const, excerptId: null, timestampId: t.id, originLabel: `Marca ${t.display}`, title: t.label, body: t.notes })),
@@ -172,7 +172,7 @@ export function sourcesHandler() {
         for (const x of drafts) {
           const dup = candidates.some((c) => c.sourceId === d.source.id && c.originKind === x.originKind && c.title === x.title && c.excerptId === x.excerptId && c.timestampId === x.timestampId);
           if (dup) continue;
-          candidates.push({ ...x, id: next++, sourceId: d.source.id, status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null });
+          candidates.push({ ...x, id: next++, sourceId: d.source.id, status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null, suggestedDomainId: null, suggestedTypeKey: null, videoSessionId: null });
           created++;
         }
         const missing = drafts.length ? [] : ['Añade conceptos principales en los datos de la fuente', 'Guarda citas literales'];
@@ -185,7 +185,7 @@ export function sourcesHandler() {
         if (!i.title.trim()) throw invalid('title', 'Escribe un título');
         const d = get(i.sourceId);
         const t = d.timestamps.find((x) => x.id === i.timestampId);
-        const c: Candidate = { id: next++, sourceId: i.sourceId, originKind: 'manual', excerptId: i.excerptId ?? null, timestampId: i.timestampId ?? null, originLabel: t ? `Marca ${t.display}` : 'Manual', title: i.title, body: '', status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null };
+        const c: Candidate = { id: next++, sourceId: i.sourceId, originKind: 'manual', excerptId: i.excerptId ?? null, timestampId: i.timestampId ?? null, originLabel: t ? `Marca ${t.display}` : 'Manual', title: i.title, body: '', status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null, suggestedDomainId: null, suggestedTypeKey: null, videoSessionId: null };
         candidates.push(c);
         return structuredClone(c);
       }
@@ -286,7 +286,7 @@ export function sourcesHandler() {
         const last = segs[segs.length - 1]!;
         const ex = { id: next++, text, chapter: segs[0]!.section, page: '', notes: '', createdAt: now, archivedAt: null, startSeconds: segs[0]!.startSeconds, endSeconds: last.endSeconds ?? last.startSeconds, attachmentId: t.attachmentId };
         d.excerpts.push(ex);
-        const c: Candidate = { id: next++, sourceId: sid, originKind: 'excerpt', excerptId: ex.id, timestampId: null, originLabel: 'Cita', title: text.split(' ').slice(0, 8).join(' '), body: text, status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null };
+        const c: Candidate = { id: next++, sourceId: sid, originKind: 'excerpt', excerptId: ex.id, timestampId: null, originLabel: 'Cita', title: text.split(' ').slice(0, 8).join(' '), body: text, status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null, suggestedDomainId: null, suggestedTypeKey: null, videoSessionId: null };
         candidates.push(c);
         return { excerptId: ex.id, candidate: structuredClone(c) };
       }

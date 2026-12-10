@@ -199,14 +199,17 @@ function ManualCandidate({ detail, onAdded }: { detail: SourceDetail; onAdded: (
   );
 }
 
-function ApproveCandidate({ candidate, domains, onDone }: { candidate: Candidate; domains: LearningDomain[]; onDone: () => void }) {
-  const [domainId, setDomainId] = useState('');
-  const [typeId, setTypeId] = useState('');
+export function ApproveCandidate({ candidate, domains, onDone }: { candidate: Candidate; domains: LearningDomain[]; onDone: () => void }) {
+  // A candidate from a video session suggests a domain and a card type (a convention); the user can change both.
+  const [domainId, setDomainId] = useState(candidate.suggestedDomainId ?? '');
+  const [pickedType, setTypeId] = useState('');
   const [prepared, setPrepared] = useState<ItemInput | null>(null);
   const [prepError, setPrepError] = useState('');
   const types = useCardTypes(domainId || null);
   const approve = useMutation({ mutationFn: (input: ItemInput) => approveCandidate(candidate.id, input), onSuccess: onDone });
   const available = (types.data ?? []).filter((t) => !t.archived && (t.domainId === null || t.domainId === domainId));
+  const suggested = domainId === candidate.suggestedDomainId ? available.find((t) => t.key === candidate.suggestedTypeKey) : undefined;
+  const typeId = pickedType || (suggested ? String(suggested.id) : '');
 
   const prepare = async () => {
     setPrepError('');

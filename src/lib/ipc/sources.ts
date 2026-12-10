@@ -211,6 +211,10 @@ export const candidateSchema = z.object({
   itemTitle: z.string().nullable(),
   createdAt: z.string(),
   decidedAt: z.string().nullable(),
+  /** Suggestions that prefill the card editor (video consolidation). */
+  suggestedDomainId: z.string().nullable().default(null),
+  suggestedTypeKey: z.string().nullable().default(null),
+  videoSessionId: z.number().int().nullable().default(null),
 });
 export type Candidate = z.infer<typeof candidateSchema>;
 

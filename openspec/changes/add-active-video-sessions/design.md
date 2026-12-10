@@ -8,9 +8,9 @@ Tercer cambio de la Fase 6. Reutiliza: reproductor y reloj (`add-video-player`),
 | VideoSession | `video_session` | `source_id`, `domain_id`, `objective`, `pause_interval_minutes` NULL=continuo (CHECK 2–60), `activity_keys_json`, `status` active/paused/completed, `position_seconds`, `reflection`, `follow_up_on` (cambio 4), `started_at`, `ended_at`; índice único de una abierta; cerrada = inmutable (trigger, salvo lo que el cambio 4 permita) |
 | (eventos) | `video_session_event` | start/pause/resume/auto_pause/complete; append-only |
 | VideoTimestamp | `video_timestamp` + `session_id` NULL | trigger de inmutabilidad recreado |
-| VideoNote | `video_note` | `source_id`, `session_id` NULL, `seconds` NULL, `kind` note/question/concept/verify, `body`, `verified_at` NULL (solo se fija una vez, cambio 4), `archived_at`; inmutable salvo esas dos |
+| VideoNote | `video_note` | `source_id`, `session_id` NULL, `seconds` NULL, `kind` note/question/concept/verify, `body`, `verified_at` NULL (solo se fija una vez; la columna y su trigger están en 0019, el uso en el cambio 4), `archived_at`; inmutable salvo esas dos |
 | VideoLearningActivity | `video_learning_activity` | `session_id`, `type_key`, `seconds`, `window_start_seconds` NULL, `response_json` (campos y elementos), `self_check_json`, `outcome` NULL (predicción, una vez), `created_at`; append-only salvo `outcome` NULL→valor |
-| (catálogo) | `video_activity_type` | `key`, `domain_id` NULL (genérica), `label`, `instructions`, `fields_json` (`{key,label,kind: text|long_text|items}`), `assessment_key` NULL → `assessment_method`, `method_key` NULL → `practice_method`, `sort_order`; validado en Rust al arrancar (como el registro de la Fase 3) |
+| (catálogo) | `video_activity_type` | `key`, `domain_id` NULL (genérica), `label`, `instructions`, `fields_json` (`{key,label,kind: text|long_text|items}`), `assessment_key` NULL → `assessment_method`, `retrieval_first` (0/1), `sort_order` (no hay `method_key`: las actividades de vídeo no se vinculan a métodos de práctica); validado en Rust al arrancar (como el registro de la Fase 3) |
 
 ### Mapa de actividades por dominio → Fase 3
 | Actividad | Rúbrica / método |

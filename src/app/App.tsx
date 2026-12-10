@@ -52,7 +52,7 @@ function Sections() {
         />
       )}
       {focus}
-      {section === 'video' && <VideoSessionsHome key={jump.n} initialSourceId={jump.sourceId} />}
+      {section === 'video' && <VideoSessionsHome key={jump.n} initialSourceId={jump.sourceId} onOpenItem={openItem} onStartFocus={startFocus} />}
       {section === 'practice' && <PracticeHome />}
       {section === 'methods' && <MethodsExplorer />}
       {section === 'profile' && <ProfileFlow />}

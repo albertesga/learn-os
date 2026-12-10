@@ -4,7 +4,9 @@ Cierre de la Fase 6. Reutiliza `extraction_candidate` y su aprobación (Fase 4),
 ## Decisions
 ### Modelo (migración 0020)
 - `video_follow_up`: `id`, `session_id`, `due_on` (fecha local `YYYY-MM-DD`), `done_at` NULL, `answers_json`, `created_at`; sin DELETE; `done_at` solo se fija una vez.
-- Trigger de `video_note` permite fijar `verified_at` una vez (NULL→valor).
+- `video_note.verified_at` (una sola vez) ya existe desde 0019; 0020 no lo toca.
+- `extraction_candidate` gana también `video_session_id` (NULL) para listar las propuestas de una sesión y contar sus tarjetas creadas.
+- Los conceptos confirmados generan su propuesta en el momento de confirmar (con el texto confirmado, posiblemente editado); `generate_video_candidates` cubre preguntas, listas de actividades y marcas, y es idempotente.
 - `video_session` cerrada: sin cambios (los seguimientos van en su tabla).
 - Propuestas: `extraction_candidate` con `origin_kind='manual'` (o `timestamp`/`excerpt` si vienen de marca o cita) y `origin_key` estable: `vnote:<id>`, `vact:<id>:<field>:<n>`, `vconcept:<session>:<normalizado>`, `timestamp:<id>` (el mismo que usa la Fase 4, así no se duplican con la extracción de la fuente). La unicidad `(source_id, origin_kind, origin_key)` ya garantiza la idempotencia. Se añade `suggested_domain_id` y `suggested_type_key` (columnas nuevas NULL en `extraction_candidate`) para prefijar el editor.
 

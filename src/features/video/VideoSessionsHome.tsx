@@ -5,44 +5,61 @@ import { Field, Input, Select, Textarea } from '@/components/ui/field';
 import { useLearningSources } from '@/features/sources/useSources';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { IpcError } from '@/lib/ipc/core';
+import { localDateTime } from '@/features/practice/format';
+import type { FocusEntry } from '@/features/focus/FocusHome';
+import { ConsolidationView } from './ConsolidationView';
+import { FollowUpView } from './FollowUpView';
 import { SessionExtras, SessionIdContext } from './SessionPanel';
+import { useDueFollowUps, usePendingVerification, useVerifyNote, useVideoHistory } from './useConsolidation';
 import { useOpenVideoSession, useStartVideoSession, useVideoSetup } from './useVideoSessions';
 import { VideoPlayerView } from './VideoPlayerView';
 
-type View = { kind: 'home' } | { kind: 'watch'; sessionId: number; sourceId: number };
+type View =
+  | { kind: 'home' }
+  | { kind: 'watch'; sessionId: number; sourceId: number }
+  | { kind: 'consolidation'; sessionId: number }
+  | { kind: 'follow-up'; id: number };
 
-/** Active video sessions: start one on a saved video, resume the open one. */
-export function VideoSessionsHome({ initialSourceId }: { initialSourceId?: number }) {
+interface Props {
+  initialSourceId?: number;
+  onOpenItem?: (id: number) => void;
+  onStartFocus?: (e: FocusEntry) => void;
+}
+
+/** Active video sessions: start one on a saved video, resume the open one, consolidate and follow up. */
+export function VideoSessionsHome({ initialSourceId, onOpenItem, onStartFocus }: Props) {
   const [view, setView] = useState<View>({ kind: 'home' });
-  const [done, setDone] = useState(false);
+  const home = () => setView({ kind: 'home' });
   if (view.kind === 'watch') {
     return (
-      <SessionIdContext.Provider
-        value={{
-          id: view.sessionId,
-          onFinished: () => {
-            setDone(true);
-            setView({ kind: 'home' });
-          },
-        }}
-      >
-        <VideoPlayerView sourceId={view.sourceId} onBack={() => setView({ kind: 'home' })} extras={SessionExtras} />
+      <SessionIdContext.Provider value={{ id: view.sessionId, onFinished: (id) => setView({ kind: 'consolidation', sessionId: id }) }}>
+        <VideoPlayerView sourceId={view.sourceId} onBack={home} extras={SessionExtras} />
       </SessionIdContext.Provider>
     );
   }
+  if (view.kind === 'consolidation') return <ConsolidationView sessionId={view.sessionId} onBack={home} onOpenItem={onOpenItem} />;
+  if (view.kind === 'follow-up') return <FollowUpView id={view.id} onBack={home} onOpenItem={onOpenItem} onStartFocus={onStartFocus} />;
   return (
     <Home
       initialSourceId={initialSourceId}
-      done={done}
-      onOpen={(sessionId, sourceId) => {
-        setDone(false);
-        setView({ kind: 'watch', sessionId, sourceId });
-      }}
+      onOpen={(sessionId, sourceId) => setView({ kind: 'watch', sessionId, sourceId })}
+      onConsolidate={(sessionId) => setView({ kind: 'consolidation', sessionId })}
+      onFollowUp={(id) => setView({ kind: 'follow-up', id })}
     />
   );
 }
 
-function Home({ initialSourceId, done, onOpen }: { initialSourceId?: number; done: boolean; onOpen: (sessionId: number, sourceId: number) => void }) {
+function Home({
+  initialSourceId,
+  onOpen,
+  onConsolidate,
+  onFollowUp,
+}: {
+  initialSourceId?: number;
+  onOpen: (sessionId: number, sourceId: number) => void;
+  onConsolidate: (sessionId: number) => void;
+  onFollowUp: (id: number) => void;
+}) {
   const open = useOpenVideoSession();
   return (
     <section className="space-y-6">
@@ -50,7 +67,7 @@ function Home({ initialSourceId, done, onOpen }: { initialSourceId?: number; don
         <h1 className="text-2xl font-semibold tracking-tight">Vídeo</h1>
         <p className="text-sm text-muted-foreground">Mira con pausas activas: predice, recuerda y anota en lugar de solo ver.</p>
       </header>
-      {done && <p role="status" className="rounded-md border bg-muted px-3 py-2 text-sm">Sesión terminada. Tus notas y marcas quedan en la fuente.</p>}
+      <DueFollowUps onFollowUp={onFollowUp} />
       {open.isPending ? (
         <p className="text-muted-foreground">Cargando…</p>
       ) : open.data ? (
@@ -64,6 +81,83 @@ function Home({ initialSourceId, done, onOpen }: { initialSourceId?: number; don
       ) : (
         <StartForm initialSourceId={initialSourceId} onStarted={onOpen} />
       )}
+      <PendingVerification />
+      <History onConsolidate={onConsolidate} />
+    </section>
+  );
+}
+
+function DueFollowUps({ onFollowUp }: { onFollowUp: (id: number) => void }) {
+  const q = useDueFollowUps();
+  const due = q.data ?? [];
+  if (due.length === 0) return null;
+  return (
+    <section aria-label="Seguimientos vencidos" className="space-y-2 rounded-md border-2 border-primary p-4">
+      <h2 className="text-base font-semibold">Seguimientos vencidos</h2>
+      <ul className="space-y-2 text-sm">
+        {due.map((f) => (
+          <li key={f.id} className="flex items-center justify-between gap-2">
+            <span>
+              {f.sourceTitle} · {f.overdue ? `venció el ${f.dueOn}` : 'hoy'}
+            </span>
+            <Button size="sm" onClick={() => onFollowUp(f.id)}>Hacer seguimiento</Button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function PendingVerification() {
+  const q = usePendingVerification();
+  const verify = useVerifyNote();
+  const list = q.data ?? [];
+  if (list.length === 0) return null;
+  return (
+    <section aria-label="Pendientes de verificar" className="space-y-2">
+      <h2 className="text-base font-semibold">Pendientes de verificar</h2>
+      <ul className="space-y-1 text-sm">
+        {list.map(({ note, sourceTitle }) => (
+          <li key={note.id} className="flex items-center justify-between gap-2">
+            <span>
+              <span className="text-muted-foreground">{sourceTitle}{note.display ? ` · ${note.display}` : ''} · </span>
+              {note.body}
+            </span>
+            <Button size="sm" variant="outline" disabled={verify.isPending} onClick={() => verify.mutate(note.id)}>
+              Marcar como verificada
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function History({ onConsolidate }: { onConsolidate: (sessionId: number) => void }) {
+  const q = useVideoHistory();
+  const rows = (q.data ?? []).filter((r) => r.status === 'completed');
+  if (rows.length === 0) return null;
+  return (
+    <section aria-label="Historial de vídeo" className="space-y-2">
+      <h2 className="text-base font-semibold">Historial</h2>
+      <ul className="space-y-2 text-sm">
+        {rows.map((r) => (
+          <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-2">
+            <div>
+              <p className="font-medium">{r.sourceTitle}</p>
+              <p className="text-xs text-muted-foreground">
+                {localDateTime(r.startedAt)} · {r.domainId} · Tiempo dedicado: {Math.round(r.activeSeconds / 60)} min
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Notas: {r.noteCount} · Actividades: {r.activityCount} · Tarjetas creadas: {r.cardCount}
+              </p>
+            </div>
+            <Button size="sm" variant="outline" onClick={() => onConsolidate(r.id)}>
+              Consolidación
+            </Button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

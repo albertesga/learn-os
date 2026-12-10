@@ -148,11 +148,29 @@ pub fn confirm_concepts(
     if concepts.iter().any(|c| c.chars().count() > TITLE_MAX) {
         return Err(invalid("concepts", "Un concepto es demasiado largo"));
     }
-    let merged = rules::merge_concepts(&source_concepts(conn, s.source_id)?, concepts);
-    conn.execute(
+    let before = source_concepts(conn, s.source_id)?;
+    let merged = rules::merge_concepts(&before, concepts);
+    let tx = conn.transaction()?;
+    tx.execute(
         "UPDATE knowledge_source SET main_concepts_json = ?2 WHERE id = ?1",
         params![s.source_id, serde_json::to_string(&merged)?],
     )?;
+    // Each concept confirmed now gets its proposal, with the text the user confirmed (maybe edited).
+    for c in merged
+        .iter()
+        .filter(|c| !before.iter().any(|b| normalize(b) == normalize(c)))
+    {
+        let d = Draft {
+            origin_kind: "concept",
+            origin_key: format!("concept:{}", normalize(c)),
+            timestamp_id: None,
+            title: short(c),
+            body: String::new(),
+            origin: Origin::Concept,
+        };
+        insert_draft(&tx, &s, &d)?;
+    }
+    tx.commit()?;
     get_consolidation(conn, session_id, now)
 }
 
@@ -181,6 +199,21 @@ struct Draft {
     title: String,
     body: String,
     origin: Origin,
+}
+
+fn insert_draft(conn: &Connection, s: &Session, d: &Draft) -> AppResult<()> {
+    let (domain, key) = resolve_type(
+        conn,
+        &s.domain_id,
+        rules::suggested_type(&s.domain_id, d.origin),
+    )?;
+    conn.execute(
+        "INSERT OR IGNORE INTO extraction_candidate
+           (source_id, origin_kind, origin_key, timestamp_id, title, body, suggested_domain_id, suggested_type_key, video_session_id)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+        params![s.source_id, d.origin_kind, d.origin_key, d.timestamp_id, d.title, d.body, domain, key, s.id],
+    )?;
+    Ok(())
 }
 
 /// Generates card proposals from the session: confirmed concepts, questions, list items of the

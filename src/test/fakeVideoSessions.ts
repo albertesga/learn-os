@@ -1,4 +1,6 @@
 import { NOT_HANDLED } from './fakeBackend';
+import type { Candidate } from '@/lib/ipc/sources';
+import type { Consolidation, FollowUp } from '@/lib/ipc/videoConsolidation';
 import type {
   ActivityType,
   VideoActivity,
@@ -33,14 +35,36 @@ export const TYPES: ActivityType[] = [
 ];
 
 /** In-memory stand-in for the video-session commands. `dueNow` makes a pause prompt due at once. */
-export function videoSessionsHandler(opts: { dueNow?: boolean } = {}) {
+export function videoSessionsHandler(opts: { dueNow?: boolean; followUpsDue?: boolean } = {}) {
   let session: VideoSession | null = null;
   const calls: { cmd: string; args: Record<string, unknown> }[] = [];
   let nextId = 1;
+  // Shared with the sources fake so approved proposals go through the real approval flow.
+  let shared: Candidate[] = [];
+  const mainConcepts: string[] = [];
+  const followUps: FollowUp[] = [];
+  let due: { id: number; sessionId: number }[] = [];
+  const answers: unknown[] = [];
+
+  const norm = (t: string) => t.trim().toLowerCase().replace(/\s+/g, ' ');
+  const consolidation = (): Consolidation => {
+    const s = session!;
+    const live = (k: VideoNote['kind']) => s.notes.filter((n) => n.kind === k && !n.archivedAt);
+    return {
+      session: structuredClone(s),
+      mainConcepts: [...mainConcepts],
+      conceptProposals: live('concept').map((n) => ({ text: n.body, confirmed: mainConcepts.some((m) => norm(m) === norm(n.body)) })),
+      questions: structuredClone(live('question')),
+      verifyNotes: structuredClone(live('verify')),
+      sourceChecks: [],
+      candidates: structuredClone(shared.filter((c) => c.videoSessionId === s.id)),
+      followUps: structuredClone(followUps),
+    };
+  };
 
   const snapshot = () => structuredClone(session!);
   const handler = (cmd: string, args: Record<string, unknown>) => {
-    if (!cmd.includes('video') && !cmd.includes('activity') && !cmd.includes('prediction')) return NOT_HANDLED;
+    if (!cmd.includes('video') && !cmd.includes('activity') && !cmd.includes('prediction') && cmd !== 'list_pending_verification') return NOT_HANDLED;
     calls.push({ cmd, args });
     switch (cmd) {
       case 'get_video_setup':
@@ -126,9 +150,72 @@ export function videoSessionsHandler(opts: { dueNow?: boolean } = {}) {
         session!.status = 'completed';
         session!.reflection = String(args.reflection ?? '');
         return snapshot();
+      case 'get_video_consolidation':
+        return consolidation();
+      case 'confirm_video_concepts':
+        for (const c of args.concepts as string[]) {
+          if (mainConcepts.some((m) => norm(m) === norm(c))) continue;
+          mainConcepts.push(c.trim());
+          shared.push({
+            id: 900 + shared.length, sourceId: session!.sourceId, originKind: 'concept', excerptId: null, timestampId: null, originLabel: 'Concepto principal',
+            title: c.trim(), body: '', status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null,
+            suggestedDomainId: 'history', suggestedTypeKey: 'event', videoSessionId: session!.id,
+          });
+        }
+        return consolidation();
+      case 'generate_video_candidates': {
+        for (const n of session!.notes.filter((x) => x.kind === 'concept' && mainConcepts.some((m) => norm(m) === norm(x.body)))) {
+          if (shared.some((c) => c.title === n.body && c.videoSessionId === session!.id)) continue;
+          shared.push({
+            id: 900 + shared.length, sourceId: session!.sourceId, originKind: 'concept', excerptId: null, timestampId: null, originLabel: 'Concepto principal',
+            title: n.body, body: '', status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null,
+            suggestedDomainId: 'history', suggestedTypeKey: 'event', videoSessionId: session!.id,
+          });
+        }
+        return consolidation();
+      }
+      case 'verify_video_note': {
+        const n = session!.notes.find((x) => x.id === args.noteId)!;
+        n.verifiedAt = now;
+        return structuredClone(n);
+      }
+      case 'list_pending_verification':
+        return (session?.notes ?? []).filter((n) => n.kind === 'verify' && !n.verifiedAt).map((n) => ({ note: structuredClone(n), sourceTitle: 'Roma' }));
+      case 'schedule_video_follow_up': {
+        const i = args.input as { inDays?: number; date?: string };
+        const f: FollowUp = { id: nextId++, sessionId: session!.id, dueOn: i.date ?? `+${i.inDays}d`, doneAt: null };
+        followUps.push(f);
+        due.push({ id: f.id, sessionId: f.sessionId });
+        return consolidation();
+      }
+      case 'list_due_video_follow_ups':
+        return opts.followUpsDue
+          ? due.map((d) => ({ id: d.id, sessionId: d.sessionId, sourceId: 1, sourceTitle: 'Roma', domainId: 'history', dueOn: '2026-12-09', overdue: true }))
+          : [];
+      case 'get_video_follow_up':
+        return {
+          followUp: { id: args.id, sessionId: 1, sourceId: 1, sourceTitle: 'Roma', domainId: 'history', dueOn: '2026-12-09', overdue: true },
+          questions: session!.notes.filter((n) => n.kind === 'question'),
+          concepts: [],
+        };
+      case 'complete_video_follow_up': {
+        if ((args.answers as { answer: string }[]).every((a) => !a.answer.trim())) {
+          throw { kind: 'validation', message: 'Responde de memoria al menos una pregunta antes de ver las notas', issues: [{ path: 'answers', message: 'Responde de memoria al menos una pregunta antes de ver las notas' }] };
+        }
+        answers.push(args.answers);
+        due = due.filter((d) => d.id !== args.id);
+        return { followUp: { id: args.id, sessionId: 1, dueOn: '2026-12-09', doneAt: now }, notes: structuredClone(session!.notes), cards: [] };
+      }
+      case 'list_video_sessions':
+        return session && session.status === 'completed'
+          ? [{ id: 1, sourceId: session.sourceId, sourceTitle: 'Roma', domainId: session.domainId, status: 'completed', startedAt: now, endedAt: now, activeSeconds: 600, noteCount: session.notes.length, activityCount: session.activities.length, cardCount: shared.filter((c) => c.status === 'approved').length }]
+          : [];
       default:
         return NOT_HANDLED;
     }
   };
-  return { handler, calls };
+  const bind = (c: Candidate[]) => {
+    shared = c;
+  };
+  return { handler, calls, bind, answers };
 }

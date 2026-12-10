@@ -10,6 +10,7 @@ pub mod migrations;
 pub mod practice;
 pub mod profile;
 pub mod sources;
+pub mod video;
 
 use std::path::Path;
 use std::sync::{Mutex, PoisonError};

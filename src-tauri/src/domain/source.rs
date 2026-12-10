@@ -140,7 +140,7 @@ pub fn validate_web_url(url: &str) -> bool {
     !host.is_empty() && !host.starts_with(':')
 }
 
-fn host_and_path(url: &str) -> Option<(String, &str)> {
+pub(crate) fn host_and_path(url: &str) -> Option<(String, &str)> {
     let rest = url.split_once("://")?.1;
     let end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
     let host = rest[..end].to_ascii_lowercase();

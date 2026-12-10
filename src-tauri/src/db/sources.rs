@@ -247,7 +247,7 @@ pub fn get_detail(conn: &Connection, id: i64) -> AppResult<SourceDetail> {
         })?
         .collect::<Result<Vec<_>, _>>()?;
     let timestamps = conn
-        .prepare("SELECT id, seconds, label, notes, created_at, archived_at FROM video_timestamp WHERE source_id = ?1 ORDER BY seconds, id")?
+        .prepare("SELECT id, seconds, label, notes, created_at, archived_at FROM video_timestamp WHERE source_id = ?1 AND kind = 'mark' ORDER BY seconds, id")?
         .query_map([id], |r| {
             let seconds: u32 = r.get(1)?;
             Ok(VideoTimestamp { id: r.get(0)?, seconds, display: format_timestamp(seconds), label: r.get(2)?, notes: r.get(3)?, created_at: r.get(4)?, archived_at: r.get(5)? })
@@ -350,6 +350,15 @@ pub fn update_source(
     id: i64,
     input: &LearningSourceInput,
 ) -> AppResult<SourceDetail> {
+    update_source_tx(conn, id, input)?;
+    get_detail(conn, id)
+}
+
+pub(crate) fn update_source_tx(
+    conn: &Connection,
+    id: i64,
+    input: &LearningSourceInput,
+) -> AppResult<()> {
     check(input)?;
     let b = &input.base;
     let n = conn.execute(
@@ -377,7 +386,7 @@ pub fn update_source(
     if n == 0 {
         return Err(AppError::NotFound("La fuente no existe".into()));
     }
-    get_detail(conn, id)
+    Ok(())
 }
 
 pub fn set_archived(conn: &mut Connection, id: i64, archived: bool) -> AppResult<SourceDetail> {
@@ -621,3 +630,8 @@ pub fn open_target(
 #[cfg(test)]
 #[path = "sources_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+pub(crate) mod tests_support {
+    pub(crate) use super::tests::source_input;
+}

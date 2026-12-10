@@ -1,5 +1,6 @@
 import type { ItemDetail } from '@/lib/ipc/knowledge';
-import type { LearningSourceInput, SourceDetail } from '@/lib/ipc/sources';
+import type { Candidate, LearningSourceInput, SourceDetail } from '@/lib/ipc/sources';
+import { emptyItem, type ItemInput } from '@/lib/ipc/knowledge';
 import { NOT_HANDLED } from './fakeBackend';
 import { installKnowledgeBackend, type KnowledgeExtra } from './fakeKnowledge';
 
@@ -26,6 +27,7 @@ const invalid = (path: string, message: string) => ({ kind: 'validation', messag
 export function sourcesHandler() {
   const sources = new Map<number, SourceDetail>();
   const opened: { sourceId: number; timestampId: number | null }[] = [];
+  const candidates: Candidate[] = [];
   let next = 500;
 
   const get = (id: unknown) => {
@@ -152,6 +154,57 @@ export function sourcesHandler() {
         });
         return refresh(d);
       }
+      case 'generate_candidates': {
+        const d = get(args.sourceId);
+        const drafts: Omit<Candidate, 'id' | 'status' | 'itemId' | 'itemTitle' | 'createdAt' | 'decidedAt' | 'sourceId'>[] = [
+          ...d.source.mainConcepts.map((c) => ({ originKind: 'concept' as const, excerptId: null, timestampId: null, originLabel: 'Concepto principal', title: c, body: '' })),
+          ...d.excerpts.filter((e) => !e.archivedAt).map((e) => ({ originKind: 'excerpt' as const, excerptId: e.id, timestampId: null, originLabel: 'Cita', title: e.text.split(' ').slice(0, 8).join(' '), body: e.text })),
+          ...d.timestamps.filter((t) => !t.archivedAt && t.label).map((t) => ({ originKind: 'timestamp' as const, excerptId: null, timestampId: t.id, originLabel: `Marca ${t.display}`, title: t.label, body: t.notes })),
+        ];
+        let created = 0;
+        for (const x of drafts) {
+          const dup = candidates.some((c) => c.sourceId === d.source.id && c.originKind === x.originKind && c.title === x.title && c.excerptId === x.excerptId && c.timestampId === x.timestampId);
+          if (dup) continue;
+          candidates.push({ ...x, id: next++, sourceId: d.source.id, status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null });
+          created++;
+        }
+        const missing = drafts.length ? [] : ['Añade conceptos principales en los datos de la fuente', 'Guarda citas literales'];
+        return { created, missing, candidates: structuredClone(candidates.filter((c) => c.sourceId === d.source.id)) };
+      }
+      case 'list_candidates':
+        return structuredClone(candidates.filter((c) => c.sourceId === Number(args.sourceId)));
+      case 'add_manual_candidate': {
+        const i = args.input as { sourceId: number; title: string; excerptId?: number | null; timestampId?: number | null };
+        if (!i.title.trim()) throw invalid('title', 'Escribe un título');
+        const d = get(i.sourceId);
+        const t = d.timestamps.find((x) => x.id === i.timestampId);
+        const c: Candidate = { id: next++, sourceId: i.sourceId, originKind: 'manual', excerptId: i.excerptId ?? null, timestampId: i.timestampId ?? null, originLabel: t ? `Marca ${t.display}` : 'Manual', title: i.title, body: '', status: 'pending', itemId: null, itemTitle: null, createdAt: now, decidedAt: null };
+        candidates.push(c);
+        return structuredClone(c);
+      }
+      case 'prepare_card_from_candidate': {
+        const c = candidates.find((x) => x.id === args.candidateId)!;
+        const input: ItemInput = {
+          ...emptyItem(String(args.domainId), Number(args.cardTypeId)),
+          title: c.title,
+          notes: c.excerptId ? '' : c.body,
+          citations: [{ id: null, sourceId: c.sourceId, newSource: null, page: '', timestampSeconds: null, excerpt: '', capturedAt: null, notes: '', excerptId: c.excerptId, timestampId: c.timestampId }],
+        };
+        return input;
+      }
+      case 'approve_candidate': {
+        const c = candidates.find((x) => x.id === args.candidateId)!;
+        if (c.status === 'approved') throw { kind: 'conflict', message: 'La propuesta ya está aprobada' };
+        const item = core('create_knowledge_item', { input: args.input }) as ItemDetail;
+        Object.assign(c, { status: 'approved', itemId: item.id, itemTitle: item.content.title, decidedAt: now });
+        recordLink(c.sourceId, item, c.timestampId, c.excerptId);
+        return item;
+      }
+      case 'set_candidate_rejected': {
+        const c = candidates.find((x) => x.id === args.candidateId)!;
+        c.status = args.rejected ? 'rejected' : 'pending';
+        return structuredClone(c);
+      }
       case 'open_source_url': {
         const d = get(args.sourceId);
         const timestampId = (args.timestampId as number | null) ?? null;
@@ -182,7 +235,7 @@ export function sourcesHandler() {
     });
   };
 
-  return { handler, sources, opened, recordLink, nextId: () => next++ };
+  return { handler, sources, opened, candidates, recordLink, nextId: () => next++ };
 }
 
 /** Knowledge backend plus sources, chaining further handlers. */

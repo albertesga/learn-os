@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { call } from './core';
-import { sourceInputSchema, sourceKindSchema, type SourceKind } from './knowledge';
+import { itemDetailSchema, itemInputSchema, sourceInputSchema, sourceKindSchema, type ItemInput, type SourceKind } from './knowledge';
 
 export const mediaKindSchema = z.enum(['', 'youtube', 'documentary', 'lecture', 'talk', 'other']);
 export type MediaKind = z.infer<typeof mediaKindSchema>;
@@ -190,3 +190,45 @@ export const setSourcePartArchived = (part: SourcePart, id: number, archived: bo
 export const linkSourceToItem = (input: LinkInput) => call('link_source_to_item', { input }, sourceDetailSchema);
 export const openSourceUrl = (sourceId: number, timestampId?: number | null) =>
   call('open_source_url', { sourceId, timestampId: timestampId ?? null }, z.object({ seekHint: z.string().nullable() }));
+
+// ---------- card extraction ----------
+
+export const candidateSchema = z.object({
+  id: z.number().int(),
+  sourceId: z.number().int(),
+  originKind: z.enum(['concept', 'excerpt', 'timestamp', 'manual']),
+  excerptId: z.number().int().nullable(),
+  timestampId: z.number().int().nullable(),
+  originLabel: z.string(),
+  title: z.string(),
+  body: z.string(),
+  status: z.enum(['pending', 'approved', 'rejected']),
+  itemId: z.number().int().nullable(),
+  itemTitle: z.string().nullable(),
+  createdAt: z.string(),
+  decidedAt: z.string().nullable(),
+});
+export type Candidate = z.infer<typeof candidateSchema>;
+
+export const generateResultSchema = z.object({
+  created: z.number().int(),
+  missing: z.array(z.string()),
+  candidates: z.array(candidateSchema),
+});
+
+export interface ManualCandidateInput {
+  sourceId: number;
+  title: string;
+  excerptId?: number | null;
+  timestampId?: number | null;
+}
+
+export const generateCandidates = (sourceId: number) => call('generate_candidates', { sourceId }, generateResultSchema);
+export const listCandidates = (sourceId: number) => call('list_candidates', { sourceId }, z.array(candidateSchema));
+export const addManualCandidate = (input: ManualCandidateInput) => call('add_manual_candidate', { input }, candidateSchema);
+export const prepareCardFromCandidate = (candidateId: number, domainId: string, cardTypeId: number) =>
+  call('prepare_card_from_candidate', { candidateId, domainId, cardTypeId }, itemInputSchema);
+export const approveCandidate = (candidateId: number, input: ItemInput) =>
+  call('approve_candidate', { candidateId, input }, itemDetailSchema);
+export const setCandidateRejected = (candidateId: number, rejected: boolean) =>
+  call('set_candidate_rejected', { candidateId, rejected }, candidateSchema);

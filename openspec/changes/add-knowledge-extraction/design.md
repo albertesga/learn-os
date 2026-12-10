@@ -9,7 +9,7 @@ Tercer cambio de la Fase 4. Usa las fuentes, citas y marcas de `add-learning-sou
 `candidates_from_source(source, excerpts, timestamps) -> Vec<CandidateDraft>`: concepto → título = concepto, cuerpo vacío; cita → título = primeras 8 palabras de la cita + "…", cuerpo = cita literal; marca con etiqueta → título = etiqueta, cuerpo = nota. Sin texto inventado: test de que todo texto de salida es subcadena de la entrada (salvo "…"). `missing_inputs(...)` para el aviso de fuente vacía.
 
 ### Aprobación
-`prepare_card_from_candidate { candidateId, domainId?, cardTypeId? }` → `ItemInput` (título, cuerpo en notas o, si es cita, como ejemplo `sentence`, cita a la fuente con `excerpt_id`/`timestamp_id`). `approve_candidate { candidateId, input }` crea la tarjeta (ruta existente) + marca `approved` en una transacción. `reject_candidate` / `restore_candidate`.
+`prepare_card_from_candidate { candidateId, domainId, cardTypeId }` (el usuario elige ambos antes de abrir el editor) → `ItemInput` (título, cuerpo en notas o, si es cita, como ejemplo `sentence`, cita a la fuente con `excerpt_id`/`timestamp_id`). `approve_candidate { candidateId, input }` exige que la tarjeta conserve la referencia a la fuente, crea la tarjeta (ruta existente) y marca `approved` en una transacción. `set_candidate_rejected` descarta o recupera.
 
 ### IPC
 | Comando | Entrada | Salida | Errores |
@@ -17,9 +17,9 @@ Tercer cambio de la Fase 4. Usa las fuentes, citas y marcas de `add-learning-sou
 | `generate_candidates` | `{ sourceId }` | `{ created: number, missing: string[], candidates: Candidate[] }` | not_found, db |
 | `list_candidates` | `{ sourceId }` | `Candidate[]` | db |
 | `add_manual_candidate` | `{ sourceId, title, excerptId?, timestampId? }` | `Candidate` | validation, not_found, db |
-| `prepare_card_from_candidate` | `{ candidateId, domainId?, cardTypeId? }` | `ItemInput` | not_found, db |
+| `prepare_card_from_candidate` | `{ candidateId, domainId, cardTypeId }` | `ItemInput` | validation, conflict, not_found, db |
 | `approve_candidate` | `{ candidateId, input }` | `ItemDetail` | validation, conflict (ya aprobada), not_found, db |
-| `reject_candidate` / `restore_candidate` | `{ candidateId }` | `Candidate` | validation, not_found, db |
+| `set_candidate_rejected` | `{ candidateId, rejected }` | `Candidate` | validation, not_found, db |
 
 ### UI
 Pestaña "Extraer tarjetas" en la ficha de fuente: botón "Proponer tarjetas", lista Pendientes / Aprobadas / Descartadas, cada una con origen y acciones Aprobar (abre editor) / Descartar; formulario de propuesta manual.

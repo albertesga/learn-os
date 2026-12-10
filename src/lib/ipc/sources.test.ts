@@ -38,3 +38,15 @@ it('openSourceUrl devuelve la pista de minuto', async () => {
   await expect(openSourceUrl(1, 2)).resolves.toEqual({ seekHint: 'Ve al minuto 12:30' });
   expect(cmd).toBe('open_source_url');
 });
+
+it('approveCandidate envía la tarjeta revisada', async () => {
+  let received: unknown;
+  mockIPC((_c, args) => {
+    received = args;
+    throw { kind: 'conflict', message: 'La propuesta ya está aprobada' };
+  });
+  const { approveCandidate } = await import('./sources');
+  const { emptyItem } = await import('./knowledge');
+  await expect(approveCandidate(4, emptyItem('history', 2))).rejects.toMatchObject({ kind: 'conflict' });
+  expect(received).toMatchObject({ candidateId: 4, input: { domainId: 'history' } });
+});

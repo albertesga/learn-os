@@ -1,7 +1,11 @@
 use rusqlite_migration::{Migrations, M};
 
 /// Ordered list of schema migrations. Never edit a published migration: append a new one.
-const MIGRATIONS: &[&str] = &[include_str!("../../migrations/0001_app_meta.sql")];
+const MIGRATIONS: &[&str] = &[
+    include_str!("../../migrations/0001_app_meta.sql"),
+    include_str!("../../migrations/0002_learning_profile.sql"),
+    include_str!("../../migrations/0003_seed_learning_catalog.sql"),
+];
 
 pub fn migrations() -> Migrations<'static> {
     Migrations::new(MIGRATIONS.iter().map(|sql| M::up(sql)).collect())

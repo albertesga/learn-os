@@ -1,4 +1,5 @@
 pub mod migrations;
+pub mod profile;
 
 use std::path::Path;
 use std::sync::Mutex;

@@ -1,14 +1,14 @@
 ## 1. Datos
-- [ ] 1.1 Migración 0002 (tablas y triggers de inmutabilidad de `profile_snapshot`); test: BD con datos de 0001 migra y conserva filas; UPDATE/DELETE en snapshots falla.
-- [ ] 1.2 Migración 0003 (semillas de dominios, opciones, sesiones y disponibilidad); test: 4 dominios y todas las opciones del enunciado presentes, idempotente al rearrancar.
-- [ ] 1.3 Repositorio `db/profile.rs` (leer/guardar estado completo en transacción + instantánea); test de ida y vuelta y de persistencia reabriendo el archivo de BD.
+- [x] 1.1 Migración 0002 (tablas y triggers de inmutabilidad de `profile_snapshot`); test: BD con datos de 0001 migra y conserva filas; UPDATE/DELETE en snapshots falla.
+- [x] 1.2 Migración 0003 (semillas de dominios, opciones, sesiones y disponibilidad); test: 4 dominios y todas las opciones del enunciado presentes, idempotente al rearrancar.
+- [x] 1.3 Repositorio `db/profile.rs` (leer/guardar estado completo en transacción + instantánea); test de ida y vuelta y de persistencia reabriendo el archivo de BD.
 
 ## 2. Reglas de dominio
-- [ ] 2.1 `domain/profile_rules.rs`: validaciones (nombre, duraciones permitidas, rangos, ranking sin empates, CEFR, presupuesto vs. asignación, avisos de disponibilidad); tests de cada escenario de la spec.
+- [x] 2.1 `domain/profile_rules.rs`: validaciones (nombre, duraciones permitidas, rangos, ranking sin empates, CEFR, presupuesto vs. asignación, avisos de disponibilidad); tests de cada escenario de la spec.
 
 ## 3. IPC
-- [ ] 3.1 Comandos `get_learning_profile`, `save_learning_profile`, `list_profile_snapshots`; tests Rust.
-- [ ] 3.2 Comandos `create_custom_domain`, `add_domain_option` con rechazo de duplicados; tests Rust.
+- [x] 3.1 Comandos `get_learning_profile`, `save_learning_profile`, `list_profile_snapshots`; tests Rust.
+- [x] 3.2 Comandos `create_custom_domain`, `add_domain_option` con rechazo de duplicados; tests Rust.
 - [ ] 3.3 Tipos TS + esquemas Zod + wrappers en `src/lib/ipc/profile.ts`; tests Vitest con IPC mockeado.
 
 ## 4. UI

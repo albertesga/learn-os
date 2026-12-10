@@ -2,10 +2,13 @@
 use tauri::{AppHandle, State};
 use tauri_plugin_opener::OpenerExt;
 
+use crate::db::extraction::{self as extraction, Candidate, GenerateResult, ManualCandidateInput};
+use crate::db::knowledge::ItemDetail;
 use crate::db::sources::{
     self as repo, LinkInput, OpenTarget, SourceDetail, SourceFilter, SourcePart, SourceSummary,
 };
 use crate::db::DbState;
+use crate::domain::knowledge::ItemInput;
 use crate::domain::source::{
     validate_web_url, AttachmentInput, ExcerptInput, LearningSourceInput, TimestampInput,
 };
@@ -112,4 +115,55 @@ pub async fn open_source_url(
         .open_url(target.url.clone(), None::<&str>)
         .map_err(|e| AppError::Internal(format!("No se pudo abrir el navegador: {e}")))?;
     Ok(target)
+}
+
+// ---------- card extraction ----------
+
+#[tauri::command]
+pub async fn generate_candidates(
+    db: State<'_, DbState>,
+    source_id: i64,
+) -> AppResult<GenerateResult> {
+    db.with(|c| extraction::generate(c, source_id))
+}
+
+#[tauri::command]
+pub async fn list_candidates(db: State<'_, DbState>, source_id: i64) -> AppResult<Vec<Candidate>> {
+    db.with(|c| extraction::list_candidates(c, source_id))
+}
+
+#[tauri::command]
+pub async fn add_manual_candidate(
+    db: State<'_, DbState>,
+    input: ManualCandidateInput,
+) -> AppResult<Candidate> {
+    db.with(|c| extraction::add_manual(c, &input))
+}
+
+#[tauri::command]
+pub async fn prepare_card_from_candidate(
+    db: State<'_, DbState>,
+    candidate_id: i64,
+    domain_id: String,
+    card_type_id: i64,
+) -> AppResult<ItemInput> {
+    db.with(|c| extraction::prepare_card(c, candidate_id, &domain_id, card_type_id))
+}
+
+#[tauri::command]
+pub async fn approve_candidate(
+    db: State<'_, DbState>,
+    candidate_id: i64,
+    input: ItemInput,
+) -> AppResult<ItemDetail> {
+    db.with(|c| extraction::approve(c, candidate_id, &input))
+}
+
+#[tauri::command]
+pub async fn set_candidate_rejected(
+    db: State<'_, DbState>,
+    candidate_id: i64,
+    rejected: bool,
+) -> AppResult<Candidate> {
+    db.with(|c| extraction::set_rejected(c, candidate_id, rejected))
 }

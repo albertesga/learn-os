@@ -1,6 +1,7 @@
 //! Pure, deterministic domain logic (no I/O).
 pub mod capture;
 pub mod exercise;
+pub mod extraction;
 pub mod historical_date;
 pub mod knowledge;
 pub mod knowledge_import;

@@ -1,4 +1,5 @@
 pub mod capture;
+pub mod extraction;
 pub mod knowledge;
 pub mod knowledge_import;
 pub mod knowledge_organization;

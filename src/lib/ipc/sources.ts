@@ -62,6 +62,10 @@ export const excerptSchema = z.object({
   notes: z.string(),
   createdAt: z.string(),
   archivedAt: z.string().nullable(),
+  /** Video excerpts selected from a transcript: time range and the transcript they come from. */
+  startSeconds: z.number().int().nullable().default(null),
+  endSeconds: z.number().int().nullable().default(null),
+  attachmentId: z.number().int().nullable().default(null),
 });
 export type Excerpt = z.infer<typeof excerptSchema>;
 
@@ -207,6 +211,10 @@ export const candidateSchema = z.object({
   itemTitle: z.string().nullable(),
   createdAt: z.string(),
   decidedAt: z.string().nullable(),
+  /** Suggestions that prefill the card editor (video consolidation). */
+  suggestedDomainId: z.string().nullable().default(null),
+  suggestedTypeKey: z.string().nullable().default(null),
+  videoSessionId: z.number().int().nullable().default(null),
 });
 export type Candidate = z.infer<typeof candidateSchema>;
 

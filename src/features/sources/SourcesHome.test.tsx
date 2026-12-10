@@ -30,7 +30,7 @@ describe('fuentes de aprendizaje', () => {
     const backend = installSourcesBackend();
     await openSources();
     await createVideo('https://www.youtube.com/watch?v=abc');
-    const created = backend.calls.find((c) => c.cmd === 'create_learning_source')!.args.input;
+    const created = backend.calls.find((c) => c.cmd === 'create_video_source')!.args.input;
     expect(created).toMatchObject({ kind: 'video', mediaKind: 'documentary', mainConcepts: ['Pax Romana', 'cursus honorum'] });
     expect(screen.getByText('Pax Romana')).toBeInTheDocument();
 

@@ -36,6 +36,10 @@ pub struct Candidate {
     pub item_title: Option<String>,
     pub created_at: String,
     pub decided_at: Option<String>,
+    /// Suggestions that prefill the card editor (video consolidation); the user still decides.
+    pub suggested_domain_id: Option<String>,
+    pub suggested_type_key: Option<String>,
+    pub video_session_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -76,7 +80,8 @@ fn invalid(path: &str, msg: &str) -> AppError {
 
 const COLS: &str =
     "x.id, x.source_id, x.origin_kind, x.excerpt_id, x.timestamp_id, x.title, x.body, x.status,
-    x.item_id, i.title, x.created_at, x.decided_at, e.page, t.seconds";
+    x.item_id, i.title, x.created_at, x.decided_at, e.page, t.seconds,
+    x.suggested_domain_id, x.suggested_type_key, x.video_session_id";
 const FROM: &str = "extraction_candidate x LEFT JOIN knowledge_item i ON i.id = x.item_id
     LEFT JOIN source_excerpt e ON e.id = x.excerpt_id LEFT JOIN video_timestamp t ON t.id = x.timestamp_id";
 
@@ -106,6 +111,9 @@ fn row(r: &rusqlite::Row) -> rusqlite::Result<Candidate> {
         item_title: r.get(9)?,
         created_at: r.get(10)?,
         decided_at: r.get(11)?,
+        suggested_domain_id: r.get(14)?,
+        suggested_type_key: r.get(15)?,
+        video_session_id: r.get(16)?,
     })
 }
 
@@ -128,7 +136,7 @@ pub fn list_candidates(conn: &Connection, source_id: i64) -> AppResult<Vec<Candi
         .collect::<Result<Vec<_>, _>>()?)
 }
 
-fn insert(conn: &Connection, source_id: i64, d: &CandidateDraft) -> AppResult<bool> {
+pub(crate) fn insert(conn: &Connection, source_id: i64, d: &CandidateDraft) -> AppResult<bool> {
     let n = conn.execute(
         "INSERT OR IGNORE INTO extraction_candidate (source_id, origin_kind, origin_key, excerpt_id, timestamp_id, title, body)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",

@@ -43,6 +43,10 @@ pub struct Excerpt {
     pub notes: String,
     pub created_at: String,
     pub archived_at: Option<String>,
+    /// Video excerpts selected from a transcript carry their time range and the transcript.
+    pub start_seconds: Option<u32>,
+    pub end_seconds: Option<u32>,
+    pub attachment_id: Option<i64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -241,13 +245,13 @@ pub fn list_sources(conn: &Connection, f: &SourceFilter) -> AppResult<Vec<Source
 pub fn get_detail(conn: &Connection, id: i64) -> AppResult<SourceDetail> {
     let source = get_source(conn, id)?;
     let excerpts = conn
-        .prepare("SELECT id, text, chapter, page, notes, created_at, archived_at FROM source_excerpt WHERE source_id = ?1 ORDER BY id")?
+        .prepare("SELECT id, text, chapter, page, notes, created_at, archived_at, start_seconds, end_seconds, attachment_id FROM source_excerpt WHERE source_id = ?1 ORDER BY id")?
         .query_map([id], |r| {
-            Ok(Excerpt { id: r.get(0)?, text: r.get(1)?, chapter: r.get(2)?, page: r.get(3)?, notes: r.get(4)?, created_at: r.get(5)?, archived_at: r.get(6)? })
+            Ok(Excerpt { id: r.get(0)?, text: r.get(1)?, chapter: r.get(2)?, page: r.get(3)?, notes: r.get(4)?, created_at: r.get(5)?, archived_at: r.get(6)?, start_seconds: r.get(7)?, end_seconds: r.get(8)?, attachment_id: r.get(9)? })
         })?
         .collect::<Result<Vec<_>, _>>()?;
     let timestamps = conn
-        .prepare("SELECT id, seconds, label, notes, created_at, archived_at FROM video_timestamp WHERE source_id = ?1 ORDER BY seconds, id")?
+        .prepare("SELECT id, seconds, label, notes, created_at, archived_at FROM video_timestamp WHERE source_id = ?1 AND kind = 'mark' ORDER BY seconds, id")?
         .query_map([id], |r| {
             let seconds: u32 = r.get(1)?;
             Ok(VideoTimestamp { id: r.get(0)?, seconds, display: format_timestamp(seconds), label: r.get(2)?, notes: r.get(3)?, created_at: r.get(4)?, archived_at: r.get(5)? })
@@ -350,6 +354,15 @@ pub fn update_source(
     id: i64,
     input: &LearningSourceInput,
 ) -> AppResult<SourceDetail> {
+    update_source_tx(conn, id, input)?;
+    get_detail(conn, id)
+}
+
+pub(crate) fn update_source_tx(
+    conn: &Connection,
+    id: i64,
+    input: &LearningSourceInput,
+) -> AppResult<()> {
     check(input)?;
     let b = &input.base;
     let n = conn.execute(
@@ -377,7 +390,7 @@ pub fn update_source(
     if n == 0 {
         return Err(AppError::NotFound("La fuente no existe".into()));
     }
-    get_detail(conn, id)
+    Ok(())
 }
 
 pub fn set_archived(conn: &mut Connection, id: i64, archived: bool) -> AppResult<SourceDetail> {
@@ -454,11 +467,11 @@ pub fn add_timestamp(
     get_detail(conn, source_id)
 }
 
-pub fn add_attachment(
-    conn: &mut Connection,
+pub(crate) fn insert_attachment(
+    conn: &Connection,
     source_id: i64,
     a: &AttachmentInput,
-) -> AppResult<SourceDetail> {
+) -> AppResult<i64> {
     ensure_source(conn, source_id)?;
     let issues = validate_attachment(a);
     if !issues.is_empty() {
@@ -468,6 +481,15 @@ pub fn add_attachment(
         "INSERT INTO source_attachment (source_id, kind, title, body, origin, origin_url) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
         params![source_id, text(&a.kind)?, a.title.trim(), a.body, text(&a.origin)?, a.origin_url.trim()],
     )?;
+    Ok(conn.last_insert_rowid())
+}
+
+pub fn add_attachment(
+    conn: &mut Connection,
+    source_id: i64,
+    a: &AttachmentInput,
+) -> AppResult<SourceDetail> {
+    insert_attachment(conn, source_id, a)?;
     get_detail(conn, source_id)
 }
 
@@ -621,3 +643,8 @@ pub fn open_target(
 #[cfg(test)]
 #[path = "sources_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+pub(crate) mod tests_support {
+    pub(crate) use super::tests::source_input;
+}

@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore, ArrowLeft, ExternalLink, Pencil, Plus } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, ExternalLink, Pencil, Play, Plus } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
@@ -16,6 +16,7 @@ import {
   type SourcePart,
 } from '@/lib/ipc/sources';
 import { formatDate, formatTimestamp } from '@/features/knowledge/format';
+import { openVideoAt } from '@/lib/ipc/video';
 import { useAddAttachment, useAddExcerpt, useAddTimestamp, useArchivePart, useArchiveSource, useOpenSource } from './useSources';
 
 type Tab = 'data' | 'excerpts' | 'timestamps' | 'attachments' | 'cards' | 'extract';
@@ -24,6 +25,8 @@ interface Props {
   detail: SourceDetail;
   onBack: () => void;
   onEdit: () => void;
+  /** Opens the video player (videos only). */
+  onWatch?: () => void;
   onOpenItem?: (id: number) => void;
   /** Extra panel for card extraction (rendered in its own tab). */
   extraction?: ReactNode;
@@ -32,7 +35,7 @@ interface Props {
 const issuesOf = (e: unknown) =>
   e instanceof IpcError ? Object.fromEntries(e.issues.map((i) => [i.path, i.message])) : ({} as Record<string, string>);
 
-export function SourceDetailView({ detail, onBack, onEdit, onOpenItem, extraction }: Props) {
+export function SourceDetailView({ detail, onBack, onEdit, onWatch, onOpenItem, extraction }: Props) {
   const s = detail.source;
   const isVideo = s.kind === 'video';
   const [tab, setTab] = useState<Tab>('data');
@@ -63,6 +66,11 @@ export function SourceDetailView({ detail, onBack, onEdit, onOpenItem, extractio
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {isVideo && onWatch && (
+            <Button size="sm" onClick={onWatch}>
+              <Play /> Ver vídeo
+            </Button>
+          )}
           {s.url && (
             <Button variant="outline" size="sm" onClick={() => open.mutate({ sourceId: s.id })}>
               <ExternalLink /> Abrir en el navegador
@@ -171,8 +179,22 @@ function ExcerptsPanel({ detail }: { detail: SourceDetail }) {
               <div>
                 <blockquote className="italic">«{x.text}»</blockquote>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {[x.chapter && `Cap. ${x.chapter}`, x.page && `p. ${x.page}`, x.notes, x.archivedAt && 'Archivada'].filter(Boolean).join(' · ')}
+                  {[
+                    x.startSeconds != null &&
+                      `${formatTimestamp(x.startSeconds)}${x.endSeconds != null && x.endSeconds !== x.startSeconds ? `–${formatTimestamp(x.endSeconds)}` : ''}`,
+                    x.chapter && (x.startSeconds != null ? x.chapter : `Cap. ${x.chapter}`),
+                    x.page && `p. ${x.page}`,
+                    x.notes,
+                    x.archivedAt && 'Archivada',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </p>
+                {x.startSeconds != null && detail.source.url && (
+                  <Button variant="ghost" size="sm" className="mt-1" onClick={() => void openVideoAt(detail.source.id, x.startSeconds!)}>
+                    <ExternalLink /> Abrir en {formatTimestamp(x.startSeconds)}
+                  </Button>
+                )}
               </div>
               <ArchiveToggle part="excerpt" id={x.id} archived={!!x.archivedAt} label="cita" />
             </li>

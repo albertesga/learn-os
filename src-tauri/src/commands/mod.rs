@@ -8,3 +8,7 @@ pub mod organization;
 pub mod practice;
 pub mod profile;
 pub mod sources;
+pub mod transcripts;
+pub mod video;
+pub mod video_consolidation;
+pub mod video_sessions;

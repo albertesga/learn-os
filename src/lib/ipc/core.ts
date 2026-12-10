@@ -1,4 +1,4 @@
-import { invoke } from '@tauri-apps/api/core';
+import { convertFileSrc, invoke } from '@tauri-apps/api/core';
 import { z } from 'zod';
 
 export const appErrorSchema = z.object({
@@ -42,3 +42,9 @@ export async function call<T>(command: string, args: Record<string, unknown>, sc
   }
   return parsed.data;
 }
+
+/**
+ * URL the webview can load a local video from (the `asset:` protocol). It only works for a file the
+ * backend authorized with `prepare_local_video`; this builds a string and calls nothing.
+ */
+export const assetUrl = (path: string) => convertFileSrc(path);

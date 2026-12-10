@@ -20,10 +20,21 @@ jobs:
       - run: bash scripts/test-hooks.sh
       - run: OPENSPEC_TELEMETRY=0 openspec validate --all --strict --no-interactive || echo "sin specs todavía"
 
+  detect:
+    name: Detectar app
+    runs-on: ubuntu-latest
+    outputs:
+      has_app: ${{ steps.check.outputs.has_app }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: echo "has_app=$([ -f src-tauri/Cargo.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
   app:
     name: App (${{ matrix.os }})
     # Se activa solo cuando exista la app (src-tauri/Cargo.toml).
-    if: ${{ hashFiles('src-tauri/Cargo.toml') != '' }}
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
     strategy:
       fail-fast: false
       matrix:

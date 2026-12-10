@@ -53,6 +53,52 @@ fn method_for<'a>(
 
 const EXAMPLE_KINDS: &str = "('example', 'sentence', 'own')";
 
+/// Columns read by `card_from_row` (card joined with its type).
+pub(crate) const CARD_SELECT: &str = "SELECT i.id, i.title, t.key, t.label, t.fields_json, i.short_definition, i.explanation,
+                    i.own_explanation, i.context, i.notes, i.personal_example, i.real_world_application,
+                    i.type_fields_json, i.created_at
+             FROM knowledge_item i JOIN knowledge_card_type t ON t.id = i.card_type_id";
+
+pub(crate) fn card_from_row(r: &rusqlite::Row) -> rusqlite::Result<CardData> {
+    let defs: Vec<FieldDef> = json(r.get(4)?)?;
+    let names = [
+        "short_definition",
+        "explanation",
+        "own_explanation",
+        "context",
+        "notes",
+        "personal_example",
+        "real_world_application",
+    ];
+    let mut general = BTreeMap::new();
+    for (i, n) in names.iter().enumerate() {
+        general.insert(n.to_string(), r.get::<_, String>(5 + i)?);
+    }
+    Ok(CardData {
+        id: r.get(0)?,
+        title: r.get(1)?,
+        type_key: r.get(2)?,
+        type_label: r.get(3)?,
+        general,
+        type_fields: json::<Map<String, Value>>(r.get(12)?)?,
+        type_field_labels: defs.into_iter().map(|d| (d.key, d.label)).collect(),
+        examples: vec![],
+        created_at: r.get(13)?,
+    })
+}
+
+pub(crate) fn load_examples(conn: &Connection, cards: &mut [CardData]) -> AppResult<()> {
+    let mut stmt = conn.prepare(&format!(
+        "SELECT text FROM knowledge_example WHERE item_id = ?1 AND archived_at IS NULL AND kind IN {EXAMPLE_KINDS} ORDER BY sort_order, id"
+    ))?;
+    for c in cards {
+        c.examples = stmt
+            .query_map([c.id], |r| r.get(0))?
+            .collect::<Result<Vec<String>, _>>()?;
+    }
+    Ok(())
+}
+
 /// Active cards of the domain accepted by the method, as the exercise engine sees them.
 pub fn load_cards(
     conn: &Connection,
@@ -60,54 +106,16 @@ pub fn load_cards(
     method: &PracticeMethod,
 ) -> AppResult<Vec<CardData>> {
     let rows = conn
-        .prepare(
-            "SELECT i.id, i.title, t.key, t.label, t.fields_json, i.short_definition, i.explanation,
-                    i.own_explanation, i.context, i.notes, i.personal_example, i.real_world_application,
-                    i.type_fields_json, i.created_at
-             FROM knowledge_item i JOIN knowledge_card_type t ON t.id = i.card_type_id
-             WHERE i.domain_id = ?1 AND i.archived_at IS NULL
-             ORDER BY i.id",
-        )?
-        .query_map([domain_id], |r| {
-            let defs: Vec<FieldDef> = json(r.get(4)?)?;
-            let names = [
-                "short_definition",
-                "explanation",
-                "own_explanation",
-                "context",
-                "notes",
-                "personal_example",
-                "real_world_application",
-            ];
-            let mut general = BTreeMap::new();
-            for (i, n) in names.iter().enumerate() {
-                general.insert(n.to_string(), r.get::<_, String>(5 + i)?);
-            }
-            Ok(CardData {
-                id: r.get(0)?,
-                title: r.get(1)?,
-                type_key: r.get(2)?,
-                type_label: r.get(3)?,
-                general,
-                type_fields: json::<Map<String, Value>>(r.get(12)?)?,
-                type_field_labels: defs.into_iter().map(|d| (d.key, d.label)).collect(),
-                examples: vec![],
-                created_at: r.get(13)?,
-            })
-        })?
+        .prepare(&format!(
+            "{CARD_SELECT} WHERE i.domain_id = ?1 AND i.archived_at IS NULL ORDER BY i.id"
+        ))?
+        .query_map([domain_id], card_from_row)?
         .collect::<Result<Vec<_>, _>>()?;
     let mut out: Vec<CardData> = rows
         .into_iter()
         .filter(|c| accepts(method, &c.type_key))
         .collect();
-    let mut stmt = conn.prepare(&format!(
-        "SELECT text FROM knowledge_example WHERE item_id = ?1 AND archived_at IS NULL AND kind IN {EXAMPLE_KINDS} ORDER BY sort_order, id"
-    ))?;
-    for c in &mut out {
-        c.examples = stmt
-            .query_map([c.id], |r| r.get(0))?
-            .collect::<Result<Vec<String>, _>>()?;
-    }
+    load_examples(conn, &mut out)?;
     Ok(out)
 }
 

@@ -302,7 +302,7 @@ pub fn find_ci(hay: &str, needle: &str) -> Option<(usize, usize)> {
     None
 }
 
-fn cloze_of(c: &CardData, target: &[String]) -> Option<(String, String)> {
+pub(crate) fn cloze_of(c: &CardData, target: &[String]) -> Option<(String, String)> {
     let t = c.first(target)?;
     c.examples.iter().find_map(|ex| {
         let (s, e) = find_ci(ex, &t)?;

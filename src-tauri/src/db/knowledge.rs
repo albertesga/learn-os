@@ -1136,7 +1136,8 @@ fn write_children(tx: &Transaction, id: i64, input: &ItemInput) -> AppResult<()>
 
 /// Called after every write to a card, inside the same transaction (search index hook).
 pub(crate) fn after_item_write(tx: &Transaction, id: i64) -> AppResult<()> {
-    super::knowledge_search::reindex_item(tx, id)
+    super::knowledge_search::reindex_item(tx, id)?;
+    super::retrieval_prompts::sync_item_prompts(tx, id)
 }
 
 /// Creates a card inside an open transaction (used by manual creation and imports).

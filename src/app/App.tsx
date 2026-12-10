@@ -4,6 +4,7 @@ import { MethodsExplorer } from '@/features/methods/MethodsExplorer';
 import { PracticeHome } from '@/features/practice/PracticeHome';
 import { ProfileFlow } from '@/features/onboarding/ProfileFlow';
 import { SourcesHome } from '@/features/sources/SourcesHome';
+import { InboxHome } from '@/features/capture/InboxHome';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { AppShell, type Section } from './AppShell';
 import { Providers } from './providers';
@@ -17,6 +18,10 @@ function Sections() {
     setJump((j) => ({ itemId, n: j.n + 1 }));
     setChosen('library');
   };
+  const openSource = (sourceId: number) => {
+    setJump((j) => ({ sourceId, n: j.n + 1 }));
+    setChosen('sources');
+  };
   const navigate = (s: Section) => {
     setJump((j) => ({ n: j.n + 1 }));
     setChosen(s);
@@ -25,6 +30,7 @@ function Sections() {
   const section: Section = chosen ?? (profile.data?.onboardingCompletedAt ? 'library' : 'profile');
   return (
     <AppShell section={section} onNavigate={navigate}>
+      {section === 'inbox' && <InboxHome key={jump.n} onOpenItem={openItem} onOpenSource={openSource} />}
       {section === 'library' && <KnowledgeLibrary key={jump.n} initialItemId={jump.itemId} />}
       {section === 'sources' && <SourcesHome key={jump.n} onOpenItem={openItem} initialSourceId={jump.sourceId} />}
       {section === 'practice' && <PracticeHome />}

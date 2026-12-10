@@ -89,6 +89,7 @@ export function CardDetail({ item, domainName, onBack, onEdit }: { item: ItemDet
         <p className="text-sm text-muted-foreground">
           {domainName} · {item.cardType.label} · versión {item.currentVersion}
           {item.archivedAt ? ' · archivada' : ''}
+          {item.capturedFrom ? ` · Creada desde captura (${formatDate(item.capturedFrom.createdAt)})` : ''}
         </p>
         <h1 className="text-2xl font-semibold tracking-tight">{c.title}</h1>
         {c.shortDefinition && <p className="text-muted-foreground">{c.shortDefinition}</p>}

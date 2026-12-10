@@ -235,6 +235,7 @@ export const itemDetailSchema = z.object({
   evidence: z.array(evidenceSchema),
   applications: z.array(applicationSchema),
   statusOptions: z.array(statusOptionSchema),
+  capturedFrom: z.object({ captureId: z.number().int(), createdAt: z.string() }).nullish(),
 });
 export type ItemDetail = z.infer<typeof itemDetailSchema>;
 

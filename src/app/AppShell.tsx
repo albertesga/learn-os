@@ -1,12 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen, BookOpenText, Dumbbell, FlaskConical, Library, UserRound } from 'lucide-react';
+import { BookOpen, BookOpenText, Dumbbell, FlaskConical, Inbox, Library, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getAppInfo } from '@/lib/ipc/app';
+import { QuickCapture } from '@/features/capture/QuickCapture';
+import { useInboxCounts } from '@/features/capture/useCapture';
 import { cn } from '@/lib/utils';
 
-export type Section = 'library' | 'sources' | 'practice' | 'methods' | 'profile';
+export type Section = 'inbox' | 'library' | 'sources' | 'practice' | 'methods' | 'profile';
 
 const NAV: { id: Section; label: string; icon: typeof Library }[] = [
+  { id: 'inbox', label: 'Bandeja', icon: Inbox },
   { id: 'library', label: 'Biblioteca', icon: Library },
   { id: 'sources', label: 'Fuentes', icon: BookOpenText },
   { id: 'practice', label: 'Practicar', icon: Dumbbell },
@@ -22,6 +25,7 @@ interface Props {
 
 export function AppShell({ children, section, onNavigate }: Props) {
   const info = useQuery({ queryKey: ['app-info'], queryFn: getAppInfo });
+  const counts = useInboxCounts();
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex items-center justify-between border-b bg-card px-6 py-3">
@@ -44,9 +48,19 @@ export function AppShell({ children, section, onNavigate }: Props) {
               >
                 <Icon aria-hidden className="size-4" />
                 {label}
+                {id === 'inbox' && !!counts.data?.pending && (
+                  <span aria-label={`${counts.data.pending} pendientes`} className="rounded-full bg-accent px-1.5 text-xs text-accent-foreground">
+                    {counts.data.pending}
+                  </span>
+                )}
               </button>
             ))}
           </nav>
+        )}
+        {onNavigate && (
+          <div className="flex items-center gap-2">
+            <QuickCapture />
+          </div>
         )}
         <span className="text-xs text-muted-foreground" data-testid="app-version">
           {info.data ? `v${info.data.appVersion} · esquema ${info.data.schemaVersion}` : null}

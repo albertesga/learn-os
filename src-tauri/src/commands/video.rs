@@ -11,7 +11,9 @@ use crate::db::DbState;
 use crate::domain::source::{
     format_timestamp, validate_web_url, video_url_at, LearningSourceInput,
 };
-use crate::domain::video::{validate_local_video_path, MarkerKind, VideoLocation, VideoSourceInput};
+use crate::domain::video::{
+    validate_local_video_path, MarkerKind, VideoLocation, VideoSourceInput,
+};
 use crate::error::{AppError, AppResult};
 
 #[tauri::command]
@@ -143,7 +145,10 @@ pub async fn open_video_at(
     }
     let (url, seek_hint) = match video_url_at(&base, seconds) {
         Some(u) => (u, None),
-        None => (base, Some(format!("Ve al minuto {}", format_timestamp(seconds)))),
+        None => (
+            base,
+            Some(format!("Ve al minuto {}", format_timestamp(seconds))),
+        ),
     };
     app.opener()
         .open_url(url, None::<&str>)

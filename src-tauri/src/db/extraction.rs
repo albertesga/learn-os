@@ -128,7 +128,7 @@ pub fn list_candidates(conn: &Connection, source_id: i64) -> AppResult<Vec<Candi
         .collect::<Result<Vec<_>, _>>()?)
 }
 
-fn insert(conn: &Connection, source_id: i64, d: &CandidateDraft) -> AppResult<bool> {
+pub(crate) fn insert(conn: &Connection, source_id: i64, d: &CandidateDraft) -> AppResult<bool> {
     let n = conn.execute(
         "INSERT OR IGNORE INTO extraction_candidate (source_id, origin_kind, origin_key, excerpt_id, timestamp_id, title, body)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",

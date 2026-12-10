@@ -325,8 +325,15 @@ mod tests {
 
     #[test]
     fn current_chapter_is_the_last_one_started() {
-        let cs = [ch(1, 0, "Intro"), ch(2, 240, "Causas"), ch(3, 660, "Consecuencias")];
-        assert_eq!(chapter_at(&cs, 390).map(|c| c.title.as_str()), Some("Causas"));
+        let cs = [
+            ch(1, 0, "Intro"),
+            ch(2, 240, "Causas"),
+            ch(3, 660, "Consecuencias"),
+        ];
+        assert_eq!(
+            chapter_at(&cs, 390).map(|c| c.title.as_str()),
+            Some("Causas")
+        );
         assert_eq!(chapter_at(&cs, 240).map(|c| c.id), Some(2));
         assert_eq!(chapter_at(&cs, 99_999).map(|c| c.id), Some(3));
     }
@@ -364,10 +371,15 @@ mod tests {
     #[test]
     fn web_video_needs_a_web_url() {
         let ok = v(VideoLocation::Web, "", "1:05:00");
-        assert_eq!(validate_video_source(&ok, "https://example.org/v"), Ok(Some(3900)));
+        assert_eq!(
+            validate_video_source(&ok, "https://example.org/v"),
+            Ok(Some(3900))
+        );
         assert!(validate_video_source(&ok, "").is_err());
         assert!(validate_video_source(&ok, "file:///etc/passwd").is_err());
-        assert!(validate_video_source(&v(VideoLocation::Web, "/a/b.mp4", ""), "https://e.org").is_err());
+        assert!(
+            validate_video_source(&v(VideoLocation::Web, "/a/b.mp4", ""), "https://e.org").is_err()
+        );
     }
 
     #[test]
@@ -375,12 +387,16 @@ mod tests {
         let ok = v(VideoLocation::Local, "/Users/t/retorica.mp4", "");
         assert_eq!(validate_video_source(&ok, ""), Ok(None));
         assert!(validate_video_source(&ok, "https://e.org").is_err());
-        assert!(validate_video_source(&v(VideoLocation::Local, "/Users/t/doc.pdf", ""), "").is_err());
+        assert!(
+            validate_video_source(&v(VideoLocation::Local, "/Users/t/doc.pdf", ""), "").is_err()
+        );
     }
 
     #[test]
     fn duration_and_language_validation() {
-        assert!(validate_video_source(&v(VideoLocation::Web, "", "12:75"), "https://e.org").is_err());
+        assert!(
+            validate_video_source(&v(VideoLocation::Web, "", "12:75"), "https://e.org").is_err()
+        );
         assert!(validate_video_source(&v(VideoLocation::Web, "", "0"), "https://e.org").is_err());
         let mut x = v(VideoLocation::Web, "", "");
         x.language = "es 1".into();

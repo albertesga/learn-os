@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore, ArrowLeft, ExternalLink, Pencil, Plus } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, ExternalLink, Pencil, Play, Plus } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
@@ -24,6 +24,8 @@ interface Props {
   detail: SourceDetail;
   onBack: () => void;
   onEdit: () => void;
+  /** Opens the video player (videos only). */
+  onWatch?: () => void;
   onOpenItem?: (id: number) => void;
   /** Extra panel for card extraction (rendered in its own tab). */
   extraction?: ReactNode;
@@ -32,7 +34,7 @@ interface Props {
 const issuesOf = (e: unknown) =>
   e instanceof IpcError ? Object.fromEntries(e.issues.map((i) => [i.path, i.message])) : ({} as Record<string, string>);
 
-export function SourceDetailView({ detail, onBack, onEdit, onOpenItem, extraction }: Props) {
+export function SourceDetailView({ detail, onBack, onEdit, onWatch, onOpenItem, extraction }: Props) {
   const s = detail.source;
   const isVideo = s.kind === 'video';
   const [tab, setTab] = useState<Tab>('data');
@@ -63,6 +65,11 @@ export function SourceDetailView({ detail, onBack, onEdit, onOpenItem, extractio
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {isVideo && onWatch && (
+            <Button size="sm" onClick={onWatch}>
+              <Play /> Ver vídeo
+            </Button>
+          )}
           {s.url && (
             <Button variant="outline" size="sm" onClick={() => open.mutate({ sourceId: s.id })}>
               <ExternalLink /> Abrir en el navegador

@@ -1,8 +1,8 @@
 use rusqlite_migration::{Migrations, M};
 
 use super::*;
-use crate::db::{self, migrations};
 use crate::db::sources::tests_support::source_input;
+use crate::db::{self, migrations};
 use crate::domain::knowledge::SourceKind;
 
 fn fresh() -> Connection {
@@ -37,7 +37,10 @@ fn count(conn: &Connection, sql: &str) -> i64 {
 fn migration_keeps_phase_four_videos_and_marks() {
     let mut conn = Connection::open_in_memory().unwrap();
     conn.pragma_update(None, "foreign_keys", "ON").unwrap();
-    let up_to_15: Vec<M> = migrations::sources()[..15].iter().map(|s| M::up(s)).collect();
+    let up_to_15: Vec<M> = migrations::sources()[..15]
+        .iter()
+        .map(|s| M::up(s))
+        .collect();
     Migrations::new(up_to_15).to_latest(&mut conn).unwrap();
     conn.execute_batch(
         "INSERT INTO knowledge_source (id, kind, title, url, media_kind) VALUES (7, 'video', 'Charla', 'https://youtu.be/abc123DEF45', 'talk');
@@ -54,14 +57,23 @@ fn migration_keeps_phase_four_videos_and_marks() {
     assert_eq!(p.youtube_id.as_deref(), Some("abc123DEF45"));
     assert_eq!(p.markers.len(), 2);
     assert!(p.markers.iter().all(|m| m.kind == MarkerKind::Mark));
-    assert_eq!(get_player(&conn, 8).unwrap().video.video_kind, VideoKind::Other);
+    assert_eq!(
+        get_player(&conn, 8).unwrap().video.video_kind,
+        VideoKind::Other
+    );
     assert_eq!(count(&conn, "SELECT count(*) FROM video_source"), 2);
     // Kind is immutable like the rest of a mark.
     assert!(conn
-        .execute("UPDATE video_timestamp SET kind = 'chapter' WHERE id = 1", [])
+        .execute(
+            "UPDATE video_timestamp SET kind = 'chapter' WHERE id = 1",
+            []
+        )
         .is_err());
     assert!(conn
-        .execute("UPDATE video_timestamp SET archived_at = '2026-01-01T00:00:00Z' WHERE id = 1", [])
+        .execute(
+            "UPDATE video_timestamp SET archived_at = '2026-01-01T00:00:00Z' WHERE id = 1",
+            []
+        )
         .is_ok());
 }
 
@@ -100,7 +112,10 @@ fn web_video_with_interview_subtype_duration_and_language() {
     assert_eq!(p.youtube_id, None);
     // Stored as "other" in the source column (its CHECK has no interview).
     assert_eq!(
-        count(&conn, "SELECT count(*) FROM knowledge_source WHERE media_kind = 'other'"),
+        count(
+            &conn,
+            "SELECT count(*) FROM knowledge_source WHERE media_kind = 'other'"
+        ),
         1
     );
 }
@@ -193,7 +208,11 @@ fn marks_and_chapters_ordered_and_archivable() {
     let mut conn = fresh();
     let p = create_video_source(
         &mut conn,
-        &source_input(SourceKind::Video, "Doc", "https://www.youtube.com/watch?v=abc123DEF45"),
+        &source_input(
+            SourceKind::Video,
+            "Doc",
+            "https://www.youtube.com/watch?v=abc123DEF45",
+        ),
         &web(VideoKind::Youtube),
     )
     .unwrap();
@@ -211,7 +230,8 @@ fn marks_and_chapters_ordered_and_archivable() {
     assert_eq!(d.timestamps.len(), 2);
     // Archiving a chapter hides it from the player but keeps the row.
     let chapter_id = p.markers[1].id;
-    sources::set_part_archived(&mut conn, sources::SourcePart::Timestamp, chapter_id, true).unwrap();
+    sources::set_part_archived(&mut conn, sources::SourcePart::Timestamp, chapter_id, true)
+        .unwrap();
     assert_eq!(get_player(&conn, id).unwrap().markers.len(), 2);
     assert_eq!(count(&conn, "SELECT count(*) FROM video_timestamp"), 3);
 }

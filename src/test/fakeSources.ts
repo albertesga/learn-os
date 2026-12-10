@@ -1,6 +1,7 @@
 import type { ItemDetail } from '@/lib/ipc/knowledge';
 import type { Candidate, LearningSourceInput, SourceDetail } from '@/lib/ipc/sources';
 import { emptyItem, type ItemInput } from '@/lib/ipc/knowledge';
+import type { Marker, VideoSourceInput } from '@/lib/ipc/video';
 import { NOT_HANDLED } from './fakeBackend';
 import { installKnowledgeBackend, type KnowledgeExtra } from './fakeKnowledge';
 
@@ -28,6 +29,9 @@ export function sourcesHandler() {
   const sources = new Map<number, SourceDetail>();
   const opened: { sourceId: number; timestampId: number | null }[] = [];
   const candidates: Candidate[] = [];
+  const videos = new Map<number, VideoSourceInput>();
+  const chapters = new Map<number, Marker[]>();
+  const videoCalls: { cmd: string; args: Record<string, unknown> }[] = [];
   let next = 500;
 
   const get = (id: unknown) => {
@@ -212,9 +216,92 @@ export function sourcesHandler() {
         const t = d.timestamps.find((x) => x.id === timestampId);
         return { seekHint: t && !seek(d) ? `Ve al minuto ${t.display}` : null };
       }
+      case 'create_video_source':
+      case 'update_video_source': {
+        const input = args.input as LearningSourceInput;
+        const video = args.video as VideoSourceInput;
+        videoCalls.push({ cmd, args });
+        check(input);
+        if (video.location === 'local' && !/\.(mp4|m4v|mov|webm)$/i.test(video.localPath))
+          throw invalid('localPath', 'Formato no admitido; usa .mp4, .m4v, .mov, .webm');
+        let id: number;
+        if (cmd === 'create_video_source') {
+          id = next++;
+          sources.set(id, {
+            source: { ...structuredClone(input), id, createdAt: now, updatedAt: null, archivedAt: null },
+            excerpts: [], timestamps: [], attachments: [], linkedItems: [], missingTranscript: false, supportsSeek: false,
+          });
+        } else {
+          id = Number(args.id);
+          const d = get(id);
+          d.source = { ...d.source, ...structuredClone(input), updatedAt: now };
+        }
+        videos.set(id, structuredClone(video));
+        return player(id);
+      }
+      case 'get_video_player':
+        return player(Number(args.sourceId));
+      case 'add_video_marker': {
+        const d = get(args.sourceId);
+        videoCalls.push({ cmd, args });
+        const seconds = parseAt(String(args.at));
+        if (seconds === null) throw invalid('at', 'Marca de tiempo no válida (usa h:mm:ss, mm:ss o segundos)');
+        const label = String(args.label ?? '');
+        if (args.kind === 'chapter') {
+          if (!label.trim()) throw invalid('label', 'El capítulo necesita un título');
+          const list = chapters.get(d.source.id) ?? [];
+          list.push({ id: next++, kind: 'chapter', seconds, display: fmt(seconds), label, notes: '', createdAt: now });
+          chapters.set(d.source.id, list);
+        } else {
+          d.timestamps.push({ id: next++, seconds, display: fmt(seconds), label, notes: String(args.notes ?? ''), createdAt: now, archivedAt: null });
+        }
+        return player(d.source.id);
+      }
+      case 'get_youtube_embed': {
+        videoCalls.push({ cmd, args });
+        const m = /(?:v=|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(get(args.sourceId).source.url);
+        if (!m) throw invalid('url', 'Este vídeo no se puede reproducir embebido; ábrelo en el navegador');
+        return `https://www.youtube-nocookie.com/embed/${m[1]}?start=${String(args.startSeconds)}&rel=0`;
+      }
+      case 'prepare_local_video':
+        videoCalls.push({ cmd, args });
+        return videos.get(Number(args.sourceId))?.localPath ?? '';
+      case 'open_local_video':
+        videoCalls.push({ cmd, args });
+        return null;
+      case 'open_video_at': {
+        videoCalls.push({ cmd, args });
+        const d = get(args.sourceId);
+        return { seekHint: seek(d) ? null : `Ve al minuto ${fmt(Number(args.seconds))}` };
+      }
       default:
         return NOT_HANDLED;
     }
+  };
+
+  /** VideoPlayer DTO built from the stored source, video data, marks and chapters. */
+  const player = (id: number) => {
+    const d = get(id);
+    const v = videos.get(id) ?? { videoKind: 'other', location: 'web', localPath: '', duration: '', language: '' };
+    const marks: Marker[] = d.timestamps
+      .filter((t) => !t.archivedAt)
+      .map((t) => ({ id: t.id, kind: 'mark', seconds: t.seconds, display: t.display, label: t.label, notes: t.notes, createdAt: t.createdAt }));
+    const m = /(?:v=|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(d.source.url);
+    return {
+      source: structuredClone(d.source),
+      video: {
+        videoKind: v.videoKind,
+        location: v.location,
+        localPath: v.localPath,
+        durationSeconds: v.duration ? parseAt(v.duration) : null,
+        durationDisplay: v.duration ? fmt(parseAt(v.duration) ?? 0) : '',
+        language: v.language,
+        fileExists: v.location === 'local' ? true : null,
+      },
+      youtubeId: v.location === 'web' && m ? m[1] : null,
+      supportsSeek: seek(d),
+      markers: [...marks, ...(chapters.get(id) ?? [])].sort((a, b) => a.seconds - b.seconds),
+    };
   };
 
   /** Registers a card created from a source (used by fakes of later features). */
@@ -235,7 +322,7 @@ export function sourcesHandler() {
     });
   };
 
-  return { handler, sources, opened, candidates, recordLink, nextId: () => next++ };
+  return { handler, sources, opened, candidates, videos, videoCalls, recordLink, nextId: () => next++ };
 }
 
 /** Knowledge backend plus sources, chaining further handlers. */

@@ -312,7 +312,9 @@ pub fn local_video_path(conn: &Connection, source_id: i64) -> AppResult<String> 
     crate::domain::video::validate_local_video_path(&video.local_path)
         .map_err(AppError::validation)?;
     if video.file_exists != Some(true) {
-        return Err(AppError::validation("missing_file: No se encuentra el archivo"));
+        return Err(AppError::validation(
+            "missing_file: No se encuentra el archivo",
+        ));
     }
     Ok(video.local_path)
 }

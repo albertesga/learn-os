@@ -22,6 +22,9 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../../migrations/0018_video_activity_catalog.sql"),
     include_str!("../../migrations/0019_video_sessions.sql"),
     include_str!("../../migrations/0020_video_consolidation.sql"),
+    include_str!("../../migrations/0021_retrieval_prompts.sql"),
+    include_str!("../../migrations/0022_review_engine.sql"),
+    include_str!("../../migrations/0023_skill_practice_scheduler.sql"),
 ];
 
 pub fn migrations() -> Migrations<'static> {

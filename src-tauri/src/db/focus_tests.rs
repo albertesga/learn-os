@@ -394,16 +394,20 @@ fn review_queue_origin_needs_due_cards() {
     idiom(&mut conn, "hit the sack", "irse a dormir");
     let q = start_input("review_queue", &["warm_up"]);
     assert!(preview_plan(&conn, &q).is_err());
-    conn.execute(
-        "UPDATE knowledge_item SET next_review_at = '2026-01-02T00:00:00.000Z' WHERE id = ?1",
-        [b],
-    )
-    .unwrap();
-    conn.execute(
-        "UPDATE knowledge_item SET next_review_at = '2026-01-01T00:00:00.000Z' WHERE id = ?1",
-        [a],
-    )
-    .unwrap();
+    // reviewed long ago: their question comes due, a is more overdue than b
+    for (item, day) in [(b, "2026-01-02"), (a, "2026-01-01")] {
+        let prompt: i64 = conn
+            .query_row(
+                "SELECT id FROM retrieval_prompt WHERE item_id = ?1 AND scheduler = 'fsrs' ORDER BY id LIMIT 1",
+                [item],
+                |r| r.get(0),
+            )
+            .unwrap();
+        let input: crate::db::review::ReviewInput =
+            serde_json::from_value(serde_json::json!({"promptId": prompt, "rating": 3})).unwrap();
+        let at = crate::domain::review::parse_iso_secs(day).unwrap();
+        crate::db::review::record_review_at(&mut conn, &input, at).unwrap();
+    }
     let due: Vec<i64> = review_queue(&conn, "english")
         .unwrap()
         .iter()

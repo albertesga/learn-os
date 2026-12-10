@@ -9,6 +9,9 @@ pub mod methodology;
 pub mod migrations;
 pub mod practice;
 pub mod profile;
+pub mod retrieval_prompts;
+pub mod review;
+pub mod skill_practice;
 pub mod sources;
 pub mod transcripts;
 pub mod video;
@@ -66,6 +69,7 @@ pub fn open(path: &Path) -> AppResult<Connection> {
     configure(&conn)?;
     migrations::migrations().to_latest(&mut conn)?;
     knowledge_search::ensure_index(&mut conn)?;
+    retrieval_prompts::backfill(&mut conn)?;
     Ok(conn)
 }
 
@@ -75,6 +79,7 @@ pub fn open_in_memory() -> AppResult<Connection> {
     configure(&conn)?;
     migrations::migrations().to_latest(&mut conn)?;
     knowledge_search::ensure_index(&mut conn)?;
+    retrieval_prompts::backfill(&mut conn)?;
     Ok(conn)
 }
 

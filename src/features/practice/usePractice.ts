@@ -33,6 +33,7 @@ export function useSubmitAttempt() {
       void qc.invalidateQueries({ queryKey: ['portfolio', input.domainId] });
       void qc.invalidateQueries({ queryKey: ['attempts'] });
       void qc.invalidateQueries({ queryKey: ['knowledge'] });
+      void qc.invalidateQueries({ queryKey: ['skills'] });
     },
   });
 }

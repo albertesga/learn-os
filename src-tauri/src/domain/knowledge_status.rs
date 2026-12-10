@@ -45,12 +45,49 @@ pub struct Retrieval {
     pub outcome: RetrievalOutcome,
 }
 
+/// Consolidation policy of a card type (Phase 8): which knowledge states need successful reviews.
+/// Product convention, configurable; not a scientific threshold.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StatePolicy {
+    /// (state key, Spanish label)
+    pub required: Vec<(String, String)>,
+    /// A success after at least this many days since the previous review counts as "long interval".
+    pub long_interval_days: i64,
+    pub needs_application: bool,
+}
+
+/// Successful reviews of one knowledge state (valid history only).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StateEvidence {
+    pub state: String,
+    pub successes: usize,
+    pub long_successes: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StatePolicyFacts {
+    pub policy: StatePolicy,
+    pub evidence: Vec<StateEvidence>,
+}
+
+impl StatePolicyFacts {
+    fn of(&self, state: &str) -> Option<&StateEvidence> {
+        self.evidence.iter().find(|e| e.state == state)
+    }
+
+    pub fn total_long_successes(&self) -> usize {
+        self.evidence.iter().map(|e| e.long_successes).sum()
+    }
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct EvidenceFacts {
     pub has_own_explanation: bool,
     pub practices: usize,
     pub retrievals: Vec<Retrieval>,
     pub applications: usize,
+    /// Review evidence per knowledge state, when the card type has a policy.
+    pub state_policy: Option<StatePolicyFacts>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -146,6 +183,13 @@ pub fn missing_for(status: KnowledgeStatus, f: &EvidenceFacts, rules: &StatusRul
                     rules.consolidating_days, s.successful_retrieval_days
                 ));
             }
+            if let Some(sp) = &f.state_policy {
+                for (key, label) in &sp.policy.required {
+                    if sp.of(key).is_none_or(|e| e.successes == 0) {
+                        out.push(format!("Un repaso acertado de «{label}»"));
+                    }
+                }
+            }
         }
         KnowledgeStatus::Consolidated => {
             if s.successful_retrieval_days < rules.consolidated_days {
@@ -163,8 +207,24 @@ pub fn missing_for(status: KnowledgeStatus, f: &EvidenceFacts, rules: &StatusRul
             if s.last_retrieval_success != Some(true) {
                 out.push("Que la última recuperación sea acertada".into());
             }
-            if rules.consolidated_needs_application && s.applications == 0 {
+            let needs_application = f
+                .state_policy
+                .as_ref()
+                .map_or(rules.consolidated_needs_application, |sp| {
+                    sp.policy.needs_application
+                });
+            if needs_application && s.applications == 0 {
                 out.push("Registra al menos una aplicación".into());
+            }
+            if let Some(sp) = &f.state_policy {
+                for (key, label) in &sp.policy.required {
+                    if sp.of(key).is_none_or(|e| e.long_successes == 0) {
+                        out.push(format!(
+                            "Un acierto de «{label}» tras al menos {} días sin repasar",
+                            sp.policy.long_interval_days
+                        ));
+                    }
+                }
             }
         }
     }

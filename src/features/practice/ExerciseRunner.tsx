@@ -26,12 +26,20 @@ export interface FocusContext {
   onSaved?: () => void;
 }
 
+/** Hooks for callers that schedule practice (skill plans): the saved attempt and a fixed repetition. */
+export interface SkillContext {
+  /** The attempt this one repeats (repeated narratives). */
+  repeatOf?: number | null;
+  onAttempt?: (r: AttemptResult) => void;
+}
+
 interface Props {
   domainId: string;
   method: PracticeMethod;
   assessment: Assessment;
   onBack?: () => void;
   focus?: FocusContext;
+  skill?: SkillContext;
 }
 
 const DATE_FLAG: Record<NonNullable<ExerciseItem['dateFlag']>, string> = {
@@ -41,7 +49,7 @@ const DATE_FLAG: Record<NonNullable<ExerciseItem['dateFlag']>, string> = {
 };
 
 /** Runs one exercise of any method. Rendering depends on the interaction kind only. */
-export function ExerciseRunner({ domainId, method, assessment, onBack, focus }: Props) {
+export function ExerciseRunner({ domainId, method, assessment, onBack, focus, skill }: Props) {
   const [nonce, setNonce] = useState(0);
   const generated = useExercise({ domainId, methodKey: method.key, focusSessionId: focus?.sessionId }, nonce);
   const Heading = focus ? 'h2' : 'h1';
@@ -75,6 +83,7 @@ export function ExerciseRunner({ domainId, method, assessment, onBack, focus }: 
           assessment={assessment}
           exercise={generated.data}
           focus={focus}
+          skill={skill}
           onNext={() => setNonce((n) => n + 1)}
         />
       )}
@@ -94,6 +103,7 @@ function Attempt({
   assessment,
   exercise,
   focus,
+  skill,
   onNext,
 }: {
   domainId: string;
@@ -101,6 +111,7 @@ function Attempt({
   assessment: Assessment;
   exercise: Exercise;
   focus?: FocusContext;
+  skill?: SkillContext;
   onNext: () => void;
 }) {
   const [answer, setAnswer] = useState<AttemptAnswer>(() => ({
@@ -111,7 +122,7 @@ function Attempt({
   const [phase, setPhase] = useState<Phase>('answer');
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [result, setResult] = useState<AttemptResult | null>(null);
-  const [repeatOf, setRepeatOf] = useState<number | null>(null);
+  const [repeatOf, setRepeatOf] = useState<number | null>(skill?.repeatOf ?? null);
   const [started] = useState(() => Date.now());
   const reveal = useReveal();
   const submit = useSubmitAttempt();
@@ -130,6 +141,7 @@ function Attempt({
       {
         onSuccess: (r) => {
           focus?.onSaved?.();
+          skill?.onAttempt?.(r);
           setResult(r);
           setFeedback(r.feedback);
           setPhase('done');

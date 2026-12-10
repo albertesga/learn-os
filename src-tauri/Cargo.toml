@@ -23,6 +23,8 @@ csv = "1.4"
 tauri-plugin-dialog = "2.9"
 tauri-plugin-opener = "2.7"
 tempfile = "3"
+# FSRS scheduler (official open-spaced-repetition crate, BSD-3-Clause). Pinned: see openspec change add-review-scheduler.
+fsrs = "=7.0.0"
 
 [dev-dependencies]
 tauri = { version = "2.13", features = ["test"] }

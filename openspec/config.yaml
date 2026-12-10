@@ -1,0 +1,31 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Project: LEARN OS, desktop fitness/training app. Tauri 2 (Rust) + React + TypeScript + Vite. Local-first SQLite accessed only from Rust.
+  Read CLAUDE.md for architecture and rules. Domain skills: fitness-science, exercise-library, training-programming, fitness-assessments, performance-analytics, tauri-desktop-engineering.
+  Workflow is automated by the spec-autopilot skill; gate via `node scripts/spec-gate.mjs <change>`.
+
+rules:
+  proposal:
+    - Include a "## Sensibilidad" section (datos/esquema, migraciones, permisos/capabilities, seguridad) with sí/no and a reason for each.
+    - State what is out of scope.
+  specs:
+    - Every requirement has at least one "#### Scenario:" using WHEN/THEN.
+    - Fitness numbers and formulas must cite an ID from .claude/skills/fitness-science/references/sources.md.
+  design:
+    - List assumptions explicitly under "Supuestos".
+    - For new IPC commands, list command name, input/output types, errors and required capability permissions.
+  tasks:
+    - Tasks of at most 2 hours, each verifiable and paired with its test.
+    - Keep changes at 8 tasks or fewer when possible; split larger work into several changes.
+
+operations:
+  apply:
+    guidance:
+      - Run scripts/verify.sh before marking the last task done.
+  archive:
+    guidance:
+      - Archive only after scripts/verify.sh and openspec validate --strict pass.

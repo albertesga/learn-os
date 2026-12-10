@@ -1,0 +1,22 @@
+{
+  "id": "goblet-squat",
+  "name": { "es": "Sentadilla goblet", "en": "Goblet squat" },
+  "movementPattern": "squat",
+  "primaryMuscles": ["quadriceps", "glutes"],
+  "secondaryMuscles": ["adductors", "abs"],
+  "equipment": ["dumbbell", "kettlebell"],
+  "mechanics": "compound",
+  "laterality": "bilateral",
+  "level": "beginner",
+  "loadType": "external",
+  "metrics": ["reps", "loadKg", "rir"],
+  "instructions": {
+    "es": ["Sujeta la mancuerna vertical pegada al pecho.", "Pies a la anchura de los hombros o algo más.", "Baja flexionando caderas y rodillas manteniendo el tronco erguido.", "Sube empujando el suelo hasta extender caderas y rodillas."],
+    "en": ["Hold the dumbbell vertically against your chest.", "Feet shoulder-width apart or slightly wider.", "Descend by bending hips and knees while keeping the torso upright.", "Drive through the floor to stand up."]
+  },
+  "cues": { "es": ["Rodillas en la dirección de los pies", "Pecho alto"], "en": ["Knees track over toes", "Chest up"] },
+  "commonErrors": { "es": ["Talones que se levantan", "Colapso de rodillas hacia dentro"], "en": ["Heels lifting", "Knees caving in"] },
+  "contraindicationNotes": { "es": "Detén el ejercicio si aparece dolor agudo y consulta a un profesional sanitario.", "en": "Stop if you feel sharp pain and consult a healthcare professional." },
+  "met": null,
+  "sources": ["NSCA-ESS-5"]
+}

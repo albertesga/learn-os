@@ -228,7 +228,7 @@ function Attempt({
         {exercise.interaction === 'oral' && (
           <div className="space-y-3">
             <Timer seconds={exercise.seconds ?? 60} />
-            <p className="text-sm text-muted-foreground">Habla en voz alta. La app no graba audio.</p>
+            <p className="text-sm text-muted-foreground">Habla en voz alta. La app no graba audio. La duración es una convención configurable.</p>
             <Field label="Notas (qué dijiste, qué te costó)">
               {(id) => <Textarea id={id} disabled={locked} value={answer.notes} onChange={(e) => set({ notes: e.target.value })} />}
             </Field>

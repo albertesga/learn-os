@@ -87,6 +87,7 @@ export function MethodsExplorer() {
             <h2 id="templates-heading" className="text-lg font-semibold">
               Plantillas de sesión
             </h2>
+            <p className="text-sm text-muted-foreground">Los minutos de cada paso son una convención configurable, no un dato de la evidencia.</p>
             <ul className="grid gap-3 sm:grid-cols-2">
               {registry.data.templates.map((t) => (
                 <li key={t.key}>

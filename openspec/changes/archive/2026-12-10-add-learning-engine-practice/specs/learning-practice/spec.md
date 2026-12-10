@@ -60,7 +60,7 @@ Speaking, pronunciación, argumento de un minuto, improvisación y storytelling 
 
 #### Scenario: Argumento de un minuto
 - **WHEN** el usuario completa "Argumento de un minuto"
-- **THEN** se registran la duración, sus notas y la rúbrica (afirmación clara, razón, evidencia, cierre)
+- **THEN** se registran la duración, sus notas y la rúbrica (afirmación clara, razón, evidencia, cierre, dentro del tiempo)
 
 ### Requirement: Task repetition
 Un intento SHALL poder declararse repetición de un intento anterior del mismo método. El sistema SHALL mostrar el intento anterior tras completar el nuevo y los días transcurridos, y SHALL sugerir repetir tras un intervalo que es una convención del producto configurable en el registro.

@@ -20,16 +20,16 @@ Objetivos: registro completo y consultable; evidencia honesta y visible; motores
 |---|---|---|
 | Recuperación | fuerte | [DUNLOSKY-2013], [ROEDIGER-KARPICKE-2006], [RUITENBURG-2026] (escolar, g≈0,37) |
 | Espaciado | fuerte | [DUNLOSKY-2013], [CEPEDA-2006], [RUITENBURG-2026] (escolar, g≈0,20) |
-| Intercalado | moderada | [DUNLOSKY-2013], [RUITENBURG-2026] (escolar, matemáticas, depende del feedback) |
+| Intercalado | moderada | [DUNLOSKY-2013], [RUITENBURG-2026] (escolar, depende del feedback) |
 | Elaboración, autoexplicación | moderada | [DUNLOSKY-2013] |
 | Generación de ejemplos | heurística práctica | sin fuente verificada |
 | Repetición de tareas (oral) | limitada | [ABDI-TABARI-2025] solo metadatos; [LIU-TANG-2025] es escritura |
-| Feedback correctivo | limitada (adultos) | [GRAHAM-2026] escolar |
+| Feedback correctivo | limitada | [GRAHAM-2026] escolar, solo metadatos (cifras de un resumen secundario) |
 | Vídeo activo | limitada | [ZHANG-2025] solo metadatos |
 | Recuperación significado/forma | fuerte (técnica) | [WEBB-2020] + recuperación |
 | Métodos de razonamiento histórico | heurística práctica (marco) | [VANDRIE-VANBOXTEL-2008], [OFSTED-2021] |
-| Reconstrucción cronológica | moderada | recuperación + [OFSTED-2021] (escolar) |
-| Construcción/mapa de argumentos, debate, role-play | limitada | [GONZALEZ-2025] (frecuencia, no eficacia), [TOULMIN-1958] (modelo) |
+| Reconstrucción cronológica | limitada | recuperación + [OFSTED-2021] (escolar) |
+| Construcción/mapa de argumentos, contraargumentos, defender lo contrario | heurística práctica | [GONZALEZ-2025] (frecuencia, no eficacia; universitarios), [TOULMIN-1958] (modelo), [GRAHAM-2026] solo metadatos |
 | Steelman, defender lo contrario, argumento de un minuto | heurística práctica | sin fuente verificada |
 | Métodos de humor | heurística práctica / experimental (improvisación) | [RUCH-HEINTZ-2019], [RUCH-MCGHEE-2014] (solo metadatos), [SIO-2024] (efectos modestos tras ajustar sesgo), [FELSMAN-2026] (solo metadatos) |
 

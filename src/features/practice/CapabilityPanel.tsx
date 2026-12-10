@@ -11,7 +11,7 @@ export function CapabilityPanel({ domainId }: { domainId: string }) {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        Cada capacidad se registra por separado. No hay puntuación global ni se asigna un nivel CEFR.
+        Cada capacidad se registra por separado. No hay puntuación global ni se asigna un nivel CEFR. Un intento cuenta como demorado si ha pasado al menos un día desde el anterior (convención configurable).
       </p>
       <ul className="grid gap-3 sm:grid-cols-2" aria-label="Registro por capacidad">
         {caps.data.map((d) => (
@@ -39,9 +39,9 @@ function DimensionCard({ d }: { d: DimensionSummary }) {
           <dd>
             {d.success} / {d.partial} / {d.fail}
           </dd>
-          <dt className="text-muted-foreground">Recuperación inmediata</dt>
+          <dt className="text-muted-foreground">Inmediato (aciertos)</dt>
           <dd>{ratio(d.immediate.success, d.immediate.total)}</dd>
-          <dt className="text-muted-foreground">Recuperación demorada</dt>
+          <dt className="text-muted-foreground">Demorado (aciertos)</dt>
           <dd>{ratio(d.delayed.success, d.delayed.total)}</dd>
           <dt className="text-muted-foreground">Último intento</dt>
           <dd>{d.lastAt ? localDateTime(d.lastAt) : '—'}</dd>

@@ -10,10 +10,11 @@ Depende del registro (`practice_method.interaction`, `assessment_method.criteria
 6. **Tabla** `practice_attempt` (0010): `id, method_id, domain_id, item_id NULL, item_ids_json, seed, exercise_json, response_json, rubric_json, outcome NULL|success|partial|fail, dimension_key, is_delayed, duration_seconds, repeats_attempt_id, occurred_at, created_at`; triggers de no UPDATE/DELETE. Evidencia en `knowledge_evidence` con `origin='review'` en la misma transacción.
 7. **IPC**:
    - `generate_exercise({ domainId, methodKey, itemIds?, seed? }) -> ExerciseResult` (`validation` si el método no pertenece al motor del dominio; `notFound`).
-   - `submit_practice_attempt(AttemptInput) -> AttemptRecord` (valida respuesta según clase, rúbrica según evaluación, duración ≥ 0; recalcula resultado de elección/ordenación en Rust).
+   - `reveal_exercise_feedback({ domainId, methodKey, itemIds, seed }) -> Feedback`: regenera el ejercicio y devuelve respuesta/modelo sin guardar nada; la UI solo lo llama tras el intento (para autoevaluación y rúbricas).
+   - `submit_practice_attempt(AttemptInput) -> AttemptResult` (valida respuesta según clase, rúbrica según evaluación, duración ≥ 0; regenera el ejercicio desde semilla e ítems y recalcula el resultado en Rust; devuelve feedback e intento anterior si es repetición).
    - `list_practice_attempts({ domainId?, methodKey?, itemId?, limit }) -> AttemptRecord[]`.
    - `get_capability_summary(domainId) -> DimensionSummary[]`.
-   - `record_observation({ title, text, context }) -> ItemDetail` (crea tarjeta de observación en Humor y su intento de registro).
+   - Las observaciones de Humor (método de clase `log`) se guardan con `submit_practice_attempt`, que crea la tarjeta `observation` y el intento en la misma transacción (no hay comando aparte).
    - `list_portfolio(domainId) -> PortfolioEntry[]` (tarjetas de los tipos de portafolio declarados en el motor + producciones de intentos).
    Sin permisos nuevos.
 8. **UI** `src/features/practice/`: `PracticeHome` (dominio → métodos del registro con fuerza de evidencia), `ExerciseRunner` con un componente por clase de interacción, `CapabilityPanel` y `Portfolio`. Ninguna rama por `domainId`.

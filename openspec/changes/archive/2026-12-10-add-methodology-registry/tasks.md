@@ -13,4 +13,4 @@
 - [x] 4.1 Pestaña "Métodos": selector de dominio, núcleo, métodos con fuerza de evidencia, limitaciones, referencias y plantillas, todo desde datos; tests de componente (incluido dominio personalizado con motor genérico).
 
 ## 5. Verificación
-- [ ] 5.1 `scripts/verify.sh` en verde, `openspec validate --strict`, `spec-verifier` y `learning-evidence-reviewer`.
+- [x] 5.1 `scripts/verify.sh` en verde, `openspec validate --strict`, `spec-verifier` y `learning-evidence-reviewer`.

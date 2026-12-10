@@ -62,7 +62,7 @@ Retórica SHALL ofrecer identificar tesis, identificar pruebas, analizar técnic
 - **THEN** se guarda la actividad con ambos minutos en su respuesta
 
 ### Requirement: Retrieval before review in pause and recall
-En "Pausa y recuerda" el usuario SHALL escribir lo que recuerda antes de ver nada; después la app SHALL mostrar sus notas, marcas y segmentos de transcripción del tramo (o "Sin transcripción para este tramo") y pedir autoevaluación (lo principal, parcial, no). La app SHALL NOT generar resúmenes del vídeo. Base: [ROEDIGER-KARPICKE-2006], [DUNLOSKY-2013]; contexto [ZHANG-2025], [SZPUNAR-2013] (solo metadatos).
+En "Pausa y recuerda" el usuario SHALL escribir lo que recuerda antes de ver nada; después la app SHALL mostrar sus notas, marcas y segmentos de transcripción del tramo (o "Sin transcripción para este tramo") y pedir autoevaluación (lo principal, parcial, no). La app SHALL NOT generar resúmenes del vídeo. Base: [ROEDIGER-KARPICKE-2006], [DUNLOSKY-2013] (por analogía).
 
 #### Scenario: Revelar tras responder
 - **WHEN** el usuario responde en 16:00 tras una pausa en 8:00 y hay segmentos de 9:00 y 12:00

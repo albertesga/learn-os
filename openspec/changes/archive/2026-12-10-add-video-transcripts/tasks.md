@@ -11,4 +11,4 @@
 - [x] 3.2 Selección de segmentos → "Crear propuesta" y aprobación con el flujo existente; ficha de cita con tiempo; tests de componente.
 
 ## 4. Verificación
-- [ ] 4.1 `scripts/verify.sh` en verde y `spec-verifier`.
+- [x] 4.1 `scripts/verify.sh` en verde y `spec-verifier`.

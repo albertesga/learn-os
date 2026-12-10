@@ -1,4 +1,9 @@
-## ADDED Requirements
+# video-consolidation Specification
+
+## Purpose
+Consolidar una sesión de vídeo: conceptos, propuestas de tarjeta aprobadas por el usuario, verificación, seguimientos e historial.
+
+## Requirements
 
 ### Requirement: Consolidation interface
 Al terminar una sesión de vídeo la app SHALL mostrar una pantalla de consolidación con: conceptos principales, preguntas clave, notas originales (con minuto), tarjetas a crear, elementos a verificar y repaso de seguimiento. La pantalla SHALL poder reabrirse desde el historial y SHALL mostrar solo contenido escrito por el usuario o presente en la fuente.
@@ -45,6 +50,10 @@ La consolidación SHALL listar las notas "a verificar" y los elementos de "Verif
 
 ### Requirement: Follow-up review
 El usuario SHALL poder programar uno o más seguimientos de la sesión (mañana, 3 días, 1 semana o fecha personalizada; convenciones). La sección Vídeo SHALL listar los seguimientos vencidos. Hacer un seguimiento SHALL pedir responder de memoria las preguntas clave antes de mostrar las notas [ROEDIGER-KARPICKE-2006] y SHALL ofrecer practicar las tarjetas creadas desde el vídeo con los ejercicios de la Fase 3; completarlo SHALL registrarse con su fecha.
+
+#### Scenario: El seguimiento no puntúa
+- **WHEN** el usuario completa un seguimiento
+- **THEN** no se crea evidencia ni cambia ningún estado de tarjeta; solo la práctica de tarjetas (Fase 3) genera evidencia
 
 #### Scenario: Seguimiento vencido
 - **WHEN** hoy es el día de un seguimiento programado

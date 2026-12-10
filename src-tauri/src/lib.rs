@@ -18,6 +18,7 @@ pub fn run() {
                 .build(),
         )
         .manage(commands::import::ImportPreviews::default())
+        .manage(commands::video::PickedVideos::default())
         .setup(|app| {
             // A database failure is reported in the UI (every command returns it) instead of crashing.
             let state = app

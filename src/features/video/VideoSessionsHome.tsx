@@ -65,7 +65,7 @@ function Home({
     <section className="space-y-6">
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">Vídeo</h1>
-        <p className="text-sm text-muted-foreground">Mira con pausas activas: predice, recuerda y anota en lugar de solo ver.</p>
+        <p className="text-sm text-muted-foreground">Predice, recuerda y anota mientras ves.</p>
       </header>
       <DueFollowUps onFollowUp={onFollowUp} />
       {open.isPending ? (

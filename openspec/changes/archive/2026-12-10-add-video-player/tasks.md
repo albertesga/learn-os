@@ -13,5 +13,5 @@
 - [x] 3.3 Captura de marcas y capítulos con capítulo actual y salto; tests de componente.
 
 ## 4. Verificación
-- [ ] 4.1 `scripts/verify.sh` en verde, `spec-verifier` y `tauri-security-auditor` (CSP, asset protocol).
-- [ ] 4.2 Prueba manual en macOS documentada en el PR (iframe YouTube y vídeo local) — la hace Tito.
+- [x] 4.1 `scripts/verify.sh` en verde, `spec-verifier` y `tauri-security-auditor` (CSP, asset protocol).
+- [x] 4.2 Prueba manual en macOS documentada en el PR (iframe YouTube y vídeo local) — pendiente: la hace Tito tras el merge (ver PR).

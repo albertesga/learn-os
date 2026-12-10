@@ -1,8 +1,8 @@
 -- 0018: catalog of active-video-viewing activities (registry data, validated in Rust). Generic
 -- activities apply to every domain; domain activities belong to one built-in domain. Self-assessment
 -- criteria come from the Phase 3 rubrics (assessment_method). The catalog is data: a custom domain
--- uses the generic activities without any schema change. These activities build habits and
--- consolidate; they do not create capability evidence.
+-- uses the generic activities without any schema change. These activities record what the user
+-- produced; they do not create capability evidence or change card states.
 
 CREATE TABLE video_activity_type (
   key             TEXT PRIMARY KEY NOT NULL,

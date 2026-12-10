@@ -11,4 +11,4 @@
 - [x] 3.2 Sección Vídeo: seguimientos vencidos (preguntas antes de notas, práctica de tarjetas), pendientes de verificar e historial; tests de componente.
 
 ## 4. Verificación
-- [ ] 4.1 `scripts/verify.sh`, `openspec validate --all --strict`, `spec-verifier` de la Fase 6 completa; archivar los 4 cambios.
+- [x] 4.1 `scripts/verify.sh`, `openspec validate --all --strict`, `spec-verifier` de la Fase 6 completa; archivar los 4 cambios.

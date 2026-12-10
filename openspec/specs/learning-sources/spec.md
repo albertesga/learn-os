@@ -18,7 +18,7 @@ El usuario SHALL poder crear, editar y archivar fuentes de aprendizaje independi
 - **THEN** la fuente aparece en la sección Fuentes con sus datos originales y la tarjeta conserva su cita
 
 ### Requirement: Video sources
-Una fuente de tipo vídeo SHALL admitir subtipo (YouTube, documental, conferencia o clase, charla, otro), URL y título, y SHALL rechazar URLs que no sean `http` o `https`.
+Una fuente de tipo vídeo SHALL admitir subtipo (YouTube, documental, conferencia o clase, charla, entrevista, otro), título, duración (`h:mm:ss`) e idioma opcionales, y exactamente una ubicación: una URL `http` o `https`, o un archivo local. SHALL rechazar URLs que no sean `http` o `https`. Los vídeos creados en la Fase 4 SHALL conservar sus datos.
 
 #### Scenario: Documental
 - **WHEN** el usuario crea un vídeo subtipo documental con URL https y título
@@ -28,8 +28,16 @@ Una fuente de tipo vídeo SHALL admitir subtipo (YouTube, documental, conferenci
 - **WHEN** el usuario indica la URL `file:///etc/passwd`
 - **THEN** el sistema rechaza el guardado indicando que solo se admiten enlaces web
 
+#### Scenario: Entrevista
+- **WHEN** el usuario crea un vídeo subtipo entrevista con URL https
+- **THEN** se guarda y la ficha muestra "Entrevista"
+
+#### Scenario: Vídeo de la Fase 4
+- **WHEN** se migra una base con un vídeo charla con URL y dos marcas
+- **THEN** el vídeo conserva subtipo, URL y marcas, y puede abrirse en el reproductor
+
 ### Requirement: Multiple video timestamps
-Un vídeo SHALL admitir varias marcas de tiempo, cada una con segundos (introducibles como `h:mm:ss`, `mm:ss` o segundos), etiqueta y nota personal, ordenadas por tiempo. Las marcas SHALL ser inmutables y retirarlas SHALL archivarlas.
+Un vídeo SHALL admitir varias marcas de tiempo, cada una con segundos (introducibles como `h:mm:ss`, `mm:ss` o segundos), tipo (marca o capítulo), etiqueta y nota personal, ordenadas por tiempo. Un capítulo SHALL tener etiqueta no vacía. Las marcas SHALL ser inmutables y retirarlas SHALL archivarlas. Las marcas existentes SHALL migrarse como tipo marca.
 
 #### Scenario: Tres marcas
 - **WHEN** el usuario añade 1:02:03, 12:30 y 45 al mismo vídeo
@@ -39,12 +47,20 @@ Un vídeo SHALL admitir varias marcas de tiempo, cada una con segundos (introduc
 - **WHEN** el usuario introduce "12:75"
 - **THEN** el sistema rechaza la marca
 
+#### Scenario: Capítulo sin título
+- **WHEN** el usuario crea un capítulo en 4:00 sin título
+- **THEN** el sistema lo rechaza
+
 ### Requirement: Source excerpts
-El usuario SHALL poder guardar en una fuente citas literales aportadas por él, con capítulo, página y nota. El texto de la cita SHALL ser inmutable; retirarla SHALL archivarla.
+El usuario SHALL poder guardar en una fuente citas literales aportadas por él, con capítulo, página y nota. Una cita de vídeo SHALL poder tener además tiempo de inicio y fin y la transcripción de la que procede. El texto y los tiempos de la cita SHALL ser inmutables; retirarla SHALL archivarla.
 
 #### Scenario: Cita con capítulo y página
 - **WHEN** el usuario guarda una cita del capítulo 3, página 112
 - **THEN** la cita aparece en la ficha con capítulo y página y no se puede editar su texto
+
+#### Scenario: Cita de vídeo con tiempo
+- **WHEN** se crea una cita desde la transcripción entre 12:30 y 12:52
+- **THEN** la ficha muestra la cita con 12:30–12:52 y permite abrir el vídeo en 12:30
 
 ### Requirement: Text attachments with declared origin
 El usuario SHALL poder adjuntar a una fuente textos (transcripción, apuntes, índice, otro) indicando su origen: aportado por el usuario, fuente lícita accesible (con URL obligatoria) o API o integración oficial. La app SHALL NOT obtener transcripciones automáticamente ni afirmar que un vídeo tiene transcripción disponible; si un vídeo no tiene transcripción adjunta SHALL mostrar que no hay ninguna y que puede pegarse.
@@ -93,3 +109,14 @@ Una fuente SHALL poder enlazarse con muchas tarjetas, y cada enlace SHALL poder 
 #### Scenario: Historial de tarjetas existentes
 - **WHEN** se aplica la migración sobre una base con citas de la Fase 2, incluidas citas retiradas
 - **THEN** todas las citas conservan sus datos y su estado de retirada
+
+### Requirement: Local video file reference
+Un vídeo local SHALL elegirse en el diálogo nativo del sistema y guardarse solo como ruta absoluta, sin copiar, mover ni modificar el archivo. La extensión SHALL ser mp4, m4v, mov o webm.
+
+#### Scenario: Archivo local
+- **WHEN** el usuario elige `/Users/t/Clases/retorica.mp4` en el diálogo
+- **THEN** la fuente guarda solo esa ruta y el archivo no se copia ni modifica
+
+#### Scenario: Archivo no de vídeo
+- **WHEN** el usuario elige un archivo `.pdf` como vídeo local
+- **THEN** el sistema lo rechaza indicando las extensiones admitidas

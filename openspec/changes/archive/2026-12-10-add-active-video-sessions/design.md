@@ -60,3 +60,6 @@ Capability: ninguna nueva.
 - Al pausar el vídeo local o recibir un aviso, el reproductor registra `auto_pause` solo si el usuario no estaba ya en pausa.
 - Las actividades no generan evidencia de capacidad (coherente con Focus).
 - El resumen oral no graba audio.
+
+## Evidencia
+[ROEDIGER-KARPICKE-2006] y [DUNLOSKY-2013] respaldan recuperar antes de consultar; su aplicación al vídeo con autoevaluación es por analogía y no está probada. [ZHANG-2025] y [SZPUNAR-2013] son solo metadatos `TODO(verify)`: no respaldan cifras ni conclusiones.

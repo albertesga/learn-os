@@ -614,3 +614,40 @@ fn migration_keeps_existing_candidates_and_sessions() {
         .unwrap();
     assert_eq!((t.as_str(), s, d, v), ("Antiguo", None, None, None));
 }
+
+#[test]
+fn consolidation_and_follow_ups_create_no_evidence_or_card_states() {
+    let mut conn = db::open_in_memory().unwrap();
+    let tables = [
+        "knowledge_evidence",
+        "practice_attempt",
+        "focus_session_attempt",
+        "knowledge_item",
+    ];
+    let before: Vec<i64> = tables
+        .iter()
+        .map(|t| count(&conn, &format!("SELECT count(*) FROM {t}")))
+        .collect();
+    let (sid, id) = session(&mut conn, "history");
+    note(&mut conn, id, "1:00", NoteKind::Question, "¿Por qué?");
+    add_marker(&mut conn, sid, MarkerKind::Mark, "2:00", "Marca", "").unwrap();
+    finish(&mut conn, id);
+    generate_candidates(&mut conn, id, T0 + 1000).unwrap();
+    schedule_follow_up(
+        &mut conn,
+        &ScheduleInput {
+            session_id: id,
+            in_days: Some(1),
+            date: None,
+        },
+        T0 + 1000,
+    )
+    .unwrap();
+    let fid = count(&conn, "SELECT id FROM video_follow_up");
+    complete_follow_up(&mut conn, fid, &[], T0 + 1000).ok();
+    let after: Vec<i64> = tables
+        .iter()
+        .map(|t| count(&conn, &format!("SELECT count(*) FROM {t}")))
+        .collect();
+    assert_eq!(before, after);
+}

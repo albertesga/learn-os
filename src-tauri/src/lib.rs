@@ -98,6 +98,19 @@ pub fn run() {
             commands::sources::set_source_part_archived,
             commands::sources::link_source_to_item,
             commands::sources::open_source_url,
+            commands::capture::create_capture,
+            commands::capture::update_capture,
+            commands::capture::list_captures,
+            commands::capture::get_capture,
+            commands::capture::postpone_capture,
+            commands::capture::reactivate_capture,
+            commands::capture::set_capture_archived,
+            commands::capture::delete_capture,
+            commands::capture::create_source_from_capture,
+            commands::capture::list_capture_duplicates,
+            commands::capture::merge_captures,
+            commands::capture::prepare_card_from_capture,
+            commands::capture::create_knowledge_item_from_capture,
         ])
         .run(tauri::generate_context!())
         .unwrap_or_else(|e| {

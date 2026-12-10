@@ -101,6 +101,8 @@ pub struct ItemDetail {
     pub evidence: Vec<Evidence>,
     pub applications: Vec<Application>,
     pub status_options: Vec<StatusOption>,
+    /// The capture this card was created from, if any.
+    pub captured_from: Option<crate::db::capture::CapturedFrom>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -634,6 +636,7 @@ pub fn get_item(conn: &Connection, id: i64) -> AppResult<ItemDetail> {
         evidence: ev,
         applications: apps,
         content: row.content,
+        captured_from: crate::db::capture::captured_from(conn, id)?,
     })
 }
 

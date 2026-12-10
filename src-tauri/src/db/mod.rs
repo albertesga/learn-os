@@ -1,3 +1,4 @@
+pub mod capture;
 pub mod knowledge;
 pub mod knowledge_import;
 pub mod knowledge_organization;

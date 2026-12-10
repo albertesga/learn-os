@@ -1,0 +1,31 @@
+use rusqlite_migration::{Migrations, M};
+
+/// Ordered list of schema migrations. Never edit a published migration: append a new one.
+const MIGRATIONS: &[&str] = &[
+    include_str!("../../migrations/0001_app_meta.sql"),
+    include_str!("../../migrations/0002_learning_profile.sql"),
+    include_str!("../../migrations/0003_seed_learning_catalog.sql"),
+];
+
+pub fn migrations() -> Migrations<'static> {
+    Migrations::new(MIGRATIONS.iter().map(|sql| M::up(sql)).collect())
+}
+
+pub fn sources() -> &'static [&'static str] {
+    MIGRATIONS
+}
+
+/// Number of migrations known to this build (the latest schema version).
+pub fn latest_version() -> usize {
+    MIGRATIONS.len()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn migrations_are_valid() {
+        assert!(migrations().validate().is_ok());
+    }
+}

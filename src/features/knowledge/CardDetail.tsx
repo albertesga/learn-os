@@ -231,6 +231,7 @@ function StatusPanel({ item }: { item: ItemDetail }) {
       <p className="text-sm">
         Estado: <strong>{STATUS_LABELS[item.status]}</strong>
       </p>
+      <p className="mt-1 text-xs text-muted-foreground">El estado resume la evidencia que has registrado; no certifica que lo hayas aprendido.</p>
       <form onSubmit={submit} className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
         <Field label="Cambiar a">
           {(id) => (

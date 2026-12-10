@@ -219,7 +219,7 @@ pub fn check_transition(
     }
 }
 
-/// A failed retrieval on a consolidated card sends it back to "consolidating".
+/// Product convention: a failed retrieval on a consolidated card sends it back to "consolidating".
 pub fn regression_after_retrieval(
     current: KnowledgeStatus,
     outcome: RetrievalOutcome,

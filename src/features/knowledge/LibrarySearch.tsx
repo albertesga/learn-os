@@ -54,6 +54,7 @@ const SORT_LABELS: Record<SortBy, string> = {
   created: 'Fecha de creación',
   title: 'Título',
   next_review: 'Próximo repaso',
+  historical_date: 'Fecha histórica',
 };
 
 const PAGE = 50;

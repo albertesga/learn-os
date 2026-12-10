@@ -165,6 +165,16 @@ pub fn fts_query(text: &str) -> Option<String> {
     (!terms.is_empty()).then(|| terms.join(" "))
 }
 
+/// Sort key from the first filled historical-date field of the card's type: year·10⁴ + month·10² + day.
+const HISTORICAL_KEY: &str = "(SELECT CAST(json_extract(i.type_fields_json, '$.\"' || json_extract(f.value, '$.key') || '\".start.year') AS INTEGER) * 10000
+       + ifnull(json_extract(i.type_fields_json, '$.\"' || json_extract(f.value, '$.key') || '\".start.month'), 0) * 100
+       + ifnull(json_extract(i.type_fields_json, '$.\"' || json_extract(f.value, '$.key') || '\".start.day'), 0)
+     FROM json_each(t.fields_json) f
+     WHERE json_extract(f.value, '$.kind') = 'historical_date'
+       AND json_extract(i.type_fields_json, '$.\"' || json_extract(f.value, '$.key') || '\".start.year') IS NOT NULL
+     LIMIT 1)";
+const HISTORICAL_ORDER: &str = "hist_key IS NULL, hist_key, i.id";
+
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum SortBy {
@@ -174,6 +184,8 @@ pub enum SortBy {
     Created,
     Title,
     NextReview,
+    /// Start of the card's first historical-date field (range start for ranges); undated last.
+    HistoricalDate,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -244,7 +256,25 @@ fn check_date(path: &str, v: &Option<String>) -> AppResult<()> {
     }
 }
 
+/// Upper bound for each list filter (keeps generated SQL small).
+pub const FILTER_LIST_MAX: usize = 50;
+
 pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
+    let longest = [
+        q.domain_ids.len(),
+        q.card_type_ids.len(),
+        q.statuses.len(),
+        q.tags.len(),
+        q.source_kinds.len(),
+    ]
+    .into_iter()
+    .max()
+    .unwrap_or(0);
+    if longest > FILTER_LIST_MAX {
+        return Err(AppError::validation(format!(
+            "Máximo {FILTER_LIST_MAX} valores por filtro"
+        )));
+    }
     for (p, v) in [
         ("createdFrom", &q.created_from),
         ("createdTo", &q.created_to),
@@ -376,6 +406,7 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
         (SortBy::Created, _) => "i.created_at DESC, i.id DESC",
         (SortBy::Title, _) => "i.title COLLATE NOCASE, i.id",
         (SortBy::NextReview, _) => "i.next_review_at IS NULL, i.next_review_at, i.id",
+        (SortBy::HistoricalDate, _) => HISTORICAL_ORDER,
     };
     let snippet = if fts.is_some() {
         format!("snippet(knowledge_fts, -1, '{HIGHLIGHT_START}', '{HIGHLIGHT_END}', '…', 12)")
@@ -384,7 +415,9 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
     };
     let lim = a.push(i64::from(q.limit.unwrap_or(50).clamp(1, 200)).into());
     let off = a.push(i64::from(q.offset.unwrap_or(0)).into());
-    let sql = format!("SELECT {SUMMARY_COLS}, {snippet} FROM {from} {where_sql} ORDER BY {order} LIMIT {lim} OFFSET {off}");
+    let sql = format!(
+        "SELECT {SUMMARY_COLS}, {snippet}, {HISTORICAL_KEY} AS hist_key FROM {from} {where_sql} ORDER BY {order} LIMIT {lim} OFFSET {off}"
+    );
     let items = conn
         .prepare(&sql)?
         .query_map(params_from_iter(a.values.iter()), |r| {
@@ -645,5 +678,101 @@ mod tests {
             ..Default::default()
         };
         assert!(search(&conn, &bad).is_err());
+    }
+
+    #[test]
+    fn sorts_by_historical_date_using_range_start_bce_first_undated_last() {
+        let mut conn = db::open_in_memory().unwrap();
+        let date = |y: i32, end: Option<i32>| {
+            let mut v = serde_json::json!({ "start": { "year": y }, "precision": "year", "certainty": "disputed" });
+            if let Some(e) = end {
+                v["end"] = serde_json::json!({ "year": e });
+            }
+            v
+        };
+        mk(&mut conn, "Imprenta", "history", "event", |i| {
+            i.type_fields.insert("date".into(), date(1450, Some(1460)));
+        });
+        mk(&mut conn, "Sin fecha", "history", "event", |_| {});
+        mk(&mut conn, "Maratón", "history", "event", |i| {
+            i.type_fields.insert("date".into(), date(-490, None));
+        });
+        mk(&mut conn, "Colón", "history", "event", |i| {
+            i.type_fields.insert("date".into(), date(1455, None));
+        });
+        let r = search(
+            &conn,
+            &SearchQuery {
+                sort: SortBy::HistoricalDate,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        assert_eq!(
+            titles(&r),
+            vec!["Maratón", "Imprenta", "Colón", "Sin fecha"]
+        );
+    }
+
+    #[test]
+    fn archived_cards_are_excluded_unless_requested_and_collection_filter() {
+        let mut conn = db::open_in_memory().unwrap();
+        let a = mk(&mut conn, "Ethos", "rhetoric", "technique", |_| {});
+        mk(&mut conn, "Pathos", "rhetoric", "technique", |_| {});
+        crate::db::knowledge::set_archived(&mut conn, a, true).unwrap();
+        assert_eq!(
+            titles(&search(&conn, &SearchQuery::default()).unwrap()),
+            vec!["Pathos"]
+        );
+        let all = SearchQuery {
+            include_archived: true,
+            sort: SortBy::Title,
+            ..Default::default()
+        };
+        assert_eq!(
+            titles(&search(&conn, &all).unwrap()),
+            vec!["Ethos", "Pathos"]
+        );
+        let col = crate::db::knowledge_organization::create_collection(
+            &mut conn,
+            &crate::db::knowledge_organization::NodeInput {
+                name: "Clase".into(),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        crate::db::knowledge_organization::set_collection_items(&mut conn, col.id, &[a]).unwrap();
+        let q = SearchQuery {
+            collection_id: Some(col.id),
+            include_archived: true,
+            ..Default::default()
+        };
+        assert_eq!(titles(&search(&conn, &q).unwrap()), vec!["Ethos"]);
+    }
+
+    #[test]
+    fn rejects_oversized_filter_lists() {
+        let conn = db::open_in_memory().unwrap();
+        let q = SearchQuery {
+            tags: (0..=FILTER_LIST_MAX).map(|n| n.to_string()).collect(),
+            ..Default::default()
+        };
+        assert!(search(&conn, &q).is_err());
+    }
+
+    #[test]
+    fn cards_created_before_the_index_existed_are_indexed_on_open() {
+        let mut conn = db::open_in_memory().unwrap();
+        mk(&mut conn, "Anáfora", "rhetoric", "technique", |_| {});
+        // Simulate a database whose cards predate the search index.
+        conn.execute("DELETE FROM knowledge_fts", []).unwrap();
+        conn.execute("DELETE FROM app_meta WHERE key = 'fts_version'", [])
+            .unwrap();
+        assert_eq!(search(&conn, &text("anafora")).unwrap().total, 0);
+        ensure_index(&mut conn).unwrap();
+        assert_eq!(
+            titles(&search(&conn, &text("anafora")).unwrap()),
+            vec!["Anáfora"]
+        );
     }
 }

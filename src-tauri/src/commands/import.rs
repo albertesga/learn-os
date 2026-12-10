@@ -3,7 +3,7 @@
 //! dialog permissions (the `main` capability is unchanged).
 use std::collections::HashMap;
 use std::io::{Read, Write};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -104,20 +104,21 @@ pub fn preview_file(
     previews.insert(pending)
 }
 
-/// Writes next to the target and renames, so a failed write never leaves a half-written file.
+/// Writes a fresh temporary file (random name, created exclusively) next to the target and renames
+/// it, so a failed write never leaves a half-written file.
 pub fn write_atomic(path: &Path, bytes: &[u8]) -> AppResult<()> {
     let io = |e: std::io::Error| AppError::Internal(format!("No se pudo guardar el archivo: {e}"));
-    let mut tmp = path.as_os_str().to_owned();
-    tmp.push(".learn-os-tmp");
-    let tmp = PathBuf::from(tmp);
-    let result = std::fs::File::create(&tmp).and_then(|mut f| {
-        f.write_all(bytes)?;
-        f.sync_all()
-    });
-    if let Err(e) = result.and_then(|_| std::fs::rename(&tmp, path)) {
-        let _ = std::fs::remove_file(&tmp);
-        return Err(io(e));
-    }
+    let dir = path
+        .parent()
+        .filter(|d| !d.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    let mut tmp = tempfile::Builder::new()
+        .prefix(".learn-os-export")
+        .tempfile_in(dir)
+        .map_err(io)?;
+    tmp.write_all(bytes).map_err(io)?;
+    tmp.as_file().sync_all().map_err(io)?;
+    tmp.persist(path).map_err(|e| io(e.error))?;
     Ok(())
 }
 
@@ -155,6 +156,9 @@ pub async fn commit_import(
     preview_id: String,
     decisions: Vec<CardDecision>,
 ) -> AppResult<ImportSummary> {
+    if decisions.len() > crate::domain::knowledge_import::MAX_CARDS {
+        return Err(AppError::validation("Demasiadas decisiones"));
+    }
     let pending = previews.take(&preview_id)?;
     db.with(|c| imp::commit(c, &pending, &decisions))
 }

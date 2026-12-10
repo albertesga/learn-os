@@ -20,7 +20,7 @@ Tercer cambio de la Fase 2, sobre `add-knowledge-cards` y `add-knowledge-organiz
 4. `export_knowledge { filters? }` abre el diálogo de guardar desde Rust y escribe el JSON en la ruta elegida.
 5. `check_duplicates { title, domainId, cardTypeId, excludeId? }` para el editor.
 
-### Parsers (Rust puro, `domain/knowledge_import/`)
+### Parsers (Rust puro, `domain/knowledge_import.rs`)
 - Markdown: parser propio línea a línea (encabezados `#`/`##`, líneas `clave: valor` tras el título, listas `-`/`*`). Alias de secciones en español e inglés (Definición/Definition, Ejemplos/Examples…). No se ejecuta ni renderiza HTML.
 - CSV: crate `csv` 1.x (última estable 1.4.0 a dic-2026), cabecera obligatoria, detección `,`/`;` por la cabecera.
 - JSON: `serde` con `format: "learn-os.knowledge"`, `version: 1`.
@@ -30,7 +30,7 @@ Tercer cambio de la Fase 2, sobre `add-knowledge-cards` y `add-knowledge-organiz
 `normalize(title)` = minúsculas, sin diacríticos (misma función que la Fase 1 usa para nombres), espacios colapsados, sin puntuación final. Exacto = igual normalizado + dominio + tipo; posible = igual normalizado, otro dominio/tipo.
 
 ### Permisos y seguridad
-- Se registra `tauri_plugin_dialog::init()` (crate `tauri-plugin-dialog` 2.x; última estable 2.9.0 a dic-2026). La capability `main` **no** cambia: los diálogos se abren desde Rust, sin exponer `dialog:*` ni `fs:*` a la webview. TODO(verify): confirmar en la doc de Tauri 2 que llamar al plugin desde Rust no requiere permisos ACL; si los requiriera, se para y se actualiza la spec.
+- Se registra `tauri_plugin_dialog::init()` (crate `tauri-plugin-dialog` 2.x; última estable 2.9.0 a dic-2026). La capability `main` **no** cambia: los diálogos se abren desde Rust, sin exponer `dialog:*` ni `fs:*` a la webview. Verificado en la guía de capabilities de Tauri 2 (v2.tauri.app/security/capabilities): las capabilities limitan solo al frontend; el código Rust no pasa por la ACL.
 - Las rutas nunca vienen de la webview. Escritura atómica (archivo temporal + rename) en la ruta elegida.
 - Revisión con `tauri-security-auditor` antes de archivar.
 
@@ -48,8 +48,10 @@ Tercer cambio de la Fase 2, sobre `add-knowledge-cards` y `add-knowledge-organiz
 Pantalla "Importar / Exportar" en la Biblioteca: elegir formato → vista previa con tabla (estado, título, dominio/tipo, duplicado, decisión) → confirmar. Plantillas de ejemplo de Markdown y CSV visibles en la propia pantalla. Aviso de duplicado en el editor de tarjetas.
 
 ## Supuestos
+- Las relaciones entre tarjetas de un JSON se restauran por `uid` tras crear todas las tarjetas, sin generar una versión nueva (la versión 1 no las incluye).
+- Si el archivo no indica tipo, se usa el tipo genérico «Nota». Las secciones o columnas que coinciden con un campo del tipo (por clave, etiqueta o inicio de etiqueta) se guardan en ese campo.
 - 10 MB por archivo es suficiente para bibliotecas personales.
-- Las versiones antiguas incluidas en un JSON exportado se importan como parte del registro original (`raw_text`), no como versiones nuevas; evidencias, aplicaciones e historial de estados sí se reconstruyen con sus fechas.
+- Las versiones antiguas incluidas en un JSON exportado se importan como parte del registro original (`raw_text`), no como versiones nuevas; evidencias y aplicaciones vigentes (no corregidas) sí se reconstruyen con sus fechas. El historial de estados original no se reescribe: queda en el registro original y la tarjeta importada empieza su propio historial (Capturado → estado respaldado, motivo «Importada de…»).
 - No se crean dominios automáticamente al importar.
 
 ## Risks / Trade-offs

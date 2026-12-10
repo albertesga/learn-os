@@ -7,7 +7,7 @@ La Fase 2 convierte LEARN OS en una biblioteca de conocimiento personal. El acti
 - Fechas históricas aproximadas, inciertas, disputadas y rangos, incluidos años a.C.
 - Fuentes reutilizables (libro, vídeo, web, artículo, podcast, curso, conversación, personal…) enlazadas a tarjetas con página, minuto, fragmento aportado por el usuario y notas de fiabilidad.
 - Ejemplos, preguntas, tareas de práctica, conceptos relacionados (enlaces entre tarjetas) y etiquetas.
-- **Estados de conocimiento basados en evidencia** (capturado → consolidado). Subir de estado exige la evidencia correspondiente registrada; "Consolidado" nunca se alcanza con un clic.
+- **Estados de conocimiento basados en evidencia** (capturado → consolidado). Subir de estado exige la evidencia correspondiente registrada; "Consolidado" nunca se alcanza con un clic: exige recuperaciones acertadas registradas en días distintos y una aplicación (las fechas las declara el usuario).
 - **Integridad histórica**: cada guardado crea una versión inmutable; fuentes, evidencias, aplicaciones e historial de estados son append-only; las tarjetas se archivan, nunca se borran.
 - UI: biblioteca básica (lista y creación), editor con campos dinámicos según el tipo, ficha con historial y registro de evidencias/aplicaciones; navegación Biblioteca / Perfil.
 

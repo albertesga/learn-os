@@ -13,4 +13,4 @@
 - [x] 4.2 Árbol de temas y colecciones, gestión de etiquetas, favoritos y recientes; asignación desde el editor; tests de componente.
 
 ## 5. Verificación
-- [ ] 5.1 `scripts/verify.sh` en verde y `spec-verifier`; prueba manual documentada en el PR.
+- [x] 5.1 `scripts/verify.sh` en verde y `spec-verifier`; prueba manual documentada en el PR.

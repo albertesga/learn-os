@@ -765,9 +765,10 @@ pub fn duplicate_key(title: &str) -> String {
         .to_string()
 }
 
-/// Status given to an imported card. The declared status is kept only if the imported evidence
-/// supports it; otherwise the highest supported status below it is used. A file can never make a
-/// card "consolidated" on its own (same rules as manual changes).
+/// Status given to an imported card. The declared status is kept only if the dated evidence in the
+/// file meets the same rules as manual changes; otherwise the highest supported status below it is
+/// used. Declaring a status is never enough; the evidence (dates declared by whoever exported it)
+/// is stored with origin "import".
 pub fn import_status(
     declared: Option<KnowledgeStatus>,
     facts: &EvidenceFacts,

@@ -21,7 +21,7 @@ export type SearchHit = z.infer<typeof searchHitSchema>;
 export const searchResultSchema = z.object({ total: z.number().int(), items: z.array(searchHitSchema) });
 export type SearchResult = z.infer<typeof searchResultSchema>;
 
-export type SortBy = 'relevance' | 'updated' | 'created' | 'title' | 'next_review';
+export type SortBy = 'relevance' | 'updated' | 'created' | 'title' | 'next_review' | 'historical_date';
 
 export interface SearchQuery {
   text?: string;

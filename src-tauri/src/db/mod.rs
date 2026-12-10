@@ -11,6 +11,7 @@ pub mod practice;
 pub mod profile;
 pub mod retrieval_prompts;
 pub mod review;
+pub mod skill_practice;
 pub mod sources;
 pub mod transcripts;
 pub mod video;

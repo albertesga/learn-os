@@ -5,7 +5,7 @@ LEARN OS es un sistema operativo personal de aprendizaje y consolidación de con
 Dominios iniciales: **Inglés, Historia, Retórica y Humor**; el usuario puede añadir dominios sin cambiar la arquitectura.
 Este archivo fija convenciones, arquitectura y reglas. Si algo aquí entra en conflicto con una skill, manda este archivo; si entra en conflicto con lo que pide el usuario en la conversación, manda el usuario.
 
-> Estado: **Fase 6 (sesiones de vídeo)** implementada; Fases 1 (onboarding y perfil), 2 (biblioteca y tarjetas), 3 (metodologías y cuatro motores), 4 (captura rápida y bandeja) y 5 (sesiones Focus) completadas. El producto se construye por fases; no empieces una fase sin que la anterior esté implementada y probada.
+> Estado: **Fase 8 (motor de repaso y consolidación)** implementada; Fases 1 (onboarding y perfil), 2 (biblioteca y tarjetas), 3 (metodologías y cuatro motores), 4 (captura rápida y bandeja), 5 (sesiones Focus) y 6 (sesiones de vídeo) completadas. El producto se construye por fases; no empieces una fase sin que la anterior esté implementada y probada.
 
 ## Principios permanentes del producto
 1. **El conocimiento es el activo principal**; la cantidad de contenido consumido no es la medida del éxito.

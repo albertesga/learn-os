@@ -98,7 +98,7 @@ pub fn update_settings(conn: &mut Connection, s: &Settings) -> AppResult<Setting
 }
 
 /// The UI knows the local time zone; the backend remembers the last offset it was told.
-fn remember_offset(conn: &Connection, offset: Option<i32>) -> AppResult<()> {
+pub(crate) fn remember_offset(conn: &Connection, offset: Option<i32>) -> AppResult<()> {
     if let Some(o) = offset {
         if !(-840..=840).contains(&o) {
             return Err(invalid("utcOffsetMinutes", "Desfase horario no válido"));

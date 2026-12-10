@@ -15,4 +15,4 @@
 - [x] 3.3 Tarjeta: memoria por pregunta e historial; prioridad; fecha "repasar en esta fecha"; Focus usa la cola; tests de componente.
 
 ## 4. Verificación
-- [ ] 4.1 `scripts/verify.sh`, `openspec validate --strict`, `spec-verifier` y `learning-evidence-reviewer`.
+- [x] 4.1 `scripts/verify.sh`, `openspec validate --strict`, `spec-verifier` y `learning-evidence-reviewer`.

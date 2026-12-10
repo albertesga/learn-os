@@ -506,6 +506,15 @@ pub(crate) fn submit_attempt_at(
             "review",
         )?;
     }
+    super::skill_practice::on_attempt(
+        &tx,
+        attempt_id,
+        &input.domain_id,
+        &m.key,
+        outcome,
+        super::skill_practice::rubric_ratio_of(&serde_json::to_string(&input.answer)?),
+        &occurred_at,
+    )?;
     tx.commit()?;
     let attempt = get_attempt(conn, attempt_id)?;
     let days_since_previous = previous

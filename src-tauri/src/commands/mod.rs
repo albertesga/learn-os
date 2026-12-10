@@ -9,6 +9,7 @@ pub mod practice;
 pub mod profile;
 pub mod retrieval;
 pub mod review;
+pub mod skills;
 pub mod sources;
 pub mod transcripts;
 pub mod video;

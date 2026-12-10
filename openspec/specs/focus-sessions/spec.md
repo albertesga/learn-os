@@ -96,11 +96,15 @@ La etapa Input SHALL listar las tarjetas del ámbito empezando por las nuevas (s
 - **THEN** queda en el registro de la sesión y la tarjeta no recibe evidencia nueva
 
 ### Requirement: Review queue
-La cola de repaso de un dominio SHALL contener las tarjetas activas cuyo próximo repaso (fijado a mano en la Fase 2) es igual o anterior al momento actual, de la más atrasada a la menos. Si está vacía, SHALL indicarse y no SHALL poder iniciarse una sesión con ese origen.
+La cola de repaso de un dominio SHALL ser la cola diaria del motor de repaso filtrada por ese dominio (vencidas y nuevas dentro de los límites de carga). Repasar en Focus SHALL registrar valoraciones Otra vez/Difícil/Bien/Fácil en el historial del motor. Si está vacía, SHALL indicarse y no SHALL poder iniciarse una sesión con ese origen.
 
 #### Scenario: Cola vacía
 - **WHEN** ninguna tarjeta de Retórica tiene próximo repaso vencido
 - **THEN** el origen "Cola de repaso" aparece deshabilitado con el motivo
+
+#### Scenario: Repaso desde Focus
+- **WHEN** el usuario valora "Bien" una pregunta en la etapa de recuperación de una sesión con origen "Cola de repaso"
+- **THEN** el repaso queda en el historial del motor y la pregunta recibe su próximo repaso
 
 ### Requirement: Recommended daily plan
 El sistema SHALL proponer un plan diario determinista sin IA a partir del perfil y del historial: el dominio seleccionado con más minutos semanales pendientes esta semana (empates por ranking de prioridad) y la duración Focus por defecto limitada a los minutos disponibles hoy. El plan SHALL mostrar el motivo de cada elección y SHALL poder editarse antes de empezar. Las reglas SHALL documentarse como convenciones del producto.

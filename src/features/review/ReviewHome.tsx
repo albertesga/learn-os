@@ -4,13 +4,15 @@ import { Card } from '@/components/ui/card';
 import { Tabs } from '@/components/ui/tabs';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import type { ReviewQueue } from '@/lib/ipc/review';
+import { SkillsPanel } from './SkillsPanel';
 import { ReviewSession } from './ReviewSession';
 import { ReviewSettingsPanel } from './ReviewSettingsPanel';
 import { usePostpone, useReviewQueue } from './useReview';
 
-type Tab = 'today' | 'deferred' | 'settings';
+type Tab = 'today' | 'skills' | 'deferred' | 'settings';
 const TABS = [
   { id: 'today', label: 'Hoy' },
+  { id: 'skills', label: 'Habilidades' },
   { id: 'deferred', label: 'Aplazados' },
   { id: 'settings', label: 'Ajustes' },
 ] as const;
@@ -49,8 +51,9 @@ export function ReviewHome() {
       </div>
       <Tabs label="Secciones del repaso" tabs={TABS} value={tab} onChange={setTab} />
       {tab === 'settings' && <ReviewSettingsPanel />}
-      {tab !== 'settings' && queue.isPending && <p className="text-muted-foreground">Cargando…</p>}
-      {tab !== 'settings' && queue.isError && (
+      {tab === 'skills' && <SkillsPanel domainId={domainId} />}
+      {tab !== 'settings' && tab !== 'skills' && queue.isPending && <p className="text-muted-foreground">Cargando…</p>}
+      {tab !== 'settings' && tab !== 'skills' && queue.isError && (
         <p role="alert" className="text-destructive">
           {queue.error.message}
         </p>

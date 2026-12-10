@@ -304,6 +304,16 @@ fn note_row(r: &rusqlite::Row) -> rusqlite::Result<Note> {
 const NOTE_COLS: &str =
     "id, source_id, session_id, seconds, kind, body, verified_at, created_at, archived_at";
 
+pub(crate) fn get_note(conn: &Connection, id: i64) -> AppResult<Note> {
+    conn.query_row(
+        &format!("SELECT {NOTE_COLS} FROM video_note WHERE id = ?1"),
+        [id],
+        note_row,
+    )
+    .optional()?
+    .ok_or_else(|| AppError::NotFound("La nota no existe".into()))
+}
+
 pub(crate) fn session_notes(conn: &Connection, session_id: i64) -> AppResult<Vec<Note>> {
     Ok(conn
         .prepare(&format!(

@@ -1264,14 +1264,20 @@ pub fn daily_plan(conn: &Connection) -> AppResult<DailyPlan> {
     )?;
     let spent: BTreeMap<String, i64> = conn
         .prepare(
-            "SELECT domain_id, sum(active_seconds) FROM focus_session
-             WHERE status = 'completed' AND date(started_at, 'localtime') >= ?1 GROUP BY domain_id",
+            "SELECT domain_id, sum(active_seconds) FROM (
+                 SELECT domain_id, active_seconds, started_at FROM focus_session WHERE status = 'completed'
+                 UNION ALL
+                 SELECT domain_id, active_seconds, started_at FROM video_session WHERE status = 'completed')
+             WHERE date(started_at, 'localtime') >= ?1 GROUP BY domain_id",
         )?
         .query_map([&week_start], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?;
     let spent_today: i64 = conn.query_row(
-        "SELECT ifnull(sum(active_seconds), 0) FROM focus_session
-         WHERE status = 'completed' AND date(started_at, 'localtime') = date('now', 'localtime')",
+        "SELECT ifnull(sum(active_seconds), 0) FROM (
+             SELECT active_seconds, started_at FROM focus_session WHERE status = 'completed'
+             UNION ALL
+             SELECT active_seconds, started_at FROM video_session WHERE status = 'completed')
+         WHERE date(started_at, 'localtime') = date('now', 'localtime')",
         [],
         |r| r.get(0),
     )?;

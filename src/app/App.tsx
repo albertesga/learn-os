@@ -5,6 +5,7 @@ import { MethodsExplorer } from '@/features/methods/MethodsExplorer';
 import { PracticeHome } from '@/features/practice/PracticeHome';
 import { ProfileFlow } from '@/features/onboarding/ProfileFlow';
 import { SourcesHome } from '@/features/sources/SourcesHome';
+import { VideoSessionsHome } from '@/features/video/VideoSessionsHome';
 import { InboxHome } from '@/features/capture/InboxHome';
 import { ExtractionPanel } from '@/features/sources/ExtractionPanel';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
@@ -51,6 +52,7 @@ function Sections() {
         />
       )}
       {focus}
+      {section === 'video' && <VideoSessionsHome key={jump.n} initialSourceId={jump.sourceId} />}
       {section === 'practice' && <PracticeHome />}
       {section === 'methods' && <MethodsExplorer />}
       {section === 'profile' && <ProfileFlow />}

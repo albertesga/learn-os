@@ -13,4 +13,5 @@ pub mod profile_rules;
 pub mod source;
 pub mod transcript;
 pub mod video;
+pub mod video_consolidation;
 pub mod video_session;

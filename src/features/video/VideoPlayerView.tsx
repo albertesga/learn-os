@@ -30,6 +30,8 @@ export interface PlayerContext {
   player: VideoPlayer;
   position: number;
   seekTo: (seconds: number) => void;
+  /** Pauses what the app can pause (local video or the viewing clock; not a YouTube iframe). */
+  pause: () => void;
 }
 
 const issuesOf = (e: unknown) =>
@@ -90,6 +92,11 @@ function Loaded({
       if (embed) void loadEmbed(seconds);
     }
   };
+
+  const pause = useCallback(() => {
+    if (localReady) videoEl.current?.pause();
+    else clock.pause();
+  }, [localReady, clock]);
 
   const openOutside = () => {
     setError(null);
@@ -177,7 +184,7 @@ function Loaded({
           <MarkerList title="Marcas" markers={marks} onJump={seekTo} />
         </aside>
       </div>
-      {Extras && <Extras player={player} position={position} seekTo={seekTo} />}
+      {Extras && <Extras player={player} position={position} seekTo={seekTo} pause={pause} />}
     </section>
   );
 }

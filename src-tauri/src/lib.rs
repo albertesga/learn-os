@@ -74,6 +74,11 @@ pub fn run() {
             commands::import::export_knowledge,
             commands::methodology::get_methodology_registry,
             commands::methodology::list_evidence_references,
+            commands::practice::generate_exercise,
+            commands::practice::submit_practice_attempt,
+            commands::practice::list_practice_attempts,
+            commands::practice::get_capability_summary,
+            commands::practice::list_portfolio,
         ])
         .run(tauri::generate_context!())
         .unwrap_or_else(|e| {

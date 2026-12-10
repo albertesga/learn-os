@@ -10,6 +10,15 @@ bash scripts/setup.sh
 ```
 Luego `claude` en esa carpeta (acepta confiar en la carpeta para activar hooks y permisos).
 
+## Arrancar la app
+Requisitos: Node 22, pnpm 10, Rust stable (y en Linux, WebKitGTK 4.1).
+```bash
+pnpm install
+pnpm tauri dev        # app en desarrollo
+scripts/verify.sh     # lint, typecheck, tests front y Rust
+```
+Los datos se guardan en `learn-os.db` dentro del directorio de datos de la app (`com.learnos.app`), p. ej. `~/Library/Application Support/com.learnos.app/` en macOS.
+
 ## Qué incluye
 - `CLAUDE.md`: convenciones, arquitectura y reglas.
 - `.claude/skills/`: 6 skills del proyecto (`spec-autopilot`, `tauri-desktop-engineering`, `learning-science`, `cefr-english`, `learning-domains`, `progress-analytics`) + skills de OpenSpec.

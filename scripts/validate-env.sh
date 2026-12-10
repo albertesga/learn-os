@@ -12,7 +12,7 @@ for f in CLAUDE.md .claude/settings.json openspec/config.yaml scripts/spec-gate.
 node -e "JSON.parse(require('fs').readFileSync('.claude/settings.json','utf8'))" && pass "settings.json es JSON válido" || bad "settings.json inválido"
 
 echo "▶ Skills del proyecto"
-EXPECTED="spec-autopilot tauri-desktop-engineering fitness-science exercise-library training-programming fitness-assessments performance-analytics"
+EXPECTED="spec-autopilot tauri-desktop-engineering learning-science cefr-english learning-domains progress-analytics"
 for s in $EXPECTED; do
   f=".claude/skills/$s/SKILL.md"
   [ -f "$f" ] || { bad "falta $f"; continue; }
@@ -30,10 +30,10 @@ for s in $EXPECTED; do
 done
 for f in .claude/skills/openspec*/SKILL.md; do [ -f "$f" ] && pass "OpenSpec: $(basename "$(dirname "$f")")" || bad "skills de OpenSpec no encontradas"; done
 
-echo "▶ Referencias de fitness"
-ids=$(grep -ohE '\[[A-Z]+-[A-Z0-9-]+\]' .claude/skills/{training-programming,fitness-assessments,performance-analytics,exercise-library,fitness-science}/SKILL.md .claude/skills/*/references/*.md | sort -u)
+echo "▶ Referencias de evidencia"
+ids=$(grep -ohE '\[[A-Z]+-[A-Z0-9-]+\]' .claude/skills/{learning-science,cefr-english,learning-domains,progress-analytics}/SKILL.md .claude/skills/*/references/*.md | sort -u)
 missing=0
-for id in $ids; do grep -qF -- "- **$id**" .claude/skills/fitness-science/references/sources.md || { bad "cita $id no está en el registro de fuentes"; missing=1; }; done
+for id in $ids; do grep -qF -- "- **$id**" .claude/skills/learning-science/references/sources.md || { bad "cita $id no está en el registro de fuentes"; missing=1; }; done
 [ $missing -eq 0 ] && pass "todas las citas [ID] existen en el registro ($(echo "$ids" | wc -w | tr -d ' ') IDs)"
 
 echo "▶ OpenSpec"

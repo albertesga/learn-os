@@ -16,13 +16,12 @@ check() { # skill esperada | prompt
   if [[ ",$got," == *",$expected,"* ]]; then echo "ok   $expected  ← \"$prompt\""; pass=$((pass+1));
   else echo "FAIL $expected  ← \"$prompt\"  (invocó: ${got:-ninguna})"; fail=$((fail+1)); fi
 }
-check spec-autopilot            "Añade a la app un cronómetro de descanso entre series"
+check spec-autopilot            "Añade a la app un temporizador para las sesiones Focus"
 check tauri-desktop-engineering "¿Cómo debería estructurar los comandos IPC y el manejo de errores en Rust para LEARN OS?"
-check fitness-science           "¿Qué dice la evidencia sobre cuántas series semanales hacen falta para hipertrofia?"
-check exercise-library          "Define la ficha del ejercicio sentadilla búlgara para el catálogo de ejercicios"
-check training-programming      "Diseña un plan de fuerza de 3 días para un principiante con mancuernas"
-check fitness-assessments       "Hice 100 kg por 5 repeticiones en sentadilla, ¿cuál es mi 1RM estimado?"
-check performance-analytics     "¿Cómo calculamos el volumen semanal por grupo muscular y la tendencia del e1RM?"
-check frontend-design           "Diseña la pantalla principal del dashboard de entrenamiento con un estilo distintivo"
+check learning-science          "¿Qué dice la evidencia sobre la práctica de recuperación frente a releer?"
+check cefr-english              "¿Cómo modelamos el nivel CEFR de inglés por destreza si es desigual?"
+check learning-domains          "Añade el dominio Filosofía con sus temas sin cambiar el esquema"
+check progress-analytics        "¿Cómo mostramos el progreso semanal por dominio sin una puntuación global?"
+check frontend-design           "Diseña la pantalla principal del dashboard de aprendizaje con un estilo distintivo"
 echo; echo "Resultado: $pass ok, $fail fallos"
 [ $fail -eq 0 ]

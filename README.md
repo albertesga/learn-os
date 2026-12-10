@@ -1,6 +1,6 @@
 # LEARN OS
 
-Aplicación de escritorio de entrenamiento y fitness (Tauri 2 + React + TypeScript). **Fase actual: entorno de Claude Code preparado; la app aún no se ha empezado.**
+Sistema personal de aprendizaje y consolidación de conocimiento (Inglés, Historia, Retórica, Humor y dominios propios). App de escritorio Tauri 2 + React + TypeScript, local-first y sin dependencia de IA. **Fase actual: Fase 1, onboarding y perfil de aprendizaje.**
 
 ## Instalación del entorno
 ```bash
@@ -10,10 +10,19 @@ bash scripts/setup.sh
 ```
 Luego `claude` en esa carpeta (acepta confiar en la carpeta para activar hooks y permisos).
 
+## Arrancar la app
+Requisitos: Node 22, pnpm 10, Rust stable (y en Linux, WebKitGTK 4.1).
+```bash
+pnpm install
+pnpm tauri dev        # app en desarrollo
+scripts/verify.sh     # lint, typecheck, tests front y Rust
+```
+Los datos se guardan en `learn-os.db` dentro del directorio de datos de la app (`com.learnos.app`), p. ej. `~/Library/Application Support/com.learnos.app/` en macOS.
+
 ## Qué incluye
 - `CLAUDE.md`: convenciones, arquitectura y reglas.
-- `.claude/skills/`: 7 skills del proyecto (`spec-autopilot`, `tauri-desktop-engineering`, `fitness-science`, `exercise-library`, `training-programming`, `fitness-assessments`, `performance-analytics`) + skills de OpenSpec.
-- `.claude/agents/`: subagentes `tauri-security-auditor`, `spec-verifier`, `fitness-evidence-reviewer`.
+- `.claude/skills/`: 6 skills del proyecto (`spec-autopilot`, `tauri-desktop-engineering`, `learning-science`, `cefr-english`, `learning-domains`, `progress-analytics`) + skills de OpenSpec.
+- `.claude/agents/`: subagentes `tauri-security-auditor`, `spec-verifier`, `learning-evidence-reviewer`.
 - `.claude/settings.json`: plugins oficiales (`frontend-design`, `feature-dev`, `pr-review-toolkit`, `plugin-dev`), permisos y hooks.
 - `openspec/`: specs vivas y cambios (OpenSpec 2.3, flujo automático).
 - `scripts/`: `setup.sh`, `validate-env.sh`, `test-hooks.sh`, `test-skill-detection.sh`, `verify.sh`, `spec-gate.mjs`.

@@ -22,3 +22,6 @@ Hecha en el contenedor de Claude Code (Linux, Claude Code 2.1.341, OpenSpec 2.3.
 - `claude -p` no tiene sesión iniciada en el contenedor, así que la prueba con la CLI real queda en `scripts/test-skill-detection.sh` (8 consultas cortas con tu cuenta).
 - Los hooks dependen de que aceptes "confiar en esta carpeta" la primera vez.
 - Registro de fuentes: 5 entradas comprobadas online hoy (marcadas "verificado"); el resto son citas estándar sin DOI añadido. Antes de mostrarlas en la UI hay que comprobarlas en PubMed (está anotado como TODO(verify)).
+
+## Actualización 2026-12-10: cambio de dominio
+El producto se redefinió como sistema de aprendizaje personal. Se eliminaron las skills de fitness (`fitness-science`, `exercise-library`, `training-programming`, `fitness-assessments`, `performance-analytics`) y el agente `fitness-evidence-reviewer`, sustituidos por `learning-science`, `cefr-english`, `learning-domains`, `progress-analytics` y `learning-evidence-reviewer`. Las notas anteriores sobre skills de fitness quedan como histórico.

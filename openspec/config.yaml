@@ -4,8 +4,8 @@ context: |
   Language: es
   All artifacts must be written in es.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
-  Project: LEARN OS, desktop fitness/training app. Tauri 2 (Rust) + React + TypeScript + Vite. Local-first SQLite accessed only from Rust.
-  Read CLAUDE.md for architecture and rules. Domain skills: fitness-science, exercise-library, training-programming, fitness-assessments, performance-analytics, tauri-desktop-engineering.
+  Project: LEARN OS, personal learning and knowledge-consolidation desktop app (domains: English, History, Rhetoric, Humor, plus custom). Fully functional without any LLM. Tauri 2 (Rust) + React + TypeScript + Vite. Local-first SQLite accessed only from Rust.
+  Read CLAUDE.md for architecture and rules. Domain skills: learning-science, cefr-english, learning-domains, progress-analytics, tauri-desktop-engineering.
   Workflow is automated by the spec-autopilot skill; gate via `node scripts/spec-gate.mjs <change>`.
 
 rules:
@@ -14,7 +14,7 @@ rules:
     - State what is out of scope.
   specs:
     - Every requirement has at least one "#### Scenario:" using WHEN/THEN.
-    - Fitness numbers and formulas must cite an ID from .claude/skills/fitness-science/references/sources.md.
+    - Learning-science claims and evidence-based defaults must cite an ID from .claude/skills/learning-science/references/sources.md; product conventions are labeled as such.
   design:
     - List assumptions explicitly under "Supuestos".
     - For new IPC commands, list command name, input/output types, errors and required capability permissions.

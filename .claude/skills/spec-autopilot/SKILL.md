@@ -18,7 +18,7 @@ Si dudas entre trivial y no trivial, trátalo como no trivial.
 
 ## 1. Crear el cambio (sin pedir permiso)
 1. `openspec list --json` → si `root` es null, para y avisa (el proyecto debería estar inicializado).
-2. Nombre kebab-case con verbo: `add-workout-logging`, `fix-e1rm-rounding`.
+2. Nombre kebab-case con verbo: `add-knowledge-capture`, `fix-review-interval-rounding`.
 3. `openspec new change "<name>"` y después, por cada artefacto en orden: `openspec instructions <artifact> --change "<name>" --json` y escribe el archivo en `resolvedOutputPath` usando su `template`. (Mismos pasos 2–6 de la skill `openspec-propose`, sin su parada final.)
 4. En `proposal.md` añade siempre una sección:
    ```markdown
@@ -30,7 +30,7 @@ Si dudas entre trivial y no trivial, trátalo como no trivial.
    ```
 5. Specs delta: `## ADDED|MODIFIED|REMOVED Requirements`, `### Requirement: …` con SHALL/MUST, y al menos un `#### Scenario:` con **WHEN/THEN** por requisito. Encabezados en inglés, contenido en español (ver `openspec/config.yaml`).
 6. `tasks.md`: tareas verificables de ≤2 h, cada una con su test. No metas tareas genéricas tipo "explorar el código".
-7. Si el cambio toca contenido de fitness, consulta las skills de dominio (`fitness-science`, `training-programming`, etc.) **antes** de escribir requisitos y cita en `design.md` las fuentes que usas.
+7. Si el cambio toca contenido de aprendizaje, consulta las skills de dominio (`learning-science`, `cefr-english`, `learning-domains`, `progress-analytics`) **antes** de escribir requisitos y cita en `design.md` las fuentes que usas.
 8. `openspec validate "<name>" --strict` hasta que pase.
 
 ## 2. Gate (decisión del usuario, no negociable)
@@ -49,7 +49,7 @@ Si durante la implementación aparece algo no previsto que vuelva el cambio sens
 
 ## 4. Verificar y archivar
 1. `scripts/verify.sh` (todo verde o explica qué falla y por qué).
-2. Comprueba que cada `#### Scenario` tiene un test o una verificación manual documentada; para cambios REVIEW lanza el subagente `spec-verifier`; si tocó capabilities/CSP lanza `tauri-security-auditor`; si tocó contenido de fitness lanza `fitness-evidence-reviewer`.
+2. Comprueba que cada `#### Scenario` tiene un test o una verificación manual documentada; para cambios REVIEW lanza el subagente `spec-verifier`; si tocó capabilities/CSP lanza `tauri-security-auditor`; si tocó contenido de aprendizaje, repasos o métricas lanza `learning-evidence-reviewer`.
 3. `openspec archive "<name>" --yes` (actualiza `openspec/specs/`).
 4. Resumen final al usuario: qué cambió, tests, nombre del cambio archivado.
 
@@ -60,6 +60,6 @@ Si durante la implementación aparece algo no previsto que vuelva el cambio sens
 - Nunca borres ni reescribas specs archivadas.
 
 ## Ejemplos
-- "Añade un cronómetro de descanso entre series" → 5 tareas, solo UI + estado local → AUTO: crea spec, implementa, verifica, archiva y resume.
-- "Guarda el historial de pesos corporales" → nueva tabla + migración → REVIEW: crea spec, muestra resumen y espera `apruebo add-bodyweight-history`.
+- "Añade un temporizador a la sesión Focus" → 5 tareas, solo UI + estado local → AUTO: crea spec, implementa, verifica, archiva y resume.
+- "Guarda el historial de evaluaciones de speaking" → nueva tabla + migración → REVIEW: crea spec, muestra resumen y espera `apruebo add-speaking-assessment-history`.
 - "Cambia el texto del botón Guardar" → trivial: edita directamente, sin spec.

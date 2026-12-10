@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Permisos mínimos de la ventana principal: solo el conjunto por defecto del núcleo. Los comandos propios de LEARN OS se registran con generate_handler!.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

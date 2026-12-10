@@ -157,6 +157,32 @@ pub struct AttemptInput {
     pub repeats_attempt_id: Option<i64>,
 }
 
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RevealInput {
+    pub domain_id: String,
+    pub method_key: String,
+    #[serde(default)]
+    pub item_ids: Vec<i64>,
+    pub seed: u32,
+}
+
+/// Feedback of an exercise without saving anything. The UI asks for it only after the user has
+/// written an answer (retrieval before answer); the attempt is saved afterwards with its rating.
+pub fn reveal_feedback(conn: &Connection, input: &RevealInput) -> AppResult<Feedback> {
+    ensure_domain(conn, &input.domain_id)?;
+    let reg = load_valid_registry(conn)?;
+    let m = method_for(&reg, &input.domain_id, &input.method_key)?;
+    let cards = load_cards(conn, &input.domain_id, m)?;
+    match exercise::generate(m, &cards, &input.item_ids, input.seed) {
+        Generated::Ready(ex) if ex.item_ids == input.item_ids => Ok(feedback(m, &ex, &cards)),
+        _ => Err(invalid(
+            "itemIds",
+            "Las tarjetas no coinciden con el ejercicio",
+        )),
+    }
+}
+
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AttemptRecord {

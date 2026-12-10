@@ -562,3 +562,31 @@ fn list_attempts_filters_by_method_and_item() {
     .unwrap();
     assert!(none.is_empty());
 }
+
+#[test]
+fn reveal_matches_saved_feedback_and_saves_nothing() {
+    let mut conn = fresh();
+    add_card(
+        &mut conn,
+        "english",
+        "word",
+        "decision",
+        json!({"spanish_meaning": "decisión"}),
+    );
+    let ex = gen(&conn, "english", "en_meaning_recall", vec![], 1);
+    let fb = reveal_feedback(
+        &conn,
+        &RevealInput {
+            domain_id: "english".into(),
+            method_key: ex.method_key.clone(),
+            item_ids: ex.item_ids.clone(),
+            seed: ex.seed,
+        },
+    )
+    .unwrap();
+    assert_eq!(fb.answer.as_deref(), Some("decisión"));
+    let n: i64 = conn
+        .query_row("SELECT count(*) FROM practice_attempt", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(n, 0);
+}

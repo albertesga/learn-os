@@ -3,10 +3,10 @@ use tauri::State;
 
 use crate::db::practice::{
     self as repo, AttemptFilter, AttemptInput, AttemptRecord, AttemptResult, DimensionSummary,
-    GenerateInput, PortfolioEntry,
+    GenerateInput, PortfolioEntry, RevealInput,
 };
 use crate::db::DbState;
-use crate::domain::exercise::Generated;
+use crate::domain::exercise::{Feedback, Generated};
 use crate::error::AppResult;
 
 #[tauri::command]
@@ -47,4 +47,12 @@ pub async fn list_portfolio(
     domain_id: String,
 ) -> AppResult<Vec<PortfolioEntry>> {
     db.with(|c| repo::portfolio(c, &domain_id))
+}
+
+#[tauri::command]
+pub async fn reveal_exercise_feedback(
+    db: State<'_, DbState>,
+    input: RevealInput,
+) -> AppResult<Feedback> {
+    db.with(|c| repo::reveal_feedback(c, &input))
 }

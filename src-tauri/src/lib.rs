@@ -76,6 +76,7 @@ pub fn run() {
             commands::methodology::list_evidence_references,
             commands::practice::generate_exercise,
             commands::practice::submit_practice_attempt,
+            commands::practice::reveal_exercise_feedback,
             commands::practice::list_practice_attempts,
             commands::practice::get_capability_summary,
             commands::practice::list_portfolio,

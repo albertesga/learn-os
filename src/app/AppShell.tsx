@@ -1,13 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen, FlaskConical, Library, UserRound } from 'lucide-react';
+import { BookOpen, Dumbbell, FlaskConical, Library, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getAppInfo } from '@/lib/ipc/app';
 import { cn } from '@/lib/utils';
 
-export type Section = 'library' | 'methods' | 'profile';
+export type Section = 'library' | 'practice' | 'methods' | 'profile';
 
 const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'library', label: 'Biblioteca', icon: Library },
+  { id: 'practice', label: 'Practicar', icon: Dumbbell },
   { id: 'methods', label: 'Métodos', icon: FlaskConical },
   { id: 'profile', label: 'Perfil', icon: UserRound },
 ];

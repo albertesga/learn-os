@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { KnowledgeLibrary } from '@/features/knowledge/KnowledgeLibrary';
 import { MethodsExplorer } from '@/features/methods/MethodsExplorer';
+import { PracticeHome } from '@/features/practice/PracticeHome';
 import { ProfileFlow } from '@/features/onboarding/ProfileFlow';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { AppShell, type Section } from './AppShell';
@@ -14,6 +15,7 @@ function Sections() {
   return (
     <AppShell section={section} onNavigate={setChosen}>
       {section === 'library' && <KnowledgeLibrary />}
+      {section === 'practice' && <PracticeHome />}
       {section === 'methods' && <MethodsExplorer />}
       {section === 'profile' && <ProfileFlow />}
     </AppShell>

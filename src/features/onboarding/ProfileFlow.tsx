@@ -51,7 +51,7 @@ function Flow({ profile }: { profile: LearningProfile }) {
     try {
       const res = await save.mutateAsync({ data: draft, completedStep, complete });
       setDraft(res.profile.data);
-      setNotices(res.warnings.map((w) => w.message));
+      setNotices([...new Set(res.warnings.map((w) => w.message))]);
       return true;
     } catch (err) {
       if (err instanceof IpcError && err.issues.length > 0) {
@@ -135,7 +135,13 @@ function Flow({ profile }: { profile: LearningProfile }) {
           ))}
         </ul>
       )}
-      {notices.length > 0 && step === STEP.summary && (
+      {step === STEP.domainConfig &&
+        [...new Set(checkStep(step, draft).warnings)].map((w) => (
+          <p key={w} role="status" className="text-sm text-warning">
+            {w}
+          </p>
+        ))}
+      {notices.length > 0 && (
         <ul role="status" className="rounded-md border border-warning/40 p-3 text-sm text-warning">
           {notices.map((m) => (
             <li key={m}>{m}</li>

@@ -22,7 +22,7 @@ Mapeo de las entidades pedidas a tablas:
 | LearningBudget | `learning_budget` | fila única: `daily_minutes`, `sessions_per_week`, `weekly_minutes`, `review_share_pct`, `max_new_concepts` |
 | (historial) | `profile_snapshot` | `id`, `created_at`, `schema_version`, `payload_json`; triggers que impiden UPDATE/DELETE |
 
-Un dominio nuevo = filas en `learning_domain` + `domain_option`; ninguna tabla es específica de un dominio. Los perfiles de Inglés/Historia/Retórica/Humor son grupos de opciones + `learning_goal`.
+Un dominio nuevo = filas en `learning_domain` + `domain_option`; ninguna tabla es específica de un dominio. Duplicados: se comparan nombres sin mayúsculas ni acentos y contra los ids, así que "english" o "ingles" chocan con «Inglés». Se rechazan caracteres de control y de override bidi en textos de nombre. Los perfiles de Inglés/Historia/Retórica/Humor son grupos de opciones + `learning_goal`.
 
 Migración 0003 siembra los 4 dominios y las opciones listadas en el enunciado de la Fase 1, y las tres filas de `session_preference` y siete de `weekly_availability` con valores por defecto.
 
@@ -42,7 +42,7 @@ Sin permisos de capability nuevos (comandos de la propia app).
 Reglas en `src-tauri/src/domain/profile_rules.rs` (fuente de verdad, con tests). En el front, esquemas Zod espejo para feedback inmediato; el backend revalida siempre.
 
 ### UI
-`src/features/onboarding/`: wizard con stepper; borrador en Zustand; guardado con mutación TanStack Query al pulsar "Siguiente". Ranking con botones subir/bajar (accesible por teclado, sin dependencia de drag & drop). Pantalla `Perfil` = mismo resumen con "Editar" por sección.
+`src/features/onboarding/`: wizard con stepper; borrador en estado local de React (`useState`, no hace falta Zustand en esta fase); guardado con mutación TanStack Query al pulsar "Siguiente". Ranking con botones subir/bajar (accesible por teclado, sin dependencia de drag & drop). Pantalla `Perfil` = mismo resumen con "Editar" por sección.
 
 ## Supuestos
 - Un único usuario local (sin cuentas).

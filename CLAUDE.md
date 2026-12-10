@@ -27,7 +27,7 @@ La app funciona **por completo sin OpenAI, Anthropic ni ningún LLM**. Almacenam
 | Shell de escritorio | Tauri 2 (2.13.x a dic-2026), Rust stable |
 | Frontend | React + TypeScript (strict) + Vite, Tailwind CSS, shadcn/ui, Lucide |
 | Validación | Zod (front), reglas en Rust (fuente de verdad) |
-| Estado UI | TanStack Query para datos del backend; Zustand solo para estado de UI local |
+| Estado UI | TanStack Query para datos del backend; Zustand solo si hace falta estado de UI compartido (aún no se usa) |
 | Persistencia | SQLite local, acceso **solo desde Rust** (sqlx o rusqlite) con migraciones versionadas |
 | Gráficas | Recharts |
 | Móvil (futuro) | Por decidir: evaluar Tauri 2 mobile vs. Expo/React Native; audio nativo; lógica de dominio TS compartida |

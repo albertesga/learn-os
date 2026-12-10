@@ -18,4 +18,4 @@
 - [x] 4.4 Resumen editable, reanudación por paso y pantalla de perfil tras completar; test de flujo completo con IPC mockeado.
 
 ## 5. Verificación
-- [ ] 5.1 `scripts/verify.sh` en verde y prueba manual `pnpm tauri dev` (reiniciar y comprobar persistencia) documentada en el PR.
+- [x] 5.1 `scripts/verify.sh` en verde y prueba manual `pnpm tauri dev` (reiniciar y comprobar persistencia) documentada en el PR.

@@ -11,6 +11,10 @@ pub fn migrations() -> Migrations<'static> {
     Migrations::new(MIGRATIONS.iter().map(|sql| M::up(sql)).collect())
 }
 
+pub fn sources() -> &'static [&'static str] {
+    MIGRATIONS
+}
+
 /// Number of migrations known to this build (the latest schema version).
 pub fn latest_version() -> usize {
     MIGRATIONS.len()

@@ -2,14 +2,47 @@ pub mod migrations;
 pub mod profile;
 
 use std::path::Path;
-use std::sync::Mutex;
+use std::sync::{Mutex, PoisonError};
 
 use rusqlite::Connection;
 
-use crate::error::AppResult;
+use crate::error::{AppError, AppResult};
 
 /// Managed state holding the single SQLite connection. Only the backend touches the database.
-pub type DbState = Mutex<Connection>;
+/// If the database failed to open at startup, the error is kept and returned by every command.
+pub struct DbState {
+    conn: Mutex<Option<Connection>>,
+    startup_error: Option<String>,
+}
+
+impl DbState {
+    pub fn ready(conn: Connection) -> Self {
+        Self {
+            conn: Mutex::new(Some(conn)),
+            startup_error: None,
+        }
+    }
+
+    pub fn failed(error: String) -> Self {
+        Self {
+            conn: Mutex::new(None),
+            startup_error: Some(error),
+        }
+    }
+
+    /// Runs `f` with the connection. A poisoned lock is recovered: every write is transactional.
+    pub fn with<T>(&self, f: impl FnOnce(&mut Connection) -> AppResult<T>) -> AppResult<T> {
+        let mut guard = self.conn.lock().unwrap_or_else(PoisonError::into_inner);
+        match guard.as_mut() {
+            Some(conn) => f(conn),
+            None => Err(AppError::Startup(
+                self.startup_error
+                    .clone()
+                    .unwrap_or_else(|| "estado desconocido".into()),
+            )),
+        }
+    }
+}
 
 pub const DB_FILE_NAME: &str = "learn-os.db";
 
@@ -79,6 +112,40 @@ mod tests {
             })
             .unwrap();
         assert_eq!(v, "kept");
+    }
+
+    #[test]
+    fn failed_startup_is_reported_by_commands() {
+        let state = DbState::failed("disco lleno".into());
+        let err = state.with(|_| Ok(())).unwrap_err();
+        assert_eq!(err.kind(), "db");
+        assert!(err.to_string().contains("disco lleno"));
+    }
+
+    #[test]
+    fn app_migrations_roll_back_on_failure() {
+        // Apply the app's real migrations, then a broken one on top: nothing of it must remain.
+        let mut conn = open_in_memory().unwrap();
+        let mut all: Vec<M> = vec![];
+        for sql in migrations::sources() {
+            all.push(M::up(sql));
+        }
+        all.push(M::up(
+            "CREATE TABLE broken (x INTEGER); INSERT INTO nope VALUES (1);",
+        ));
+        assert!(Migrations::new(all).to_latest(&mut conn).is_err());
+        assert_eq!(
+            schema_version(&conn).unwrap() as usize,
+            migrations::latest_version()
+        );
+        let exists: i64 = conn
+            .query_row(
+                "SELECT count(*) FROM sqlite_master WHERE name = 'broken'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(exists, 0);
     }
 
     #[test]

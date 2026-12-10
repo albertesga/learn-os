@@ -16,6 +16,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           {info.data ? `v${info.data.appVersion} · esquema ${info.data.schemaVersion}` : null}
         </span>
       </header>
+      {info.isError && (
+        <p role="alert" className="border-b border-destructive/40 bg-destructive/5 px-6 py-2 text-sm text-destructive">
+          {info.error.message}
+        </p>
+      )}
       <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-8">{children}</main>
     </div>
   );

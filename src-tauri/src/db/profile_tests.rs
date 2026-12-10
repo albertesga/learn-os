@@ -49,6 +49,20 @@ fn seeds_builtin_domains_options_and_defaults() {
     let ids: Vec<_> = catalog.iter().map(|d| d.id.as_str()).collect();
     assert_eq!(ids, ["english", "history", "rhetoric", "humor"]);
     let n = |id: &str| catalog.iter().find(|d| d.id == id).unwrap().options.len();
+    let labels = |id: &str| -> Vec<String> {
+        catalog
+            .iter()
+            .find(|d| d.id == id)
+            .unwrap()
+            .options
+            .iter()
+            .map(|o| o.label.clone())
+            .collect()
+    };
+    assert!(labels("english").contains(&"Pronunciación".to_string()));
+    assert!(labels("history").contains(&"Historia de España".to_string()));
+    assert!(labels("rhetoric").contains(&"Falacias lógicas".to_string()));
+    assert!(labels("humor").contains(&"Timing cómico".to_string()));
     assert_eq!(
         (n("english"), n("history"), n("rhetoric"), n("humor")),
         (9, 14, 10, 10)
@@ -225,8 +239,11 @@ fn custom_domain_is_created_configurable_and_unique() {
         (dom.id.as_str(), dom.name.as_str()),
         ("filosofia", "Filosofía")
     );
-    let err = create_custom_domain(&mut conn, "INGLÉS").unwrap_err();
-    assert_eq!(err.kind(), "validation");
+    for dup in ["INGLÉS", "ingles", "english", "English"] {
+        let err = create_custom_domain(&mut conn, dup).unwrap_err();
+        assert_eq!(err.kind(), "validation", "{dup}");
+    }
+    assert!(create_custom_domain(&mut conn, "Fi\u{202E}lo").is_err());
     assert!(create_custom_domain(&mut conn, "filosofía").is_err());
     assert!(create_custom_domain(&mut conn, "   ").is_err());
 
@@ -260,6 +277,8 @@ fn custom_option_is_added_selected_and_persisted() {
     let opt = add_domain_option(&mut conn, "history", "topic", "Imperio otomano").unwrap();
     assert_eq!(opt.key, "custom-imperio-otomano");
     assert!(add_domain_option(&mut conn, "history", "topic", "imperio OTOMANO").is_err());
+    // A custom topic cannot duplicate a built-in option of the same domain.
+    assert!(add_domain_option(&mut conn, "history", "topic", "Civilización romana").is_err());
     assert!(add_domain_option(&mut conn, "history", "no_such_group", "X").is_err());
     assert_eq!(
         add_domain_option(&mut conn, "nope", "topic", "X")

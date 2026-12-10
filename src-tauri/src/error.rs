@@ -32,6 +32,9 @@ pub enum AppError {
     Serde(#[from] serde_json::Error),
     #[error("{0}")]
     Internal(String),
+    /// The database could not be opened or migrated at startup.
+    #[error("No se pudo abrir o actualizar la base de datos: {0}")]
+    Startup(String),
 }
 
 impl AppError {
@@ -50,11 +53,20 @@ impl AppError {
         Self::Validation { message, issues }
     }
 
+    /// Message safe to show in the UI: internal details stay in the log.
+    pub fn public_message(&self) -> String {
+        match self {
+            Self::Db(_) | Self::Migration(_) => "Error interno de base de datos".into(),
+            Self::Serde(_) => "Error interno de datos".into(),
+            other => other.to_string(),
+        }
+    }
+
     pub fn kind(&self) -> &'static str {
         match self {
             Self::Validation { .. } => "validation",
             Self::NotFound(_) => "notFound",
-            Self::Db(_) | Self::Migration(_) => "db",
+            Self::Db(_) | Self::Migration(_) | Self::Startup(_) => "db",
             Self::Serde(_) | Self::Internal(_) => "internal",
         }
     }
@@ -69,7 +81,10 @@ impl Serialize for AppError {
         let mut s =
             serializer.serialize_struct("AppError", if issues.is_some() { 3 } else { 2 })?;
         s.serialize_field("kind", self.kind())?;
-        s.serialize_field("message", &self.to_string())?;
+        if matches!(self, Self::Db(_) | Self::Migration(_) | Self::Serde(_)) {
+            eprintln!("[learn-os] {self}");
+        }
+        s.serialize_field("message", &self.public_message())?;
         if let Some(issues) = issues {
             s.serialize_field("issues", issues)?;
         }
@@ -105,8 +120,11 @@ mod tests {
     }
 
     #[test]
-    fn db_errors_map_to_db_kind() {
-        let e = AppError::from(rusqlite::Error::InvalidQuery);
-        assert_eq!(e.kind(), "db");
+    fn db_errors_map_to_db_kind_with_generic_message() {
+        let v = serde_json::to_value(AppError::from(rusqlite::Error::InvalidQuery)).unwrap();
+        assert_eq!(
+            v,
+            serde_json::json!({ "kind": "db", "message": "Error interno de base de datos" })
+        );
     }
 }

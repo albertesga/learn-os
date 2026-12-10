@@ -167,6 +167,12 @@ export function checkStep(step: number, data: ProfileData): StepCheck {
     if (budget > available) {
       warnings.push(`El presupuesto semanal (${budget} min) supera tu disponibilidad (${available} min).`);
     }
+    const studyDays = data.availability.filter((d) => d.isStudyDay).length;
+    if (budget > data.budget.dailyMinutes * studyDays) {
+      warnings.push(
+        `El presupuesto semanal supera ${data.budget.dailyMinutes} min diarios × ${studyDays} días de estudio.`,
+      );
+    }
   }
   return { errors, warnings };
 }

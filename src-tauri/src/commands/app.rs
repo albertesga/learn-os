@@ -2,7 +2,7 @@ use serde::Serialize;
 use tauri::State;
 
 use crate::db::{self, DbState};
-use crate::error::{AppError, AppResult};
+use crate::error::AppResult;
 
 #[derive(Debug, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -21,10 +21,8 @@ pub fn app_info_impl(conn: &rusqlite::Connection, app_version: &str) -> AppResul
 /// Diagnostic command: app version and database schema version.
 #[tauri::command]
 pub async fn app_info(app: tauri::AppHandle, db: State<'_, DbState>) -> AppResult<AppInfo> {
-    let conn = db
-        .lock()
-        .map_err(|_| AppError::Internal("database lock poisoned".into()))?;
-    app_info_impl(&conn, &app.package_info().version.to_string())
+    let version = app.package_info().version.to_string();
+    db.with(|conn| app_info_impl(conn, &version))
 }
 
 #[cfg(test)]

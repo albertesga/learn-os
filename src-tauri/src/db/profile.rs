@@ -365,8 +365,9 @@ fn write(tx: &Transaction, input: &SaveProfileInput) -> AppResult<()> {
     Ok(())
 }
 
+/// Names are equal if they match ignoring case and accents ("Inglés" = "ingles").
 fn same_name(a: &str, b: &str) -> bool {
-    a.trim().to_lowercase() == b.trim().to_lowercase()
+    slugify(a) == slugify(b)
 }
 
 fn validate_name(name: &str, max: usize) -> AppResult<String> {
@@ -378,6 +379,12 @@ fn validate_name(name: &str, max: usize) -> AppResult<String> {
             format!("El nombre debe tener entre 1 y {max} caracteres"),
         )]));
     }
+    if crate::domain::profile_rules::has_unsafe_chars(name) {
+        return Err(AppError::issues(vec![Issue::new(
+            "name",
+            "Contiene caracteres no permitidos",
+        )]));
+    }
     Ok(name.to_string())
 }
 
@@ -386,11 +393,15 @@ pub fn create_custom_domain(conn: &mut Connection, name: &str) -> AppResult<Lear
     let name = validate_name(name, 40)?;
     let tx = conn.transaction()?;
     // Case-insensitive comparison done in Rust: SQLite's lower() only folds ASCII.
-    let names = tx
-        .prepare("SELECT name FROM learning_domain")?
-        .query_map([], |r| r.get::<_, String>(0))?
+    // Compared against names and ids, so "english" collides with the built-in "Inglés" (id english).
+    let existing = tx
+        .prepare("SELECT id, name FROM learning_domain")?
+        .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?
         .collect::<Result<Vec<_>, _>>()?;
-    if names.iter().any(|n| same_name(n, &name)) {
+    if existing
+        .iter()
+        .any(|(id, n)| same_name(n, &name) || *id == slugify(&name))
+    {
         return Err(AppError::issues(vec![Issue::new(
             "name",
             format!("Ya existe un dominio llamado «{name}»"),
@@ -439,9 +450,7 @@ pub fn add_domain_option(
         |r| r.get(0),
     )?;
     if !domain_exists {
-        return Err(AppError::NotFound(format!(
-            "Dominio desconocido: {domain_id}"
-        )));
+        return Err(AppError::NotFound("Dominio desconocido".into()));
     }
     let group_known: bool = group_key == GENERIC_GROUP
         || tx.query_row(
@@ -455,11 +464,16 @@ pub fn add_domain_option(
             "Grupo de opciones no válido",
         )]));
     }
-    let labels = tx
-        .prepare("SELECT label FROM domain_option WHERE domain_id = ?1 AND group_key = ?2")?
-        .query_map(params![domain_id, group_key], |r| r.get::<_, String>(0))?
+    let existing = tx
+        .prepare("SELECT key, label FROM domain_option WHERE domain_id = ?1")?
+        .query_map([domain_id], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
+        })?
         .collect::<Result<Vec<_>, _>>()?;
-    if labels.iter().any(|l| same_name(l, &label)) {
+    if existing
+        .iter()
+        .any(|(key, l)| same_name(l, &label) || *key == slugify(&label).replace('-', "_"))
+    {
         return Err(AppError::issues(vec![Issue::new(
             "label",
             format!("«{label}» ya existe en este dominio"),

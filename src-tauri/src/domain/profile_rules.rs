@@ -11,6 +11,15 @@ pub const ACTIVITY_MAX: usize = 200;
 pub const AVAILABLE_MINUTES_MAX: u32 = 720;
 pub const DOMAIN_WEEKLY_MINUTES_MAX: u32 = 5040;
 
+/// Control characters and bidi overrides make text misleading or invisible.
+pub fn has_unsafe_chars(s: &str) -> bool {
+    s.chars().any(|c| {
+        (c.is_control() && c != '\n' && c != '\t')
+            || ('\u{202A}'..='\u{202E}').contains(&c)
+            || ('\u{2066}'..='\u{2069}').contains(&c)
+    })
+}
+
 /// Result of validating a profile: blocking errors and non-blocking warnings.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct Validation {
@@ -66,6 +75,9 @@ fn validate_profile(v: &mut Validation, p: &PersonalProfile, step: u8) {
             "profile.nickname",
             format!("Máximo {NICKNAME_MAX} caracteres"),
         );
+    }
+    if has_unsafe_chars(&p.nickname) {
+        v.err("profile.nickname", "Contiene caracteres no permitidos");
     }
     if !UI_LANGUAGES.contains(&p.ui_language.as_str()) {
         v.err("profile.uiLanguage", "Idioma no soportado");
@@ -328,7 +340,7 @@ fn validate_budget(v: &mut Validation, data: &ProfileData, step: u8) {
         );
     }
     let study_days = data.availability.iter().filter(|d| d.is_study_day).count() as u32;
-    if b.weekly_minutes > b.daily_minutes * study_days {
+    if b.weekly_minutes > b.daily_minutes.saturating_mul(study_days) {
         v.warn(
             "budget.weeklyMinutes",
             format!(
@@ -564,7 +576,7 @@ pub(crate) mod tests {
     fn budget_over_availability_only_warns() {
         let mut d = valid();
         d.budget.weekly_minutes = 300;
-        d.budget.daily_minutes = 60;
+        d.budget.daily_minutes = 50;
         let v = validate(&d, STEP_BUDGET, false, &catalog());
         assert!(v.is_ok(), "{:?}", v.errors);
         assert!(v
@@ -640,6 +652,34 @@ pub(crate) mod tests {
             &validate(&d, 0, false, &catalog()),
             "availability"
         ));
+    }
+
+    #[test]
+    fn huge_values_do_not_overflow() {
+        let mut d = valid();
+        d.budget.daily_minutes = u32::MAX;
+        d.budget.weekly_minutes = u32::MAX;
+        d.availability.iter_mut().for_each(|a| {
+            a.is_study_day = true;
+            a.available_minutes = u32::MAX;
+        });
+        d.domain_configs
+            .iter_mut()
+            .for_each(|c| c.weekly_minutes = u32::MAX);
+        let v = validate(&d, STEP_SUMMARY, true, &catalog());
+        assert!(has_error(&v, "budget.dailyMinutes"));
+        assert!(has_error(&v, "availability.0"));
+    }
+
+    #[test]
+    fn control_and_bidi_characters_are_rejected() {
+        let mut d = valid();
+        d.profile.nickname = "Ti\u{202E}to".into();
+        assert!(has_error(
+            &validate(&d, STEP_PROFILE, false, &catalog()),
+            "profile.nickname"
+        ));
+        assert!(!has_unsafe_chars("línea\nnueva"));
     }
 
     #[test]

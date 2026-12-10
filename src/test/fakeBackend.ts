@@ -86,7 +86,8 @@ export function installFakeBackend(initial?: Partial<LearningProfile>) {
         if (state.profile.catalog.some((d) => d.name.toLowerCase() === name.toLowerCase())) {
           throw { kind: 'validation', message: `Ya existe un dominio llamado «${name}»`, issues: [{ path: 'name', message: 'dup' }] };
         }
-        const domain = { id: name.toLowerCase(), name, isBuiltin: false, options: [] };
+        const id = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        const domain = { id, name, isBuiltin: false, options: [] };
         state.profile.catalog.push(domain);
         state.profile.data.domainConfigs.push({ ...defaultData([domain]).domainConfigs[0]! });
         return domain;

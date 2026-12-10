@@ -176,8 +176,7 @@ pub fn cefr_index(level: &str) -> Option<usize> {
 pub fn weekly_availability_minutes(days: &[AvailabilityDay]) -> u32 {
     days.iter()
         .filter(|d| d.is_study_day)
-        .map(|d| d.available_minutes)
-        .sum()
+        .fold(0u32, |acc, d| acc.saturating_add(d.available_minutes))
 }
 
 /// Sum of weekly minutes allocated to selected domains.
@@ -185,8 +184,7 @@ pub fn allocated_minutes(configs: &[DomainConfig]) -> u32 {
     configs
         .iter()
         .filter(|c| c.is_selected)
-        .map(|c| c.weekly_minutes)
-        .sum()
+        .fold(0u32, |acc, c| acc.saturating_add(c.weekly_minutes))
 }
 
 /// Deterministic, readable id from a free-text name ("Filosofía" → "filosofia").

@@ -65,6 +65,7 @@ describe('presupuesto', () => {
     const check = checkStep(STEP.budget, d);
     expect(check.errors).toEqual({});
     expect(check.warnings[0]).toContain('300 min');
+    expect(check.warnings[1]).toContain('30 min diarios × 5 días');
   });
 });
 

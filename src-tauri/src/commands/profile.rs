@@ -4,17 +4,11 @@ use tauri::State;
 use crate::db::profile::{self, SaveResult, SnapshotMeta};
 use crate::db::DbState;
 use crate::domain::profile::{DomainOption, LearningDomain, LearningProfile, SaveProfileInput};
-use crate::error::{AppError, AppResult};
-
-fn lock(db: &DbState) -> AppResult<std::sync::MutexGuard<'_, rusqlite::Connection>> {
-    db.lock()
-        .map_err(|_| AppError::Internal("database lock poisoned".into()))
-}
+use crate::error::AppResult;
 
 #[tauri::command]
 pub async fn get_learning_profile(db: State<'_, DbState>) -> AppResult<LearningProfile> {
-    let conn = lock(&db)?;
-    profile::load(&conn)
+    db.with(|conn| profile::load(conn))
 }
 
 #[tauri::command]
@@ -22,8 +16,7 @@ pub async fn save_learning_profile(
     db: State<'_, DbState>,
     input: SaveProfileInput,
 ) -> AppResult<SaveResult> {
-    let mut conn = lock(&db)?;
-    profile::save(&mut conn, &input)
+    db.with(|conn| profile::save(conn, &input))
 }
 
 #[derive(Debug, Deserialize)]
@@ -37,8 +30,7 @@ pub async fn create_custom_domain(
     db: State<'_, DbState>,
     input: NewDomainInput,
 ) -> AppResult<LearningDomain> {
-    let mut conn = lock(&db)?;
-    profile::create_custom_domain(&mut conn, &input.name)
+    db.with(|conn| profile::create_custom_domain(conn, &input.name))
 }
 
 #[derive(Debug, Deserialize)]
@@ -54,8 +46,9 @@ pub async fn add_domain_option(
     db: State<'_, DbState>,
     input: NewOptionInput,
 ) -> AppResult<DomainOption> {
-    let mut conn = lock(&db)?;
-    profile::add_domain_option(&mut conn, &input.domain_id, &input.group_key, &input.label)
+    db.with(|conn| {
+        profile::add_domain_option(conn, &input.domain_id, &input.group_key, &input.label)
+    })
 }
 
 #[tauri::command]
@@ -63,14 +56,11 @@ pub async fn list_profile_snapshots(
     db: State<'_, DbState>,
     limit: Option<u32>,
 ) -> AppResult<Vec<SnapshotMeta>> {
-    let conn = lock(&db)?;
-    profile::list_snapshots(&conn, limit.unwrap_or(50))
+    db.with(|conn| profile::list_snapshots(conn, limit.unwrap_or(50)))
 }
 
 #[cfg(test)]
 mod tests {
-    use std::sync::Mutex;
-
     use tauri::ipc::{CallbackFn, InvokeBody};
     use tauri::test::{mock_builder, mock_context, noop_assets, INVOKE_KEY};
     use tauri::webview::InvokeRequest;
@@ -87,7 +77,9 @@ mod tests {
             ])
             .build(mock_context(noop_assets()))
             .unwrap();
-        app.manage::<crate::db::DbState>(Mutex::new(crate::db::open_in_memory().unwrap()));
+        app.manage(crate::db::DbState::ready(
+            crate::db::open_in_memory().unwrap(),
+        ));
         app
     }
 

@@ -1,4 +1,4 @@
-import { clearMocks } from '@tauri-apps/api/mocks';
+import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -54,7 +54,7 @@ describe('onboarding', () => {
     await screen.findByRole('heading', { name: 'Configuración' });
     const saved = backend.saves.at(-1)!;
     const ranks = Object.fromEntries(saved.data.domainConfigs.filter((c) => c.isSelected).map((c) => [c.domainId, c.priorityRank]));
-    expect(ranks).toEqual({ history: 1, english: 2, filosofía: 3 });
+    expect(ranks).toEqual({ history: 1, english: 2, filosofia: 3 });
   });
 
   it('guarda niveles CEFR desiguales por destreza y temas propios', async () => {
@@ -130,7 +130,7 @@ describe('onboarding', () => {
 
     await userEvent.clear(weekly);
     await userEvent.type(weekly, '300');
-    expect(screen.getByRole('status')).toHaveTextContent('supera tu disponibilidad (150 min)');
+    expect(screen.getAllByRole('status')[0]).toHaveTextContent('supera tu disponibilidad (150 min)');
     await next();
     expect(await screen.findByRole('heading', { name: 'Resumen' })).toBeInTheDocument();
     expect(backend.saves.length).toBe(saves + 1);
@@ -173,5 +173,51 @@ describe('resumen y perfil', () => {
     expect(await screen.findByRole('heading', { name: 'Tu perfil de aprendizaje, Tito' })).toBeInTheDocument();
     expect(screen.getByLabelText('Tiempo y presupuesto')).toHaveTextContent('Disponibilidad: 180 min/semana');
     expect(backend.profile.data.availability[5]).toEqual({ dayOfWeek: 5, isStudyDay: true, availableMinutes: 30 });
+  });
+});
+
+describe('niveles de inglés y errores', () => {
+  it('avisa en el paso de configuración si el objetivo CEFR es inferior al actual', async () => {
+    const data = defaultData();
+    data.profile.nickname = 'Tito';
+    data.domainConfigs[0] = { ...data.domainConfigs[0]!, isSelected: true, priorityRank: 1 };
+    installFakeBackend({ data, onboardingStep: 2 });
+    renderFlow();
+    await screen.findByRole('heading', { name: 'Configuración' });
+    await userEvent.selectOptions(screen.getByLabelText('Nivel CEFR actual'), 'C1');
+    await userEvent.selectOptions(screen.getByLabelText('Nivel CEFR objetivo'), 'B2');
+    expect(screen.getByRole('status')).toHaveTextContent('inferior a tu nivel actual');
+  });
+
+  it('edita el nivel de inglés desde el resumen y muestra niveles por destreza', async () => {
+    const data = defaultData();
+    data.profile.nickname = 'Tito';
+    data.domainConfigs[0] = { ...data.domainConfigs[0]!, isSelected: true, priorityRank: 1 };
+    data.goals = [
+      { domainId: 'english', skillKey: null, framework: 'cefr', currentLevel: 'B1', targetLevel: 'C1' },
+      { domainId: 'english', skillKey: 'listening', framework: 'cefr', currentLevel: 'B2', targetLevel: null },
+      { domainId: 'english', skillKey: 'speaking', framework: 'cefr', currentLevel: 'B1', targetLevel: null },
+    ];
+    const backend = installFakeBackend({ data, onboardingStep: 6, onboardingCompletedAt: '2026-12-10T10:00:00.000Z' });
+    renderFlow();
+    const levels = await screen.findByTestId('english-levels');
+    expect(levels).toHaveTextContent('CEFR actual B1 → objetivo C1 · Listening B2, Speaking B1');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Editar configuración por área' }));
+    await userEvent.selectOptions(screen.getByLabelText('Nivel CEFR actual'), 'B2');
+    await userEvent.click(screen.getByRole('button', { name: /Guardar/ }));
+    expect(await screen.findByTestId('english-levels')).toHaveTextContent('CEFR actual B2 → objetivo C1');
+    expect(backend.saves.at(-1)).toMatchObject({ completedStep: 6, complete: true });
+  });
+
+  it('muestra el error del backend si no se puede cargar el perfil', async () => {
+    mockIPC((cmd) => {
+      if (cmd === 'get_learning_profile') {
+        throw { kind: 'db', message: 'No se pudo abrir o actualizar la base de datos: disco lleno' };
+      }
+      return undefined;
+    });
+    renderFlow();
+    expect(await screen.findByRole('alert')).toHaveTextContent('disco lleno');
   });
 });

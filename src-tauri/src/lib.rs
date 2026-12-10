@@ -8,6 +8,9 @@ use tauri::Manager;
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // Dialogs are opened from Rust only; the webview gets no dialog permission.
+        .plugin(tauri_plugin_dialog::init())
+        .manage(commands::import::ImportPreviews::default())
         .setup(|app| {
             // A database failure is reported in the UI (every command returns it) instead of crashing.
             let state = app
@@ -62,6 +65,13 @@ pub fn run() {
             commands::organization::merge_tags,
             commands::organization::set_item_favorite,
             commands::organization::list_recent_items,
+            commands::import::pick_import_file,
+            commands::import::commit_import,
+            commands::import::cancel_import,
+            commands::import::list_imports,
+            commands::import::get_import_record,
+            commands::import::check_duplicates,
+            commands::import::export_knowledge,
         ])
         .run(tauri::generate_context!())
         .unwrap_or_else(|e| {

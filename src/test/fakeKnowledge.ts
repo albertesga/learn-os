@@ -6,7 +6,8 @@ import type {
   StatusOption,
   VersionMeta,
 } from '@/lib/ipc/knowledge';
-import { STATUS_LABELS, STATUSES } from '@/lib/ipc/knowledge';
+import { emptyItem, STATUS_LABELS, STATUSES } from '@/lib/ipc/knowledge';
+import type { ImportPreview } from '@/lib/ipc/import';
 import { installFakeBackend, NOT_HANDLED } from './fakeBackend';
 
 export function fixtureCardTypes(): CardType[] {
@@ -40,7 +41,7 @@ export function fixtureCardTypes(): CardType[] {
 
 interface Stored {
   detail: ItemDetail;
-  versions: { meta: VersionMeta; content: ItemInput }[];
+  versions: { meta: VersionMeta; content: ItemInput; importRecordId?: number }[];
   history: { id: number; fromStatus: string | null; toStatus: string; reason: string; createdAt: string }[];
 }
 
@@ -67,6 +68,7 @@ export function installKnowledgeBackend() {
   let nextId = 1;
   let nextRow = 1000;
   const now = '2026-12-10T10:00:00.000Z';
+  const imports: { nextPreview: ImportPreview | null; records: Map<number, unknown> } = { nextPreview: null, records: new Map() };
 
   const refresh = (s: Stored) => {
     s.detail.statusOptions = options(s.detail);
@@ -287,7 +289,10 @@ export function installKnowledgeBackend() {
       case 'get_item_version': {
         const s = get(args.id);
         const v = s.versions.find((x) => x.meta.versionNo === args.versionNo)!;
-        return { ...v.meta, payload: { schema: 1, status: s.detail.status, content: v.content, citations: [] } };
+        return {
+          ...v.meta,
+          payload: { schema: 1, status: s.detail.status, content: v.content, citations: [], ...(v.importRecordId ? { importRecordId: v.importRecordId } : {}) },
+        };
       }
       case 'list_status_history':
         return [...get(args.id).history].reverse();
@@ -315,11 +320,64 @@ export function installKnowledgeBackend() {
         s.detail.applications.unshift({ id: nextRow++, kind: input.kind, description: input.description, occurredOn: input.occurredOn, correctsId: null, corrected: false, createdAt: now });
         return refresh(s);
       }
+      case 'check_duplicates': {
+        const key = norm(String(args.title)).replace(/\s+/g, ' ').trim();
+        return [...items.values()]
+          .map((x) => x.detail)
+          .filter((d) => d.id !== args.excludeId && !d.archivedAt && norm(d.content.title).replace(/\s+/g, ' ').trim() === key)
+          .map((d) => ({
+            itemId: d.id,
+            title: d.content.title,
+            domainId: d.content.domainId,
+            cardTypeLabel: d.cardType.label,
+            exact: d.content.domainId === args.domainId && d.cardType.id === args.cardTypeId,
+          }));
+      }
+      case 'pick_import_file':
+        return imports.nextPreview ? structuredClone(imports.nextPreview) : null;
+      case 'cancel_import':
+        return null;
+      case 'commit_import': {
+        const preview = imports.nextPreview!;
+        const decisions = args.decisions as { index: number; decision: 'create' | 'skip' }[];
+        const itemIds: number[] = [];
+        for (const d of decisions.filter((x) => x.decision === 'create')) {
+          const card = preview.cards[d.index]!;
+          const recordId = nextRow++;
+          const created = handler('create_knowledge_item', {
+            input: { ...emptyItem(card.domainId, types.find((t) => t.label === card.cardTypeLabel)!.id), title: card.title },
+          }) as ItemDetail;
+          const st = items.get(created.id)!;
+          st.versions[0]!.meta.changeKind = 'import';
+          st.versions[0]!.importRecordId = recordId;
+          imports.records.set(recordId, {
+            id: recordId,
+            importId: 1,
+            format: preview.format,
+            fileName: preview.fileName,
+            importedAt: now,
+            position: card.position,
+            rawText: `raw ${card.title}`,
+            outcome: 'created',
+            itemId: created.id,
+            message: '',
+          });
+          itemIds.push(created.id);
+        }
+        const skipped = decisions.length - itemIds.length;
+        return { importId: 1, created: itemIds.length, skippedDuplicate: skipped, skippedUser: 0, errors: preview.errors.length, itemIds };
+      }
+      case 'list_imports':
+        return [];
+      case 'get_import_record':
+        return imports.records.get(Number(args.id));
+      case 'export_knowledge':
+        return { path: '/tmp/learn-os.json', itemCount: items.size };
       default:
         return NOT_HANDLED;
     }
   };
 
   const profile = installFakeBackend({ onboardingCompletedAt: '2026-12-10T09:00:00.000Z', onboardingStep: 6 }, handler);
-  return { items, calls, types, profile, topics, collections };
+  return { items, calls, types, profile, topics, collections, imports };
 }

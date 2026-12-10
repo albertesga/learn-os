@@ -8,6 +8,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../../migrations/0004_knowledge_cards.sql"),
     include_str!("../../migrations/0005_seed_card_types.sql"),
     include_str!("../../migrations/0006_knowledge_organization_search.sql"),
+    include_str!("../../migrations/0007_knowledge_import.sql"),
 ];
 
 pub fn migrations() -> Migrations<'static> {

@@ -18,6 +18,8 @@ import { flattenTree } from './tree';
 import { useCollections, useTopics } from './useOrganization';
 import { TypeFieldInput } from './TypeFieldInput';
 import { useCardTypes } from './useKnowledge';
+import { useDebounced } from './useDebounced';
+import { useDuplicates } from './useImport';
 
 interface Props {
   initial: ItemInput;
@@ -29,6 +31,10 @@ interface Props {
   submitLabel: string;
   onSubmit: (input: ItemInput) => void;
   onCancel: () => void;
+  /** Card being edited (excluded from the duplicate warning). */
+  itemId?: number;
+  /** Opens an existing card from the duplicate warning. */
+  onOpenItem?: (id: number) => void;
 }
 
 const EXAMPLE_KIND_LABELS = { example: 'Ejemplo', counterexample: 'Contraejemplo', sentence: 'Frase de ejemplo', own: 'Ejemplo propio' } as const;
@@ -51,6 +57,46 @@ export function cleanInput(input: ItemInput): ItemInput {
   };
 }
 
+/** Warns about cards with the same title; never blocks saving. */
+function DuplicateWarning({
+  title,
+  domainId,
+  cardTypeId,
+  itemId,
+  onOpenItem,
+}: {
+  title: string;
+  domainId: string;
+  cardTypeId: number;
+  itemId?: number;
+  onOpenItem?: (id: number) => void;
+}) {
+  const debounced = useDebounced(title, 300);
+  const dups = useDuplicates(debounced, domainId, cardTypeId, itemId);
+  const matches = dups.data ?? [];
+  if (matches.length === 0) return null;
+  const exact = matches.some((m) => m.exact);
+  return (
+    <div role="status" className="rounded-md border border-amber-500/50 bg-amber-50 px-3 py-2 text-sm dark:bg-amber-950/30">
+      <p>{exact ? 'Ya existe una tarjeta con este título en el mismo dominio y tipo.' : 'Hay tarjetas con este título en otro dominio o tipo.'} Puedes guardar igualmente.</p>
+      <ul className="mt-1">
+        {matches.map((m) => (
+          <li key={m.itemId}>
+            {onOpenItem ? (
+              <button type="button" className="underline" onClick={() => onOpenItem(m.itemId)}>
+                {m.title}
+              </button>
+            ) : (
+              m.title
+            )}{' '}
+            <span className="text-muted-foreground">· {m.cardTypeLabel}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <details open className="rounded-lg border bg-card p-4">
@@ -60,7 +106,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export function CardEditor({ initial, domains, citations = [], errors, submitting, submitLabel, onSubmit, onCancel }: Props) {
+export function CardEditor({ initial, domains, citations = [], errors, submitting, submitLabel, onSubmit, onCancel, itemId, onOpenItem }: Props) {
   const [draft, setDraft] = useState<ItemInput>(initial);
   const [tagsText, setTagsText] = useState(initial.tags.join(', '));
   const types = useCardTypes(draft.domainId);
@@ -92,6 +138,7 @@ export function CardEditor({ initial, domains, citations = [], errors, submittin
     <form onSubmit={submit} className="space-y-4" noValidate>
       <Section title="Identidad">
         {textField('title', 'Título')}
+        <DuplicateWarning title={draft.title} domainId={draft.domainId} cardTypeId={draft.cardTypeId} itemId={itemId} onOpenItem={onOpenItem} />
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label="Dominio" error={err('domainId')}>
             {(id, d) => (

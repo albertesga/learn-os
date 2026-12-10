@@ -3,12 +3,14 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { IpcError } from '@/lib/ipc/core';
 import { emptyItem, type CardType, type ItemDetail, type ItemInput } from '@/lib/ipc/knowledge';
+import type { SearchQuery } from '@/lib/ipc/organization';
 import type { LearningDomain } from '@/lib/ipc/profile';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { CardDetail } from './CardDetail';
 import { CardEditor } from './CardEditor';
 import { CardTypeEditor } from './CardTypeEditor';
 import { LibrarySearch } from './LibrarySearch';
+import { ImportExportPanel } from './ImportExportPanel';
 import { OrganizePanel } from './OrganizePanel';
 import { useCardTypes, useCreateItem, useKnowledgeItem, useUpdateItem } from './useKnowledge';
 
@@ -18,7 +20,8 @@ type View =
   | { kind: 'detail'; id: number }
   | { kind: 'edit'; id: number }
   | { kind: 'types' }
-  | { kind: 'organize' };
+  | { kind: 'organize' }
+  | { kind: 'import'; query: SearchQuery | null };
 
 export function KnowledgeLibrary() {
   const profile = useLearningProfile();
@@ -30,7 +33,14 @@ export function KnowledgeLibrary() {
 
   switch (view.kind) {
     case 'new':
-      return <NewCard domains={domains} onDone={(d) => setView({ kind: 'detail', id: d.id })} onCancel={() => setView({ kind: 'list' })} />;
+      return (
+        <NewCard
+          domains={domains}
+          onDone={(d) => setView({ kind: 'detail', id: d.id })}
+          onCancel={() => setView({ kind: 'list' })}
+          onOpen={(id) => setView({ kind: 'detail', id })}
+        />
+      );
     case 'detail':
       return <Detail id={view.id} domains={domains} onBack={() => setView({ kind: 'list' })} onEdit={() => setView({ kind: 'edit', id: view.id })} />;
     case 'edit':
@@ -39,6 +49,15 @@ export function KnowledgeLibrary() {
       return <TypesView domains={domains} onBack={() => setView({ kind: 'list' })} />;
     case 'organize':
       return <OrganizePanel domains={domains} onBack={() => setView({ kind: 'list' })} />;
+    case 'import':
+      return (
+        <ImportExportPanel
+          domains={domains}
+          searchQuery={view.query}
+          onBack={() => setView({ kind: 'list' })}
+          onOpen={(id) => setView({ kind: 'detail', id })}
+        />
+      );
     default:
       return (
         <LibrarySearch
@@ -47,6 +66,7 @@ export function KnowledgeLibrary() {
           onNew={() => setView({ kind: 'new' })}
           onTypes={() => setView({ kind: 'types' })}
           onOrganize={() => setView({ kind: 'organize' })}
+          onImportExport={(query) => setView({ kind: 'import', query })}
         />
       );
   }
@@ -65,7 +85,17 @@ function ErrorBanner({ error }: { error: unknown }) {
   );
 }
 
-function NewCard({ domains, onDone, onCancel }: { domains: LearningDomain[]; onDone: (d: ItemDetail) => void; onCancel: () => void }) {
+function NewCard({
+  domains,
+  onDone,
+  onCancel,
+  onOpen,
+}: {
+  domains: LearningDomain[];
+  onDone: (d: ItemDetail) => void;
+  onCancel: () => void;
+  onOpen: (id: number) => void;
+}) {
   const create = useCreateItem();
   const [initial] = useState<ItemInput>(() => emptyItem(domains[0]!.id, 0));
   return (
@@ -80,6 +110,7 @@ function NewCard({ domains, onDone, onCancel }: { domains: LearningDomain[]; onD
         submitLabel="Crear tarjeta"
         onSubmit={(input) => create.mutate(input, { onSuccess: onDone })}
         onCancel={onCancel}
+        onOpenItem={onOpen}
       />
     </section>
   );
@@ -106,6 +137,7 @@ function EditCard({ id, domains, onDone }: { id: number; domains: LearningDomain
       <ErrorBanner error={update.error} />
       <CardEditor
         initial={d.content}
+        itemId={d.id}
         domains={domains}
         citations={d.citations}
         errors={issuesOf(update.error)}

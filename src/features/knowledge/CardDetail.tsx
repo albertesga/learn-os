@@ -25,6 +25,7 @@ import {
   useStatusHistory,
 } from './useKnowledge';
 import { flattenTree } from './tree';
+import { useImportRecord } from './useImport';
 import { useCollections, useSetFavorite, useTopics } from './useOrganization';
 
 const TABS = ['Contenido', 'Procedencia', 'Evidencia y aplicaciones', 'Historial'] as const;
@@ -388,6 +389,25 @@ function EvidencePanel({ item }: { item: ItemDetail }) {
   );
 }
 
+/** Where an imported version came from, with access to the original record. */
+function ImportOrigin({ recordId }: { recordId: number }) {
+  const record = useImportRecord(recordId);
+  const [open, setOpen] = useState(false);
+  if (!record.data) return null;
+  const r = record.data;
+  return (
+    <div className="rounded-md bg-muted p-2 text-xs">
+      <p>
+        Importada de «{r.fileName}» ({r.format}, {r.position}) el {formatDate(r.importedAt)}.
+      </p>
+      <button type="button" className="underline" onClick={() => setOpen((o) => !o)}>
+        {open ? 'Ocultar registro original' : 'Ver registro original'}
+      </button>
+      {open && <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap">{r.rawText}</pre>}
+    </div>
+  );
+}
+
 function HistoryPanel({ item }: { item: ItemDetail }) {
   const versions = useItemVersions(item.id);
   const statuses = useStatusHistory(item.id);
@@ -419,6 +439,7 @@ function HistoryPanel({ item }: { item: ItemDetail }) {
             <p className="text-xs text-muted-foreground">
               {snapshot.data.payload.content.examples.length} ejemplos · {snapshot.data.payload.citations.length} referencias
             </p>
+            {snapshot.data.payload.importRecordId != null && <ImportOrigin recordId={snapshot.data.payload.importRecordId} />}
             {snapshot.data.versionNo !== item.currentVersion && (
               <Button
                 size="sm"

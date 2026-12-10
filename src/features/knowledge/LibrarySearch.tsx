@@ -1,5 +1,5 @@
-import { FolderTree, Plus, Search, Settings2, Star } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { ArrowDownUp, FolderTree, Plus, Search, Settings2, Star } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select } from '@/components/ui/field';
 import { SOURCE_KIND_LABELS, STATUS_LABELS, STATUSES, type ItemSummary, type KnowledgeStatus, type SourceKind } from '@/lib/ipc/knowledge';
@@ -8,6 +8,7 @@ import type { LearningDomain } from '@/lib/ipc/profile';
 import { cn } from '@/lib/utils';
 import { formatDate, todayIso } from './format';
 import { flattenTree } from './tree';
+import { useDebounced } from './useDebounced';
 import { useCardTypes } from './useKnowledge';
 import { useCollections, useRecent, useSearch, useTags, useTopics } from './useOrganization';
 
@@ -80,24 +81,17 @@ export function toQuery(text: string, f: Filters, favoritesOnly: boolean, page: 
   };
 }
 
-function useDebounced<T>(value: T, ms: number): T {
-  const [v, setV] = useState(value);
-  useEffect(() => {
-    const t = setTimeout(() => setV(value), ms);
-    return () => clearTimeout(t);
-  }, [value, ms]);
-  return v;
-}
-
 interface Props {
   domains: LearningDomain[];
   onOpen: (id: number) => void;
   onNew: () => void;
   onTypes: () => void;
   onOrganize: () => void;
+  /** Opens import/export; receives the current search when it narrows the library. */
+  onImportExport?: (query: SearchQuery | null) => void;
 }
 
-export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize }: Props) {
+export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onImportExport }: Props) {
   const [tab, setTab] = useState<Tab>('all');
   const [text, setText] = useState('');
   const [filters, setFilters] = useState<Filters>(EMPTY);
@@ -131,6 +125,14 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize }: P
           <p className="text-sm text-muted-foreground">Busca, filtra y organiza tus tarjetas de conocimiento.</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {onImportExport && (
+            <Button
+              variant="outline"
+              onClick={() => onImportExport(tab === 'all' && (debounced.trim() || activeFilters > 0) ? { ...query, limit: undefined, offset: undefined } : null)}
+            >
+              <ArrowDownUp /> Importar / Exportar
+            </Button>
+          )}
           <Button variant="outline" onClick={onOrganize}>
             <FolderTree /> Organizar
           </Button>

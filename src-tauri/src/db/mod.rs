@@ -1,4 +1,5 @@
 pub mod knowledge;
+pub mod knowledge_import;
 pub mod knowledge_organization;
 pub mod knowledge_search;
 pub mod migrations;

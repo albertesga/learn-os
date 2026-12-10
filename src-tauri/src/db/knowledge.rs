@@ -174,7 +174,7 @@ pub enum ChangeKind {
 }
 
 impl ChangeKind {
-    fn as_str(self) -> &'static str {
+    pub(crate) fn as_str(self) -> &'static str {
         match self {
             Self::Create => "create",
             Self::Edit => "edit",
@@ -347,7 +347,7 @@ pub fn update_card_type(
     get_card_type(conn, id)
 }
 
-fn domain_exists(conn: &Connection, id: &str) -> AppResult<bool> {
+pub(crate) fn domain_exists(conn: &Connection, id: &str) -> AppResult<bool> {
     Ok(conn.query_row(
         "SELECT EXISTS (SELECT 1 FROM learning_domain WHERE id = ?1)",
         [id],
@@ -520,7 +520,7 @@ fn load_content(conn: &Connection, id: i64) -> AppResult<(ItemRow, Vec<Citation>
     Ok((row, cits))
 }
 
-fn related(conn: &Connection, id: i64) -> AppResult<Vec<RelatedItem>> {
+pub(crate) fn related(conn: &Connection, id: i64) -> AppResult<Vec<RelatedItem>> {
     let rows = conn
         .prepare(
             "SELECT i.id, i.title, i.domain_id, i.status FROM knowledge_relation r
@@ -534,7 +534,7 @@ fn related(conn: &Connection, id: i64) -> AppResult<Vec<RelatedItem>> {
     Ok(rows)
 }
 
-fn evidence(conn: &Connection, id: i64) -> AppResult<Vec<Evidence>> {
+pub(crate) fn evidence(conn: &Connection, id: i64) -> AppResult<Vec<Evidence>> {
     let rows = conn
         .prepare(
             "SELECT e.id, e.kind, e.outcome, e.notes, e.occurred_at, e.origin, e.corrects_id, e.created_at,
@@ -558,7 +558,7 @@ fn evidence(conn: &Connection, id: i64) -> AppResult<Vec<Evidence>> {
     Ok(rows)
 }
 
-fn applications(conn: &Connection, id: i64) -> AppResult<Vec<Application>> {
+pub(crate) fn applications(conn: &Connection, id: i64) -> AppResult<Vec<Application>> {
     let rows = conn
         .prepare(
             "SELECT a.id, a.kind, a.description, a.occurred_on, a.corrects_id, a.created_at,
@@ -580,7 +580,11 @@ fn applications(conn: &Connection, id: i64) -> AppResult<Vec<Application>> {
     Ok(rows)
 }
 
-fn facts(has_own_explanation: bool, ev: &[Evidence], apps: &[Application]) -> EvidenceFacts {
+pub(crate) fn facts(
+    has_own_explanation: bool,
+    ev: &[Evidence],
+    apps: &[Application],
+) -> EvidenceFacts {
     let live = ev.iter().filter(|e| !e.corrected);
     EvidenceFacts {
         has_own_explanation,
@@ -673,7 +677,7 @@ pub fn list_items(conn: &Connection, f: &ListFilter) -> AppResult<Vec<ItemSummar
 
 // ---------- writing ----------
 
-fn validate_input(conn: &Connection, input: &ItemInput) -> AppResult<CardType> {
+pub(crate) fn validate_input(conn: &Connection, input: &ItemInput) -> AppResult<CardType> {
     let card_type = get_card_type(conn, input.card_type_id)
         .map_err(|_| invalid("cardTypeId", "El tipo de tarjeta no existe"))?;
     let subcategory_in_domain = match input.subcategory_option_id {
@@ -1088,10 +1092,23 @@ pub(crate) fn create_item_tx(
     kind: ChangeKind,
     import_record_id: Option<i64>,
 ) -> AppResult<i64> {
+    create_item_tx_with(tx, input, kind, import_record_id, |_, _| Ok(()))
+}
+
+/// Like `create_item_tx`, running `before_version` (e.g. imported evidence) before version 1 is
+/// written, so the first snapshot reflects it.
+pub(crate) fn create_item_tx_with(
+    tx: &Transaction,
+    input: &ItemInput,
+    kind: ChangeKind,
+    import_record_id: Option<i64>,
+    before_version: impl FnOnce(&Transaction, i64) -> AppResult<()>,
+) -> AppResult<i64> {
     validate_input(tx, input)?;
     let id = write_columns(tx, None, input)?;
     write_children(tx, id, input)?;
     insert_status_change(tx, id, None, KnowledgeStatus::Captured, "Creación", None)?;
+    before_version(tx, id)?;
     insert_version(tx, id, 1, kind, import_record_id)?;
     after_item_write(tx, id)?;
     Ok(id)
@@ -1238,7 +1255,7 @@ fn item_status(tx: &Connection, id: i64) -> AppResult<KnowledgeStatus> {
     KnowledgeStatus::parse(&s).ok_or_else(|| AppError::Internal(format!("estado desconocido {s}")))
 }
 
-fn current_facts(conn: &Connection, id: i64) -> AppResult<EvidenceFacts> {
+pub(crate) fn current_facts(conn: &Connection, id: i64) -> AppResult<EvidenceFacts> {
     let own: String = conn.query_row(
         "SELECT own_explanation FROM knowledge_item WHERE id = ?1",
         [id],

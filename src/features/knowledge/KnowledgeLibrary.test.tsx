@@ -124,3 +124,19 @@ describe('biblioteca de conocimiento', () => {
     });
   });
 });
+
+describe('aviso de duplicados', () => {
+  it('avisa al escribir un título existente y permite guardar igualmente', async () => {
+    const backend = installKnowledgeBackend();
+    await openLibrary();
+    await createIdiom();
+    await userEvent.click(within(screen.getByRole('main')).getByRole('button', { name: /Biblioteca/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /Nueva tarjeta/ }));
+    await userEvent.type(await screen.findByLabelText('Título'), 'break the  ice');
+    await userEvent.selectOptions(await screen.findByLabelText('Tipo de tarjeta'), await screen.findByRole('option', { name: 'Idiom' }));
+    expect(await screen.findByText(/Ya existe una tarjeta con este título en el mismo dominio y tipo/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Crear tarjeta' }));
+    await screen.findByRole('heading', { level: 1, name: 'break the ice' });
+    expect(backend.items.size).toBe(2);
+  });
+});

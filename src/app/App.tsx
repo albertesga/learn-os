@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { KnowledgeLibrary } from '@/features/knowledge/KnowledgeLibrary';
+import { MethodsExplorer } from '@/features/methods/MethodsExplorer';
 import { ProfileFlow } from '@/features/onboarding/ProfileFlow';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { AppShell, type Section } from './AppShell';
@@ -12,7 +13,9 @@ function Sections() {
   const section: Section = chosen ?? (profile.data?.onboardingCompletedAt ? 'library' : 'profile');
   return (
     <AppShell section={section} onNavigate={setChosen}>
-      {section === 'library' ? <KnowledgeLibrary /> : <ProfileFlow />}
+      {section === 'library' && <KnowledgeLibrary />}
+      {section === 'methods' && <MethodsExplorer />}
+      {section === 'profile' && <ProfileFlow />}
     </AppShell>
   );
 }

@@ -72,6 +72,8 @@ pub fn run() {
             commands::import::get_import_record,
             commands::import::check_duplicates,
             commands::import::export_knowledge,
+            commands::methodology::get_methodology_registry,
+            commands::methodology::list_evidence_references,
         ])
         .run(tauri::generate_context!())
         .unwrap_or_else(|e| {

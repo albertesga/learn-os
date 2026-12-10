@@ -115,6 +115,8 @@ export const citationInputSchema = z.object({
   excerpt: z.string(),
   capturedAt: z.string().nullish(),
   notes: z.string(),
+  excerptId: nullableId,
+  timestampId: nullableId,
 });
 export type CitationInput = z.infer<typeof citationInputSchema>;
 
@@ -158,6 +160,8 @@ export const citationSchema = z.object({
   notes: z.string(),
   createdAt: z.string(),
   removedAt: z.string().nullable(),
+  excerptId: z.number().int().nullish(),
+  timestampId: z.number().int().nullish(),
 });
 export type Citation = z.infer<typeof citationSchema>;
 

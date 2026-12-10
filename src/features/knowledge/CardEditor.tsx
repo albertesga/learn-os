@@ -13,6 +13,7 @@ import {
   type SourceInput,
 } from '@/lib/ipc/knowledge';
 import type { LearningDomain } from '@/lib/ipc/profile';
+import { getLearningSource } from '@/lib/ipc/sources';
 import { formatTimestamp, parseTimestamp } from './format';
 import { flattenTree } from './tree';
 import { useCollections, useTopics } from './useOrganization';
@@ -454,6 +455,13 @@ function CitationsEditor({
   const [excerpt, setExcerpt] = useState('');
   const [notes, setNotes] = useState('');
   const [localError, setLocalError] = useState('');
+  const [partId, setPartId] = useState('');
+  const sourceDetail = useQuery({
+    queryKey: ['sources', 'detail', Number(existingId)],
+    queryFn: () => getLearningSource(Number(existingId)),
+    enabled: !!existingId,
+  });
+  const parts = sourceDetail.data && String(sourceDetail.data.source.id) === existingId ? sourceDetail.data : null;
   const knownById = useMemo(() => new Map(known.map((c) => [c.id, c])), [known]);
   const sourceById = useMemo(() => new Map((sources.data ?? []).map((s) => [s.id, s])), [sources.data]);
 
@@ -477,19 +485,26 @@ function CitationsEditor({
       return;
     }
     setLocalError('');
+    // A chosen excerpt or timestamp of the source is linked and its data copied into the reference.
+    const [partKind, partRaw] = partId.split(':');
+    const ex = partKind === 'e' ? parts?.excerpts.find((x) => x.id === Number(partRaw)) : undefined;
+    const tm = partKind === 't' ? parts?.timestamps.find((x) => x.id === Number(partRaw)) : undefined;
     onChange([
       ...value,
       {
         id: null,
         sourceId: existingId ? Number(existingId) : null,
         newSource: existingId ? null : source,
-        page,
-        timestampSeconds: ts,
-        excerpt,
+        page: page || ex?.page || '',
+        timestampSeconds: tm ? tm.seconds : ts,
+        excerpt: ex ? ex.text : excerpt,
         capturedAt: new Date().toISOString().slice(0, 10),
         notes,
+        excerptId: ex?.id ?? null,
+        timestampId: tm?.id ?? null,
       },
     ]);
+    setPartId('');
     setExistingId('');
     setSource(emptySource());
     setPage('');
@@ -522,7 +537,7 @@ function CitationsEditor({
         <legend className="px-1 text-sm font-medium">Añadir referencia</legend>
         <Field label="Fuente existente">
           {(id) => (
-            <Select id={id} value={existingId} onChange={(e) => setExistingId(e.target.value)}>
+            <Select id={id} value={existingId} onChange={(e) => { setExistingId(e.target.value); setPartId(''); }}>
               <option value="">Nueva fuente…</option>
               {(sources.data ?? []).map((s) => (
                 <option key={s.id} value={s.id}>
@@ -533,6 +548,29 @@ function CitationsEditor({
             </Select>
           )}
         </Field>
+        {parts && (parts.excerpts.some((x) => !x.archivedAt) || parts.timestamps.some((x) => !x.archivedAt)) && (
+          <Field label="Cita o marca de la fuente" hint="Opcional: enlaza la referencia a una cita o un minuto guardados en la fuente">
+            {(id, d) => (
+              <Select id={id} aria-describedby={d} value={partId} onChange={(e) => setPartId(e.target.value)}>
+                <option value="">Ninguna</option>
+                {parts.excerpts
+                  .filter((x) => !x.archivedAt)
+                  .map((x) => (
+                    <option key={`e${x.id}`} value={`e:${x.id}`}>
+                      Cita: «{x.text.slice(0, 60)}»{x.page ? ` (p. ${x.page})` : ''}
+                    </option>
+                  ))}
+                {parts.timestamps
+                  .filter((x) => !x.archivedAt)
+                  .map((x) => (
+                    <option key={`t${x.id}`} value={`t:${x.id}`}>
+                      Marca {x.display} {x.label}
+                    </option>
+                  ))}
+              </Select>
+            )}
+          </Field>
+        )}
         {!existingId && (
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Tipo de fuente">

@@ -1,0 +1,199 @@
+import type { ItemDetail } from '@/lib/ipc/knowledge';
+import type { LearningSourceInput, SourceDetail } from '@/lib/ipc/sources';
+import { NOT_HANDLED } from './fakeBackend';
+import { installKnowledgeBackend, type KnowledgeExtra } from './fakeKnowledge';
+
+const now = '2026-12-10T10:00:00.000Z';
+
+const fmt = (t: number) => {
+  const h = Math.floor(t / 3600);
+  const m = Math.floor((t % 3600) / 60);
+  const s = String(t % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+};
+
+function parseAt(at: string): number | null {
+  const parts = at.trim().split(':');
+  if (!at.trim() || parts.length > 3 || parts.some((p) => !/^\d+$/.test(p))) return null;
+  const n = parts.map(Number);
+  if (n.slice(1).some((x) => x >= 60)) return null;
+  return n.reduce((a, b) => a * 60 + b, 0);
+}
+
+const invalid = (path: string, message: string) => ({ kind: 'validation', message, issues: [{ path, message }] });
+
+/** In-memory stand-in for the learning-source commands. */
+export function sourcesHandler() {
+  const sources = new Map<number, SourceDetail>();
+  const opened: { sourceId: number; timestampId: number | null }[] = [];
+  let next = 500;
+
+  const get = (id: unknown) => {
+    const d = sources.get(Number(id));
+    if (!d) throw { kind: 'notFound', message: 'La fuente no existe' };
+    return d;
+  };
+  const check = (input: LearningSourceInput) => {
+    if (!input.title.trim()) throw invalid('title', 'La fuente necesita un título');
+    if (input.url && !/^https?:\/\/\S+/.test(input.url)) throw invalid('url', 'Solo se admiten enlaces web (http o https)');
+  };
+  const seek = (d: SourceDetail) => d.source.kind === 'video' && /youtu\.?be/.test(d.source.url);
+  const refresh = (d: SourceDetail) => {
+    d.missingTranscript = d.source.kind === 'video' && !d.attachments.some((a) => a.kind === 'transcript' && !a.archivedAt);
+    d.supportsSeek = seek(d);
+    d.timestamps.sort((a, b) => a.seconds - b.seconds);
+    return structuredClone(d);
+  };
+
+  const handler: KnowledgeExtra = (cmd, args, core) => {
+    switch (cmd) {
+      case 'list_learning_sources':
+        return [...sources.values()]
+          .filter((d) => !d.source.archivedAt)
+          .map((d) => ({
+            ...d.source,
+            cardCount: new Set(d.linkedItems.map((l) => l.itemId)).size,
+            excerptCount: d.excerpts.length,
+            timestampCount: d.timestamps.length,
+            attachmentCount: d.attachments.length,
+          }));
+      case 'list_sources':
+        return [...sources.values()].map(({ source: s }) => ({
+          id: s.id,
+          kind: s.kind,
+          title: s.title,
+          author: s.author,
+          url: s.url,
+          publisher: s.publisher,
+          publishedOn: s.publishedOn,
+          reliabilityNotes: s.reliabilityNotes,
+          createdAt: s.createdAt,
+        }));
+      case 'get_learning_source':
+        return refresh(get(args.id));
+      case 'create_learning_source': {
+        const input = args.input as LearningSourceInput;
+        check(input);
+        const id = next++;
+        const d: SourceDetail = {
+          source: { ...structuredClone(input), id, createdAt: now, updatedAt: null, archivedAt: null },
+          excerpts: [],
+          timestamps: [],
+          attachments: [],
+          linkedItems: [],
+          missingTranscript: false,
+          supportsSeek: false,
+        };
+        sources.set(id, d);
+        return refresh(d);
+      }
+      case 'update_learning_source': {
+        const d = get(args.id);
+        const input = args.input as LearningSourceInput;
+        check(input);
+        d.source = { ...d.source, ...structuredClone(input), updatedAt: now };
+        return refresh(d);
+      }
+      case 'set_source_archived': {
+        const d = get(args.id);
+        d.source.archivedAt = args.archived ? now : null;
+        return refresh(d);
+      }
+      case 'add_source_excerpt': {
+        const d = get(args.sourceId);
+        const i = args.input as { text: string; chapter: string; page: string; notes: string };
+        if (!i.text.trim()) throw invalid('text', 'La cita no puede estar vacía');
+        d.excerpts.push({ id: next++, ...i, createdAt: now, archivedAt: null });
+        return refresh(d);
+      }
+      case 'add_video_timestamp': {
+        const d = get(args.sourceId);
+        const i = args.input as { at: string; label: string; notes: string };
+        const seconds = parseAt(i.at);
+        if (seconds === null) throw invalid('at', 'Marca de tiempo no válida (usa h:mm:ss, mm:ss o segundos)');
+        d.timestamps.push({ id: next++, seconds, display: fmt(seconds), label: i.label, notes: i.notes, createdAt: now, archivedAt: null });
+        return refresh(d);
+      }
+      case 'add_source_attachment': {
+        const d = get(args.sourceId);
+        const i = args.input as SourceDetail['attachments'][number];
+        if (i.origin === 'lawful_source' && !i.originUrl.trim()) throw invalid('originUrl', 'Indica la URL de la fuente lícita');
+        d.attachments.push({ ...i, id: next++, createdAt: now, archivedAt: null });
+        return refresh(d);
+      }
+      case 'set_source_part_archived': {
+        for (const d of sources.values()) {
+          const list = args.part === 'excerpt' ? d.excerpts : args.part === 'timestamp' ? d.timestamps : d.attachments;
+          const x = list.find((p) => p.id === args.id);
+          if (x) {
+            x.archivedAt = args.archived ? now : null;
+            return refresh(d);
+          }
+        }
+        throw { kind: 'notFound', message: 'El elemento no existe' };
+      }
+      case 'link_source_to_item': {
+        const i = args.input as { sourceId: number; itemId: number; timestampId?: number | null; excerptId?: number | null };
+        const d = get(i.sourceId);
+        const item = core('get_knowledge_item', { id: i.itemId }) as ItemDetail;
+        const ts = d.timestamps.find((t) => t.id === i.timestampId);
+        d.linkedItems.push({
+          citationId: next++,
+          itemId: i.itemId,
+          title: item.content.title,
+          domainId: item.content.domainId,
+          cardTypeLabel: item.cardType.label,
+          excerptId: i.excerptId ?? null,
+          timestampId: i.timestampId ?? null,
+          page: '',
+          timestampSeconds: ts?.seconds ?? null,
+          createdAt: now,
+          removedAt: null,
+        });
+        return refresh(d);
+      }
+      case 'open_source_url': {
+        const d = get(args.sourceId);
+        const timestampId = (args.timestampId as number | null) ?? null;
+        opened.push({ sourceId: d.source.id, timestampId });
+        const t = d.timestamps.find((x) => x.id === timestampId);
+        return { seekHint: t && !seek(d) ? `Ve al minuto ${t.display}` : null };
+      }
+      default:
+        return NOT_HANDLED;
+    }
+  };
+
+  /** Registers a card created from a source (used by fakes of later features). */
+  const recordLink = (sourceId: number, item: ItemDetail, timestampId: number | null = null, excerptId: number | null = null) => {
+    const d = get(sourceId);
+    d.linkedItems.push({
+      citationId: next++,
+      itemId: item.id,
+      title: item.content.title,
+      domainId: item.content.domainId,
+      cardTypeLabel: item.cardType.label,
+      excerptId,
+      timestampId,
+      page: '',
+      timestampSeconds: d.timestamps.find((t) => t.id === timestampId)?.seconds ?? null,
+      createdAt: now,
+      removedAt: null,
+    });
+  };
+
+  return { handler, sources, opened, recordLink, nextId: () => next++ };
+}
+
+/** Knowledge backend plus sources, chaining further handlers. */
+export function installSourcesBackend(more?: KnowledgeExtra) {
+  const src = sourcesHandler();
+  const backend = installKnowledgeBackend((cmd, args, core) => {
+    if (more) {
+      const r = more(cmd, args, core);
+      if (r !== NOT_HANDLED) return r;
+    }
+    return src.handler(cmd, args, core);
+  });
+  return { ...backend, src };
+}

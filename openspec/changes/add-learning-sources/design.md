@@ -25,7 +25,7 @@ Primer cambio de la Fase 4 (de tres). Amplía `knowledge_source` / `knowledge_it
 - Validación de `SourceInput` (tipo, subtipo solo para vídeo, conceptos sin vacíos ni duplicados normalizados).
 
 ### Abrir en navegador
-`tauri-plugin-opener` 2.7.3 (última estable en crates.io, verificada el 2026-12-10). Se registra en el builder y se usa desde el comando `open_source_url` con la API Rust del plugin (firma exacta `TODO(verify)` al compilar con el código fuente del crate). La URL se revalida en Rust. No se añaden permisos `opener:*` a la capability: JS no puede abrir URLs arbitrarias.
+`tauri-plugin-opener` 2.7.3 (última estable en crates.io, verificada el 2026-12-10). Se registra en el builder y se usa desde el comando `open_source_url` con la API Rust del plugin (`app.opener().open_url(url, None::<&str>)`, verificado en el código fuente del crate 2.7.3; se registra con `open_js_links_on_click(false)` para no inyectar JS en la webview). La URL se revalida en Rust. No se añaden permisos `opener:*` a la capability: JS no puede abrir URLs arbitrarias.
 
 ### IPC
 | Comando | Entrada | Salida | Errores |
@@ -38,7 +38,7 @@ Primer cambio de la Fase 4 (de tres). Amplía `knowledge_source` / `knowledge_it
 | `archive_source_part` | `{ part: excerpt\|timestamp\|attachment, id }` | `SourceDetail` | not_found, db |
 | `link_source_to_item` | `{ sourceId, itemId, excerptId?, timestampId?, page?, notes? }` | `SourceDetail` | validation, not_found, db |
 | `open_source_url` | `{ sourceId, timestampId? }` | `{ opened: bool, seekHint?: string }` | validation, not_found, io |
-`link_source_to_item` inserta una cita en `knowledge_item_source` sin crear versión de la tarjeta (igual que hoy al guardar la tarjeta, la cita es un registro propio con su historial); la ficha de la tarjeta la muestra. El editor de tarjeta existente sigue funcionando y gana selector opcional de cita/marca.
+`link_source_to_item` guarda una nueva versión de la tarjeta que añade la cita (misma ruta que el editor), de modo que el enlace queda también en el historial de versiones. Los datos de la cita o marca (texto, página, segundos) se copian en la referencia para que la tarjeta los siga mostrando aunque se archiven. El editor de tarjeta existente sigue funcionando y gana selector opcional de cita/marca.
 
 ### UI
 Sección nueva **Fuentes** en la navegación. Lista con filtro por tipo, ficha con pestañas Datos / Citas / Marcas (vídeo) / Adjuntos / Tarjetas. En marcas: botón "Abrir en el navegador". Texto fijo en adjuntos: "LEARN OS no descarga transcripciones. Pega una transcripción propia o de una fuente lícita."

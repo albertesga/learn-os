@@ -1,13 +1,26 @@
+import { useState } from 'react';
+import { KnowledgeLibrary } from '@/features/knowledge/KnowledgeLibrary';
 import { ProfileFlow } from '@/features/onboarding/ProfileFlow';
-import { AppShell } from './AppShell';
+import { useLearningProfile } from '@/features/onboarding/useProfile';
+import { AppShell, type Section } from './AppShell';
 import { Providers } from './providers';
+
+function Sections() {
+  const profile = useLearningProfile();
+  const [chosen, setChosen] = useState<Section | null>(null);
+  // Until onboarding is finished the profile is the natural starting point.
+  const section: Section = chosen ?? (profile.data?.onboardingCompletedAt ? 'library' : 'profile');
+  return (
+    <AppShell section={section} onNavigate={setChosen}>
+      {section === 'library' ? <KnowledgeLibrary /> : <ProfileFlow />}
+    </AppShell>
+  );
+}
 
 export function App() {
   return (
     <Providers>
-      <AppShell>
-        <ProfileFlow />
-      </AppShell>
+      <Sections />
     </Providers>
   );
 }

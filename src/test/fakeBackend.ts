@@ -48,7 +48,10 @@ export function defaultData(catalog = fixtureCatalog()): ProfileData {
 }
 
 /** In-memory stand-in for the Rust backend, persisting across renders like the real database. */
-export function installFakeBackend(initial?: Partial<LearningProfile>) {
+export const NOT_HANDLED = Symbol('not handled');
+export type ExtraHandler = (cmd: string, args: Record<string, unknown>) => unknown;
+
+export function installFakeBackend(initial?: Partial<LearningProfile>, extra?: ExtraHandler) {
   const catalog = initial?.catalog ?? fixtureCatalog();
   const state: { profile: LearningProfile; saves: SaveProfileInput[] } = {
     profile: {
@@ -62,6 +65,10 @@ export function installFakeBackend(initial?: Partial<LearningProfile>) {
   };
   let nextId = 100;
   mockIPC((cmd, args) => {
+    if (extra) {
+      const handled = extra(cmd, (args ?? {}) as Record<string, unknown>);
+      if (handled !== NOT_HANDLED) return handled;
+    }
     const input = (args as { input?: Record<string, unknown> }).input;
     switch (cmd) {
       case 'app_info':

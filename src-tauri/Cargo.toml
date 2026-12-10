@@ -19,7 +19,9 @@ serde_json = "1"
 thiserror = "2"
 rusqlite = { version = "0.43", features = ["bundled"] }
 rusqlite_migration = "2.9"
+csv = "1.4"
+tauri-plugin-dialog = "2.9"
+tempfile = "3"
 
 [dev-dependencies]
 tauri = { version = "2.13", features = ["test"] }
-tempfile = "3"

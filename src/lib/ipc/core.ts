@@ -2,7 +2,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { z } from 'zod';
 
 export const appErrorSchema = z.object({
-  kind: z.enum(['validation', 'notFound', 'db', 'internal']),
+  kind: z.enum(['validation', 'notFound', 'conflict', 'db', 'internal']),
   message: z.string(),
   issues: z.array(z.object({ path: z.string(), message: z.string() })).optional(),
 });

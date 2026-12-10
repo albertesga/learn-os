@@ -1,3 +1,7 @@
+pub mod knowledge;
+pub mod knowledge_import;
+pub mod knowledge_organization;
+pub mod knowledge_search;
 pub mod migrations;
 pub mod profile;
 
@@ -51,6 +55,7 @@ pub fn open(path: &Path) -> AppResult<Connection> {
     let mut conn = Connection::open(path)?;
     configure(&conn)?;
     migrations::migrations().to_latest(&mut conn)?;
+    knowledge_search::ensure_index(&mut conn)?;
     Ok(conn)
 }
 
@@ -59,6 +64,7 @@ pub fn open_in_memory() -> AppResult<Connection> {
     let mut conn = Connection::open_in_memory()?;
     configure(&conn)?;
     migrations::migrations().to_latest(&mut conn)?;
+    knowledge_search::ensure_index(&mut conn)?;
     Ok(conn)
 }
 

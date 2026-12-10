@@ -1,9 +1,23 @@
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, Library, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getAppInfo } from '@/lib/ipc/app';
+import { cn } from '@/lib/utils';
 
-export function AppShell({ children }: { children: ReactNode }) {
+export type Section = 'library' | 'profile';
+
+const NAV: { id: Section; label: string; icon: typeof Library }[] = [
+  { id: 'library', label: 'Biblioteca', icon: Library },
+  { id: 'profile', label: 'Perfil', icon: UserRound },
+];
+
+interface Props {
+  children: ReactNode;
+  section?: Section;
+  onNavigate?: (s: Section) => void;
+}
+
+export function AppShell({ children, section, onNavigate }: Props) {
   const info = useQuery({ queryKey: ['app-info'], queryFn: getAppInfo });
   return (
     <div className="flex min-h-screen flex-col">
@@ -12,6 +26,25 @@ export function AppShell({ children }: { children: ReactNode }) {
           <BookOpen aria-hidden className="size-5 text-primary" />
           LEARN OS
         </div>
+        {onNavigate && (
+          <nav aria-label="Principal" className="flex gap-1">
+            {NAV.map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-current={section === id ? 'page' : undefined}
+                onClick={() => onNavigate(id)}
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm',
+                  section === id ? 'bg-muted font-medium' : 'text-muted-foreground hover:bg-muted',
+                )}
+              >
+                <Icon aria-hidden className="size-4" />
+                {label}
+              </button>
+            ))}
+          </nav>
+        )}
         <span className="text-xs text-muted-foreground" data-testid="app-version">
           {info.data ? `v${info.data.appVersion} · esquema ${info.data.schemaVersion}` : null}
         </span>

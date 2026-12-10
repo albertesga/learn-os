@@ -228,6 +228,8 @@ pub struct ItemInput {
     pub questions: Vec<QuestionInput>,
     pub citations: Vec<CitationInput>,
     pub related_item_ids: Vec<i64>,
+    pub topic_ids: Vec<i64>,
+    pub collection_ids: Vec<i64>,
 }
 
 /// Normalized form used for case- and accent-insensitive comparisons (tags, names, duplicates).

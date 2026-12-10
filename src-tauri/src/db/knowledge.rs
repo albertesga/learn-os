@@ -509,6 +509,14 @@ fn load_content(conn: &Connection, id: i64) -> AppResult<(ItemRow, Vec<Citation>
         })
         .collect();
     c.related_item_ids = related(conn, id)?.into_iter().map(|r| r.id).collect();
+    c.topic_ids = conn
+        .prepare("SELECT topic_id FROM knowledge_item_topic WHERE item_id = ?1 ORDER BY topic_id")?
+        .query_map([id], |r| r.get(0))?
+        .collect::<Result<Vec<i64>, _>>()?;
+    c.collection_ids = conn
+        .prepare("SELECT collection_id FROM knowledge_collection_item WHERE item_id = ?1 ORDER BY collection_id")?
+        .query_map([id], |r| r.get(0))?
+        .collect::<Result<Vec<i64>, _>>()?;
     Ok((row, cits))
 }
 
@@ -1063,13 +1071,14 @@ fn write_children(tx: &Transaction, id: i64, input: &ItemInput) -> AppResult<()>
     write_questions(tx, id, &input.questions)?;
     write_citations(tx, id, &input.citations)?;
     write_relations(tx, id, &input.related_item_ids)?;
+    super::knowledge_organization::write_item_topics(tx, id, &input.topic_ids)?;
+    super::knowledge_organization::write_item_collections(tx, id, &input.collection_ids)?;
     Ok(())
 }
 
 /// Called after every write to a card, inside the same transaction (search index hook).
 pub(crate) fn after_item_write(tx: &Transaction, id: i64) -> AppResult<()> {
-    let _ = (tx, id);
-    Ok(())
+    super::knowledge_search::reindex_item(tx, id)
 }
 
 /// Creates a card inside an open transaction (used by manual creation and imports).

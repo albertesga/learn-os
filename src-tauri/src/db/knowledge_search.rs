@@ -539,6 +539,8 @@ mod tests {
                 excerpt: String::new(),
                 captured_at: None,
                 notes: String::new(),
+                excerpt_id: None,
+                timestamp_id: None,
             }];
         });
         let r = search(&conn, &text("frost")).unwrap();
@@ -626,6 +628,8 @@ mod tests {
                 excerpt: String::new(),
                 captured_at: None,
                 notes: String::new(),
+                excerpt_id: None,
+                timestamp_id: None,
             }];
             i.next_review_at = Some("2026-12-01".into());
         });

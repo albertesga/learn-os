@@ -10,6 +10,13 @@ pub fn run() {
     tauri::Builder::default()
         // Dialogs are opened from Rust only; the webview gets no dialog permission.
         .plugin(tauri_plugin_dialog::init())
+        // The opener is used from Rust only (open_source_url); the webview gets no opener
+        // permission and no injected link handler.
+        .plugin(
+            tauri_plugin_opener::Builder::new()
+                .open_js_links_on_click(false)
+                .build(),
+        )
         .manage(commands::import::ImportPreviews::default())
         .setup(|app| {
             // A database failure is reported in the UI (every command returns it) instead of crashing.
@@ -80,6 +87,36 @@ pub fn run() {
             commands::practice::list_practice_attempts,
             commands::practice::get_capability_summary,
             commands::practice::list_portfolio,
+            commands::sources::list_learning_sources,
+            commands::sources::get_learning_source,
+            commands::sources::create_learning_source,
+            commands::sources::update_learning_source,
+            commands::sources::set_source_archived,
+            commands::sources::add_source_excerpt,
+            commands::sources::add_video_timestamp,
+            commands::sources::add_source_attachment,
+            commands::sources::set_source_part_archived,
+            commands::sources::link_source_to_item,
+            commands::sources::open_source_url,
+            commands::sources::generate_candidates,
+            commands::sources::list_candidates,
+            commands::sources::add_manual_candidate,
+            commands::sources::prepare_card_from_candidate,
+            commands::sources::approve_candidate,
+            commands::sources::set_candidate_rejected,
+            commands::capture::create_capture,
+            commands::capture::update_capture,
+            commands::capture::list_captures,
+            commands::capture::get_capture,
+            commands::capture::postpone_capture,
+            commands::capture::reactivate_capture,
+            commands::capture::set_capture_archived,
+            commands::capture::delete_capture,
+            commands::capture::create_source_from_capture,
+            commands::capture::list_capture_duplicates,
+            commands::capture::merge_captures,
+            commands::capture::prepare_card_from_capture,
+            commands::capture::create_knowledge_item_from_capture,
         ])
         .run(tauri::generate_context!())
         .unwrap_or_else(|e| {

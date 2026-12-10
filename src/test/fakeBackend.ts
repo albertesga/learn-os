@@ -71,6 +71,8 @@ export function installFakeBackend(initial?: Partial<LearningProfile>, extra?: E
     }
     const input = (args as { input?: Record<string, unknown> }).input;
     switch (cmd) {
+      case 'list_captures':
+        return { items: [], counts: { pending: 0, postponed: 0, processed: 0, archived: 0 } };
       case 'app_info':
         return { appVersion: '0.1.0', schemaVersion: 3 };
       case 'get_learning_profile':

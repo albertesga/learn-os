@@ -23,9 +23,9 @@ type View =
   | { kind: 'organize' }
   | { kind: 'import'; query: SearchQuery | null };
 
-export function KnowledgeLibrary() {
+export function KnowledgeLibrary({ initialItemId }: { initialItemId?: number | null } = {}) {
   const profile = useLearningProfile();
-  const [view, setView] = useState<View>({ kind: 'list' });
+  const [view, setView] = useState<View>(initialItemId ? { kind: 'detail', id: initialItemId } : { kind: 'list' });
   if (profile.isPending) return <p className="text-muted-foreground">Cargando…</p>;
   if (profile.isError) return <p role="alert" className="text-destructive">{profile.error.message}</p>;
   const domains = profile.data.catalog;

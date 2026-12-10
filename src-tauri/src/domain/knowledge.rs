@@ -198,6 +198,12 @@ pub struct CitationInput {
     pub captured_at: Option<String>,
     #[serde(default)]
     pub notes: String,
+    /// Optional excerpt of the same source this link points to.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub excerpt_id: Option<i64>,
+    /// Optional video timestamp of the same source this link points to.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub timestamp_id: Option<i64>,
 }
 
 /// Everything the user edits on a card. Also the payload stored in each version snapshot.
@@ -298,16 +304,16 @@ pub fn is_iso_date_or_datetime(s: &str) -> bool {
 }
 
 #[derive(Default)]
-struct Checker {
-    issues: Vec<Issue>,
+pub(crate) struct Checker {
+    pub(crate) issues: Vec<Issue>,
 }
 
 impl Checker {
-    fn err(&mut self, path: impl Into<String>, msg: impl Into<String>) {
+    pub(crate) fn err(&mut self, path: impl Into<String>, msg: impl Into<String>) {
         self.issues.push(Issue::new(path, msg));
     }
 
-    fn text(&mut self, path: &str, label: &str, value: &str, max: usize) {
+    pub(crate) fn text(&mut self, path: &str, label: &str, value: &str, max: usize) {
         if value.chars().count() > max {
             self.err(path, format!("{label}: máximo {max} caracteres"));
         } else if has_unsafe_chars(value) {
@@ -315,7 +321,7 @@ impl Checker {
         }
     }
 
-    fn list(&mut self, path: &str, label: &str, values: &[String]) {
+    pub(crate) fn list(&mut self, path: &str, label: &str, values: &[String]) {
         if values.len() > LIST_MAX {
             self.err(path, format!("{label}: máximo {LIST_MAX} elementos"));
         }
@@ -521,7 +527,7 @@ pub fn source_issues(path: &str, s: &SourceInput) -> Vec<Issue> {
     c.issues
 }
 
-fn validate_source(c: &mut Checker, path: &str, s: &SourceInput) {
+pub(crate) fn validate_source(c: &mut Checker, path: &str, s: &SourceInput) {
     if s.title.trim().is_empty() {
         c.err(format!("{path}.title"), "La fuente necesita un título");
     }
@@ -913,6 +919,8 @@ mod tests {
                 excerpt: String::new(),
                 captured_at: None,
                 notes: String::new(),
+                excerpt_id: None,
+                timestamp_id: None,
             },
             CitationInput {
                 id: None,
@@ -931,6 +939,8 @@ mod tests {
                 excerpt: String::new(),
                 captured_at: Some("2026-12-10".into()),
                 notes: String::new(),
+                excerpt_id: None,
+                timestamp_id: None,
             },
         ];
         let p = paths(&validate_item(&i, &ctx(&ty)));

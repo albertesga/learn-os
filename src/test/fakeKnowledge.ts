@@ -61,7 +61,13 @@ function options(d: ItemDetail): StatusOption[] {
   return STATUSES.map((s) => ({ status: s, label: STATUS_LABELS[s], allowed: missing[s].length === 0, missing: missing[s] }));
 }
 
-export function installKnowledgeBackend() {
+export type KnowledgeExtra = (
+  cmd: string,
+  args: Record<string, unknown>,
+  core: (cmd: string, args: Record<string, unknown>) => unknown,
+) => unknown;
+
+export function installKnowledgeBackend(extra?: KnowledgeExtra) {
   const types = fixtureCardTypes();
   const items = new Map<number, Stored>();
   const calls: { cmd: string; args: Record<string, unknown> }[] = [];
@@ -136,6 +142,13 @@ export function installKnowledgeBackend() {
 
   const handler = (cmd: string, args: Record<string, unknown>): unknown => {
     calls.push({ cmd, args: structuredClone(args) });
+    if (extra) {
+      const handled = extra(cmd, args, core);
+      if (handled !== NOT_HANDLED) return handled;
+    }
+    return core(cmd, args);
+  };
+  const core = (cmd: string, args: Record<string, unknown>): unknown => {
     switch (cmd) {
       case 'list_card_types': {
         const d = args.domainId as string | null;

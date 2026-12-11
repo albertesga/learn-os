@@ -1,4 +1,5 @@
 pub mod app;
+pub mod calendar;
 pub mod capture;
 pub mod focus;
 pub mod graph;

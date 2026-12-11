@@ -9,6 +9,8 @@ import { SourcesHome } from '@/features/sources/SourcesHome';
 import { VideoSessionsHome } from '@/features/video/VideoSessionsHome';
 import { GoalsHome } from '@/features/goals/GoalsHome';
 import { GraphHome } from '@/features/graph/GraphHome';
+import { PlannerHome } from '@/features/planner/PlannerHome';
+import type { CalItem } from '@/lib/ipc/calendar';
 import { InboxHome } from '@/features/capture/InboxHome';
 import { ExtractionPanel } from '@/features/sources/ExtractionPanel';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
@@ -35,6 +37,21 @@ function Sections() {
     setJump((j) => ({ sourceId, n: j.n + 1 }));
     setChosen('sources');
   };
+  /** Opens the screen of a calendar item; Focus entries arrive with domain, minutes and card/title prefilled. */
+  const launch = (i: CalItem) => {
+    if (i.launchScreen === 'focus' && i.domainId) {
+      startFocus({
+        domainId: i.domainId,
+        minutes: i.minutes ?? undefined,
+        objective: i.source === 'planned' ? i.title : undefined,
+        itemId: i.linkedKind === 'card' ? (i.linkedId ?? undefined) : undefined,
+        itemTitle: i.linkedKind === 'card' ? i.title : undefined,
+      });
+      return;
+    }
+    const target = ['inbox', 'review', 'video', 'practice', 'goals'].find((s) => s === i.launchScreen);
+    if (target) navigate(target as Section);
+  };
   const navigate = (s: Section) => {
     setJump((j) => ({ n: j.n + 1 }));
     setChosen(s);
@@ -44,6 +61,7 @@ function Sections() {
   const focus = section === 'focus' && <FocusHome key={jump.n} entry={jump.focus} onImmersiveChange={onImmersiveChange} />;
   return (
     <AppShell section={section} onNavigate={navigate} bare={immersive && section === 'focus'}>
+      {section === 'plan' && <PlannerHome key={jump.n} onLaunch={launch} onOpenProfile={() => navigate('profile')} />}
       {section === 'inbox' && <InboxHome key={jump.n} onOpenItem={openItem} onOpenSource={openSource} />}
       {section === 'library' && <KnowledgeLibrary key={jump.n} initialItemId={jump.itemId} onStartFocus={startFocus} />}
       {section === 'sources' && (

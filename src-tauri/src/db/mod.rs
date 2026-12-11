@@ -1,3 +1,4 @@
+pub mod calendar;
 pub mod capture;
 pub mod extraction;
 pub mod focus;

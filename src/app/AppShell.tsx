@@ -1,14 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen, BookOpenText, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
+import { BookOpen, BookOpenText, CalendarDays, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getAppInfo } from '@/lib/ipc/app';
 import { QuickCapture } from '@/features/capture/QuickCapture';
 import { useInboxCounts } from '@/features/capture/useCapture';
 import { cn } from '@/lib/utils';
 
-export type Section = 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'graph' | 'methods' | 'profile';
+export type Section = 'plan' | 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'graph' | 'methods' | 'profile';
 
 const NAV: { id: Section; label: string; icon: typeof Library }[] = [
+  { id: 'plan', label: 'Plan', icon: CalendarDays },
   { id: 'inbox', label: 'Bandeja', icon: Inbox },
   { id: 'library', label: 'Biblioteca', icon: Library },
   { id: 'sources', label: 'Fuentes', icon: BookOpenText },

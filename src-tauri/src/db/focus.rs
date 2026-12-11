@@ -297,9 +297,17 @@ struct ResolvedStart {
     plan: Vec<PlannedStage>,
 }
 
-fn domain_item_ids(conn: &Connection, domain_id: &str) -> AppResult<Vec<i64>> {
+/// Starter-path cards first, in path order (module, position), then the rest by age.
+const PATH_JOIN: &str = "LEFT JOIN (SELECT item_id, min(module_order * 100000 + card_order) AS pos
+                          FROM starter_pack_item GROUP BY item_id) sp ON sp.item_id = i.id";
+const PATH_ORDER: &str = "sp.pos IS NULL, sp.pos, i.id";
+
+pub(crate) fn domain_item_ids(conn: &Connection, domain_id: &str) -> AppResult<Vec<i64>> {
     Ok(conn
-        .prepare("SELECT id FROM knowledge_item WHERE domain_id = ?1 AND archived_at IS NULL ORDER BY id LIMIT ?2")?
+        .prepare(&format!(
+            "SELECT i.id FROM knowledge_item i {PATH_JOIN}
+             WHERE i.domain_id = ?1 AND i.archived_at IS NULL ORDER BY {PATH_ORDER} LIMIT ?2"
+        ))?
         .query_map(params![domain_id, f::MAX_SCOPE_ITEMS as i64], |r| r.get(0))?
         .collect::<Result<Vec<_>, _>>()?)
 }
@@ -321,10 +329,11 @@ fn topic_item_ids(conn: &Connection, domain_id: &str, topic_id: i64) -> AppResul
     }
     Ok(conn
         .prepare(
-            "WITH RECURSIVE sub(id) AS (SELECT ?2 UNION SELECT kt.id FROM knowledge_topic kt JOIN sub ON kt.parent_id = sub.id)
-             SELECT DISTINCT i.id FROM knowledge_item i JOIN knowledge_item_topic it ON it.item_id = i.id
-             WHERE it.topic_id IN (SELECT id FROM sub) AND i.domain_id = ?1 AND i.archived_at IS NULL
-             ORDER BY i.id LIMIT ?3",
+            &format!("WITH RECURSIVE sub(id) AS (SELECT ?2 UNION SELECT kt.id FROM knowledge_topic kt JOIN sub ON kt.parent_id = sub.id)
+             SELECT i.id FROM knowledge_item i {PATH_JOIN}
+             WHERE i.id IN (SELECT it.item_id FROM knowledge_item_topic it WHERE it.topic_id IN (SELECT id FROM sub))
+               AND i.domain_id = ?1 AND i.archived_at IS NULL
+             ORDER BY {PATH_ORDER} LIMIT ?3"),
         )?
         .query_map(params![domain_id, topic_id, f::MAX_SCOPE_ITEMS as i64], |r| r.get(0))?
         .collect::<Result<Vec<_>, _>>()?)

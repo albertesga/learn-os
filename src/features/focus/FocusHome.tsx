@@ -18,6 +18,8 @@ export interface FocusEntry {
   itemId?: number;
   itemTitle?: string;
   domainId: string;
+  /** Topic to study (starter path module from the daily plan). */
+  topicId?: number;
   /** Prefilled from a calendar entry. */
   minutes?: number;
   objective?: string;
@@ -156,8 +158,8 @@ function StartForm({ entry, plan, onStarted }: { entry?: FocusEntry; plan: Extra
   const [domainId, setDomainId] = useState<string | null>(plan?.domainId ?? entry?.domainId ?? null);
   const current = domainId ?? domains[0]?.id ?? null;
   const setup = useFocusSetup(current);
-  const [origin, setOrigin] = useState<FocusOrigin>(plan ? 'daily_plan' : entry?.itemId ? 'card' : 'domain');
-  const [topicId, setTopicId] = useState<number | null>(null);
+  const [origin, setOrigin] = useState<FocusOrigin>(plan ? 'daily_plan' : entry?.itemId ? 'card' : entry?.topicId ? 'topic' : 'domain');
+  const [topicId, setTopicId] = useState<number | null>(entry?.topicId ?? null);
   const [objective, setObjective] = useState(entry?.objective ?? '');
   const [minutes, setMinutes] = useState<number | null>(plan?.minutes ?? entry?.minutes ?? null);
   const [custom, setCustom] = useState('');

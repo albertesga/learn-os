@@ -1,0 +1,2787 @@
+{
+ "format": "learn-os.starter-pack",
+ "version": 1,
+ "packId": "core",
+ "packVersion": "2026.12.1",
+ "domainId": "rhetoric",
+ "title": "Retórica: de los fundamentos al debate",
+ "notes": "Definiciones con fuente de referencia; las técnicas marcadas «convención práctica» son heurísticas sin evidencia de eficacia.",
+ "modules": [
+  {
+   "key": "rh-01-foundations",
+   "order": 1,
+   "title": "Fundamentos",
+   "description": "Los tres modos de persuasión, la audiencia y el propósito.",
+   "affinity": [
+    "persuasion",
+    "communication",
+    "public_speaking"
+   ],
+   "base": true,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "01 · Fundamentos"
+   ],
+   "cards": [
+    {
+     "uid": "rh-01-01",
+     "type": "technique",
+     "title": "Ethos",
+     "definition": "Persuasión basada en la credibilidad y el carácter de quien habla.",
+     "explanation": "Aristóteles lo distingue como uno de los tres modos de persuasión: confiamos más en quien parece competente, honesto y bienintencionado.",
+     "fields": {
+      "purpose": "Ganar confianza antes de pedir que te crean.",
+      "when_useful": "Al presentarte ante un público que no te conoce.",
+      "when_inappropriate": "Cuando sustituye a las pruebas: la autoridad no hace verdadero un argumento."
+     },
+     "examples": [
+      {
+       "text": "«Llevo 15 años tratando a pacientes con esta lesión.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Ethos»?",
+       "a": "Persuasión basada en la credibilidad y el carácter de quien habla."
+      },
+      {
+       "q": "Pon un ejemplo de «Ethos» o reconócelo en este: «Llevo 15 años tratando a pacientes con esta lesión.»",
+       "a": "Aristóteles lo distingue como uno de los tres modos de persuasión: confiamos más en quien parece competente, honesto y bienintencionado."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Ethos»?",
+       "a": "Cuando sustituye a las pruebas: la autoridad no hace verdadero un argumento."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica (Aristóteles)",
+       "url": "https://es.wikipedia.org/wiki/Retórica_(Aristóteles)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-01-02",
+     "type": "technique",
+     "title": "Pathos",
+     "definition": "Persuasión que apela a las emociones del público.",
+     "explanation": "Segundo modo aristotélico: disponer al oyente emocionalmente hacia la conclusión.",
+     "fields": {
+      "purpose": "Mover a la acción, no solo informar.",
+      "when_useful": "Para dar peso humano a datos abstractos.",
+      "when_inappropriate": "Si manipula o sustituye a las razones; el público lo detecta y pierdes ethos."
+     },
+     "examples": [
+      {
+       "text": "Contar la historia concreta de una familia afectada antes de dar la cifra."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pathos»?",
+       "a": "Persuasión que apela a las emociones del público."
+      },
+      {
+       "q": "Pon un ejemplo de «Pathos» o reconócelo en este: Contar la historia concreta de una familia afectada antes de dar la cifra.",
+       "a": "Segundo modo aristotélico: disponer al oyente emocionalmente hacia la conclusión."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Pathos»?",
+       "a": "Si manipula o sustituye a las razones; el público lo detecta y pierdes ethos."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica (Aristóteles)",
+       "url": "https://es.wikipedia.org/wiki/Retórica_(Aristóteles)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-01-03",
+     "type": "technique",
+     "title": "Logos",
+     "definition": "Persuasión mediante el razonamiento y las pruebas.",
+     "explanation": "Tercer modo aristotélico: el propio discurso demuestra o parece demostrar.",
+     "fields": {
+      "purpose": "Convencer con razones verificables.",
+      "when_useful": "Ante públicos técnicos o escépticos.",
+      "when_inappropriate": "Solo datos sin contexto: aburre y no mueve a actuar."
+     },
+     "examples": [
+      {
+       "text": "«Si el coste baja un 20 % y las ventas se mantienen, el margen sube.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Logos»?",
+       "a": "Persuasión mediante el razonamiento y las pruebas."
+      },
+      {
+       "q": "Pon un ejemplo de «Logos» o reconócelo en este: «Si el coste baja un 20 % y las ventas se mantienen, el margen sube.»",
+       "a": "Tercer modo aristotélico: el propio discurso demuestra o parece demostrar."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Logos»?",
+       "a": "Solo datos sin contexto: aburre y no mueve a actuar."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica (Aristóteles)",
+       "url": "https://es.wikipedia.org/wiki/Retórica_(Aristóteles)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-01-04",
+     "type": "communication_principle",
+     "title": "Kairós",
+     "definition": "El momento oportuno para decir algo.",
+     "explanation": "Concepto de la retórica griega: el mismo argumento funciona o fracasa según cuándo se dice.",
+     "fields": {
+      "purpose": "Elegir el momento y no solo el mensaje.",
+      "when_useful": "Negociaciones, propuestas, feedback.",
+      "when_inappropriate": "Forzar el momento: esperar siempre «el instante perfecto» paraliza."
+     },
+     "examples": [
+      {
+       "text": "Pedir un aumento justo después de cerrar un gran proyecto."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Kairós»?",
+       "a": "El momento oportuno para decir algo."
+      },
+      {
+       "q": "Pon un ejemplo de «Kairós» o reconócelo en este: Pedir un aumento justo después de cerrar un gran proyecto.",
+       "a": "Concepto de la retórica griega: el mismo argumento funciona o fracasa según cuándo se dice."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Kairós»?",
+       "a": "Forzar el momento: esperar siempre «el instante perfecto» paraliza."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-01-05",
+     "type": "communication_principle",
+     "title": "Conocer a la audiencia",
+     "definition": "Adaptar argumentos, ejemplos y lenguaje a quien escucha.",
+     "explanation": "La retórica clásica analiza al oyente para elegir qué decir y cómo.",
+     "fields": {
+      "purpose": "Que el mensaje llegue a esta audiencia concreta.",
+      "when_useful": "Siempre, antes de preparar cualquier intervención.",
+      "when_inappropriate": "Cuando adaptar se convierte en decir a cada uno lo que quiere oír."
+     },
+     "examples": [
+      {
+       "text": "Explicar la misma propuesta con cifras al CFO y con impacto en clientes al equipo comercial."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Conocer a la audiencia»?",
+       "a": "Adaptar argumentos, ejemplos y lenguaje a quien escucha."
+      },
+      {
+       "q": "Pon un ejemplo de «Conocer a la audiencia» o reconócelo en este: Explicar la misma propuesta con cifras al CFO y con impacto en clientes al equipo comercial.",
+       "a": "La retórica clásica analiza al oyente para elegir qué decir y cómo."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Conocer a la audiencia»?",
+       "a": "Cuando adaptar se convierte en decir a cada uno lo que quiere oír."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-01-06",
+     "type": "communication_principle",
+     "title": "Propósito del discurso",
+     "definition": "Tener claro qué debe pensar, sentir o hacer el público al terminar.",
+     "explanation": "Aristóteles distingue géneros según su fin: deliberativo (decidir), judicial (juzgar) y epidíctico (elogiar o censurar).",
+     "fields": {
+      "purpose": "Dar dirección a todo lo demás.",
+      "when_useful": "Al preparar cualquier intervención.",
+      "when_inappropriate": "Cuando el propósito se impone sin escuchar a la audiencia."
+     },
+     "examples": [
+      {
+       "text": "«Al acabar, quiero que aprobéis el presupuesto.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Propósito del discurso»?",
+       "a": "Tener claro qué debe pensar, sentir o hacer el público al terminar."
+      },
+      {
+       "q": "Pon un ejemplo de «Propósito del discurso» o reconócelo en este: «Al acabar, quiero que aprobéis el presupuesto.»",
+       "a": "Aristóteles distingue géneros según su fin: deliberativo (decidir), judicial (juzgar) y epidíctico (elogiar o censurar)."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Propósito del discurso»?",
+       "a": "Cuando el propósito se impone sin escuchar a la audiencia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica (Aristóteles)",
+       "url": "https://es.wikipedia.org/wiki/Retórica_(Aristóteles)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-01-07",
+     "type": "communication_principle",
+     "title": "Decoro",
+     "definition": "Ajustar el estilo al tema, la ocasión y el público.",
+     "explanation": "Principio clásico del aptum: lo adecuado depende del contexto.",
+     "fields": {
+      "purpose": "Que la forma no estorbe al mensaje.",
+      "when_useful": "Al elegir tono y registro.",
+      "when_inappropriate": "Si se confunde con no decir nada incómodo."
+     },
+     "examples": [
+      {
+       "text": "No usar chistes en un funeral; no usar jerga técnica en una boda."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Decoro»?",
+       "a": "Ajustar el estilo al tema, la ocasión y el público."
+      },
+      {
+       "q": "Pon un ejemplo de «Decoro» o reconócelo en este: No usar chistes en un funeral; no usar jerga técnica en una boda.",
+       "a": "Principio clásico del aptum: lo adecuado depende del contexto."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Decoro»?",
+       "a": "Si se confunde con no decir nada incómodo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-01-08",
+     "type": "communication_principle",
+     "title": "Carga de la prueba",
+     "definition": "Quien afirma algo nuevo es quien debe aportar pruebas.",
+     "explanation": "Principio de argumentación: no basta con exigir que el otro demuestre lo contrario.",
+     "fields": {
+      "purpose": "Evitar debates en que se dan por buenas afirmaciones sin apoyo.",
+      "when_useful": "Al recibir afirmaciones extraordinarias.",
+      "when_inappropriate": "Usado como táctica para no responder nunca."
+     },
+     "examples": [
+      {
+       "text": "«Dices que el plan fracasará: ¿en qué datos te basas?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Carga de la prueba»?",
+       "a": "Quien afirma algo nuevo es quien debe aportar pruebas."
+      },
+      {
+       "q": "Pon un ejemplo de «Carga de la prueba» o reconócelo en este: «Dices que el plan fracasará: ¿en qué datos te basas?»",
+       "a": "Principio de argumentación: no basta con exigir que el otro demuestre lo contrario."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Carga de la prueba»?",
+       "a": "Usado como táctica para no responder nunca."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-02-structure",
+   "order": 2,
+   "title": "Estructura del discurso",
+   "description": "Cómo ordenar una intervención: de los cánones clásicos a PREP.",
+   "affinity": [
+    "public_speaking",
+    "presentation",
+    "communication"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "02 · Estructura del discurso"
+   ],
+   "cards": [
+    {
+     "uid": "rh-02-01",
+     "type": "technique",
+     "title": "Los cinco cánones",
+     "definition": "Las cinco fases de la retórica clásica: inventio, dispositio, elocutio, memoria y actio.",
+     "explanation": "Encontrar argumentos, ordenarlos, darles forma, memorizarlos y pronunciarlos.",
+     "fields": {
+      "purpose": "Tener un proceso completo de preparación.",
+      "when_useful": "Al preparar cualquier discurso.",
+      "when_inappropriate": "Seguirlo de forma rígida en intervenciones breves."
+     },
+     "examples": [
+      {
+       "text": "Preparar una charla: ideas → orden → frases → ensayo → entrega."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Los cinco cánones»?",
+       "a": "Las cinco fases de la retórica clásica: inventio, dispositio, elocutio, memoria y actio."
+      },
+      {
+       "q": "Pon un ejemplo de «Los cinco cánones» o reconócelo en este: Preparar una charla: ideas → orden → frases → ensayo → entrega.",
+       "a": "Encontrar argumentos, ordenarlos, darles forma, memorizarlos y pronunciarlos."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Los cinco cánones»?",
+       "a": "Seguirlo de forma rígida en intervenciones breves."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-02-02",
+     "type": "technique",
+     "title": "Exordio",
+     "definition": "Inicio del discurso que capta la atención y predispone al público.",
+     "explanation": "Su función clásica es hacer al oyente atento, benévolo y dócil.",
+     "fields": {
+      "purpose": "Ganar la atención en los primeros segundos.",
+      "when_useful": "Cualquier presentación.",
+      "when_inappropriate": "Entradas largas que retrasan el contenido."
+     },
+     "examples": [
+      {
+       "text": "Empezar con una pregunta o un dato sorprendente."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Exordio»?",
+       "a": "Inicio del discurso que capta la atención y predispone al público."
+      },
+      {
+       "q": "Pon un ejemplo de «Exordio» o reconócelo en este: Empezar con una pregunta o un dato sorprendente.",
+       "a": "Su función clásica es hacer al oyente atento, benévolo y dócil."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Exordio»?",
+       "a": "Entradas largas que retrasan el contenido."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-02-03",
+     "type": "technique",
+     "title": "Narración",
+     "definition": "Exposición breve y clara de los hechos.",
+     "explanation": "Sitúa al público: qué pasó, a quién, cuándo.",
+     "fields": {
+      "purpose": "Dar el contexto que necesitan los argumentos.",
+      "when_useful": "Antes de argumentar.",
+      "when_inappropriate": "Detalles irrelevantes que diluyen."
+     },
+     "examples": [
+      {
+       "text": "«En marzo cambiamos el proveedor y las quejas se duplicaron.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Narración»?",
+       "a": "Exposición breve y clara de los hechos."
+      },
+      {
+       "q": "Pon un ejemplo de «Narración» o reconócelo en este: «En marzo cambiamos el proveedor y las quejas se duplicaron.»",
+       "a": "Sitúa al público: qué pasó, a quién, cuándo."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Narración»?",
+       "a": "Detalles irrelevantes que diluyen."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-02-04",
+     "type": "technique",
+     "title": "Confirmación y refutación",
+     "definition": "Exponer las pruebas propias y responder a las contrarias.",
+     "explanation": "Partes centrales del discurso argumentativo.",
+     "fields": {
+      "purpose": "Hacer el argumento sólido y anticiparse.",
+      "when_useful": "Debates y propuestas.",
+      "when_inappropriate": "Refutar objeciones que nadie ha planteado, generando dudas."
+     },
+     "examples": [
+      {
+       "text": "«Tres razones apoyan el cambio… Se dirá que es caro, pero…»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Confirmación y refutación»?",
+       "a": "Exponer las pruebas propias y responder a las contrarias."
+      },
+      {
+       "q": "Pon un ejemplo de «Confirmación y refutación» o reconócelo en este: «Tres razones apoyan el cambio… Se dirá que es caro, pero…»",
+       "a": "Partes centrales del discurso argumentativo."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Confirmación y refutación»?",
+       "a": "Refutar objeciones que nadie ha planteado, generando dudas."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-02-05",
+     "type": "technique",
+     "title": "Peroración",
+     "definition": "Cierre que resume y mueve a la acción.",
+     "explanation": "Recapitula y apela a la emoción o a la decisión final.",
+     "fields": {
+      "purpose": "Que el público recuerde y actúe.",
+      "when_useful": "Final de cualquier intervención.",
+      "when_inappropriate": "Cierres que introducen ideas nuevas."
+     },
+     "examples": [
+      {
+       "text": "«Por eso os pido que votéis sí el jueves.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Peroración»?",
+       "a": "Cierre que resume y mueve a la acción."
+      },
+      {
+       "q": "Pon un ejemplo de «Peroración» o reconócelo en este: «Por eso os pido que votéis sí el jueves.»",
+       "a": "Recapitula y apela a la emoción o a la decisión final."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Peroración»?",
+       "a": "Cierres que introducen ideas nuevas."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-02-06",
+     "type": "technique",
+     "title": "PREP",
+     "definition": "Estructura breve: Punto, Razón, Ejemplo, Punto.",
+     "explanation": "Convención práctica para respuestas claras en reuniones o entrevistas.",
+     "fields": {
+      "purpose": "Responder con claridad en poco tiempo.",
+      "when_useful": "Preguntas improvisadas.",
+      "when_inappropriate": "Temas complejos que necesitan matices."
+     },
+     "examples": [
+      {
+       "text": "«Deberíamos lanzarlo en mayo (P) porque hay menos competencia (R); el año pasado X lo hizo y… (E). Por eso, mayo (P).»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «PREP»?",
+       "a": "Estructura breve: Punto, Razón, Ejemplo, Punto."
+      },
+      {
+       "q": "Pon un ejemplo de «PREP» o reconócelo en este: «Deberíamos lanzarlo en mayo (P) porque hay menos competencia (R); el año pasado X lo hizo y… (E). Por eso, mayo (P).»",
+       "a": "Convención práctica para respuestas claras en reuniones o entrevistas."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «PREP»?",
+       "a": "Temas complejos que necesitan matices."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-02-07",
+     "type": "technique",
+     "title": "Problema–solución",
+     "definition": "Estructura que presenta un problema y luego la propuesta que lo resuelve.",
+     "explanation": "Convención práctica muy usada en propuestas y presentaciones.",
+     "fields": {
+      "purpose": "Hacer evidente el valor de una propuesta.",
+      "when_useful": "Propuestas, ventas, proyectos.",
+      "when_inappropriate": "Si el público no percibe el problema como real."
+     },
+     "examples": [
+      {
+       "text": "«Los clientes esperan 3 días (problema); con X esperarán 1 (solución).»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Problema–solución»?",
+       "a": "Estructura que presenta un problema y luego la propuesta que lo resuelve."
+      },
+      {
+       "q": "Pon un ejemplo de «Problema–solución» o reconócelo en este: «Los clientes esperan 3 días (problema); con X esperarán 1 (solución).»",
+       "a": "Convención práctica muy usada en propuestas y presentaciones."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Problema–solución»?",
+       "a": "Si el público no percibe el problema como real."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-02-08",
+     "type": "technique",
+     "title": "Regla de una idea",
+     "definition": "Cada intervención debe defender una idea central que se pueda resumir en una frase.",
+     "explanation": "Convención práctica: si no cabe en una frase, el mensaje no está claro.",
+     "fields": {
+      "purpose": "Claridad y memorabilidad.",
+      "when_useful": "Charlas, emails, presentaciones.",
+      "when_inappropriate": "Temas que exigen exponer varias opciones por igual."
+     },
+     "examples": [
+      {
+       "text": "«La idea de hoy: lanzar antes vale más que lanzar perfecto.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Regla de una idea»?",
+       "a": "Cada intervención debe defender una idea central que se pueda resumir en una frase."
+      },
+      {
+       "q": "Pon un ejemplo de «Regla de una idea» o reconócelo en este: «La idea de hoy: lanzar antes vale más que lanzar perfecto.»",
+       "a": "Convención práctica: si no cabe en una frase, el mensaje no está claro."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Regla de una idea»?",
+       "a": "Temas que exigen exponer varias opciones por igual."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-03-arguing",
+   "order": 3,
+   "title": "Argumentar",
+   "description": "Cómo se construye un argumento sólido.",
+   "affinity": [
+    "argumentation",
+    "critical_thinking",
+    "debate"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "03 · Argumentar"
+   ],
+   "cards": [
+    {
+     "uid": "rh-03-01",
+     "type": "argument",
+     "title": "Modelo de Toulmin",
+     "definition": "Modelo para analizar argumentos: dato, conclusión, garantía, respaldo, cualificador y refutación.",
+     "explanation": "Toulmin lo propone como un esquema analítico del argumento práctico (no como evidencia de eficacia didáctica).",
+     "fields": {
+      "purpose": "Ver qué partes de un argumento faltan o son débiles.",
+      "when_useful": "Preparar o analizar argumentos.",
+      "when_inappropriate": "Aplicarlo de forma mecánica a conversaciones informales."
+     },
+     "examples": [
+      {
+       "text": "Dato: ha llovido toda la noche. Conclusión: el campo estará embarrado. Garantía: la lluvia embarra la hierba."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Modelo de Toulmin»?",
+       "a": "Modelo para analizar argumentos: dato, conclusión, garantía, respaldo, cualificador y refutación."
+      },
+      {
+       "q": "Pon un ejemplo de «Modelo de Toulmin» o reconócelo en este: Dato: ha llovido toda la noche. Conclusión: el campo estará embarrado. Garantía: la lluvia embarra la hierba.",
+       "a": "Toulmin lo propone como un esquema analítico del argumento práctico (no como evidencia de eficacia didáctica)."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Modelo de Toulmin»?",
+       "a": "Aplicarlo de forma mecánica a conversaciones informales."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Toulmin, S. (1958). The Uses of Argument [TOULMIN-1958]",
+       "url": "https://doi.org/10.1017/CBO9780511840005",
+       "kind": "book",
+       "author": "Stephen Toulmin"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-03-02",
+     "type": "argument",
+     "title": "Garantía (Toulmin)",
+     "definition": "La regla general que conecta el dato con la conclusión.",
+     "explanation": "Suele quedar implícita; hacerla explícita revela supuestos.",
+     "fields": {
+      "purpose": "Detectar supuestos ocultos.",
+      "when_useful": "Al revisar un razonamiento.",
+      "when_inappropriate": "Discutir garantías obvias que nadie pone en duda."
+     },
+     "examples": [
+      {
+       "text": "«Quien llega tarde a menudo es poco fiable» (garantía implícita en una crítica)."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Garantía (Toulmin)»?",
+       "a": "La regla general que conecta el dato con la conclusión."
+      },
+      {
+       "q": "Pon un ejemplo de «Garantía (Toulmin)» o reconócelo en este: «Quien llega tarde a menudo es poco fiable» (garantía implícita en una crítica).",
+       "a": "Suele quedar implícita; hacerla explícita revela supuestos."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Garantía (Toulmin)»?",
+       "a": "Discutir garantías obvias que nadie pone en duda."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Toulmin, S. (1958). The Uses of Argument [TOULMIN-1958]",
+       "url": "https://doi.org/10.1017/CBO9780511840005",
+       "kind": "book",
+       "author": "Stephen Toulmin"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-03-03",
+     "type": "argument",
+     "title": "Cualificador y refutación",
+     "definition": "Indicar el grado de fuerza de la conclusión y sus excepciones.",
+     "explanation": "«Probablemente», «salvo que…»: hacen el argumento más honesto y difícil de atacar.",
+     "fields": {
+      "purpose": "Ganar credibilidad mostrando los límites.",
+      "when_useful": "Afirmaciones sobre el futuro o datos incompletos.",
+      "when_inappropriate": "Tantos matices que la conclusión desaparece."
+     },
+     "examples": [
+      {
+       "text": "«Casi seguro llegaremos, salvo que haya huelga.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Cualificador y refutación»?",
+       "a": "Indicar el grado de fuerza de la conclusión y sus excepciones."
+      },
+      {
+       "q": "Pon un ejemplo de «Cualificador y refutación» o reconócelo en este: «Casi seguro llegaremos, salvo que haya huelga.»",
+       "a": "«Probablemente», «salvo que…»: hacen el argumento más honesto y difícil de atacar."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Cualificador y refutación»?",
+       "a": "Tantos matices que la conclusión desaparece."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Toulmin, S. (1958). The Uses of Argument [TOULMIN-1958]",
+       "url": "https://doi.org/10.1017/CBO9780511840005",
+       "kind": "book",
+       "author": "Stephen Toulmin"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-03-04",
+     "type": "argument",
+     "title": "Argumento por analogía",
+     "definition": "Concluir algo sobre un caso por su parecido con otro.",
+     "explanation": "Fuerza = relevancia de las semejanzas para la conclusión.",
+     "fields": {
+      "purpose": "Hacer comprensible algo nuevo.",
+      "when_useful": "Explicar ideas abstractas.",
+      "when_inappropriate": "Cuando las diferencias relevantes pesan más que las semejanzas."
+     },
+     "examples": [
+      {
+       "text": "«Si un piloto usa una checklist, un cirujano también debería.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Argumento por analogía»?",
+       "a": "Concluir algo sobre un caso por su parecido con otro."
+      },
+      {
+       "q": "Pon un ejemplo de «Argumento por analogía» o reconócelo en este: «Si un piloto usa una checklist, un cirujano también debería.»",
+       "a": "Fuerza = relevancia de las semejanzas para la conclusión."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Argumento por analogía»?",
+       "a": "Cuando las diferencias relevantes pesan más que las semejanzas."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-03-05",
+     "type": "argument",
+     "title": "Argumento por ejemplo",
+     "definition": "Generalizar a partir de uno o varios casos.",
+     "explanation": "Es más fuerte cuantos más casos y más representativos.",
+     "fields": {
+      "purpose": "Concretar una tesis.",
+      "when_useful": "Para ilustrar y apoyar.",
+      "when_inappropriate": "Con un solo caso llamativo (generalización apresurada)."
+     },
+     "examples": [
+      {
+       "text": "«Tres clientes grandes se fueron por el precio: el precio es un problema.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Argumento por ejemplo»?",
+       "a": "Generalizar a partir de uno o varios casos."
+      },
+      {
+       "q": "Pon un ejemplo de «Argumento por ejemplo» o reconócelo en este: «Tres clientes grandes se fueron por el precio: el precio es un problema.»",
+       "a": "Es más fuerte cuantos más casos y más representativos."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Argumento por ejemplo»?",
+       "a": "Con un solo caso llamativo (generalización apresurada)."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-03-06",
+     "type": "argument",
+     "title": "Argumento causal",
+     "definition": "Afirmar que una cosa produce otra.",
+     "explanation": "Exige mostrar el mecanismo y descartar otras causas.",
+     "fields": {
+      "purpose": "Explicar por qué ocurre algo.",
+      "when_useful": "Diagnósticos y propuestas.",
+      "when_inappropriate": "Cuando solo hay coincidencia temporal (post hoc)."
+     },
+     "examples": [
+      {
+       "text": "«Desde que bajamos el tiempo de espera, subieron las ventas.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Argumento causal»?",
+       "a": "Afirmar que una cosa produce otra."
+      },
+      {
+       "q": "Pon un ejemplo de «Argumento causal» o reconócelo en este: «Desde que bajamos el tiempo de espera, subieron las ventas.»",
+       "a": "Exige mostrar el mecanismo y descartar otras causas."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Argumento causal»?",
+       "a": "Cuando solo hay coincidencia temporal (post hoc)."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica",
+       "url": "https://es.wikipedia.org/wiki/Retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-03-07",
+     "type": "argument",
+     "title": "Argumento de autoridad legítimo",
+     "definition": "Apoyarse en un experto reconocido en el tema concreto.",
+     "explanation": "Es válido si la autoridad es experta en ese campo y hay consenso.",
+     "fields": {
+      "purpose": "Aportar respaldo cuando no puedes demostrarlo todo.",
+      "when_useful": "Temas técnicos.",
+      "when_inappropriate": "Autoridad fuera de su campo (falacia)."
+     },
+     "examples": [
+      {
+       "text": "«La OMS recomienda…» en un tema de salud pública."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Argumento de autoridad legítimo»?",
+       "a": "Apoyarse en un experto reconocido en el tema concreto."
+      },
+      {
+       "q": "Pon un ejemplo de «Argumento de autoridad legítimo» o reconócelo en este: «La OMS recomienda…» en un tema de salud pública.",
+       "a": "Es válido si la autoridad es experta en ese campo y hay consenso."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Argumento de autoridad legítimo»?",
+       "a": "Autoridad fuera de su campo (falacia)."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-03-08",
+     "type": "argument",
+     "title": "Steelmanning",
+     "definition": "Reconstruir la versión más fuerte del argumento contrario antes de responder.",
+     "explanation": "Lo opuesto al hombre de paja; convención práctica del debate honesto.",
+     "fields": {
+      "purpose": "Debatir con honestidad y convencer a quien discrepa.",
+      "when_useful": "Debates en los que quieres llegar a acuerdo.",
+      "when_inappropriate": "Cuando el otro argumenta de mala fe."
+     },
+     "examples": [
+      {
+       "text": "«Si lo entiendo bien, tu mejor argumento es que… ¿es así?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Steelmanning»?",
+       "a": "Reconstruir la versión más fuerte del argumento contrario antes de responder."
+      },
+      {
+       "q": "Pon un ejemplo de «Steelmanning» o reconócelo en este: «Si lo entiendo bien, tu mejor argumento es que… ¿es así?»",
+       "a": "Lo opuesto al hombre de paja; convención práctica del debate honesto."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Steelmanning»?",
+       "a": "Cuando el otro argumenta de mala fe."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-04-fallacies",
+   "order": 4,
+   "title": "Falacias frecuentes",
+   "description": "Los errores de razonamiento más comunes en debates y medios.",
+   "affinity": [
+    "logical_fallacies",
+    "critical_thinking",
+    "debate"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "04 · Falacias frecuentes"
+   ],
+   "cards": [
+    {
+     "uid": "rh-04-01",
+     "type": "fallacy",
+     "title": "Ad hominem",
+     "definition": "Atacar a la persona en lugar de su argumento.",
+     "explanation": "Desvía la atención: el argumento no se vuelve falso por quién lo dice.",
+     "fields": {
+      "purpose": "Reconocerla para no caer en ella ni usarla.",
+      "when_useful": "Al analizar debates, noticias o propuestas.",
+      "when_inappropriate": "Acusar de falacia en lugar de responder al argumento."
+     },
+     "examples": [
+      {
+       "text": "«No le hagas caso, ¿qué va a saber de economía un profesor de música?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Ad hominem»?",
+       "a": "Atacar a la persona en lugar de su argumento."
+      },
+      {
+       "q": "Pon un ejemplo de «Ad hominem» o reconócelo en este: «No le hagas caso, ¿qué va a saber de economía un profesor de música?»",
+       "a": "Desvía la atención: el argumento no se vuelve falso por quién lo dice."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Ad hominem»?",
+       "a": "Acusar de falacia en lugar de responder al argumento."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-04-02",
+     "type": "fallacy",
+     "title": "Hombre de paja",
+     "definition": "Deformar el argumento del otro para refutarlo más fácilmente.",
+     "explanation": "Se responde a una versión que nadie ha defendido.",
+     "fields": {
+      "purpose": "Reconocerla para no caer en ella ni usarla.",
+      "when_useful": "Al analizar debates, noticias o propuestas.",
+      "when_inappropriate": "Acusar de falacia en lugar de responder al argumento."
+     },
+     "examples": [
+      {
+       "text": "—Deberíamos reducir el azúcar en los menús. —¿Quieres prohibir los postres?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Hombre de paja»?",
+       "a": "Deformar el argumento del otro para refutarlo más fácilmente."
+      },
+      {
+       "q": "Pon un ejemplo de «Hombre de paja» o reconócelo en este: —Deberíamos reducir el azúcar en los menús. —¿Quieres prohibir los postres?",
+       "a": "Se responde a una versión que nadie ha defendido."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Hombre de paja»?",
+       "a": "Acusar de falacia en lugar de responder al argumento."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-04-03",
+     "type": "fallacy",
+     "title": "Falso dilema",
+     "definition": "Presentar solo dos opciones cuando hay más.",
+     "explanation": "Oculta alternativas intermedias.",
+     "fields": {
+      "purpose": "Reconocerla para no caer en ella ni usarla.",
+      "when_useful": "Al analizar debates, noticias o propuestas.",
+      "when_inappropriate": "Acusar de falacia en lugar de responder al argumento."
+     },
+     "examples": [
+      {
+       "text": "«O estás con nosotros o contra nosotros.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Falso dilema»?",
+       "a": "Presentar solo dos opciones cuando hay más."
+      },
+      {
+       "q": "Pon un ejemplo de «Falso dilema» o reconócelo en este: «O estás con nosotros o contra nosotros.»",
+       "a": "Oculta alternativas intermedias."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Falso dilema»?",
+       "a": "Acusar de falacia en lugar de responder al argumento."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-04-04",
+     "type": "fallacy",
+     "title": "Pendiente resbaladiza",
+     "definition": "Afirmar que un paso llevará inevitablemente a una cadena de consecuencias extremas.",
+     "explanation": "Sin pruebas de que cada paso cause el siguiente.",
+     "fields": {
+      "purpose": "Reconocerla para no caer en ella ni usarla.",
+      "when_useful": "Al analizar debates, noticias o propuestas.",
+      "when_inappropriate": "Acusar de falacia en lugar de responder al argumento."
+     },
+     "examples": [
+      {
+       "text": "«Si dejamos teletrabajar un día, acabaremos sin oficina.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pendiente resbaladiza»?",
+       "a": "Afirmar que un paso llevará inevitablemente a una cadena de consecuencias extremas."
+      },
+      {
+       "q": "Pon un ejemplo de «Pendiente resbaladiza» o reconócelo en este: «Si dejamos teletrabajar un día, acabaremos sin oficina.»",
+       "a": "Sin pruebas de que cada paso cause el siguiente."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Pendiente resbaladiza»?",
+       "a": "Acusar de falacia en lugar de responder al argumento."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-04-05",
+     "type": "fallacy",
+     "title": "Falsa autoridad",
+     "definition": "Apoyarse en alguien que no es experto en el tema.",
+     "explanation": "Ad verecundiam: la fama o el cargo no dan competencia en todo.",
+     "fields": {
+      "purpose": "Reconocerla para no caer en ella ni usarla.",
+      "when_useful": "Al analizar debates, noticias o propuestas.",
+      "when_inappropriate": "Acusar de falacia en lugar de responder al argumento."
+     },
+     "examples": [
+      {
+       "text": "«Este actor dice que esta dieta cura la ansiedad.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Falsa autoridad»?",
+       "a": "Apoyarse en alguien que no es experto en el tema."
+      },
+      {
+       "q": "Pon un ejemplo de «Falsa autoridad» o reconócelo en este: «Este actor dice que esta dieta cura la ansiedad.»",
+       "a": "Ad verecundiam: la fama o el cargo no dan competencia en todo."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Falsa autoridad»?",
+       "a": "Acusar de falacia en lugar de responder al argumento."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-04-06",
+     "type": "fallacy",
+     "title": "Post hoc",
+     "definition": "Concluir que A causó B solo porque B vino después de A.",
+     "explanation": "Post hoc ergo propter hoc: confunde secuencia con causa.",
+     "fields": {
+      "purpose": "Reconocerla para no caer en ella ni usarla.",
+      "when_useful": "Al analizar debates, noticias o propuestas.",
+      "when_inappropriate": "Acusar de falacia en lugar de responder al argumento."
+     },
+     "examples": [
+      {
+       "text": "«Me puse la camiseta roja y ganamos: es de la suerte.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Post hoc»?",
+       "a": "Concluir que A causó B solo porque B vino después de A."
+      },
+      {
+       "q": "Pon un ejemplo de «Post hoc» o reconócelo en este: «Me puse la camiseta roja y ganamos: es de la suerte.»",
+       "a": "Post hoc ergo propter hoc: confunde secuencia con causa."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Post hoc»?",
+       "a": "Acusar de falacia en lugar de responder al argumento."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-04-07",
+     "type": "fallacy",
+     "title": "Generalización apresurada",
+     "definition": "Sacar una conclusión general de pocos casos.",
+     "explanation": "La muestra es pequeña o no representativa.",
+     "fields": {
+      "purpose": "Reconocerla para no caer en ella ni usarla.",
+      "when_useful": "Al analizar debates, noticias o propuestas.",
+      "when_inappropriate": "Acusar de falacia en lugar de responder al argumento."
+     },
+     "examples": [
+      {
+       "text": "«Conocí a dos madrileños bordes: los madrileños son bordes.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Generalización apresurada»?",
+       "a": "Sacar una conclusión general de pocos casos."
+      },
+      {
+       "q": "Pon un ejemplo de «Generalización apresurada» o reconócelo en este: «Conocí a dos madrileños bordes: los madrileños son bordes.»",
+       "a": "La muestra es pequeña o no representativa."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Generalización apresurada»?",
+       "a": "Acusar de falacia en lugar de responder al argumento."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-04-08",
+     "type": "fallacy",
+     "title": "Petición de principio",
+     "definition": "Dar por probado lo que se quiere demostrar.",
+     "explanation": "Razonamiento circular: la conclusión está en las premisas.",
+     "fields": {
+      "purpose": "Reconocerla para no caer en ella ni usarla.",
+      "when_useful": "Al analizar debates, noticias o propuestas.",
+      "when_inappropriate": "Acusar de falacia en lugar de responder al argumento."
+     },
+     "examples": [
+      {
+       "text": "«Es fiable porque nunca miente, y sé que nunca miente porque es fiable.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Petición de principio»?",
+       "a": "Dar por probado lo que se quiere demostrar."
+      },
+      {
+       "q": "Pon un ejemplo de «Petición de principio» o reconócelo en este: «Es fiable porque nunca miente, y sé que nunca miente porque es fiable.»",
+       "a": "Razonamiento circular: la conclusión está en las premisas."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Petición de principio»?",
+       "a": "Acusar de falacia en lugar de responder al argumento."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-05-rhythm",
+   "order": 5,
+   "title": "Repetición y ritmo",
+   "description": "Figuras que hacen un mensaje memorable.",
+   "affinity": [
+    "public_speaking",
+    "persuasion"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "05 · Repetición y ritmo"
+   ],
+   "cards": [
+    {
+     "uid": "rh-05-01",
+     "type": "persuasive_device",
+     "title": "Anáfora",
+     "definition": "Repetir una o varias palabras al principio de frases sucesivas.",
+     "explanation": "Crea ritmo y énfasis acumulativo.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«Tengo un sueño… Tengo un sueño…»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Anáfora»?",
+       "a": "Repetir una o varias palabras al principio de frases sucesivas."
+      },
+      {
+       "q": "Pon un ejemplo de «Anáfora» o reconócelo en este: «Tengo un sueño… Tengo un sueño…»",
+       "a": "Crea ritmo y énfasis acumulativo."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Anáfora»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-05-02",
+     "type": "persuasive_device",
+     "title": "Epífora",
+     "definition": "Repetir palabras al final de frases sucesivas.",
+     "explanation": "Lo contrario de la anáfora; cierra cada frase con el mismo golpe.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«…del pueblo, por el pueblo, para el pueblo.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Epífora»?",
+       "a": "Repetir palabras al final de frases sucesivas."
+      },
+      {
+       "q": "Pon un ejemplo de «Epífora» o reconócelo en este: «…del pueblo, por el pueblo, para el pueblo.»",
+       "a": "Lo contrario de la anáfora; cierra cada frase con el mismo golpe."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Epífora»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-05-03",
+     "type": "persuasive_device",
+     "title": "Tricolon",
+     "definition": "Enumeración de tres elementos paralelos.",
+     "explanation": "Tres suena completo y se recuerda bien.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«Vine, vi, vencí.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Tricolon»?",
+       "a": "Enumeración de tres elementos paralelos."
+      },
+      {
+       "q": "Pon un ejemplo de «Tricolon» o reconócelo en este: «Vine, vi, vencí.»",
+       "a": "Tres suena completo y se recuerda bien."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Tricolon»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-05-04",
+     "type": "persuasive_device",
+     "title": "Quiasmo",
+     "definition": "Repetir ideas en orden inverso (AB–BA).",
+     "explanation": "Contraste memorable.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«No preguntes qué puede hacer tu país por ti; pregunta qué puedes hacer tú por tu país.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Quiasmo»?",
+       "a": "Repetir ideas en orden inverso (AB–BA)."
+      },
+      {
+       "q": "Pon un ejemplo de «Quiasmo» o reconócelo en este: «No preguntes qué puede hacer tu país por ti; pregunta qué puedes hacer tú por tu país.»",
+       "a": "Contraste memorable."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Quiasmo»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-05-05",
+     "type": "persuasive_device",
+     "title": "Antítesis",
+     "definition": "Contraponer dos ideas opuestas.",
+     "explanation": "Aclara por contraste.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«Es un pequeño paso para un hombre, un gran salto para la humanidad.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Antítesis»?",
+       "a": "Contraponer dos ideas opuestas."
+      },
+      {
+       "q": "Pon un ejemplo de «Antítesis» o reconócelo en este: «Es un pequeño paso para un hombre, un gran salto para la humanidad.»",
+       "a": "Aclara por contraste."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Antítesis»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-05-06",
+     "type": "persuasive_device",
+     "title": "Aliteración",
+     "definition": "Repetir sonidos en palabras cercanas.",
+     "explanation": "Da musicalidad y facilita el recuerdo.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«Bajo el ala aleve del leve abanico» (Rubén Darío)."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Aliteración»?",
+       "a": "Repetir sonidos en palabras cercanas."
+      },
+      {
+       "q": "Pon un ejemplo de «Aliteración» o reconócelo en este: «Bajo el ala aleve del leve abanico» (Rubén Darío).",
+       "a": "Da musicalidad y facilita el recuerdo."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Aliteración»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-05-07",
+     "type": "persuasive_device",
+     "title": "Paralelismo",
+     "definition": "Repetir la misma estructura sintáctica.",
+     "explanation": "Ordena ideas y da ritmo.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«Queremos trabajo digno, sueldos justos y horarios humanos.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Paralelismo»?",
+       "a": "Repetir la misma estructura sintáctica."
+      },
+      {
+       "q": "Pon un ejemplo de «Paralelismo» o reconócelo en este: «Queremos trabajo digno, sueldos justos y horarios humanos.»",
+       "a": "Ordena ideas y da ritmo."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Paralelismo»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-05-08",
+     "type": "persuasive_device",
+     "title": "Gradación (clímax)",
+     "definition": "Ordenar elementos de menor a mayor intensidad.",
+     "explanation": "Lleva al público hacia el punto culminante.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«Lo dudé, lo pensé, lo decidí.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Gradación (clímax)»?",
+       "a": "Ordenar elementos de menor a mayor intensidad."
+      },
+      {
+       "q": "Pon un ejemplo de «Gradación (clímax)» o reconócelo en este: «Lo dudé, lo pensé, lo decidí.»",
+       "a": "Lleva al público hacia el punto culminante."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Gradación (clímax)»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-06-figures",
+   "order": 6,
+   "title": "Figuras de pensamiento",
+   "description": "Metáfora, ironía, preguntas retóricas y cómo anticipar objeciones.",
+   "affinity": [
+    "persuasion",
+    "storytelling",
+    "public_speaking"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "06 · Figuras de pensamiento"
+   ],
+   "cards": [
+    {
+     "uid": "rh-06-01",
+     "type": "persuasive_device",
+     "title": "Pregunta retórica",
+     "definition": "Pregunta que no espera respuesta porque la respuesta es obvia o es el propio argumento.",
+     "explanation": "Implica al público y afirma algo en forma de pregunta.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«¿Vamos a quedarnos de brazos cruzados?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pregunta retórica»?",
+       "a": "Pregunta que no espera respuesta porque la respuesta es obvia o es el propio argumento."
+      },
+      {
+       "q": "Pon un ejemplo de «Pregunta retórica» o reconócelo en este: «¿Vamos a quedarnos de brazos cruzados?»",
+       "a": "Implica al público y afirma algo en forma de pregunta."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Pregunta retórica»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-06-02",
+     "type": "persuasive_device",
+     "title": "Metáfora",
+     "definition": "Nombrar una cosa con el nombre de otra con la que guarda semejanza.",
+     "explanation": "Hace visible lo abstracto.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«Esta empresa es un barco sin timón.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Metáfora»?",
+       "a": "Nombrar una cosa con el nombre de otra con la que guarda semejanza."
+      },
+      {
+       "q": "Pon un ejemplo de «Metáfora» o reconócelo en este: «Esta empresa es un barco sin timón.»",
+       "a": "Hace visible lo abstracto."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Metáfora»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-06-03",
+     "type": "persuasive_device",
+     "title": "Ironía",
+     "definition": "Decir lo contrario de lo que se quiere dar a entender.",
+     "explanation": "El contexto revela el sentido real.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«¡Qué día tan estupendo!» (bajo una tormenta)."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Ironía»?",
+       "a": "Decir lo contrario de lo que se quiere dar a entender."
+      },
+      {
+       "q": "Pon un ejemplo de «Ironía» o reconócelo en este: «¡Qué día tan estupendo!» (bajo una tormenta).",
+       "a": "El contexto revela el sentido real."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Ironía»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-06-04",
+     "type": "persuasive_device",
+     "title": "Hipérbole",
+     "definition": "Exagerar para enfatizar.",
+     "explanation": "Nadie la toma literalmente; amplifica.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«Te lo he dicho mil veces.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Hipérbole»?",
+       "a": "Exagerar para enfatizar."
+      },
+      {
+       "q": "Pon un ejemplo de «Hipérbole» o reconócelo en este: «Te lo he dicho mil veces.»",
+       "a": "Nadie la toma literalmente; amplifica."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Hipérbole»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-06-05",
+     "type": "persuasive_device",
+     "title": "Lítote",
+     "definition": "Afirmar negando lo contrario.",
+     "explanation": "Atenúa y a la vez enfatiza.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«No es tonto» (= es listo)."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Lítote»?",
+       "a": "Afirmar negando lo contrario."
+      },
+      {
+       "q": "Pon un ejemplo de «Lítote» o reconócelo en este: «No es tonto» (= es listo).",
+       "a": "Atenúa y a la vez enfatiza."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Lítote»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-06-06",
+     "type": "persuasive_device",
+     "title": "Símil",
+     "definition": "Comparar dos cosas con un nexo explícito (como, igual que).",
+     "explanation": "Más claro que la metáfora.",
+     "fields": {
+      "purpose": "Hacer el mensaje memorable y rítmico.",
+      "when_useful": "En cierres, lemas y momentos clave.",
+      "when_inappropriate": "Abusar: suena artificial o grandilocuente."
+     },
+     "examples": [
+      {
+       "text": "«Rápido como un rayo.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Símil»?",
+       "a": "Comparar dos cosas con un nexo explícito (como, igual que)."
+      },
+      {
+       "q": "Pon un ejemplo de «Símil» o reconócelo en este: «Rápido como un rayo.»",
+       "a": "Más claro que la metáfora."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Símil»?",
+       "a": "Abusar: suena artificial o grandilocuente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-06-07",
+     "type": "technique",
+     "title": "Prolepsis (anticipar objeciones)",
+     "definition": "Plantear y responder una objeción antes de que la haga el público.",
+     "explanation": "Desactiva la crítica y muestra que has pensado en ella.",
+     "fields": {
+      "purpose": "Ganar credibilidad y control del debate.",
+      "when_useful": "Propuestas polémicas.",
+      "when_inappropriate": "Plantear objeciones que nadie tenía."
+     },
+     "examples": [
+      {
+       "text": "«Diréis que es caro. Lo es, pero…»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Prolepsis (anticipar objeciones)»?",
+       "a": "Plantear y responder una objeción antes de que la haga el público."
+      },
+      {
+       "q": "Pon un ejemplo de «Prolepsis (anticipar objeciones)» o reconócelo en este: «Diréis que es caro. Lo es, pero…»",
+       "a": "Desactiva la crítica y muestra que has pensado en ella."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Prolepsis (anticipar objeciones)»?",
+       "a": "Plantear objeciones que nadie tenía."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "rh-06-08",
+     "type": "technique",
+     "title": "Concesión",
+     "definition": "Reconocer parte de razón al contrario para reforzar la propia tesis.",
+     "explanation": "«Es cierto que…, pero…».",
+     "fields": {
+      "purpose": "Mostrar equilibrio y ganar al escéptico.",
+      "when_useful": "Debates y negociaciones.",
+      "when_inappropriate": "Conceder lo esencial sin darte cuenta."
+     },
+     "examples": [
+      {
+       "text": "«Es verdad que el plan tiene riesgos, pero no actuar tiene más.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Concesión»?",
+       "a": "Reconocer parte de razón al contrario para reforzar la propia tesis."
+      },
+      {
+       "q": "Pon un ejemplo de «Concesión» o reconócelo en este: «Es verdad que el plan tiene riesgos, pero no actuar tiene más.»",
+       "a": "«Es cierto que…, pero…»."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Concesión»?",
+       "a": "Conceder lo esencial sin darte cuenta."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-07-applied",
+   "order": 7,
+   "title": "Persuasión aplicada",
+   "description": "Recursos prácticos para presentaciones y propuestas.",
+   "affinity": [
+    "persuasion",
+    "presentation",
+    "storytelling",
+    "negotiation"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "07 · Persuasión aplicada"
+   ],
+   "cards": [
+    {
+     "uid": "rh-07-01",
+     "type": "persuasive_device",
+     "title": "Historia concreta",
+     "definition": "Ilustrar la tesis con una historia de una persona concreta.",
+     "explanation": "Convención práctica: lo concreto se recuerda mejor que lo abstracto.",
+     "fields": {
+      "purpose": "Persuadir en situaciones reales.",
+      "when_useful": "Abrir o ilustrar una presentación.",
+      "when_inappropriate": "Si la historia no es representativa del problema."
+     },
+     "examples": [
+      {
+       "text": "«Ana, de 34 años, tardó 3 meses en conseguir cita…»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Historia concreta»?",
+       "a": "Ilustrar la tesis con una historia de una persona concreta."
+      },
+      {
+       "q": "Pon un ejemplo de «Historia concreta» o reconócelo en este: «Ana, de 34 años, tardó 3 meses en conseguir cita…»",
+       "a": "Convención práctica: lo concreto se recuerda mejor que lo abstracto."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Historia concreta»?",
+       "a": "Si la historia no es representativa del problema."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-07-02",
+     "type": "persuasive_device",
+     "title": "Contraste antes/después",
+     "definition": "Mostrar la situación actual frente a la que propones.",
+     "explanation": "Convención práctica: el contraste hace visible el valor.",
+     "fields": {
+      "purpose": "Persuadir en situaciones reales.",
+      "when_useful": "Propuestas de cambio.",
+      "when_inappropriate": "Exagerar el «después»."
+     },
+     "examples": [
+      {
+       "text": "«Hoy: 3 días de espera. Con esto: 1.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Contraste antes/después»?",
+       "a": "Mostrar la situación actual frente a la que propones."
+      },
+      {
+       "q": "Pon un ejemplo de «Contraste antes/después» o reconócelo en este: «Hoy: 3 días de espera. Con esto: 1.»",
+       "a": "Convención práctica: el contraste hace visible el valor."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Contraste antes/después»?",
+       "a": "Exagerar el «después»."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-07-03",
+     "type": "persuasive_device",
+     "title": "Dato memorable",
+     "definition": "Elegir una sola cifra fuerte y explicarla.",
+     "explanation": "Convención práctica: mejor una cifra entendida que diez olvidadas.",
+     "fields": {
+      "purpose": "Persuadir en situaciones reales.",
+      "when_useful": "Apoyar el logos sin saturar.",
+      "when_inappropriate": "Cifras sin fuente o descontextualizadas."
+     },
+     "examples": [
+      {
+       "text": "«Uno de cada tres clientes se va en el primer mes.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Dato memorable»?",
+       "a": "Elegir una sola cifra fuerte y explicarla."
+      },
+      {
+       "q": "Pon un ejemplo de «Dato memorable» o reconócelo en este: «Uno de cada tres clientes se va en el primer mes.»",
+       "a": "Convención práctica: mejor una cifra entendida que diez olvidadas."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Dato memorable»?",
+       "a": "Cifras sin fuente o descontextualizadas."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-07-04",
+     "type": "persuasive_device",
+     "title": "Encuadre",
+     "definition": "Presentar un mismo hecho desde el marco que favorece tu tesis.",
+     "explanation": "Las palabras elegidas orientan la interpretación.",
+     "fields": {
+      "purpose": "Persuadir en situaciones reales.",
+      "when_useful": "Negociación y propuestas.",
+      "when_inappropriate": "Si se convierte en engaño."
+     },
+     "examples": [
+      {
+       "text": "«Inversión en formación» frente a «gasto en cursos»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Encuadre»?",
+       "a": "Presentar un mismo hecho desde el marco que favorece tu tesis."
+      },
+      {
+       "q": "Pon un ejemplo de «Encuadre» o reconócelo en este: «Inversión en formación» frente a «gasto en cursos».",
+       "a": "Las palabras elegidas orientan la interpretación."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Encuadre»?",
+       "a": "Si se convierte en engaño."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-07-05",
+     "type": "persuasive_device",
+     "title": "Llamada a la acción",
+     "definition": "Terminar diciendo exactamente qué esperas que haga el público.",
+     "explanation": "Convención práctica: sin petición concreta, nada cambia.",
+     "fields": {
+      "purpose": "Persuadir en situaciones reales.",
+      "when_useful": "Cierres.",
+      "when_inappropriate": "Peticiones vagas («pensadlo»)."
+     },
+     "examples": [
+      {
+       "text": "«Firmad hoy el formulario antes de las 18:00.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Llamada a la acción»?",
+       "a": "Terminar diciendo exactamente qué esperas que haga el público."
+      },
+      {
+       "q": "Pon un ejemplo de «Llamada a la acción» o reconócelo en este: «Firmad hoy el formulario antes de las 18:00.»",
+       "a": "Convención práctica: sin petición concreta, nada cambia."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Llamada a la acción»?",
+       "a": "Peticiones vagas («pensadlo»)."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-07-06",
+     "type": "persuasive_device",
+     "title": "Apertura con gancho",
+     "definition": "Empezar con una pregunta, una historia o un dato inesperado.",
+     "explanation": "Convención práctica para captar atención en el exordio.",
+     "fields": {
+      "purpose": "Persuadir en situaciones reales.",
+      "when_useful": "Presentaciones.",
+      "when_inappropriate": "Ganchos sin relación con el tema."
+     },
+     "examples": [
+      {
+       "text": "«¿Cuántos de vosotros habéis perdido un vuelo por un email?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Apertura con gancho»?",
+       "a": "Empezar con una pregunta, una historia o un dato inesperado."
+      },
+      {
+       "q": "Pon un ejemplo de «Apertura con gancho» o reconócelo en este: «¿Cuántos de vosotros habéis perdido un vuelo por un email?»",
+       "a": "Convención práctica para captar atención en el exordio."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Apertura con gancho»?",
+       "a": "Ganchos sin relación con el tema."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-07-07",
+     "type": "persuasive_device",
+     "title": "Regla del tres",
+     "definition": "Agrupar argumentos o ejemplos de tres en tres.",
+     "explanation": "Convención práctica emparentada con el tricolon.",
+     "fields": {
+      "purpose": "Persuadir en situaciones reales.",
+      "when_useful": "Listas de ventajas.",
+      "when_inappropriate": "Forzar un tercer elemento débil."
+     },
+     "examples": [
+      {
+       "text": "«Es más barato, más rápido y más seguro.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Regla del tres»?",
+       "a": "Agrupar argumentos o ejemplos de tres en tres."
+      },
+      {
+       "q": "Pon un ejemplo de «Regla del tres» o reconócelo en este: «Es más barato, más rápido y más seguro.»",
+       "a": "Convención práctica emparentada con el tricolon."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Regla del tres»?",
+       "a": "Forzar un tercer elemento débil."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-07-08",
+     "type": "persuasive_device",
+     "title": "Cierre circular",
+     "definition": "Terminar volviendo a la imagen o pregunta del inicio.",
+     "explanation": "Convención práctica: da sensación de unidad.",
+     "fields": {
+      "purpose": "Persuadir en situaciones reales.",
+      "when_useful": "Charlas y discursos.",
+      "when_inappropriate": "Si el inicio no fue memorable."
+     },
+     "examples": [
+      {
+       "text": "Abrir con la historia de Ana y cerrar con cómo acabó."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Cierre circular»?",
+       "a": "Terminar volviendo a la imagen o pregunta del inicio."
+      },
+      {
+       "q": "Pon un ejemplo de «Cierre circular» o reconócelo en este: Abrir con la historia de Ana y cerrar con cómo acabó.",
+       "a": "Convención práctica: da sensación de unidad."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Cierre circular»?",
+       "a": "Si el inicio no fue memorable."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-08-debate",
+   "order": 8,
+   "title": "Debate y réplica",
+   "description": "Técnicas para responder bien bajo presión.",
+   "affinity": [
+    "debate",
+    "negotiation",
+    "argumentation"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "08 · Debate y réplica"
+   ],
+   "cards": [
+    {
+     "uid": "rh-08-01",
+     "type": "technique",
+     "title": "Pregunta aclaratoria",
+     "definition": "Preguntar qué quiere decir exactamente el otro antes de responder.",
+     "explanation": "Convención práctica: evita discutir contra lo que no se ha dicho.",
+     "fields": {
+      "purpose": "Responder con solidez en un debate o una reunión.",
+      "when_useful": "Ante afirmaciones vagas.",
+      "when_inappropriate": "Usarla para ganar tiempo sin escuchar."
+     },
+     "examples": [
+      {
+       "text": "«Cuando dices ‹caro›, ¿comparado con qué?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pregunta aclaratoria»?",
+       "a": "Preguntar qué quiere decir exactamente el otro antes de responder."
+      },
+      {
+       "q": "Pon un ejemplo de «Pregunta aclaratoria» o reconócelo en este: «Cuando dices ‹caro›, ¿comparado con qué?»",
+       "a": "Convención práctica: evita discutir contra lo que no se ha dicho."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Pregunta aclaratoria»?",
+       "a": "Usarla para ganar tiempo sin escuchar."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-08-02",
+     "type": "technique",
+     "title": "Conceder y redirigir",
+     "definition": "Reconocer lo válido y llevar la discusión a tu terreno.",
+     "explanation": "Convención práctica basada en la concesión.",
+     "fields": {
+      "purpose": "Responder con solidez en un debate o una reunión.",
+      "when_useful": "Debates tensos.",
+      "when_inappropriate": "Si concedes lo esencial."
+     },
+     "examples": [
+      {
+       "text": "«Tienes razón en el coste; la cuestión es el retorno.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Conceder y redirigir»?",
+       "a": "Reconocer lo válido y llevar la discusión a tu terreno."
+      },
+      {
+       "q": "Pon un ejemplo de «Conceder y redirigir» o reconócelo en este: «Tienes razón en el coste; la cuestión es el retorno.»",
+       "a": "Convención práctica basada en la concesión."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Conceder y redirigir»?",
+       "a": "Si concedes lo esencial."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-08-03",
+     "type": "technique",
+     "title": "Respuesta en tres partes",
+     "definition": "Responder con: postura, razón principal, ejemplo.",
+     "explanation": "Convención práctica similar a PREP.",
+     "fields": {
+      "purpose": "Responder con solidez en un debate o una reunión.",
+      "when_useful": "Turnos cortos de debate.",
+      "when_inappropriate": "Cuando la pregunta pide matices."
+     },
+     "examples": [
+      {
+       "text": "«No estoy de acuerdo. Porque… Por ejemplo…»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Respuesta en tres partes»?",
+       "a": "Responder con: postura, razón principal, ejemplo."
+      },
+      {
+       "q": "Pon un ejemplo de «Respuesta en tres partes» o reconócelo en este: «No estoy de acuerdo. Porque… Por ejemplo…»",
+       "a": "Convención práctica similar a PREP."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Respuesta en tres partes»?",
+       "a": "Cuando la pregunta pide matices."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-08-04",
+     "type": "technique",
+     "title": "Reformular la pregunta",
+     "definition": "Repetir la pregunta con tus palabras antes de contestar.",
+     "explanation": "Convención práctica: confirma que entendiste y te da unos segundos.",
+     "fields": {
+      "purpose": "Responder con solidez en un debate o una reunión.",
+      "when_useful": "Preguntas difíciles en público.",
+      "when_inappropriate": "Reformular cambiando el sentido (hombre de paja)."
+     },
+     "examples": [
+      {
+       "text": "«Si te entiendo, preguntas si podemos hacerlo antes de junio.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Reformular la pregunta»?",
+       "a": "Repetir la pregunta con tus palabras antes de contestar."
+      },
+      {
+       "q": "Pon un ejemplo de «Reformular la pregunta» o reconócelo en este: «Si te entiendo, preguntas si podemos hacerlo antes de junio.»",
+       "a": "Convención práctica: confirma que entendiste y te da unos segundos."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Reformular la pregunta»?",
+       "a": "Reformular cambiando el sentido (hombre de paja)."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-08-05",
+     "type": "technique",
+     "title": "Señalar la carga de la prueba",
+     "definition": "Pedir pruebas a quien hace una afirmación nueva.",
+     "explanation": "Aplicación práctica de la carga de la prueba.",
+     "fields": {
+      "purpose": "Responder con solidez en un debate o una reunión.",
+      "when_useful": "Ante afirmaciones sin respaldo.",
+      "when_inappropriate": "Como excusa para no argumentar tú."
+     },
+     "examples": [
+      {
+       "text": "«¿Qué datos lo apoyan?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Señalar la carga de la prueba»?",
+       "a": "Pedir pruebas a quien hace una afirmación nueva."
+      },
+      {
+       "q": "Pon un ejemplo de «Señalar la carga de la prueba» o reconócelo en este: «¿Qué datos lo apoyan?»",
+       "a": "Aplicación práctica de la carga de la prueba."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Señalar la carga de la prueba»?",
+       "a": "Como excusa para no argumentar tú."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-08-06",
+     "type": "technique",
+     "title": "Mantener la calma",
+     "definition": "Responder con tono sereno aunque el otro se altere.",
+     "explanation": "Convención práctica: el público premia la compostura (ethos).",
+     "fields": {
+      "purpose": "Responder con solidez en un debate o una reunión.",
+      "when_useful": "Debates acalorados.",
+      "when_inappropriate": "Parecer frío ante algo que sí merece emoción."
+     },
+     "examples": [
+      {
+       "text": "Bajar el ritmo y el volumen ante un ataque."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Mantener la calma»?",
+       "a": "Responder con tono sereno aunque el otro se altere."
+      },
+      {
+       "q": "Pon un ejemplo de «Mantener la calma» o reconócelo en este: Bajar el ritmo y el volumen ante un ataque.",
+       "a": "Convención práctica: el público premia la compostura (ethos)."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Mantener la calma»?",
+       "a": "Parecer frío ante algo que sí merece emoción."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-08-07",
+     "type": "technique",
+     "title": "Separar persona y problema",
+     "definition": "Hablar del asunto, no de las intenciones o el carácter del otro.",
+     "explanation": "Convención práctica de negociación; evita el ad hominem.",
+     "fields": {
+      "purpose": "Responder con solidez en un debate o una reunión.",
+      "when_useful": "Conflictos y negociaciones.",
+      "when_inappropriate": "Cuando la conducta de alguien es el tema."
+     },
+     "examples": [
+      {
+       "text": "«El plazo no da» en lugar de «tú siempre te retrasas»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Separar persona y problema»?",
+       "a": "Hablar del asunto, no de las intenciones o el carácter del otro."
+      },
+      {
+       "q": "Pon un ejemplo de «Separar persona y problema» o reconócelo en este: «El plazo no da» en lugar de «tú siempre te retrasas».",
+       "a": "Convención práctica de negociación; evita el ad hominem."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Separar persona y problema»?",
+       "a": "Cuando la conducta de alguien es el tema."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    },
+    {
+     "uid": "rh-08-08",
+     "type": "technique",
+     "title": "Cerrar con la idea clave",
+     "definition": "Terminar tu turno repitiendo tu tesis en una frase.",
+     "explanation": "Convención práctica: lo último se recuerda.",
+     "fields": {
+      "purpose": "Responder con solidez en un debate o una reunión.",
+      "when_useful": "Final de cada intervención.",
+      "when_inappropriate": "Repetir sin aportar nada nuevo durante todo el debate."
+     },
+     "examples": [
+      {
+       "text": "«En resumen: lanzar en mayo es más seguro.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Cerrar con la idea clave»?",
+       "a": "Terminar tu turno repitiendo tu tesis en una frase."
+      },
+      {
+       "q": "Pon un ejemplo de «Cerrar con la idea clave» o reconócelo en este: «En resumen: lanzar en mayo es más seguro.»",
+       "a": "Convención práctica: lo último se recuerda."
+      },
+      {
+       "q": "¿Cuándo no conviene usar «Cerrar con la idea clave»?",
+       "a": "Repetir sin aportar nada nuevo durante todo el debate."
+      }
+     ],
+     "sources": [],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ]
+    }
+   ]
+  }
+ ]
+}

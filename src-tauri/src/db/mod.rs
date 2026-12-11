@@ -22,6 +22,7 @@ pub mod retrieval_prompts;
 pub mod review;
 pub mod skill_practice;
 pub mod sources;
+pub mod starter_pack;
 pub mod transcripts;
 pub mod video;
 pub mod video_consolidation;

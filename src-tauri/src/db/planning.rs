@@ -14,7 +14,9 @@ use super::goals::list_goals;
 use super::review::{get_queue, get_settings as review_settings};
 use super::skill_practice::get_queue as skill_queue;
 use crate::domain::calendar::{self as cal, EntryInput};
-use crate::domain::daily_plan::{build_plan, DomainInput, GoalBrief, Plan, PlanInput, SkillBrief};
+use crate::domain::daily_plan::{
+    build_plan, DomainInput, GoalBrief, Plan, PlanInput, SkillBrief, StarterBrief,
+};
 use crate::domain::goals::Deadline;
 use crate::domain::historical_date::iso_day_number;
 use crate::domain::recommendations::{
@@ -176,7 +178,17 @@ pub fn get_plan(
                     },
                 })
                 .collect();
+            let starter = super::starter_pack::plan_info(conn, &id)?;
             domains.push(DomainInput {
+                starter_current: starter.as_ref().and_then(|s| s.current.clone()).map(
+                    |(topic_id, title, order, pending)| StarterBrief {
+                        topic_id,
+                        title,
+                        order,
+                        pending,
+                    },
+                ),
+                starter_unimported: starter.and_then(|s| s.unimported),
                 spent_week_minutes: spent
                     .iter()
                     .filter(|s| s.1 == id && s.0 >= week_start_s && s.0 <= today_s)

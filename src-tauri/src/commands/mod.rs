@@ -18,6 +18,7 @@ pub mod retrieval;
 pub mod review;
 pub mod skills;
 pub mod sources;
+pub mod starter_pack;
 pub mod transcripts;
 pub mod video;
 pub mod video_consolidation;

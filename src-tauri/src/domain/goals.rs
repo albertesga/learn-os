@@ -199,7 +199,7 @@ pub fn milestone_reached(target: Option<i64>, done: bool, current: i64) -> bool 
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
-#[serde(rename_all = "camelCase", tag = "state")]
+#[serde(rename_all = "camelCase", rename_all_fields = "camelCase", tag = "state")]
 pub enum Deadline {
     None,
     /// Units per week still needed (informative only).

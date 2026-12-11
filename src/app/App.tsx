@@ -7,6 +7,7 @@ import { ProfileFlow } from '@/features/onboarding/ProfileFlow';
 import { ReviewHome } from '@/features/review/ReviewHome';
 import { SourcesHome } from '@/features/sources/SourcesHome';
 import { VideoSessionsHome } from '@/features/video/VideoSessionsHome';
+import { GoalsHome } from '@/features/goals/GoalsHome';
 import { InboxHome } from '@/features/capture/InboxHome';
 import { ExtractionPanel } from '@/features/sources/ExtractionPanel';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
@@ -56,6 +57,7 @@ function Sections() {
       {section === 'review' && <ReviewHome key={jump.n} />}
       {section === 'video' && <VideoSessionsHome key={jump.n} initialSourceId={jump.sourceId} onOpenItem={openItem} onStartFocus={startFocus} />}
       {section === 'practice' && <PracticeHome />}
+      {section === 'goals' && <GoalsHome />}
       {section === 'methods' && <MethodsExplorer />}
       {section === 'profile' && <ProfileFlow />}
     </AppShell>

@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Multi-format export
-El sistema SHALL exportar JSON, CSV, Markdown y PDF. El JSON y el CSV SHALL incluir tarjetas, fuentes, relaciones, repasos, referencias de vídeo, sesiones de aprendizaje, metas e historial de evaluaciones, y metadatos de audio. Los repasos y el historial SHALL exportarse completos, sin resumir.
+El sistema SHALL exportar JSON, CSV, Markdown y PDF. El JSON y el CSV SHALL incluir tarjetas, fuentes, relaciones, repasos, referencias de vídeo, sesiones de aprendizaje, metas e historial de evaluaciones, y metadatos de audio. Los repasos y el historial SHALL exportarse completos, sin resumir. Las exportaciones SHALL ser de lectura; la restauración se hace con la copia de seguridad.
 
 #### Scenario: CSV de repasos
 - **WHEN** el usuario exporta repasos a CSV

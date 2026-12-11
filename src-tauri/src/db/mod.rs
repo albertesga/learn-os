@@ -1,6 +1,8 @@
 pub mod analytics;
+pub mod backup;
 pub mod calendar;
 pub mod capture;
+pub mod export;
 pub mod extraction;
 pub mod focus;
 pub mod goals;

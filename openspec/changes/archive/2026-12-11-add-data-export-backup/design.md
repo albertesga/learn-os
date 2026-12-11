@@ -27,3 +27,12 @@ Pruebas: ida y vuelta (cuenta de filas y hashes por tabla), archivo corrupto, es
 ## Supuestos
 - Sin cifrado de copias en esta fase (se informa al usuario; propuesta de futuro).
 - Orden de migraciones: se renumeran tras Fases 9 y 7.
+
+## Implementación (notas y desviaciones)
+- Dependencias nuevas: `zip` 9.9 (solo `deflate`), `sha2` 0.11 y la característica `backup` de `rusqlite` (resueltas en el registro de crates en la implementación). Migración `0030_data_events.sql` (`data_event`, append-only; sustituye a `backup_log`/`privacy_event`).
+- La restauración reemplaza la base de datos en un único paso de la API de copia de SQLite desde una copia ya verificada y migrada; el audio anterior se conserva en `audio.replaced-<fecha>` (y dentro de la copia previa automática).
+- El borrado total sustituye la BD por una BD vacía migrada (los triggers append-only impiden borrar fila a fila). No hay borrado por dominio.
+- `learn-os.export` es solo de lectura (no se reimporta); para recuperar datos se usa la copia. La importación de tarjetas sigue usando `learn-os.knowledge`.
+- Permisos de grabación, procedencia de transcripciones y borrado de audio por grabación/sesión quedan para la gestión de audio de la Fase 7 (aún no está en main); aquí solo se incluyen en la copia y se pueden borrar todos juntos.
+- Capabilities sin cambios: los diálogos se abren desde Rust. No se ha ejecutado el subagente `tauri-security-auditor` (no solicitado).
+- Las copias no están cifradas (decisión de Tito: «decide tú»; se avisa en la UI).

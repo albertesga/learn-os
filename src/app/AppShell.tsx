@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { BarChart3, BookOpen, FileText, BookOpenText, CalendarDays, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
+import { BarChart3, BookOpen, Database, FileText, BookOpenText, CalendarDays, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getAppInfo } from '@/lib/ipc/app';
 import { QuickCapture } from '@/features/capture/QuickCapture';
 import { useInboxCounts } from '@/features/capture/useCapture';
 import { cn } from '@/lib/utils';
 
-export type Section = 'plan' | 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'analytics' | 'reports' | 'graph' | 'methods' | 'profile';
+export type Section = 'plan' | 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'analytics' | 'reports' | 'data' | 'graph' | 'methods' | 'profile';
 
 const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'plan', label: 'Plan', icon: CalendarDays },
@@ -21,6 +21,7 @@ const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'analytics', label: 'Progreso', icon: BarChart3 },
   { id: 'reports', label: 'Informes', icon: FileText },
   { id: 'graph', label: 'Grafo', icon: Network },
+  { id: 'data', label: 'Datos', icon: Database },
   { id: 'methods', label: 'Métodos', icon: FlaskConical },
   { id: 'profile', label: 'Perfil', icon: UserRound },
 ];

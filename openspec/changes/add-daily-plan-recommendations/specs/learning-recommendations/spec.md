@@ -27,7 +27,7 @@ El sistema SHALL implementar siete reglas con clave estable y umbrales configura
 - **THEN** se recomienda revisar la fuente en el punto citado (página o marca de tiempo si hay)
 
 #### Scenario: Meta con ritmo bajo
-- **WHEN** una meta necesita 10 unidades por semana y el ritmo de las últimas 2 semanas es 4
+- **WHEN** una meta necesita 10 unidades por semana y el ritmo desde el inicio de la meta (convención; mínimo una semana de datos) es 4
 - **THEN** se muestra la información en tono neutral sin calificarla como fallo ni mostrar retraso acumulado
 
 ### Requirement: Rule conditions

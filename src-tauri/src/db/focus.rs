@@ -203,7 +203,7 @@ fn max_new_concepts(conn: &Connection) -> AppResult<u32> {
 /// Active cards without any practice or retrieval evidence (optionally: before `before`).
 const NO_EVIDENCE: &str = "NOT EXISTS (SELECT 1 FROM knowledge_evidence e WHERE e.item_id = i.id AND (?2 IS NULL OR e.occurred_at < ?2))";
 
-fn count_new(conn: &Connection, domain_id: &str) -> AppResult<u32> {
+pub(crate) fn count_new(conn: &Connection, domain_id: &str) -> AppResult<u32> {
     Ok(conn.query_row(
         &format!("SELECT count(*) FROM knowledge_item i WHERE i.domain_id = ?1 AND i.archived_at IS NULL AND {NO_EVIDENCE}"),
         params![domain_id, Option::<String>::None],

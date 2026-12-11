@@ -3,13 +3,16 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import type { CalItem } from '@/lib/ipc/calendar';
+import type { Recommendation } from '@/lib/ipc/planning';
+import { Recommendations } from './Recommendations';
+import { TodayPlan } from './TodayPlan';
 import { CalendarView } from './CalendarView';
 import { EntryForm } from './EntryForm';
 import { TimeSettings } from './TimeSettings';
 import { monthTitle, longDate, rangeOf, shift, toDateString, weekStart, type CalView } from './dates';
 import { useCalendar } from './usePlanner';
 
-type Tab = 'calendar' | 'time';
+type Tab = 'today' | 'calendar' | 'time';
 const VIEWS: { id: CalView; label: string }[] = [
   { id: 'day', label: 'Día' },
   { id: 'week', label: 'Semana' },
@@ -19,11 +22,13 @@ const VIEWS: { id: CalView; label: string }[] = [
 interface Props {
   onLaunch?: (item: CalItem) => void;
   onOpenProfile?: () => void;
+  onOpenRecommendation?: (r: Recommendation) => void;
+  initialTab?: Tab;
 }
 
-export function PlannerHome({ onLaunch, onOpenProfile }: Props) {
+export function PlannerHome({ onLaunch, onOpenProfile, onOpenRecommendation, initialTab = 'today' }: Props) {
   const profile = useLearningProfile();
-  const [tab, setTab] = useState<Tab>('calendar');
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [view, setView] = useState<CalView>('week');
   const [anchor, setAnchor] = useState(() => toDateString(new Date()));
   const [adding, setAdding] = useState(false);
@@ -38,10 +43,17 @@ export function PlannerHome({ onLaunch, onOpenProfile }: Props) {
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-semibold">Plan</h1>
         <div className="flex gap-1" role="tablist" aria-label="Secciones del plan">
+          <Button size="sm" role="tab" aria-selected={tab === 'today'} variant={tab === 'today' ? 'default' : 'outline'} onClick={() => setTab('today')}>Hoy</Button>
           <Button size="sm" role="tab" aria-selected={tab === 'calendar'} variant={tab === 'calendar' ? 'default' : 'outline'} onClick={() => setTab('calendar')}>Calendario</Button>
           <Button size="sm" role="tab" aria-selected={tab === 'time'} variant={tab === 'time' ? 'default' : 'outline'} onClick={() => setTab('time')}>Tiempo</Button>
         </div>
       </header>
+      {tab === 'today' && (
+        <div className="space-y-6">
+          <TodayPlan />
+          <Recommendations onOpen={onOpenRecommendation} />
+        </div>
+      )}
       {tab === 'time' && <TimeSettings today={calendar.data?.today ?? toDateString(new Date())} onOpenProfile={onOpenProfile} />}
       {tab === 'calendar' && (
         <>

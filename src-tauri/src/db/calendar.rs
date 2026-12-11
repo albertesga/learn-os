@@ -89,7 +89,7 @@ fn offset(conn: &Connection, o: Option<i32>) -> AppResult<i32> {
     Ok(review_settings(conn)?.utc_offset_minutes)
 }
 
-fn local_date_of(iso: &str, off: i32) -> Option<String> {
+pub(crate) fn local_date_of(iso: &str, off: i32) -> Option<String> {
     parse_iso_secs(iso).map(|s| local_date_string(local_day(s, off)))
 }
 
@@ -139,7 +139,7 @@ pub fn remove_rest_day(conn: &Connection, date: &str) -> AppResult<()> {
 
 // ---------- day capacity ----------
 
-fn availability(conn: &Connection) -> AppResult<[(bool, i64); 7]> {
+pub(crate) fn availability(conn: &Connection) -> AppResult<[(bool, i64); 7]> {
     let mut out = [(false, 0i64); 7];
     let mut st = conn.prepare("SELECT day_of_week, is_study_day, available_minutes FROM weekly_availability")?;
     for r in st.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)? == 1, r.get::<_, i64>(2)?)))? {
@@ -155,7 +155,7 @@ fn daily_budget(conn: &Connection) -> AppResult<Option<i64>> {
     Ok(conn.query_row("SELECT daily_minutes FROM learning_budget WHERE id = 1", [], |r| r.get(0)).optional()?)
 }
 
-fn day_info(conn: &Connection, day: i64, av: &[(bool, i64); 7]) -> AppResult<DayInfo> {
+pub(crate) fn day_info(conn: &Connection, day: i64, av: &[(bool, i64); 7]) -> AppResult<DayInfo> {
     let date = local_date_string(day);
     let rest: Option<String> = conn.query_row("SELECT reason FROM rest_day WHERE date = ?1", [&date], |r| r.get(0)).optional()?;
     let (study, mins) = av[cal::weekday_mon0(day) as usize];

@@ -11,6 +11,7 @@ import { GoalsHome } from '@/features/goals/GoalsHome';
 import { GraphHome } from '@/features/graph/GraphHome';
 import { PlannerHome } from '@/features/planner/PlannerHome';
 import type { CalItem } from '@/lib/ipc/calendar';
+import type { Recommendation } from '@/lib/ipc/planning';
 import { InboxHome } from '@/features/capture/InboxHome';
 import { ExtractionPanel } from '@/features/sources/ExtractionPanel';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
@@ -52,6 +53,13 @@ function Sections() {
     const target = ['inbox', 'review', 'video', 'practice', 'goals'].find((s) => s === i.launchScreen);
     if (target) navigate(target as Section);
   };
+  /** Opens what a recommendation points at. Nothing is created: connecting cards only opens the graph. */
+  const openRecommendation = (r: Recommendation) => {
+    const { screen, targetId } = r.action;
+    if (screen === 'card' && targetId !== null) return openItem(targetId);
+    if (screen === 'source' && targetId !== null) return openSource(targetId);
+    if (['review', 'practice', 'goals', 'graph'].includes(screen)) navigate(screen as Section);
+  };
   const navigate = (s: Section) => {
     setJump((j) => ({ n: j.n + 1 }));
     setChosen(s);
@@ -61,7 +69,7 @@ function Sections() {
   const focus = section === 'focus' && <FocusHome key={jump.n} entry={jump.focus} onImmersiveChange={onImmersiveChange} />;
   return (
     <AppShell section={section} onNavigate={navigate} bare={immersive && section === 'focus'}>
-      {section === 'plan' && <PlannerHome key={jump.n} onLaunch={launch} onOpenProfile={() => navigate('profile')} />}
+      {section === 'plan' && <PlannerHome key={jump.n} onLaunch={launch} onOpenRecommendation={openRecommendation} onOpenProfile={() => navigate('profile')} />}
       {section === 'inbox' && <InboxHome key={jump.n} onOpenItem={openItem} onOpenSource={openSource} />}
       {section === 'library' && <KnowledgeLibrary key={jump.n} initialItemId={jump.itemId} onStartFocus={startFocus} />}
       {section === 'sources' && (

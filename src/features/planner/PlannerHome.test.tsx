@@ -44,7 +44,7 @@ function setup(items = [fakeItem()], onLaunch = vi.fn()) {
   });
   render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-      <PlannerHome onLaunch={onLaunch} />
+      <PlannerHome initialTab="calendar" onLaunch={onLaunch} />
     </QueryClientProvider>,
   );
   return { calls, onLaunch };
@@ -121,7 +121,7 @@ describe('calendario', () => {
     });
     render(
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-        <PlannerHome />
+        <PlannerHome initialTab="calendar" />
       </QueryClientProvider>,
     );
     const user = userEvent.setup();
@@ -146,7 +146,7 @@ describe('calendario', () => {
     });
     render(
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-        <PlannerHome />
+        <PlannerHome initialTab="calendar" />
       </QueryClientProvider>,
     );
     await userEvent.setup().click(await screen.findByRole('button', { name: 'Día' }));

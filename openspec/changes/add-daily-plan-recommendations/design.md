@@ -9,12 +9,12 @@ Evidencia que sí se usa: espaciado y recuperación [CEPEDA-2006] [ROEDIGER-KARP
 
 ## Recomendaciones (`domain/recommendations.rs`, puro)
 Entrada: instantánea `PlanningSnapshot` leída por `db/planning.rs`. Salida: `Recommendation { rule_key, subject_kind, subject_id, title, why: Vec<Reason>, action, fingerprint }`. `fingerprint` = hash estable de (regla, sujeto, datos) para saber si el dato cambió desde un descarte.
-Umbrales por defecto (convenciones): 5 acontecimientos, 14 días cronología, +7 días habilidad, ritmo meta 2 semanas.
+Umbrales por defecto (convenciones): 3 tarjetas receptivas, 5 acontecimientos, 14 días cronología, +7 días habilidad; ritmo de meta medido desde su inicio (mínimo 7 días de datos).
 "Receptivo sin producción": tarjetas de Inglés con `review_log` de estados `recognition`/`meaning_recall` y ningún `practice_attempt` con método oral (`en_speaking`, `en_task_repetition`, `en_pronunciation`) ni prompt `spoken_production` practicado.
 Orden fijo: overdue_review < skill_stale < goal_pace (con fecha) < resto; desempate por id.
 
 ## Condiciones de las reglas
-`overdue_review`: hay repasos vencidos (días del más antiguo). `receptive_only_vocabulary`: tarjetas de Inglés con recuperación de reconocimiento o significado y sin producción oral. `timeline_reconstruction`: ≥ 5 acontecimientos con fecha histórica en un dominio o tema y ningún intento de cronología en 14 días. `skill_stale`: plan activo sin práctica en el intervalo esperado + 7 días. `connect_concepts`: tarjetas del mismo tema o con la relación simple de la Fase 2 sin relación tipada en el grafo. `revisit_source`: tarjeta sin explicación propia o en "necesita organización" con fuente citada. `goal_pace`: meta con fecha cuyo progreso va por debajo del ritmo necesario.
+`overdue_review`: hay repasos vencidos (días del más antiguo). `receptive_only_vocabulary`: tarjetas de Inglés con recuperación de reconocimiento o significado y sin producción oral. `timeline_reconstruction`: ≥ 5 acontecimientos con fecha histórica en un dominio o tema y ningún intento de cronología en 14 días. `skill_stale`: plan activo sin práctica en el intervalo esperado + 7 días. `connect_concepts`: tarjetas del mismo tema o con la relación simple de la Fase 2 sin relación tipada en el grafo. `revisit_source`: tarjeta sin explicación propia o en "necesita organización" con fuente citada. `goal_pace`: meta con fecha cuyo progreso por semana desde su inicio va por debajo del ritmo semanal necesario.
 
 ## Datos y comandos
 - Migración 0027: `recommendation_feedback(id, rule_key, subject_kind, subject_id, fingerprint, action dismissed|snoozed, until_on NULL, created_at)` inmutable, índice por (rule_key, subject_kind, subject_id).

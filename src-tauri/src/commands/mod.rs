@@ -7,6 +7,7 @@ pub mod goals;
 pub mod import;
 pub mod knowledge;
 pub mod methodology;
+pub mod planning;
 pub mod organization;
 pub mod practice;
 pub mod profile;

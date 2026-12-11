@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen, BookOpenText, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Target, Timer, UserRound } from 'lucide-react';
+import { BookOpen, BookOpenText, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getAppInfo } from '@/lib/ipc/app';
 import { QuickCapture } from '@/features/capture/QuickCapture';
 import { useInboxCounts } from '@/features/capture/useCapture';
 import { cn } from '@/lib/utils';
 
-export type Section = 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'methods' | 'profile';
+export type Section = 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'graph' | 'methods' | 'profile';
 
 const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'inbox', label: 'Bandeja', icon: Inbox },
@@ -17,6 +17,7 @@ const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'video', label: 'Vídeo', icon: MonitorPlay },
   { id: 'practice', label: 'Practicar', icon: Dumbbell },
   { id: 'goals', label: 'Metas', icon: Target },
+  { id: 'graph', label: 'Grafo', icon: Network },
   { id: 'methods', label: 'Métodos', icon: FlaskConical },
   { id: 'profile', label: 'Perfil', icon: UserRound },
 ];

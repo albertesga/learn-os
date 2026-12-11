@@ -28,9 +28,10 @@ import { flattenTree } from './tree';
 import { useImportRecord } from './useImport';
 import { useCollections, useSetFavorite, useTopics } from './useOrganization';
 import { MemoryPanel } from '@/features/review/MemoryPanel';
+import { ConnectionsPanel } from '@/features/graph/ConnectionsPanel';
 import { PromptsPanel } from './PromptsPanel';
 
-const TABS = ['Contenido', 'Preguntas', 'Memoria', 'Procedencia', 'Evidencia y aplicaciones', 'Historial'] as const;
+const TABS = ['Contenido', 'Preguntas', 'Memoria', 'Procedencia', 'Conexiones', 'Evidencia y aplicaciones', 'Historial'] as const;
 type Tab = (typeof TABS)[number];
 
 const errorText = (e: unknown) =>
@@ -228,6 +229,7 @@ export function CardDetail({
 
       {tab === 'Preguntas' && <PromptsPanel itemId={item.id} />}
       {tab === 'Memoria' && <MemoryPanel itemId={item.id} />}
+      {tab === 'Conexiones' && <ConnectionsPanel itemId={item.id} title={c.title} />}
       {tab === 'Evidencia y aplicaciones' && <EvidencePanel item={item} />}
       {tab === 'Historial' && <HistoryPanel item={item} />}
     </article>

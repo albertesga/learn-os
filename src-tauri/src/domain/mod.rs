@@ -3,6 +3,7 @@ pub mod capture;
 pub mod exercise;
 pub mod extraction;
 pub mod focus;
+pub mod graph;
 pub mod goals;
 pub mod historical_date;
 pub mod knowledge;

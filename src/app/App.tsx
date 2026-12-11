@@ -8,6 +8,7 @@ import { ReviewHome } from '@/features/review/ReviewHome';
 import { SourcesHome } from '@/features/sources/SourcesHome';
 import { VideoSessionsHome } from '@/features/video/VideoSessionsHome';
 import { GoalsHome } from '@/features/goals/GoalsHome';
+import { GraphHome } from '@/features/graph/GraphHome';
 import { InboxHome } from '@/features/capture/InboxHome';
 import { ExtractionPanel } from '@/features/sources/ExtractionPanel';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
@@ -58,6 +59,7 @@ function Sections() {
       {section === 'video' && <VideoSessionsHome key={jump.n} initialSourceId={jump.sourceId} onOpenItem={openItem} onStartFocus={startFocus} />}
       {section === 'practice' && <PracticeHome />}
       {section === 'goals' && <GoalsHome />}
+      {section === 'graph' && <GraphHome key={jump.n} onOpenItem={openItem} />}
       {section === 'methods' && <MethodsExplorer />}
       {section === 'profile' && <ProfileFlow />}
     </AppShell>

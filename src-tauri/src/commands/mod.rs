@@ -1,6 +1,7 @@
 pub mod app;
 pub mod capture;
 pub mod focus;
+pub mod graph;
 pub mod goals;
 pub mod import;
 pub mod knowledge;

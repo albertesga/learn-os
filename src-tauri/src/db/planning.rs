@@ -181,8 +181,7 @@ pub fn get_plan(
             let starter = super::starter_pack::plan_info(conn, &id)?;
             domains.push(DomainInput {
                 starter_current: starter.as_ref().and_then(|s| s.current.clone()).map(
-                    |(topic_id, title, order, pending)| StarterBrief {
-                        topic_id,
+                    |(title, order, pending)| StarterBrief {
                         title,
                         order,
                         pending,

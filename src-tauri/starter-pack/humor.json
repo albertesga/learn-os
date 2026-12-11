@@ -5,7 +5,7 @@
  "packVersion": "2026.12.1",
  "domainId": "humor",
  "title": "Humor: técnicas concretas",
- "notes": "Heurísticas prácticas del oficio cómico; no son evidencia de eficacia. Ejemplos originales.",
+ "notes": "Heurísticas prácticas del oficio cómico; no son evidencia de eficacia. Ejemplos redactados para el paquete o de dominio popular.",
  "modules": [
   {
    "key": "hu-01-anatomy",
@@ -153,7 +153,7 @@
      "type": "technique",
      "title": "Incongruencia",
      "definition": "Juntar dos ideas que no encajan de forma que, al final, tengan sentido.",
-     "explanation": "Explicación clásica de por qué algo hace gracia: sorpresa y resolución.",
+     "explanation": "Una explicación habitual de por qué algo hace gracia (teoría de la incongruencia: sorpresa y resolución), usada aquí como heurística.",
      "fields": {
       "technique": "Incongruencia"
      },
@@ -165,7 +165,7 @@
      "questions": [
       {
        "q": "¿Qué es «Incongruencia» y cómo funciona?",
-       "a": "Juntar dos ideas que no encajan de forma que, al final, tengan sentido. Explicación clásica de por qué algo hace gracia: sorpresa y resolución."
+       "a": "Juntar dos ideas que no encajan de forma que, al final, tengan sentido. Una explicación habitual de por qué algo hace gracia (teoría de la incongruencia: sorpresa y resolución), usada aquí como heurística."
       },
       {
        "q": "Ejercicio: Junta dos ideas incompatibles de tu día a día en una frase.",

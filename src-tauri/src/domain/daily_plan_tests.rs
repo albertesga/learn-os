@@ -217,11 +217,10 @@ fn no_pending_work_says_so() {
 }
 
 #[test]
-fn starter_module_in_progress_titles_and_links_the_new_block() {
+fn starter_module_in_progress_titles_the_new_block() {
     let mut d = dom("en");
     d.new_cards = 6;
     d.starter_current = Some(StarterBrief {
-        topic_id: Some(42),
         title: "Verbos base".into(),
         order: 2,
         pending: 6,
@@ -236,11 +235,12 @@ fn starter_module_in_progress_titles_and_links_the_new_block() {
     assert_eq!(b.title, "Ruta de inicio · Verbos base");
     assert_eq!(
         (b.linked_kind.as_deref(), b.linked_id),
-        (Some("topic"), Some(42))
+        (None, None),
+        "calendar links cannot point at topics"
     );
     assert!(b.reasons[0]
         .text
-        .contains("6 tarjetas pendientes del módulo 2"));
+        .contains("6 tarjetas pendientes del módulo 2 de la ruta"));
     // Same minutes as without the path: the rule does not change the allocation.
     let mins = |p: &Plan| {
         p.blocks

@@ -485,7 +485,7 @@ pub fn matched_options(module: &Module, profile: &ProfileAffinity) -> Vec<(Strin
 /// Deterministic choice of the next module, by fixed steps (no aggregated score):
 /// 1. the first module (path order) imported with cards still without evidence;
 /// 2. otherwise, among modules not imported and not below the English level: base modules in order;
-/// 3. then (English) only the lowest level band left;
+/// 3. then (English) the modules whose band contains the declared level, or else the lowest band left;
 /// 4. then the highest importance among the module's matched profile options;
 /// 5. then path order.
 pub fn next_module(
@@ -514,14 +514,18 @@ pub fn next_module(
             reason: "Módulo base de la ruta: conviene empezar por aquí".into(),
         });
     }
-    let lowest = open
-        .iter()
-        .filter_map(|i| modules[*i].level.as_deref().and_then(level_band))
-        .map(|b| b.0)
-        .min();
-    let band_ok = |i: &usize| match (lowest, modules[*i].level.as_deref().and_then(level_band)) {
-        (Some(low), Some(b)) => b.0 == low,
-        _ => true,
+    // Level step (English): with a declared level, the modules whose band contains it;
+    // otherwise (or if none does) the lowest band left. Modules without a level are always eligible.
+    let band = |i: &usize| modules[*i].level.as_deref().and_then(level_band);
+    let cur = profile.current_level.as_deref().and_then(cefr_rank);
+    let at_level =
+        |i: &usize| matches!((cur, band(i)), (Some(c), Some((lo, hi))) if lo <= c && c <= hi);
+    let lowest = open.iter().filter_map(band).map(|b| b.0).min();
+    let use_current = open.iter().any(at_level);
+    let band_ok = |i: &usize| match band(i) {
+        None => true,
+        Some(_) if use_current => at_level(i),
+        Some(b) => Some(b.0) == lowest,
     };
     let best = open
         .iter()

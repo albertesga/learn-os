@@ -761,8 +761,8 @@
      ],
      "sources": [
       {
-       "title": "Toulmin, S. (1958). The Uses of Argument [TOULMIN-1958]",
-       "url": "https://doi.org/10.1017/CBO9780511840005",
+       "title": "Toulmin, S. (1958). The Uses of Argument [TOULMIN-1958] (ficha: Wikipedia, Stephen Toulmin)",
+       "url": "https://es.wikipedia.org/wiki/Stephen_Toulmin",
        "kind": "book",
        "author": "Stephen Toulmin"
       }
@@ -804,8 +804,8 @@
      ],
      "sources": [
       {
-       "title": "Toulmin, S. (1958). The Uses of Argument [TOULMIN-1958]",
-       "url": "https://doi.org/10.1017/CBO9780511840005",
+       "title": "Toulmin, S. (1958). The Uses of Argument [TOULMIN-1958] (ficha: Wikipedia, Stephen Toulmin)",
+       "url": "https://es.wikipedia.org/wiki/Stephen_Toulmin",
        "kind": "book",
        "author": "Stephen Toulmin"
       }
@@ -847,8 +847,8 @@
      ],
      "sources": [
       {
-       "title": "Toulmin, S. (1958). The Uses of Argument [TOULMIN-1958]",
-       "url": "https://doi.org/10.1017/CBO9780511840005",
+       "title": "Toulmin, S. (1958). The Uses of Argument [TOULMIN-1958] (ficha: Wikipedia, Stephen Toulmin)",
+       "url": "https://es.wikipedia.org/wiki/Stephen_Toulmin",
        "kind": "book",
        "author": "Stephen Toulmin"
       }
@@ -1098,7 +1098,7 @@
      },
      "examples": [
       {
-       "text": "«No le hagas caso, ¿qué va a saber de economía un profesor de música?»"
+       "text": "«No le hagas caso sobre los impuestos: llega tarde a todo.»"
       }
      ],
      "questions": [
@@ -1107,11 +1107,11 @@
        "a": "Atacar a la persona en lugar de su argumento."
       },
       {
-       "q": "Pon un ejemplo de «Ad hominem» o reconócelo en este: «No le hagas caso, ¿qué va a saber de economía un profesor de música?»",
+       "q": "Pon un ejemplo de «Ad hominem» o reconócelo en este: «No le hagas caso sobre los impuestos: llega tarde a todo.»",
        "a": "Desvía la atención: el argumento no se vuelve falso por quién lo dice."
       },
       {
-       "q": "¿Cuándo no conviene usar «Ad hominem»?",
+       "q": "¿Qué error evitar al señalar «Ad hominem»?",
        "a": "Acusar de falacia en lugar de responder al argumento."
       }
      ],
@@ -1154,7 +1154,7 @@
        "a": "Se responde a una versión que nadie ha defendido."
       },
       {
-       "q": "¿Cuándo no conviene usar «Hombre de paja»?",
+       "q": "¿Qué error evitar al señalar «Hombre de paja»?",
        "a": "Acusar de falacia en lugar de responder al argumento."
       }
      ],
@@ -1197,7 +1197,7 @@
        "a": "Oculta alternativas intermedias."
       },
       {
-       "q": "¿Cuándo no conviene usar «Falso dilema»?",
+       "q": "¿Qué error evitar al señalar «Falso dilema»?",
        "a": "Acusar de falacia en lugar de responder al argumento."
       }
      ],
@@ -1240,7 +1240,7 @@
        "a": "Sin pruebas de que cada paso cause el siguiente."
       },
       {
-       "q": "¿Cuándo no conviene usar «Pendiente resbaladiza»?",
+       "q": "¿Qué error evitar al señalar «Pendiente resbaladiza»?",
        "a": "Acusar de falacia en lugar de responder al argumento."
       }
      ],
@@ -1283,7 +1283,7 @@
        "a": "Ad verecundiam: la fama o el cargo no dan competencia en todo."
       },
       {
-       "q": "¿Cuándo no conviene usar «Falsa autoridad»?",
+       "q": "¿Qué error evitar al señalar «Falsa autoridad»?",
        "a": "Acusar de falacia en lugar de responder al argumento."
       }
      ],
@@ -1326,7 +1326,7 @@
        "a": "Post hoc ergo propter hoc: confunde secuencia con causa."
       },
       {
-       "q": "¿Cuándo no conviene usar «Post hoc»?",
+       "q": "¿Qué error evitar al señalar «Post hoc»?",
        "a": "Acusar de falacia en lugar de responder al argumento."
       }
      ],
@@ -1356,7 +1356,7 @@
      },
      "examples": [
       {
-       "text": "«Conocí a dos madrileños bordes: los madrileños son bordes.»"
+       "text": "«Comí mal dos veces en restaurantes del puerto: todos los restaurantes del puerto son malos.»"
       }
      ],
      "questions": [
@@ -1365,11 +1365,11 @@
        "a": "Sacar una conclusión general de pocos casos."
       },
       {
-       "q": "Pon un ejemplo de «Generalización apresurada» o reconócelo en este: «Conocí a dos madrileños bordes: los madrileños son bordes.»",
+       "q": "Pon un ejemplo de «Generalización apresurada» o reconócelo en este: «Comí mal dos veces en restaurantes del puerto: todos los restaurantes del puerto son malos.»",
        "a": "La muestra es pequeña o no representativa."
       },
       {
-       "q": "¿Cuándo no conviene usar «Generalización apresurada»?",
+       "q": "¿Qué error evitar al señalar «Generalización apresurada»?",
        "a": "Acusar de falacia en lugar de responder al argumento."
       }
      ],
@@ -1412,7 +1412,7 @@
        "a": "Razonamiento circular: la conclusión está en las premisas."
       },
       {
-       "q": "¿Cuándo no conviene usar «Petición de principio»?",
+       "q": "¿Qué error evitar al señalar «Petición de principio»?",
        "a": "Acusar de falacia en lugar de responder al argumento."
       }
      ],
@@ -1537,7 +1537,7 @@
      "type": "persuasive_device",
      "title": "Tricolon",
      "definition": "Enumeración de tres elementos paralelos.",
-     "explanation": "Tres suena completo y se recuerda bien.",
+     "explanation": "Heurística práctica: tres elementos suenan completos y se usan para que la idea sea fácil de retener (no es evidencia).",
      "fields": {
       "purpose": "Hacer el mensaje memorable y rítmico.",
       "when_useful": "En cierres, lemas y momentos clave.",
@@ -1555,7 +1555,7 @@
       },
       {
        "q": "Pon un ejemplo de «Tricolon» o reconócelo en este: «Vine, vi, vencí.»",
-       "a": "Tres suena completo y se recuerda bien."
+       "a": "Heurística práctica: tres elementos suenan completos y se usan para que la idea sea fácil de retener (no es evidencia)."
       },
       {
        "q": "¿Cuándo no conviene usar «Tricolon»?",
@@ -1666,7 +1666,7 @@
      "type": "persuasive_device",
      "title": "Aliteración",
      "definition": "Repetir sonidos en palabras cercanas.",
-     "explanation": "Da musicalidad y facilita el recuerdo.",
+     "explanation": "Da musicalidad; se usa para que la frase llame la atención (heurística, no evidencia).",
      "fields": {
       "purpose": "Hacer el mensaje memorable y rítmico.",
       "when_useful": "En cierres, lemas y momentos clave.",
@@ -1684,7 +1684,7 @@
       },
       {
        "q": "Pon un ejemplo de «Aliteración» o reconócelo en este: «Bajo el ala aleve del leve abanico» (Rubén Darío).",
-       "a": "Da musicalidad y facilita el recuerdo."
+       "a": "Da musicalidad; se usa para que la frase llame la atención (heurística, no evidencia)."
       },
       {
        "q": "¿Cuándo no conviene usar «Aliteración»?",
@@ -2176,7 +2176,7 @@
      "type": "persuasive_device",
      "title": "Historia concreta",
      "definition": "Ilustrar la tesis con una historia de una persona concreta.",
-     "explanation": "Convención práctica: lo concreto se recuerda mejor que lo abstracto.",
+     "explanation": "Convención práctica: un caso concreto hace tangible una idea abstracta (no es evidencia sobre la memoria).",
      "fields": {
       "purpose": "Persuadir en situaciones reales.",
       "when_useful": "Abrir o ilustrar una presentación.",
@@ -2194,7 +2194,7 @@
       },
       {
        "q": "Pon un ejemplo de «Historia concreta» o reconócelo en este: «Ana, de 34 años, tardó 3 meses en conseguir cita…»",
-       "a": "Convención práctica: lo concreto se recuerda mejor que lo abstracto."
+       "a": "Convención práctica: un caso concreto hace tangible una idea abstracta (no es evidencia sobre la memoria)."
       },
       {
        "q": "¿Cuándo no conviene usar «Historia concreta»?",
@@ -2250,7 +2250,7 @@
      "type": "persuasive_device",
      "title": "Dato memorable",
      "definition": "Elegir una sola cifra fuerte y explicarla.",
-     "explanation": "Convención práctica: mejor una cifra entendida que diez olvidadas.",
+     "explanation": "Convención práctica: una cifra explicada se entiende mejor que una lista de datos.",
      "fields": {
       "purpose": "Persuadir en situaciones reales.",
       "when_useful": "Apoyar el logos sin saturar.",
@@ -2268,7 +2268,7 @@
       },
       {
        "q": "Pon un ejemplo de «Dato memorable» o reconócelo en este: «Uno de cada tres clientes se va en el primer mes.»",
-       "a": "Convención práctica: mejor una cifra entendida que diez olvidadas."
+       "a": "Convención práctica: una cifra explicada se entiende mejor que una lista de datos."
       },
       {
        "q": "¿Cuándo no conviene usar «Dato memorable»?",
@@ -2675,7 +2675,7 @@
      "type": "technique",
      "title": "Mantener la calma",
      "definition": "Responder con tono sereno aunque el otro se altere.",
-     "explanation": "Convención práctica: el público premia la compostura (ethos).",
+     "explanation": "Convención práctica: la compostura protege tu ethos ante el público.",
      "fields": {
       "purpose": "Responder con solidez en un debate o una reunión.",
       "when_useful": "Debates acalorados.",
@@ -2693,7 +2693,7 @@
       },
       {
        "q": "Pon un ejemplo de «Mantener la calma» o reconócelo en este: Bajar el ritmo y el volumen ante un ataque.",
-       "a": "Convención práctica: el público premia la compostura (ethos)."
+       "a": "Convención práctica: la compostura protege tu ethos ante el público."
       },
       {
        "q": "¿Cuándo no conviene usar «Mantener la calma»?",
@@ -2749,7 +2749,7 @@
      "type": "technique",
      "title": "Cerrar con la idea clave",
      "definition": "Terminar tu turno repitiendo tu tesis en una frase.",
-     "explanation": "Convención práctica: lo último se recuerda.",
+     "explanation": "Convención práctica: cerrar con la tesis deja claro qué defiendes (no es evidencia sobre la memoria).",
      "fields": {
       "purpose": "Responder con solidez en un debate o una reunión.",
       "when_useful": "Final de cada intervención.",
@@ -2767,7 +2767,7 @@
       },
       {
        "q": "Pon un ejemplo de «Cerrar con la idea clave» o reconócelo en este: «En resumen: lanzar en mayo es más seguro.»",
-       "a": "Convención práctica: lo último se recuerda."
+       "a": "Convención práctica: cerrar con la tesis deja claro qué defiendes (no es evidencia sobre la memoria)."
       },
       {
        "q": "¿Cuándo no conviene usar «Cerrar con la idea clave»?",

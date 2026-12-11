@@ -51,7 +51,6 @@ function Sections() {
         objective: i.source === 'planned' ? i.title : undefined,
         itemId: i.linkedKind === 'card' ? (i.linkedId ?? undefined) : undefined,
         itemTitle: i.linkedKind === 'card' ? i.title : undefined,
-        topicId: i.linkedKind === 'topic' ? (i.linkedId ?? undefined) : undefined,
       });
       return;
     }

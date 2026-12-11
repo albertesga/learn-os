@@ -54,7 +54,6 @@ pub struct DomainInput {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct StarterBrief {
-    pub topic_id: Option<i64>,
     pub title: String,
     pub order: u32,
     pub pending: u32,
@@ -462,7 +461,7 @@ pub fn build_plan(i: &PlanInput) -> Plan {
                         Reason {
                             rule: "starter_path".into(),
                             text: format!(
-                                "Ruta de inicio: {} tarjetas pendientes del módulo {} («{}»).",
+                                "Ruta de inicio: {} tarjetas pendientes del módulo {} de la ruta («{}»); la sesión Focus empieza por ellas.",
                                 st.pending, st.order, st.title
                             ),
                         },
@@ -470,7 +469,9 @@ pub fn build_plan(i: &PlanInput) -> Plan {
                     (
                         format!("Ruta de inicio · {}", st.title),
                         reasons,
-                        st.topic_id.map(|t| ("topic".to_string(), t)).or(link),
+                        // Calendar links cannot point at topics; a domain-scoped Focus
+                        // session already starts with the path cards in order.
+                        link,
                     )
                 }
                 None => (

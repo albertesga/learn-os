@@ -405,8 +405,8 @@ pub fn module_cards(domain_id: &str, module_key: &str) -> AppResult<Vec<ModuleCa
 /// Path information used by the daily plan for one domain.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PlanStarter {
-    /// Module in progress: (topic id, title, order, pending cards).
-    pub current: Option<(Option<i64>, String, u32, u32)>,
+    /// Module in progress: (title, order, pending cards).
+    pub current: Option<(String, u32, u32)>,
     /// Next module still to import: (title, order).
     pub unimported: Option<(String, u32)>,
 }
@@ -420,7 +420,7 @@ pub fn plan_info(conn: &Connection, domain_id: &str) -> AppResult<Option<PlanSta
         .modules
         .iter()
         .find(|m| m.imported && m.pending_new > 0)
-        .map(|m| (m.topic_id, m.title.clone(), m.order, m.pending_new));
+        .map(|m| (m.title.clone(), m.order, m.pending_new));
     let unimported = match &path.next {
         Some(n) if n.rule != "in_progress" => path
             .modules

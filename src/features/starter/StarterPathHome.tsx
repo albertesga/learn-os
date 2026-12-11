@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronRight, Download, Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { DUPLICATE_LABELS, type Decision, type ImportPreview, type ImportSummary } from '@/lib/ipc/import';
 import { STATUS_LABELS, type KnowledgeStatus } from '@/lib/ipc/knowledge';
@@ -123,8 +123,15 @@ function DomainView({ path, onImport, busy }: { path: DomainPath; onImport: (s: 
         </Button>
       </div>
       <ol className="space-y-2">
-        {path.modules.map((m) => (
-          <ModuleRow key={m.key} domainId={path.domainId} module={m} recommended={next?.key === m.key} onImport={onImport} busy={busy} />
+        {path.modules.map((m, i) => (
+          <Fragment key={m.key}>
+            {m.era && m.era !== path.modules[i - 1]?.era && (
+              <li className="pt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground" aria-hidden>
+                {m.era}
+              </li>
+            )}
+            <ModuleRow domainId={path.domainId} module={m} recommended={next?.key === m.key} onImport={onImport} busy={busy} />
+          </Fragment>
         ))}
       </ol>
     </div>
@@ -221,6 +228,13 @@ function PreviewTable({
           {preview.cards.length} tarjetas · se crearán {toCreate} · las que ya tienes se enlazan a la ruta sin duplicarse
         </p>
       </div>
+      {preview.warnings.length > 0 && (
+        <ul className="list-disc rounded-md border p-3 pl-8 text-sm text-muted-foreground" aria-label="Avisos">
+          {preview.warnings.map((w, i) => (
+            <li key={i}>{w}</li>
+          ))}
+        </ul>
+      )}
       {preview.errors.length > 0 && (
         <ul className="list-disc rounded-md border border-destructive/40 p-3 pl-8 text-sm">
           {preview.errors.map((e, i) => (
@@ -243,7 +257,12 @@ function PreviewTable({
               const d = decisions[c.index] ?? c.defaultDecision;
               return (
                 <tr key={c.index} className="border-b align-top">
-                  <td className="py-2 pr-3">{c.title}</td>
+                  <td className="py-2 pr-3">
+                    {c.title}
+                    {c.warnings.map((w, i) => (
+                      <p key={i} className="text-xs text-muted-foreground">{w}</p>
+                    ))}
+                  </td>
                   <td className="py-2 pr-3 text-muted-foreground">{c.cardTypeLabel}</td>
                   <td className="py-2 pr-3">{c.duplicate ? `${DUPLICATE_LABELS[c.duplicate.kind]}: ${c.duplicate.title}` : '—'}</td>
                   <td className="py-2">

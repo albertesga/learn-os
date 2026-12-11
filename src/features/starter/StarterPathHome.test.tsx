@@ -80,7 +80,7 @@ function setup(data: StarterPath = path) {
       case 'starter_module_cards':
         return [{ uid: 'en-0501', title: 'Give up', cardType: 'phrasal_verb', definition: 'Dejar de intentar algo.', questionCount: 2 }];
       case 'starter_pack_preview':
-        return { previewId: 'p1', fileName: 'starter-pack/core@1/english', format: 'json', cards: [previewCard(0, 'Give up', true), previewCard(1, 'Look after')], errors: [], warnings: [] };
+        return { previewId: 'p1', fileName: 'starter-pack/core@1/english', format: 'json', cards: [previewCard(0, 'Give up', true), { ...previewCard(1, 'Look after'), warnings: ['Tema nuevo: se creará'] }], errors: [], warnings: ['Aviso del archivo'] };
       case 'starter_pack_import':
         return { importId: 3, created: 1, skippedDuplicate: 1, skippedUser: 0, errors: 0, itemIds: [10] };
       default:
@@ -116,6 +116,7 @@ describe('Ruta de inicio', () => {
     );
     await userEvent.click(await screen.findByRole('button', { name: 'Historia' }));
     expect(screen.getByText(/2 sin empezar/)).toBeInTheDocument();
+    expect(screen.getByText('Roma')).toBeInTheDocument(); // era heading
     expect(screen.getByRole('button', { name: 'Revisar importación' })).toBeInTheDocument();
   });
 
@@ -142,6 +143,8 @@ describe('Ruta de inicio', () => {
     const row = (await screen.findAllByRole('listitem')).find((li) => li.textContent?.includes('Phrasal verbs I'))!;
     await userEvent.click(within(row).getByRole('button', { name: 'Importar' }));
     expect(await screen.findByText(/2 tarjetas · se crearán 1/)).toBeInTheDocument();
+    expect(screen.getByText('Aviso del archivo')).toBeInTheDocument();
+    expect(screen.getByText('Tema nuevo: se creará')).toBeInTheDocument();
     expect(calls.find((c) => c.cmd === 'starter_pack_preview')?.args).toEqual({ selection: { domainId: 'english', moduleKeys: ['en-05-phrasal-1'] } });
     await userEvent.click(screen.getByRole('button', { name: 'Importar 1 tarjetas' }));
     expect(await screen.findByRole('status')).toHaveTextContent('1 tarjetas creadas y 1 que ya tenías');

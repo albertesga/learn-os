@@ -37,8 +37,8 @@
      },
      "examples": [
       {
-       "text": "Hi, I'm Tito. Nice to meet you.",
-       "translation": "Hola, soy Tito. Encantado."
+       "text": "Hi, I'm Alex. Nice to meet you.",
+       "translation": "Hola, soy Alex. Encantado."
       }
      ],
      "questions": [
@@ -80,7 +80,7 @@
       },
       {
        "q": "¿Qué significa «Could you repeat that, please?» y cuándo lo usarías?",
-       "a": "¿Puedes repetirlo, por favor?. Forma educada de pedir que repitan. «Could» suena más cortés que «can»."
+       "a": "¿Puedes repetirlo, por favor? Forma educada de pedir que repitan. «Could» suena más cortés que «can»."
       }
      ],
      "tags": [
@@ -112,7 +112,7 @@
       },
       {
        "q": "¿Qué significa «Could you speak more slowly?» y cuándo lo usarías?",
-       "a": "¿Puedes hablar más despacio?. Útil cuando el ritmo es demasiado rápido. «Slowly» es adverbio; no digas «more slow»."
+       "a": "¿Puedes hablar más despacio? Útil cuando el ritmo es demasiado rápido. «Slowly» es adverbio; no digas «more slow»."
       }
      ],
      "tags": [
@@ -144,7 +144,7 @@
       },
       {
        "q": "¿Qué significa «What does … mean?» y cuándo lo usarías?",
-       "a": "¿Qué significa …?. Para preguntar por una palabra. El verbo va al final: «What does 'tough' mean?», no «What means…»."
+       "a": "¿Qué significa …? Para preguntar por una palabra. El verbo va al final: «What does 'tough' mean?», no «What means…»."
       }
      ],
      "tags": [
@@ -176,7 +176,7 @@
       },
       {
        "q": "¿Qué significa «How do you say … in English?» y cuándo lo usarías?",
-       "a": "¿Cómo se dice … en inglés?. Para pedir una palabra que no sabes. «You» aquí es impersonal (como «se»)."
+       "a": "¿Cómo se dice … en inglés? Para pedir una palabra que no sabes. «You» aquí es impersonal (como «se»)."
       }
      ],
      "tags": [
@@ -304,7 +304,7 @@
       },
       {
        "q": "¿Qué significa «How's it going?» y cuándo lo usarías?",
-       "a": "¿Qué tal?. Saludo informal. Respuesta habitual corta: «Good, thanks. You?». No espera una respuesta larga."
+       "a": "¿Qué tal? Saludo informal. Respuesta habitual corta: «Good, thanks. You?». No espera una respuesta larga."
       }
      ],
      "tags": [
@@ -728,7 +728,7 @@
    "key": "en-03-present-past",
    "order": 3,
    "title": "Presente y pasado",
-   "level": "A2",
+   "level": "A1–A2",
    "description": "Las estructuras para hablar de rutinas, lo que pasa ahora y lo que pasó.",
    "affinity": [
     "grammar"
@@ -1056,7 +1056,7 @@
    "order": 4,
    "title": "Falsos amigos y errores típicos",
    "level": "A2",
-   "description": "Los errores más habituales de hispanohablantes, para no fosilizarlos.",
+   "description": "Los errores más habituales de hispanohablantes, para corregirlos pronto.",
    "affinity": [
     "vocabulary",
     "grammar",
@@ -2099,7 +2099,7 @@
       },
       {
        "q": "¿Qué significa «What do you do?» y cuándo lo usarías?",
-       "a": "¿A qué te dedicas?. Pregunta por el trabajo, no por lo que haces ahora. Respuesta: «I'm a…» / «I work in…»."
+       "a": "¿A qué te dedicas? Pregunta por el trabajo, no por lo que haces ahora. Respuesta: «I'm a…» / «I work in…»."
       }
      ],
      "tags": [
@@ -2131,7 +2131,7 @@
       },
       {
        "q": "¿Qué significa «How was your weekend?» y cuándo lo usarías?",
-       "a": "¿Qué tal el fin de semana?. Small talk típico del lunes. Responde y devuelve: «Great, thanks. How about yours?»."
+       "a": "¿Qué tal el fin de semana? Small talk típico del lunes. Responde y devuelve: «Great, thanks. How about yours?»."
       }
      ],
      "tags": [
@@ -2401,8 +2401,8 @@
    "key": "en-08-pronunciation",
    "order": 8,
    "title": "Pronunciación: sonidos difíciles",
-   "level": "B1",
-   "description": "Los contrastes que más cuestan a hispanohablantes, priorizando la inteligibilidad.",
+   "level": null,
+   "description": "Los contrastes que más cuestan a hispanohablantes, priorizando la inteligibilidad. Transversal: el CEFR mide la inteligibilidad, no asigna sonidos a niveles.",
    "affinity": [
     "pronunciation",
     "listening"
@@ -3055,7 +3055,7 @@
    "key": "en-10-collocations",
    "order": 10,
    "title": "Collocations de alto uso",
-   "level": "B2",
+   "level": "B1–B2",
    "description": "Combinaciones de palabras que hacen sonar natural (make vs do, heavy vs strong).",
    "affinity": [
     "vocabulary",
@@ -3393,7 +3393,7 @@
    "key": "en-11-professional",
    "order": 11,
    "title": "Inglés profesional: reuniones y emails",
-   "level": "B2",
+   "level": "B1–B2",
    "description": "Fórmulas para reuniones, emails y feedback en el trabajo.",
    "affinity": [
     "professional_english",
@@ -3461,7 +3461,7 @@
       },
       {
        "q": "¿Qué significa «Could you walk me through…?» y cuándo lo usarías?",
-       "a": "¿Me explicas paso a paso…?. Pide una explicación detallada."
+       "a": "¿Me explicas paso a paso…? Pide una explicación detallada."
       }
      ],
      "tags": [
@@ -3653,7 +3653,7 @@
       },
       {
        "q": "¿Qué significa «Would it be possible to…?» y cuándo lo usarías?",
-       "a": "¿Sería posible…?. Petición formal y cortés."
+       "a": "¿Sería posible…? Petición formal y cortés."
       }
      ],
      "tags": [

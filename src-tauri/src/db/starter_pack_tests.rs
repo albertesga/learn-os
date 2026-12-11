@@ -82,8 +82,10 @@ fn core_pack_covers_the_module_map() {
     let bands: Vec<(u8, u8)> = english
         .modules
         .iter()
-        .map(|m| sp::level_band(m.level.as_deref().unwrap()).unwrap())
+        // Pronunciation is transversal (no level): the rest goes up.
+        .filter_map(|m| m.level.as_deref().map(|l| sp::level_band(l).unwrap()))
         .collect();
+    assert_eq!(bands.len(), 11);
     assert!(
         bands.windows(2).all(|w| w[0].0 <= w[1].0),
         "English goes from lower to higher level"
@@ -279,12 +281,26 @@ fn english_level_marks_lower_modules_as_optional() {
         "{below:?}"
     );
     assert!(!below.is_empty());
-    // Module 1 is base, but below the level: the first B1 module comes next.
+    // Module 1 is base, but below the level: among the modules whose band contains B1,
+    // the one closest to the most important option wins.
     let next = en.next.as_ref().unwrap();
-    let m = en.modules.iter().find(|m| m.key == next.key).unwrap();
+    assert_eq!(next.key, "en-05-phrasal-1", "no affinity: path order");
+    conn.execute(
+        "INSERT INTO user_domain_option (domain_id, option_id, importance)
+         SELECT 'english', id, 5 FROM domain_option WHERE domain_id = 'english' AND key = 'social_english'",
+        [],
+    )
+    .unwrap();
+    let path = get_path(&conn).unwrap();
+    let next = domain(&path, "english").next.clone().unwrap();
+    assert_eq!(
+        (next.key.as_str(), next.rule.as_str()),
+        ("en-07-social", "affinity")
+    );
     assert!(
-        m.level.as_deref().unwrap().starts_with("A2–B1")
-            || m.level.as_deref().unwrap().starts_with('B')
+        next.reason.contains("tu nivel declarado es B1"),
+        "{}",
+        next.reason
     );
 }
 
@@ -296,10 +312,47 @@ fn plan_info_reports_current_and_next_module() {
     assert_eq!(info.unimported.as_ref().map(|u| u.1), Some(1));
     import(&mut conn, &module_sel("rhetoric", &["rh-01-foundations"]));
     let info = plan_info(&conn, "rhetoric").unwrap().unwrap();
-    let (topic, title, order, pending) = info.current.unwrap();
-    assert!(topic.is_some());
+    let (title, order, pending) = info.current.unwrap();
     assert_eq!((title.as_str(), order, pending), ("Fundamentos", 1, 8));
     assert_eq!(info.unimported, None);
+}
+
+#[test]
+fn daily_plan_block_for_the_path_can_be_accepted() {
+    use crate::db::planning::{accept_blocks, get_plan, AcceptBlock};
+    let mut conn = fresh();
+    conn.execute_batch(
+        "INSERT OR IGNORE INTO user_profile (id) VALUES (1);
+         UPDATE user_profile SET onboarding_completed_at = '2026-12-01T00:00:00Z' WHERE id = 1;
+         UPDATE learning_budget SET daily_minutes = 60, weekly_minutes = 300, review_share_pct = 40, max_new_concepts = 10;
+         INSERT OR REPLACE INTO user_domain_config (domain_id, is_selected, weekly_minutes, preferred_format) VALUES ('rhetoric', 1, 120, 'focus');
+         INSERT OR REPLACE INTO weekly_availability (day_of_week, is_study_day, available_minutes)
+           VALUES (0,1,60),(1,1,60),(2,1,60),(3,1,60),(4,1,60),(5,1,60),(6,1,60);",
+    )
+    .unwrap();
+    import(&mut conn, &module_sel("rhetoric", &["rh-01-foundations"]));
+    let plan = get_plan(&conn, None, false, Some(0)).unwrap();
+    let today = plan.date.clone();
+    let b = plan
+        .blocks
+        .iter()
+        .find(|b| b.title.starts_with("Ruta de inicio"))
+        .unwrap_or_else(|| panic!("path block in the plan: {:?}", plan));
+    let ids = accept_blocks(
+        &mut conn,
+        &today,
+        &[AcceptBlock {
+            kind_key: b.entry_kind.clone(),
+            domain_id: Some(b.domain_id.clone()),
+            title: b.title.clone(),
+            minutes: b.minutes,
+            linked_kind: b.linked_kind.clone(),
+            linked_id: b.linked_id,
+            notes: String::new(),
+        }],
+    )
+    .unwrap();
+    assert_eq!(ids.len(), 1);
 }
 
 #[test]

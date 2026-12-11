@@ -64,7 +64,7 @@ function Home({
   return (
     <section className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight">Vídeo</h1>
+        <h1 className="page-title">Vídeo</h1>
         <p className="text-sm text-muted-foreground">Predice, recuerda y anota mientras ves.</p>
       </header>
       <DueFollowUps onFollowUp={onFollowUp} />

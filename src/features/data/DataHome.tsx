@@ -56,9 +56,9 @@ export function DataHome() {
 
   const busy = exp.isPending || backup.isPending || pick.isPending || restore.isPending || reset.isPending || audio.isPending;
   return (
-    <div className="mx-auto max-w-3xl space-y-4 p-6">
+    <div className="space-y-4">
       <header>
-        <h1 className="text-xl font-semibold">Datos y privacidad</h1>
+        <h1 className="page-title">Datos y privacidad</h1>
         <p className="text-sm text-muted-foreground">
           Tus registros y grabaciones viven solo en este ordenador. Nada se comparte ni se envía automáticamente; esta pantalla funciona sin conexión.
         </p>

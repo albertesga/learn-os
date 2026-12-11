@@ -117,7 +117,7 @@ function NewCard({
   const [initial] = useState<ItemInput>(() => emptyItem(domains[0]!.id, 0));
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Nueva tarjeta</h1>
+      <h1 className="page-title">Nueva tarjeta</h1>
       <ErrorBanner error={create.error} />
       <CardEditor
         initial={initial}
@@ -170,7 +170,7 @@ function EditCard({ id, domains, onDone }: { id: number; domains: LearningDomain
   const d = item.data;
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Editar «{d.content.title}»</h1>
+      <h1 className="page-title">Editar «{d.content.title}»</h1>
       <p className="text-sm text-muted-foreground">Guardar crea la versión {d.currentVersion + 1}; las anteriores se conservan.</p>
       <ErrorBanner error={update.error} />
       <CardEditor
@@ -196,7 +196,7 @@ function TypesView({ domains, onBack }: { domains: LearningDomain[]; onBack: () 
   return (
     <section className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">Tipos de tarjeta</h1>
+        <h1 className="page-title">Tipos de tarjeta</h1>
         <div className="flex gap-2">
           <Button variant="ghost" onClick={onBack}>
             Volver

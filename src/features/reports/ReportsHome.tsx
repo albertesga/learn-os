@@ -58,10 +58,10 @@ export function ReportsHome() {
   const domainName = (id: string | null) => (id ? (names.get(id) ?? id) : 'Sin dominio');
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5 p-6">
+    <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3 print:hidden">
         <div>
-          <h1 className="text-xl font-semibold">Informes</h1>
+          <h1 className="page-title">Informes</h1>
           <p className="text-sm text-muted-foreground">
             Cada informe se guarda como una instantánea inmutable; regenerar un periodo crea otra, nunca sobrescribe.
           </p>

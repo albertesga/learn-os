@@ -33,14 +33,14 @@ export function GoalsHome() {
   const [editing, setEditing] = useState<Goal | 'new' | null>(null);
   const domains = profile.data?.catalog ?? [];
 
-  if (profile.isPending || goals.isPending) return <p className="p-6 text-muted-foreground">Cargando…</p>;
-  if (goals.isError) return <p role="alert" className="p-6 text-destructive">{goals.error.message}</p>;
+  if (profile.isPending || goals.isPending) return <p className="text-muted-foreground">Cargando…</p>;
+  if (goals.isError) return <p role="alert" className="text-destructive">{goals.error.message}</p>;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 p-6">
+    <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Metas</h1>
+          <h1 className="page-title">Metas</h1>
           <p className="text-sm text-muted-foreground">
             Cada meta se mide por sí sola con datos de tu biblioteca y tu práctica. No hay una puntuación global.
           </p>

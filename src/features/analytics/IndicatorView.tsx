@@ -7,7 +7,7 @@ const signed = (v: number | null) => (v === null ? '—' : `${v > 0 ? '+' : ''}$
 /** Trend text. A direction is only shown when the comparison has enough comparable observations. */
 export function TrendBadge({ c }: { c: Comparison }) {
   const tone =
-    c.trend === 'improvement' ? 'text-emerald-700' : c.trend === 'decline' ? 'text-amber-700' : 'text-muted-foreground';
+    c.trend === 'improvement' ? 'text-success-foreground' : c.trend === 'decline' ? 'text-warning-foreground' : 'text-muted-foreground';
   return (
     <span className={tone} data-trend={c.trend}>
       {TREND_LABELS[c.trend]}

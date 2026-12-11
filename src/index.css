@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* Sistema de diseño ligero: tokens semánticos. El modo oscuro sigue la preferencia del sistema. */
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --color-background: oklch(0.985 0.003 90);
@@ -14,11 +15,60 @@
   --color-accent-foreground: oklch(0.25 0.04 80);
   --color-destructive: oklch(0.55 0.2 27);
   --color-warning: oklch(0.7 0.15 70);
+  --color-warning-soft: oklch(0.97 0.04 85);
+  --color-warning-foreground: oklch(0.42 0.1 65);
+  --color-success: oklch(0.5 0.13 160);
+  --color-success-soft: oklch(0.96 0.04 160);
+  --color-success-foreground: oklch(0.38 0.09 160);
+  --color-info: oklch(0.5 0.12 240);
+  --color-info-soft: oklch(0.96 0.03 240);
+  --color-info-foreground: oklch(0.38 0.09 240);
+  --color-neutral-soft: oklch(0.96 0.005 260);
+  --color-neutral-foreground: oklch(0.35 0.02 260);
+  --color-experimental-soft: oklch(0.96 0.04 320);
+  --color-experimental-foreground: oklch(0.4 0.12 320);
   --radius-lg: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-background: oklch(0.19 0.015 260);
+    --color-foreground: oklch(0.94 0.005 90);
+    --color-muted: oklch(0.26 0.015 260);
+    --color-muted-foreground: oklch(0.72 0.02 260);
+    --color-border: oklch(0.33 0.015 260);
+    --color-card: oklch(0.23 0.015 260);
+    --color-primary: oklch(0.78 0.09 260);
+    --color-primary-foreground: oklch(0.2 0.02 260);
+    --color-accent: oklch(0.8 0.14 85);
+    --color-accent-foreground: oklch(0.22 0.03 80);
+    --color-destructive: oklch(0.7 0.17 27);
+    --color-warning: oklch(0.78 0.14 75);
+    --color-warning-soft: oklch(0.3 0.05 80);
+    --color-warning-foreground: oklch(0.86 0.1 85);
+    --color-success: oklch(0.72 0.14 160);
+    --color-success-soft: oklch(0.28 0.05 160);
+    --color-success-foreground: oklch(0.85 0.1 160);
+    --color-info: oklch(0.72 0.12 240);
+    --color-info-soft: oklch(0.28 0.05 240);
+    --color-info-foreground: oklch(0.85 0.08 240);
+    --color-neutral-soft: oklch(0.28 0.01 260);
+    --color-neutral-foreground: oklch(0.85 0.01 260);
+    --color-experimental-soft: oklch(0.29 0.06 320);
+    --color-experimental-foreground: oklch(0.86 0.09 320);
+  }
 }
 
 @layer base {
   * { @apply border-border; }
   body { @apply bg-background text-foreground antialiased; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-primary; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .page-title { @apply text-2xl font-semibold tracking-tight; }
 }

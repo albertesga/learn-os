@@ -35,10 +35,10 @@ export function AnalyticsHome() {
   const domainName = (id: string | null) => (id ? (names.get(id) ?? id) : 'Sin dominio');
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 p-6">
+    <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Progreso</h1>
+          <h1 className="page-title">Progreso</h1>
           <p className="text-sm text-muted-foreground">
             Qué has capturado, recordado y aplicado. Sin puntuación global: cada dominio y cada indicador van por separado.
           </p>

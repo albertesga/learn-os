@@ -46,9 +46,9 @@ export function GraphHome({ onOpenItem }: { onOpenItem?: (id: number) => void })
   const sel = g?.nodes.find((n) => nodeKey(n) === selected) ?? null;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="space-y-4">
       <header>
-        <h1 className="text-xl font-semibold">Grafo de conocimiento</h1>
+        <h1 className="page-title">Grafo de conocimiento</h1>
         <p className="text-sm text-muted-foreground">
           Solo ves relaciones que creaste tú o que se derivan de datos que ya existen (tema, fuente citada, vínculo «relacionada»). Las derivadas van con línea discontinua y no se editan aquí.
         </p>

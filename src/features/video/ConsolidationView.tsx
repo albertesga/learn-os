@@ -58,7 +58,7 @@ function Loaded({ c, onBack, onOpenItem }: { c: Consolidation; onBack: () => voi
         <Button variant="ghost" size="sm" onClick={onBack}>
           <ArrowLeft /> Volver
         </Button>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">Consolidación: {s.sourceTitle}</h1>
+        <h1 className="page-title mt-1">Consolidación: {s.sourceTitle}</h1>
         <p className="text-sm text-muted-foreground">
           Tiempo dedicado: {Math.round(s.activeSeconds / 60)} min. Todo lo que ves lo escribiste tú o está en la fuente; no se crea ninguna tarjeta sin tu aprobación.
         </p>

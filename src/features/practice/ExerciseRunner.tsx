@@ -346,7 +346,7 @@ function ItemList({ items }: { items: ExerciseItem[] }) {
         <li key={it.id} className="rounded-md border p-2 text-sm">
           {it.title && <span className="font-medium">{it.title}</span>} <span className="text-muted-foreground">· {it.typeLabel}</span>
           {it.isInterpretation && (
-            <span className="ml-2 rounded border border-amber-600/50 bg-amber-50 px-1.5 text-xs text-amber-900">Interpretación atribuida, no un hecho</span>
+            <span className="ml-2 rounded border border-warning/50 bg-warning-soft px-1.5 text-xs text-warning-foreground">Interpretación atribuida, no un hecho</span>
           )}
           {it.dateFlag && <span className="ml-2 rounded border px-1.5 text-xs">{DATE_FLAG[it.dateFlag]}</span>}
           {it.summary && <p className="text-muted-foreground">{it.summary}</p>}

@@ -173,14 +173,14 @@ function PromptRow({ p, itemId }: { p: RetrievalPrompt; itemId: number }) {
     );
   }
   return (
-    <li className={cn('rounded-lg border bg-card p-3', p.needsReview && 'border-amber-500')}>
+    <li className={cn('rounded-lg border bg-card p-3', p.needsReview && 'border-warning')}>
       <p className="font-medium">{p.prompt}</p>
       {p.answer && p.questionType !== 'multiple_choice' && <p className="text-sm text-muted-foreground">Respuesta: {p.answer}</p>}
       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         <span>{QUESTION_TYPE_LABELS[p.questionType]}</span>
         <span>{SCHEDULER_LABELS[p.scheduler]}</span>
         <span>{ORIGIN_LABELS[p.origin]}</span>
-        {p.needsReview && <span className="text-amber-700">Requiere revisión: la tarjeta ya no tiene los datos de la plantilla</span>}
+        {p.needsReview && <span className="text-warning-foreground">Requiere revisión: la tarjeta ya no tiene los datos de la plantilla</span>}
       </p>
       <div className="mt-2 flex gap-2">
         <Button type="button" variant="outline" size="sm" onClick={() => setEditing(true)}>

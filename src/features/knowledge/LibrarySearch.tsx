@@ -122,7 +122,7 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
     <section className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Biblioteca</h1>
+          <h1 className="page-title">Biblioteca</h1>
           <p className="text-sm text-muted-foreground">Busca, filtra y organiza tus tarjetas de conocimiento.</p>
         </div>
         <div className="flex flex-wrap gap-2">

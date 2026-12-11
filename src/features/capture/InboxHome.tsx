@@ -79,7 +79,7 @@ export function InboxHome({ onOpenItem, onOpenSource }: Props) {
   ];
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Bandeja</h1>
+      <h1 className="page-title">Bandeja</h1>
       <p className="text-sm text-muted-foreground">
         Lo que capturas espera aquí, separado de tus tarjetas, hasta que lo organices. Nada de esto se practica todavía.
       </p>
@@ -103,7 +103,7 @@ export function InboxHome({ onOpenItem, onOpenSource }: Props) {
                 {c.cardCount > 0 ? ` · ${c.cardCount} tarjeta(s)` : ''}
               </span>
               {(view === 'pending' || view === 'postponed') && c.missing.length > 0 && (
-                <span className="mt-1 block text-xs text-amber-700 dark:text-amber-400">Falta: {c.missing.map((m) => MISSING_LABELS[m]).join(', ')}</span>
+                <span className="mt-1 block text-xs text-warning-foreground">Falta: {c.missing.map((m) => MISSING_LABELS[m]).join(', ')}</span>
               )}
             </button>
           </li>
@@ -122,7 +122,7 @@ function DuplicatesBanner({ onMerge }: { onMerge: (ids: number[]) => void }) {
   const dups = useDuplicates();
   if (!dups.data?.length) return null;
   return (
-    <div role="region" aria-label="Posibles duplicados" className="space-y-2 rounded-md border border-amber-500/40 bg-amber-500/5 p-3 text-sm">
+    <div role="region" aria-label="Posibles duplicados" className="space-y-2 rounded-md border border-warning/40 bg-warning-soft p-3 text-sm">
       <p className="flex items-center gap-1.5 font-medium">
         <Copy aria-hidden className="size-4" /> Posibles duplicados
       </p>
@@ -265,7 +265,7 @@ function CaptureEditor({
         <Button variant="ghost" size="sm" onClick={onBack}>
           <ArrowLeft /> Bandeja
         </Button>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">{c.title || firstLine(c.content)}</h1>
+        <h1 className="page-title mt-1">{c.title || firstLine(c.content)}</h1>
         <p className="text-sm text-muted-foreground">
           {STATUS_TEXT[c.status]} · {CAPTURE_KIND_LABELS[c.kind]} · capturada el {formatDate(c.createdAt)}
           {c.postponedUntil ? ` · pospuesta hasta ${c.postponedUntil}` : ''}
@@ -282,7 +282,7 @@ function CaptureEditor({
       </div>
       {error && <p role="alert" className="text-sm text-destructive">{error.message}</p>}
       {detail.duplicateIds.length > 0 && (
-        <p className="text-sm text-amber-700 dark:text-amber-400">Posible duplicado de {detail.duplicateIds.length} captura(s). Revísalo desde la bandeja.</p>
+        <p className="text-sm text-warning-foreground">Posible duplicado de {detail.duplicateIds.length} captura(s). Revísalo desde la bandeja.</p>
       )}
 
       {!merged && (
@@ -420,7 +420,7 @@ function ConvertToCard({ detail, domains, onDone }: { detail: CaptureDetail; dom
   if (!prepared)
     return (
       <section className="space-y-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Convertir en tarjeta</h1>
+        <h1 className="page-title">Convertir en tarjeta</h1>
         <p className="text-sm text-muted-foreground">
           Se abrirá el editor con los datos de la captura. Revísalos y completa lo que quieras: no se guarda nada hasta que pulses «Crear tarjeta».
         </p>
@@ -449,7 +449,7 @@ function ConvertToCard({ detail, domains, onDone }: { detail: CaptureDetail; dom
 
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Nueva tarjeta desde captura</h1>
+      <h1 className="page-title">Nueva tarjeta desde captura</h1>
       {create.error && <p role="alert" className="text-sm text-destructive">{create.error.message}</p>}
       <CardEditor
         initial={prepared}

@@ -29,7 +29,7 @@ export function ReferenceList({ links, references }: Props) {
             {r.verification === 'verified' ? (
               <p className="text-muted-foreground">{r.summary}</p>
             ) : (
-              <p className="text-amber-800">Hallazgos pendientes de verificar.</p>
+              <p className="text-warning-foreground">Hallazgos pendientes de verificar.</p>
             )}
             {r.population && <p className="text-xs text-muted-foreground">Población: {r.population}</p>}
           </li>

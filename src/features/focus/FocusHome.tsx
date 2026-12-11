@@ -69,7 +69,7 @@ function Home({ entry, onOpen, onSummary }: { entry?: FocusEntry; onOpen: (id: n
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Sesión Focus</h1>
+        <h1 className="page-title">Sesión Focus</h1>
         <p className="text-sm text-muted-foreground">Estudio profundo en un lugar tranquilo. Las etapas son opcionales.</p>
       </div>
 

@@ -67,7 +67,7 @@ function SourceList({ onOpen, onNew }: { onOpen: (id: number) => void; onNew: ()
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">Fuentes</h1>
+        <h1 className="page-title">Fuentes</h1>
         <Button onClick={onNew}>
           <Plus /> Nueva fuente
         </Button>
@@ -118,7 +118,7 @@ function NewSource({ onDone, onCancel }: { onDone: (id: number) => void; onCance
   const error = create.error ?? createVideo.error;
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Nueva fuente</h1>
+      <h1 className="page-title">Nueva fuente</h1>
       {error && <p role="alert" className="text-sm text-destructive">{error.message}</p>}
       <SourceForm
         initial={emptyLearningSource()}
@@ -152,7 +152,7 @@ function EditSource({ id, onDone }: { id: number; onDone: () => void }) {
   const error = update.error ?? updateVideo.error;
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Editar «{detail.data.source.title}»</h1>
+      <h1 className="page-title">Editar «{detail.data.source.title}»</h1>
       {error && <p role="alert" className="text-sm text-destructive">{error.message}</p>}
       <SourceForm
         initial={input}

@@ -78,7 +78,7 @@ function DuplicateWarning({
   if (matches.length === 0) return null;
   const exact = matches.some((m) => m.exact);
   return (
-    <div role="status" className="rounded-md border border-amber-500/50 bg-amber-50 px-3 py-2 text-sm dark:bg-amber-950/30">
+    <div role="status" className="rounded-md border border-warning/50 bg-warning-soft px-3 py-2 text-sm text-warning-foreground">
       <p>{exact ? 'Ya existe una tarjeta con este título en el mismo dominio y tipo.' : 'Hay tarjetas con este título en otro dominio o tipo.'} Puedes guardar igualmente.</p>
       <ul className="mt-1">
         {matches.map((m) => (

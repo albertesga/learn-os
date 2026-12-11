@@ -39,9 +39,9 @@ export function PlannerHome({ onLaunch, onOpenProfile, onOpenRecommendation, ini
   const title = view === 'day' ? longDate(anchor) : view === 'week' ? `Semana del ${weekStart(anchor)}` : monthTitle(anchor);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="space-y-4">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">Plan</h1>
+        <h1 className="page-title">Plan</h1>
         <div className="flex gap-1" role="tablist" aria-label="Secciones del plan">
           <Button size="sm" role="tab" aria-selected={tab === 'today'} variant={tab === 'today' ? 'default' : 'outline'} onClick={() => setTab('today')}>Hoy</Button>
           <Button size="sm" role="tab" aria-selected={tab === 'calendar'} variant={tab === 'calendar' ? 'default' : 'outline'} onClick={() => setTab('calendar')}>Calendario</Button>

@@ -23,7 +23,7 @@ export function OrganizePanel({ domains, onBack }: { domains: LearningDomain[]; 
   return (
     <section className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">Organizar</h1>
+        <h1 className="page-title">Organizar</h1>
         <Button variant="ghost" size="sm" onClick={onBack}>
           <ArrowLeft /> Biblioteca
         </Button>

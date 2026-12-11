@@ -16,3 +16,7 @@ Propuesta a evaluar, no implementar:
 
 ## Supuestos
 - Ningún adaptador se activa sin acción explícita del usuario y OK de su manifiesto.
+
+## Implementación (notas)
+- `domain/integration.rs`: manifiesto, validación, trait `Adapter` genérico (el tipo va en el manifiesto), `AdapterRegistry` vacío por defecto con adaptadores desactivados hasta que el usuario los active, y conversión a `CaptureInput` con la política de contenido (solo referencia ⇒ sin texto). `db/integration.rs::ingest` crea capturas; la detección de duplicados de la bandeja (Fase 4) las marca. Sin comandos IPC ni UI: no hay conectores que activar.
+- No se añadió ninguna migración ni permiso.

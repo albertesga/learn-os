@@ -10,6 +10,7 @@ pub mod focus;
 pub mod goals;
 pub mod graph;
 pub mod historical_date;
+pub mod integration;
 pub mod knowledge;
 pub mod knowledge_import;
 pub mod knowledge_status;

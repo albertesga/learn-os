@@ -7,6 +7,7 @@ pub mod extraction;
 pub mod focus;
 pub mod goals;
 pub mod graph;
+pub mod integration;
 pub mod knowledge;
 pub mod knowledge_import;
 pub mod knowledge_organization;

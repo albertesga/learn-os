@@ -18,6 +18,7 @@ pub fn run() {
                 .build(),
         )
         .manage(commands::import::ImportPreviews::default())
+        .manage(commands::starter_pack::StarterPreviews::default())
         .manage(commands::video::PickedVideos::default())
         .manage(commands::data::PickedBackup::default())
         .setup(|app| {
@@ -40,6 +41,11 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::app::app_info,
+            commands::starter_pack::starter_path_get,
+            commands::starter_pack::starter_module_cards,
+            commands::starter_pack::starter_pack_preview,
+            commands::starter_pack::starter_pack_import,
+            commands::starter_pack::starter_pack_cancel,
             commands::analytics::analytics_dashboard,
             commands::analytics::analytics_domain,
             commands::analytics::analytics_cross_domain,

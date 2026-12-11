@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
+import { StarterPrompt } from '@/features/starter/StarterPrompt';
 import { Button } from '@/components/ui/button';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import type { CalItem } from '@/lib/ipc/calendar';
@@ -22,11 +23,12 @@ const VIEWS: { id: CalView; label: string }[] = [
 interface Props {
   onLaunch?: (item: CalItem) => void;
   onOpenProfile?: () => void;
+  onOpenStarter?: () => void;
   onOpenRecommendation?: (r: Recommendation) => void;
   initialTab?: Tab;
 }
 
-export function PlannerHome({ onLaunch, onOpenProfile, onOpenRecommendation, initialTab = 'today' }: Props) {
+export function PlannerHome({ onLaunch, onOpenProfile, onOpenStarter, onOpenRecommendation, initialTab = 'today' }: Props) {
   const profile = useLearningProfile();
   const [tab, setTab] = useState<Tab>(initialTab);
   const [view, setView] = useState<CalView>('week');
@@ -50,6 +52,7 @@ export function PlannerHome({ onLaunch, onOpenProfile, onOpenRecommendation, ini
       </header>
       {tab === 'today' && (
         <div className="space-y-6">
+          {onOpenStarter && <StarterPrompt onOpen={onOpenStarter} />}
           <TodayPlan />
           <Recommendations onOpen={onOpenRecommendation} />
         </div>

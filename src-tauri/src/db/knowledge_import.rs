@@ -588,6 +588,25 @@ pub fn commit(
     pending: &PendingImport,
     decisions: &[CardDecision],
 ) -> AppResult<ImportSummary> {
+    commit_with(conn, pending, decisions, |_, _, _| Ok(()))
+}
+
+/// A card of the file with a stable uid and the card it ended up as: created by this import, or
+/// the existing exact duplicate that was skipped (`existing = true`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UidLink {
+    pub uid: String,
+    pub item_id: i64,
+    pub existing: bool,
+}
+
+/// Like [`commit`], running `after` inside the same transaction, before it is committed.
+pub fn commit_with(
+    conn: &mut Connection,
+    pending: &PendingImport,
+    decisions: &[CardDecision],
+    after: impl FnOnce(&Transaction, &ImportSummary, &[UidLink]) -> AppResult<()>,
+) -> AppResult<ImportSummary> {
     let chosen: HashMap<usize, Decision> =
         decisions.iter().map(|d| (d.index, d.decision)).collect();
     if let Some(bad) = chosen.keys().find(|i| **i >= pending.cards.len()) {
@@ -786,6 +805,33 @@ pub fn commit(
             }
         }
     }
+    let links: Vec<UidLink> = pending
+        .cards
+        .iter()
+        .filter_map(|c| {
+            let uid = c.raw.uid.clone()?;
+            if let Some(id) = uid_map.get(&uid) {
+                return Some(UidLink {
+                    uid,
+                    item_id: *id,
+                    existing: false,
+                });
+            }
+            match &c.duplicate {
+                Some(PreviewDuplicate {
+                    kind: DuplicateKind::Exact,
+                    item_id: Some(id),
+                    ..
+                }) => Some(UidLink {
+                    uid,
+                    item_id: *id,
+                    existing: true,
+                }),
+                _ => None,
+            }
+        })
+        .collect();
+    after(&tx, &summary, &links)?;
     tx.commit()?;
     Ok(summary)
 }

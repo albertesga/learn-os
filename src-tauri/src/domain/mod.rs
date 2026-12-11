@@ -1,4 +1,6 @@
 //! Pure, deterministic domain logic (no I/O).
+pub mod analytics;
+pub mod backup;
 pub mod calendar;
 pub mod capture;
 pub mod daily_plan;
@@ -8,6 +10,7 @@ pub mod focus;
 pub mod goals;
 pub mod graph;
 pub mod historical_date;
+pub mod integration;
 pub mod knowledge;
 pub mod knowledge_import;
 pub mod knowledge_status;
@@ -15,6 +18,7 @@ pub mod methodology;
 pub mod profile;
 pub mod profile_rules;
 pub mod recommendations;
+pub mod reports;
 pub mod retrieval_prompt;
 pub mod review;
 pub mod review_queue;

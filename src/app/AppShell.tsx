@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen, BookOpenText, CalendarDays, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
+import { BarChart3, BookOpen, Database, FileText, BookOpenText, CalendarDays, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getAppInfo } from '@/lib/ipc/app';
 import { QuickCapture } from '@/features/capture/QuickCapture';
 import { useInboxCounts } from '@/features/capture/useCapture';
 import { cn } from '@/lib/utils';
 
-export type Section = 'plan' | 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'graph' | 'methods' | 'profile';
+export type Section = 'plan' | 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'analytics' | 'reports' | 'data' | 'graph' | 'methods' | 'profile';
 
 const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'plan', label: 'Plan', icon: CalendarDays },
@@ -18,7 +18,10 @@ const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'video', label: 'Vídeo', icon: MonitorPlay },
   { id: 'practice', label: 'Practicar', icon: Dumbbell },
   { id: 'goals', label: 'Metas', icon: Target },
+  { id: 'analytics', label: 'Progreso', icon: BarChart3 },
+  { id: 'reports', label: 'Informes', icon: FileText },
   { id: 'graph', label: 'Grafo', icon: Network },
+  { id: 'data', label: 'Datos', icon: Database },
   { id: 'methods', label: 'Métodos', icon: FlaskConical },
   { id: 'profile', label: 'Perfil', icon: UserRound },
 ];
@@ -34,7 +37,7 @@ interface Props {
 export function AppShell({ children, section, onNavigate, bare = false }: Props) {
   const info = useQuery({ queryKey: ['app-info'], queryFn: getAppInfo });
   const counts = useInboxCounts();
-  const wide = section === 'plan' || section === 'graph';
+  const wide = section === 'plan' || section === 'graph' || section === 'analytics';
   return (
     <div className={cn('min-h-screen', !bare && 'md:flex')}>
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground">
@@ -42,7 +45,7 @@ export function AppShell({ children, section, onNavigate, bare = false }: Props)
       </a>
       {/* `bare` unmounts the sidebar only; <main> keeps its slot so the children keep their state. */}
       {!bare && (
-        <aside className="flex shrink-0 flex-col gap-4 border-b bg-card px-3 py-3 md:sticky md:top-0 md:h-screen md:w-56 md:overflow-y-auto md:border-b-0 md:border-r">
+        <aside className="flex shrink-0 flex-col gap-4 border-b bg-card px-3 py-3 md:sticky md:top-0 md:h-screen md:w-56 md:overflow-y-auto md:border-b-0 md:border-r print:hidden">
           <div className="flex items-center gap-2 px-2 font-semibold tracking-tight">
             <BookOpen aria-hidden className="size-5 text-primary" />
             LEARN OS

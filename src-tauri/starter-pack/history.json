@@ -1,0 +1,7102 @@
+{
+ "format": "learn-os.starter-pack",
+ "version": 1,
+ "packId": "core",
+ "packVersion": "2026.12.1",
+ "domainId": "history",
+ "title": "Historia: de la Prehistoria a 1991",
+ "notes": "Selección introductoria, de perspectiva europea e hispánica, sin pretensión de exhaustividad. Fechas con precisión y certeza; fuentes de referencia en cada tarjeta.",
+ "modules": [
+  {
+   "key": "hi-01-01",
+   "order": 1,
+   "title": "Prehistoria y primeras civilizaciones · Del Paleolítico al Neolítico",
+   "era": "Prehistoria y primeras civilizaciones",
+   "description": "Del arte rupestre a la agricultura y los metales.",
+   "affinity": [
+    "ancient",
+    "world"
+   ],
+   "base": true,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "01 · Prehistoria y primeras civilizaciones",
+    "Del Paleolítico al Neolítico"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0101",
+     "type": "event",
+     "title": "Revolución neolítica",
+     "definition": "Paso de la caza y recolección a la agricultura y la ganadería.",
+     "explanation": "Primero en el Creciente Fértil y después en otras regiones de forma independiente: sedentarismo, aldeas y excedentes.",
+     "date": {
+      "start": {
+       "year": -10000
+      },
+      "precision": "century",
+      "certainty": "disputed",
+      "end": {
+       "year": -7000
+      },
+      "display": "entre c. 10.000 a. C. y el VIII milenio a. C. (inicio discutido)"
+     },
+     "fields": {
+      "location": "Creciente Fértil (Próximo Oriente)",
+      "significance": "Base de las primeras ciudades, la división del trabajo y el crecimiento de la población.",
+      "causes": [
+       "Fin de la última glaciación y cambio climático"
+      ],
+      "consequences": [
+       "Sedentarismo y aldeas",
+       "Aumento de la población"
+      ]
+     },
+     "examples": [
+      {
+       "text": "Base de las primeras ciudades, la división del trabajo y el crecimiento de la población."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Revolución neolítica?",
+       "a": "entre c. 10.000 a. C. y el VIII milenio a. C. (inicio discutido). Creciente Fértil (Próximo Oriente)."
+      },
+      {
+       "q": "¿Por qué es relevante «Revolución neolítica»?",
+       "a": "Base de las primeras ciudades, la división del trabajo y el crecimiento de la población."
+      },
+      {
+       "q": "Di al menos una causa de «Revolución neolítica».",
+       "a": "Fin de la última glaciación y cambio climático"
+      },
+      {
+       "q": "Di al menos una consecuencia de «Revolución neolítica».",
+       "a": "Sedentarismo y aldeas; Aumento de la población"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Revolución neolítica",
+       "url": "https://es.wikipedia.org/wiki/Revolución_neolítica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0102",
+     "type": "concept",
+     "title": "Cueva de Altamira",
+     "definition": "Cueva con pinturas rupestres del Paleolítico superior.",
+     "explanation": "Bisontes policromados que aprovechan el relieve de la roca; Patrimonio de la Humanidad.",
+     "date": {
+      "start": {
+       "year": -33600
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "end": {
+       "year": -12000
+      },
+      "display": "c. 33.600–12.000 a. C. (la mayoría de las pinturas, c. 15.000–12.000 a. C.)"
+     },
+     "fields": {
+      "location": "Santillana del Mar (Cantabria, España)",
+      "significance": "Uno de los grandes conjuntos de arte paleolítico: prueba de pensamiento simbólico."
+     },
+     "examples": [
+      {
+       "text": "Uno de los grandes conjuntos de arte paleolítico: prueba de pensamiento simbólico."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Cueva de Altamira?",
+       "a": "c. 33.600–12.000 a. C. (la mayoría de las pinturas, c. 15.000–12.000 a. C.). Santillana del Mar (Cantabria, España)."
+      },
+      {
+       "q": "¿Por qué es relevante «Cueva de Altamira»?",
+       "a": "Uno de los grandes conjuntos de arte paleolítico: prueba de pensamiento simbólico."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Cueva de Altamira",
+       "url": "https://es.wikipedia.org/wiki/Cueva_de_Altamira",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0103",
+     "type": "concept",
+     "title": "Edad del Bronce",
+     "definition": "Periodo en que se generaliza la aleación de cobre y estaño.",
+     "explanation": "Las fechas varían por región; trae armas y herramientas más duras y redes de comercio de larga distancia.",
+     "date": {
+      "start": {
+       "year": -3300
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "end": {
+       "year": -1200
+      },
+      "display": "c. 3300–1200 a. C. (Próximo Oriente)"
+     },
+     "fields": {
+      "location": "Próximo Oriente y Mediterráneo",
+      "significance": "Ligada al surgimiento de los primeros estados, la escritura y el comercio a gran escala."
+     },
+     "examples": [
+      {
+       "text": "Ligada al surgimiento de los primeros estados, la escritura y el comercio a gran escala."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Edad del Bronce?",
+       "a": "c. 3300–1200 a. C. (Próximo Oriente). Próximo Oriente y Mediterráneo."
+      },
+      {
+       "q": "¿Por qué es relevante «Edad del Bronce»?",
+       "a": "Ligada al surgimiento de los primeros estados, la escritura y el comercio a gran escala."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Edad del Bronce",
+       "url": "https://es.wikipedia.org/wiki/Edad_del_Bronce",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0104",
+     "type": "concept",
+     "title": "Stonehenge",
+     "definition": "Monumento megalítico de grandes piedras en círculo.",
+     "explanation": "Construido en varias fases; su función (ritual, astronómica, funeraria) se discute.",
+     "date": {
+      "start": {
+       "year": -3100
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "end": {
+       "year": -2000
+      },
+      "display": "c. 3100–2000 a. C. (varias fases)"
+     },
+     "fields": {
+      "location": "Wiltshire (Inglaterra)",
+      "significance": "Ejemplo de la capacidad de organización de sociedades sin escritura."
+     },
+     "examples": [
+      {
+       "text": "Ejemplo de la capacidad de organización de sociedades sin escritura."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Stonehenge?",
+       "a": "c. 3100–2000 a. C. (varias fases). Wiltshire (Inglaterra)."
+      },
+      {
+       "q": "¿Por qué es relevante «Stonehenge»?",
+       "a": "Ejemplo de la capacidad de organización de sociedades sin escritura."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Stonehenge",
+       "url": "https://es.wikipedia.org/wiki/Stonehenge",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-01-02",
+   "order": 2,
+   "title": "Prehistoria y primeras civilizaciones · Mesopotamia",
+   "era": "Prehistoria y primeras civilizaciones",
+   "description": "La cuna de la escritura, las leyes y los primeros imperios.",
+   "affinity": [
+    "ancient",
+    "world"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "01 · Prehistoria y primeras civilizaciones",
+    "Mesopotamia"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0105",
+     "type": "concept",
+     "title": "Escritura cuneiforme",
+     "definition": "Sistema de escritura con signos en forma de cuña sobre tablillas de arcilla.",
+     "explanation": "Nació para la contabilidad de templos y palacios; se usó durante unos 3000 años.",
+     "date": {
+      "start": {
+       "year": -3200
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "display": "c. 3200 a. C."
+     },
+     "fields": {
+      "location": "Sumer (sur de Mesopotamia)",
+      "significance": "Uno de los primeros sistemas de escritura: marca el inicio de la historia escrita."
+     },
+     "examples": [
+      {
+       "text": "Uno de los primeros sistemas de escritura: marca el inicio de la historia escrita."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Escritura cuneiforme?",
+       "a": "c. 3200 a. C. Sumer (sur de Mesopotamia)."
+      },
+      {
+       "q": "¿Por qué es relevante «Escritura cuneiforme»?",
+       "a": "Uno de los primeros sistemas de escritura: marca el inicio de la historia escrita."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Escritura cuneiforme",
+       "url": "https://es.wikipedia.org/wiki/Escritura_cuneiforme",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0106",
+     "type": "person",
+     "title": "Sargón de Acad",
+     "definition": "Fundador del Imperio acadio.",
+     "explanation": "Unificó las ciudades sumerias bajo un solo poder; las fechas exactas se discuten.",
+     "date": {
+      "start": {
+       "year": -2335
+      },
+      "precision": "year",
+      "certainty": "uncertain",
+      "end": {
+       "year": -2279
+      },
+      "display": "reinó c. 2335–2279 a. C. (fechas inciertas)"
+     },
+     "fields": {
+      "location": "Mesopotamia",
+      "significance": "A menudo citado como uno de los primeros imperios de la historia.",
+      "period": "Edad del Bronce"
+     },
+     "examples": [
+      {
+       "text": "A menudo citado como uno de los primeros imperios de la historia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Sargón de Acad y dónde actuó?",
+       "a": "reinó c. 2335–2279 a. C. (fechas inciertas). Mesopotamia."
+      },
+      {
+       "q": "¿Por qué es relevante «Sargón de Acad»?",
+       "a": "A menudo citado como uno de los primeros imperios de la historia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Sargón I de Acad",
+       "url": "https://es.wikipedia.org/wiki/Sargón_I_de_Acad",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0107",
+     "type": "concept",
+     "title": "Código de Hammurabi",
+     "definition": "Conjunto de leyes grabado en una estela por orden del rey Hammurabi.",
+     "explanation": "Unas 282 leyes con penas que dependen de la clase social; principio de proporcionalidad («ojo por ojo»).",
+     "date": {
+      "start": {
+       "year": -1750
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "display": "c. 1750 a. C."
+     },
+     "fields": {
+      "location": "Babilonia",
+      "significance": "Uno de los códigos legales escritos más antiguos que se conservan casi completos."
+     },
+     "examples": [
+      {
+       "text": "Uno de los códigos legales escritos más antiguos que se conservan casi completos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Código de Hammurabi?",
+       "a": "c. 1750 a. C. Babilonia."
+      },
+      {
+       "q": "¿Por qué es relevante «Código de Hammurabi»?",
+       "a": "Uno de los códigos legales escritos más antiguos que se conservan casi completos."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Código de Hammurabi",
+       "url": "https://es.wikipedia.org/wiki/Código_de_Hammurabi",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0108",
+     "type": "person",
+     "title": "Nabucodonosor II",
+     "definition": "Rey del Imperio neobabilónico.",
+     "explanation": "Tomó Jerusalén (597 a. C.), la destruyó en 587/586 a. C. y deportó a parte de su población; engrandeció Babilonia.",
+     "date": {
+      "start": {
+       "year": -605
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": -562
+      },
+      "display": "reinó c. 605–562 a. C."
+     },
+     "fields": {
+      "location": "Babilonia",
+      "significance": "Su reinado es el apogeo de Babilonia y marca la historia judía (exilio)."
+     },
+     "examples": [
+      {
+       "text": "Su reinado es el apogeo de Babilonia y marca la historia judía (exilio)."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Nabucodonosor II y dónde actuó?",
+       "a": "reinó c. 605–562 a. C. Babilonia."
+      },
+      {
+       "q": "¿Por qué es relevante «Nabucodonosor II»?",
+       "a": "Su reinado es el apogeo de Babilonia y marca la historia judía (exilio)."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Nabucodonosor II",
+       "url": "https://es.wikipedia.org/wiki/Nabucodonosor_II",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-01-03",
+   "order": 3,
+   "title": "Prehistoria y primeras civilizaciones · Egipto",
+   "era": "Prehistoria y primeras civilizaciones",
+   "description": "El Nilo, los faraones y un estado que duró milenios.",
+   "affinity": [
+    "ancient",
+    "world"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "01 · Prehistoria y primeras civilizaciones",
+    "Egipto"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0109",
+     "type": "event",
+     "title": "Unificación de Egipto",
+     "definition": "Unión del Alto y el Bajo Egipto bajo un solo faraón.",
+     "explanation": "La tradición la atribuye a Narmer/Menes; inicia el periodo dinástico.",
+     "date": {
+      "start": {
+       "year": -3100
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "display": "c. 3100 a. C."
+     },
+     "fields": {
+      "location": "Valle del Nilo",
+      "significance": "Comienzo de un estado que duró casi 3000 años."
+     },
+     "examples": [
+      {
+       "text": "Comienzo de un estado que duró casi 3000 años."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Unificación de Egipto?",
+       "a": "c. 3100 a. C. Valle del Nilo."
+      },
+      {
+       "q": "¿Por qué es relevante «Unificación de Egipto»?",
+       "a": "Comienzo de un estado que duró casi 3000 años."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Narmer",
+       "url": "https://es.wikipedia.org/wiki/Narmer",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0110",
+     "type": "concept",
+     "title": "Gran Pirámide de Guiza",
+     "definition": "Tumba del faraón Keops, la mayor de las pirámides.",
+     "explanation": "Imperio Antiguo, IV dinastía; única de las siete maravillas del mundo antiguo que sigue en pie.",
+     "date": {
+      "start": {
+       "year": -2600
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "display": "c. 2600 a. C."
+     },
+     "fields": {
+      "location": "Guiza (Egipto)",
+      "significance": "Símbolo del poder del faraón y de la capacidad técnica del Imperio Antiguo."
+     },
+     "examples": [
+      {
+       "text": "Símbolo del poder del faraón y de la capacidad técnica del Imperio Antiguo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Gran Pirámide de Guiza?",
+       "a": "c. 2600 a. C. Guiza (Egipto)."
+      },
+      {
+       "q": "¿Por qué es relevante «Gran Pirámide de Guiza»?",
+       "a": "Símbolo del poder del faraón y de la capacidad técnica del Imperio Antiguo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Gran Pirámide de Guiza",
+       "url": "https://es.wikipedia.org/wiki/Gran_Pirámide_de_Guiza",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0111",
+     "type": "process",
+     "title": "Imperio Nuevo de Egipto",
+     "definition": "Etapa de máxima expansión exterior de Egipto.",
+     "explanation": "Dinastías XVIII–XX: Hatshepsut, Tutmosis III, Akenatón, Ramsés II.",
+     "date": {
+      "start": {
+       "year": -1550
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": -1070
+      },
+      "display": "c. 1550–1070 a. C."
+     },
+     "fields": {
+      "location": "Egipto, Nubia y Levante",
+      "significance": "Egipto como gran potencia del Próximo Oriente."
+     },
+     "examples": [
+      {
+       "text": "Egipto como gran potencia del Próximo Oriente."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Imperio Nuevo de Egipto?",
+       "a": "c. 1550–1070 a. C. Egipto, Nubia y Levante."
+      },
+      {
+       "q": "¿Por qué es relevante «Imperio Nuevo de Egipto»?",
+       "a": "Egipto como gran potencia del Próximo Oriente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Imperio Nuevo de Egipto",
+       "url": "https://es.wikipedia.org/wiki/Imperio_Nuevo_de_Egipto",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0112",
+     "type": "person",
+     "title": "Ramsés II",
+     "definition": "Faraón de la XIX dinastía.",
+     "explanation": "Batalla de Qadesh contra los hititas y uno de los primeros tratados de paz conocidos; grandes templos (Abu Simbel).",
+     "date": {
+      "start": {
+       "year": -1279
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": -1213
+      },
+      "display": "reinó c. 1279–1213 a. C."
+     },
+     "fields": {
+      "location": "Egipto",
+      "significance": "Uno de los faraones más poderosos y longevos."
+     },
+     "examples": [
+      {
+       "text": "Uno de los faraones más poderosos y longevos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Ramsés II y dónde actuó?",
+       "a": "reinó c. 1279–1213 a. C. Egipto."
+      },
+      {
+       "q": "¿Por qué es relevante «Ramsés II»?",
+       "a": "Uno de los faraones más poderosos y longevos."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Ramsés II",
+       "url": "https://es.wikipedia.org/wiki/Ramsés_II",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-02-04",
+   "order": 4,
+   "title": "Grecia antigua · Polis y época arcaica",
+   "era": "Grecia antigua",
+   "description": "Ciudades-estado, colonias y primeras leyes.",
+   "affinity": [
+    "ancient",
+    "greek",
+    "european"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "02 · Grecia antigua",
+    "Polis y época arcaica"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0201",
+     "type": "concept",
+     "title": "Polis",
+     "definition": "Ciudad-estado griega con su territorio, leyes y ciudadanos.",
+     "explanation": "Nace por sinecismo (agrupación de aldeas); cada polis era independiente (Atenas, Esparta, Corinto…).",
+     "date": {
+      "start": {
+       "year": -800
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "display": "surge en la Edad Oscura y se consolida desde el s. VIII a. C."
+     },
+     "fields": {
+      "location": "Grecia y colonias",
+      "significance": "Marco en el que nacen la ciudadanía y la democracia ateniense."
+     },
+     "examples": [
+      {
+       "text": "Marco en el que nacen la ciudadanía y la democracia ateniense."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Polis?",
+       "a": "surge en la Edad Oscura y se consolida desde el s. VIII a. C. Grecia y colonias."
+      },
+      {
+       "q": "¿Por qué es relevante «Polis»?",
+       "a": "Marco en el que nacen la ciudadanía y la democracia ateniense."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Polis",
+       "url": "https://es.wikipedia.org/wiki/Polis",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0202",
+     "type": "event",
+     "title": "Primeros Juegos Olímpicos",
+     "definition": "Competiciones atléticas en honor de Zeus.",
+     "explanation": "La fecha de 776 a. C. es tradicional; sirvió a los griegos para contar el tiempo (olimpiadas).",
+     "date": {
+      "start": {
+       "year": -776
+      },
+      "precision": "year",
+      "certainty": "disputed",
+      "display": "776 a. C. (fecha tradicional)"
+     },
+     "fields": {
+      "location": "Olimpia",
+      "significance": "Elemento de identidad común entre polis rivales."
+     },
+     "examples": [
+      {
+       "text": "Elemento de identidad común entre polis rivales."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Primeros Juegos Olímpicos?",
+       "a": "776 a. C. (fecha tradicional). Olimpia."
+      },
+      {
+       "q": "¿Por qué es relevante «Primeros Juegos Olímpicos»?",
+       "a": "Elemento de identidad común entre polis rivales."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Juegos Olímpicos en la Antigüedad",
+       "url": "https://es.wikipedia.org/wiki/Juegos_Olímpicos_en_la_Antigüedad",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0203",
+     "type": "process",
+     "title": "Colonización griega",
+     "definition": "Fundación de colonias griegas fuera de Grecia.",
+     "explanation": "Ejemplo: Massalia (Marsella).",
+     "date": {
+      "start": {
+       "year": -800
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "end": {
+       "year": -500
+      },
+      "display": "s. VIII–VI a. C."
+     },
+     "fields": {
+      "location": "Mediterráneo y mar Negro",
+      "significance": "Difundió la cultura griega por el Mediterráneo, también en la península ibérica."
+     },
+     "examples": [
+      {
+       "text": "Difundió la cultura griega por el Mediterráneo, también en la península ibérica."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Colonización griega?",
+       "a": "s. VIII–VI a. C. Mediterráneo y mar Negro."
+      },
+      {
+       "q": "¿Por qué es relevante «Colonización griega»?",
+       "a": "Difundió la cultura griega por el Mediterráneo, también en la península ibérica."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Colonización griega",
+       "url": "https://es.wikipedia.org/wiki/Colonización_griega",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0204",
+     "type": "person",
+     "title": "Solón",
+     "definition": "Legislador ateniense.",
+     "explanation": "Abolió la esclavitud por deudas y organizó a los ciudadanos por riqueza.",
+     "date": {
+      "start": {
+       "year": -594
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "display": "arconte c. 594 a. C."
+     },
+     "fields": {
+      "location": "Atenas",
+      "significance": "Precedente de la democracia ateniense."
+     },
+     "examples": [
+      {
+       "text": "Precedente de la democracia ateniense."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Solón y dónde actuó?",
+       "a": "arconte c. 594 a. C. Atenas."
+      },
+      {
+       "q": "¿Por qué es relevante «Solón»?",
+       "a": "Precedente de la democracia ateniense."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Solón",
+       "url": "https://es.wikipedia.org/wiki/Solón",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-02-05",
+   "order": 5,
+   "title": "Grecia antigua · Atenas clásica y sus guerras",
+   "era": "Grecia antigua",
+   "description": "Democracia, guerras médicas y la guerra entre Atenas y Esparta.",
+   "affinity": [
+    "ancient",
+    "greek",
+    "european",
+    "political",
+    "military"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "02 · Grecia antigua",
+    "Atenas clásica y sus guerras"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0205",
+     "type": "event",
+     "title": "Reformas de Clístenes",
+     "definition": "Reformas que reorganizan a los ciudadanos en diez tribus.",
+     "explanation": "Rompen el poder de las familias aristocráticas.",
+     "date": {
+      "start": {
+       "year": -508
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "display": "508/507 a. C."
+     },
+     "fields": {
+      "location": "Atenas",
+      "significance": "Se consideran el inicio de la democracia ateniense."
+     },
+     "examples": [
+      {
+       "text": "Se consideran el inicio de la democracia ateniense."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Reformas de Clístenes?",
+       "a": "508/507 a. C. Atenas."
+      },
+      {
+       "q": "¿Por qué es relevante «Reformas de Clístenes»?",
+       "a": "Se consideran el inicio de la democracia ateniense."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Clístenes de Atenas",
+       "url": "https://es.wikipedia.org/wiki/Clístenes_de_Atenas",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0206",
+     "type": "event",
+     "title": "Batalla de Maratón",
+     "definition": "Victoria ateniense sobre el ejército persa en la primera guerra médica.",
+     "explanation": "Los hoplitas atenienses y plateos derrotan a un ejército mayor.",
+     "date": {
+      "start": {
+       "year": -490
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "490 a. C."
+     },
+     "fields": {
+      "location": "Maratón (Ática)",
+      "significance": "Frenó la primera invasión persa y reforzó la confianza de Atenas.",
+      "main_actors": [
+       "Atenas",
+       "Imperio persa aqueménida"
+      ]
+     },
+     "examples": [
+      {
+       "text": "Frenó la primera invasión persa y reforzó la confianza de Atenas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Maratón?",
+       "a": "490 a. C. Maratón (Ática)."
+      },
+      {
+       "q": "¿Por qué es relevante «Batalla de Maratón»?",
+       "a": "Frenó la primera invasión persa y reforzó la confianza de Atenas."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Maratón",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Maratón",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0207",
+     "type": "person",
+     "title": "Pericles",
+     "definition": "Político y estratega ateniense.",
+     "explanation": "Dirigió Atenas en su apogeo; impulsó el Partenón.",
+     "date": {
+      "start": {
+       "year": -495
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": -429
+      },
+      "display": "c. 495–429 a. C."
+     },
+     "fields": {
+      "location": "Atenas",
+      "significance": "Su época se llama «siglo de Pericles»."
+     },
+     "examples": [
+      {
+       "text": "Su época se llama «siglo de Pericles»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Pericles y dónde actuó?",
+       "a": "c. 495–429 a. C. Atenas."
+      },
+      {
+       "q": "¿Por qué es relevante «Pericles»?",
+       "a": "Su época se llama «siglo de Pericles»."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Pericles",
+       "url": "https://es.wikipedia.org/wiki/Pericles",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0208",
+     "type": "event",
+     "title": "Guerra del Peloponeso",
+     "definition": "Guerra entre Atenas (Liga de Delos) y Esparta (Liga del Peloponeso).",
+     "explanation": "Narrada por Tucídides; termina con la derrota de Atenas.",
+     "date": {
+      "start": {
+       "year": -431
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": -404
+      },
+      "display": "431–404 a. C."
+     },
+     "fields": {
+      "location": "Grecia",
+      "significance": "Debilitó a las polis griegas y abrió paso a Macedonia.",
+      "causes": [
+       "Miedo de Esparta al creciente poder de Atenas (según Tucídides)"
+      ],
+      "consequences": [
+       "Derrota de Atenas",
+       "Declive de las polis"
+      ]
+     },
+     "examples": [
+      {
+       "text": "Debilitó a las polis griegas y abrió paso a Macedonia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Guerra del Peloponeso?",
+       "a": "431–404 a. C. Grecia."
+      },
+      {
+       "q": "¿Por qué es relevante «Guerra del Peloponeso»?",
+       "a": "Debilitó a las polis griegas y abrió paso a Macedonia."
+      },
+      {
+       "q": "Di al menos una causa de «Guerra del Peloponeso».",
+       "a": "Miedo de Esparta al creciente poder de Atenas (según Tucídides)"
+      },
+      {
+       "q": "Di al menos una consecuencia de «Guerra del Peloponeso».",
+       "a": "Derrota de Atenas; Declive de las polis"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerra del Peloponeso",
+       "url": "https://es.wikipedia.org/wiki/Guerra_del_Peloponeso",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-02-06",
+   "order": 6,
+   "title": "Grecia antigua · Alejandro y el helenismo",
+   "era": "Grecia antigua",
+   "description": "Macedonia conquista Grecia y Persia.",
+   "affinity": [
+    "ancient",
+    "greek",
+    "european",
+    "military",
+    "biographies"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "02 · Grecia antigua",
+    "Alejandro y el helenismo"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0209",
+     "type": "event",
+     "title": "Batalla de Queronea",
+     "definition": "Victoria de Filipo II de Macedonia sobre Atenas y Tebas.",
+     "explanation": "Alejandro, con 18 años, mandó el ala izquierda macedonia.",
+     "date": {
+      "start": {
+       "year": -338
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "338 a. C."
+     },
+     "fields": {
+      "location": "Beocia",
+      "significance": "Macedonia pasa a dominar Grecia."
+     },
+     "examples": [
+      {
+       "text": "Macedonia pasa a dominar Grecia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Queronea?",
+       "a": "338 a. C. Beocia."
+      },
+      {
+       "q": "¿Por qué es relevante «Batalla de Queronea»?",
+       "a": "Macedonia pasa a dominar Grecia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Queronea",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Queronea",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0210",
+     "type": "person",
+     "title": "Alejandro Magno",
+     "definition": "Rey de Macedonia y conquistador del Imperio persa.",
+     "explanation": "En unos diez años llegó hasta el Indo; murió en Babilonia.",
+     "date": {
+      "start": {
+       "year": -356
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": -323
+      },
+      "display": "356–323 a. C."
+     },
+     "fields": {
+      "location": "Macedonia, Persia, Egipto, India",
+      "significance": "Difundió la cultura griega por Oriente y abrió el periodo helenístico."
+     },
+     "examples": [
+      {
+       "text": "Difundió la cultura griega por Oriente y abrió el periodo helenístico."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Alejandro Magno y dónde actuó?",
+       "a": "356–323 a. C. Macedonia, Persia, Egipto, India."
+      },
+      {
+       "q": "¿Por qué es relevante «Alejandro Magno»?",
+       "a": "Difundió la cultura griega por Oriente y abrió el periodo helenístico."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Alejandro Magno",
+       "url": "https://es.wikipedia.org/wiki/Alejandro_Magno",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0211",
+     "type": "event",
+     "title": "Batalla de Gaugamela",
+     "definition": "Victoria decisiva de Alejandro sobre Darío III.",
+     "explanation": "Pese a la inferioridad numérica, Alejandro rompe el centro persa.",
+     "date": {
+      "start": {
+       "year": -331
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "331 a. C."
+     },
+     "fields": {
+      "location": "Norte de Mesopotamia",
+      "significance": "Decisiva: el Imperio aqueménida cae tras la muerte de Darío III (330 a. C.)."
+     },
+     "examples": [
+      {
+       "text": "Decisiva: el Imperio aqueménida cae tras la muerte de Darío III (330 a. C.)."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Gaugamela?",
+       "a": "331 a. C. Norte de Mesopotamia."
+      },
+      {
+       "q": "¿Por qué es relevante «Batalla de Gaugamela»?",
+       "a": "Decisiva: el Imperio aqueménida cae tras la muerte de Darío III (330 a. C.)."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Gaugamela",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Gaugamela",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0212",
+     "type": "process",
+     "title": "Período helenístico",
+     "definition": "Etapa entre la muerte de Alejandro y la de Cleopatra VII (31/30 a. C.).",
+     "explanation": "Reinos de los sucesores (ptolemaicos, seléucidas); Alejandría como centro cultural.",
+     "date": {
+      "start": {
+       "year": -323
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": -30
+      },
+      "display": "323–31/30 a. C."
+     },
+     "fields": {
+      "location": "Mediterráneo oriental y Próximo Oriente",
+      "significance": "Mezcla de culturas griega y oriental; puente hacia Roma."
+     },
+     "examples": [
+      {
+       "text": "Mezcla de culturas griega y oriental; puente hacia Roma."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Período helenístico?",
+       "a": "323–31/30 a. C. Mediterráneo oriental y Próximo Oriente."
+      },
+      {
+       "q": "¿Por qué es relevante «Período helenístico»?",
+       "a": "Mezcla de culturas griega y oriental; puente hacia Roma."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Período helenístico",
+       "url": "https://es.wikipedia.org/wiki/Período_helenístico",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-03-07",
+   "order": 7,
+   "title": "Roma · Monarquía y República",
+   "era": "Roma",
+   "description": "De la Roma legendaria a la potencia del Mediterráneo.",
+   "affinity": [
+    "ancient",
+    "roman",
+    "european",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "03 · Roma",
+    "Monarquía y República"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0301",
+     "type": "event",
+     "title": "Fundación de Roma",
+     "definition": "Fundación tradicional de la ciudad por Rómulo.",
+     "explanation": "La fecha la fijó la tradición romana; la arqueología muestra poblamiento anterior.",
+     "date": {
+      "start": {
+       "year": -753
+      },
+      "precision": "year",
+      "certainty": "disputed",
+      "display": "753 a. C. (fecha legendaria)"
+     },
+     "fields": {
+      "location": "Lacio (Italia)",
+      "significance": "Los romanos contaban los años «desde la fundación de la ciudad» (ab urbe condita)."
+     },
+     "examples": [
+      {
+       "text": "Los romanos contaban los años «desde la fundación de la ciudad» (ab urbe condita)."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Fundación de Roma?",
+       "a": "753 a. C. (fecha legendaria). Lacio (Italia)."
+      },
+      {
+       "q": "¿Por qué es relevante «Fundación de Roma»?",
+       "a": "Los romanos contaban los años «desde la fundación de la ciudad» (ab urbe condita)."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Fundación de Roma",
+       "url": "https://es.wikipedia.org/wiki/Fundación_de_Roma",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0302",
+     "type": "event",
+     "title": "Instauración de la República romana",
+     "definition": "Expulsión del último rey, Tarquinio el Soberbio.",
+     "explanation": "El poder pasa a dos cónsules elegidos cada año y al Senado.",
+     "date": {
+      "start": {
+       "year": -509
+      },
+      "precision": "year",
+      "certainty": "disputed",
+      "display": "509 a. C. (fecha tradicional)"
+     },
+     "fields": {
+      "location": "Roma",
+      "significance": "Inicio de casi cinco siglos de República."
+     },
+     "examples": [
+      {
+       "text": "Inicio de casi cinco siglos de República."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Instauración de la República romana?",
+       "a": "509 a. C. (fecha tradicional). Roma."
+      },
+      {
+       "q": "¿Por qué es relevante «Instauración de la República romana»?",
+       "a": "Inicio de casi cinco siglos de República."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): República romana",
+       "url": "https://es.wikipedia.org/wiki/República_romana",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0303",
+     "type": "concept",
+     "title": "Ley de las XII Tablas",
+     "definition": "Primera ley escrita de Roma.",
+     "explanation": "Fruto de la presión de los plebeyos frente a los patricios.",
+     "date": {
+      "start": {
+       "year": -451
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": -450
+      },
+      "display": "c. 451–450 a. C."
+     },
+     "fields": {
+      "location": "Roma",
+      "significance": "Base del derecho romano."
+     },
+     "examples": [
+      {
+       "text": "Base del derecho romano."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Ley de las XII Tablas?",
+       "a": "c. 451–450 a. C. Roma."
+      },
+      {
+       "q": "¿Por qué es relevante «Ley de las XII Tablas»?",
+       "a": "Base del derecho romano."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Ley de las XII Tablas",
+       "url": "https://es.wikipedia.org/wiki/Ley_de_las_XII_Tablas",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0304",
+     "type": "event",
+     "title": "Guerras púnicas",
+     "definition": "Tres guerras entre Roma y Cartago.",
+     "explanation": "Aníbal cruza los Alpes en la segunda; Cartago es destruida en 146 a. C.",
+     "date": {
+      "start": {
+       "year": -264
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": -146
+      },
+      "display": "264–146 a. C."
+     },
+     "fields": {
+      "location": "Mediterráneo occidental, Hispania, norte de África",
+      "significance": "Roma se convierte en potencia del Mediterráneo; comienza la conquista de Hispania.",
+      "consequences": [
+       "Destrucción de Cartago",
+       "Dominio romano del Mediterráneo occidental"
+      ]
+     },
+     "examples": [
+      {
+       "text": "Roma se convierte en potencia del Mediterráneo; comienza la conquista de Hispania."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Guerras púnicas?",
+       "a": "264–146 a. C. Mediterráneo occidental, Hispania, norte de África."
+      },
+      {
+       "q": "¿Por qué es relevante «Guerras púnicas»?",
+       "a": "Roma se convierte en potencia del Mediterráneo; comienza la conquista de Hispania."
+      },
+      {
+       "q": "Di al menos una consecuencia de «Guerras púnicas».",
+       "a": "Destrucción de Cartago; Dominio romano del Mediterráneo occidental"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerras púnicas",
+       "url": "https://es.wikipedia.org/wiki/Guerras_púnicas",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-03-08",
+   "order": 8,
+   "title": "Roma · Crisis de la República",
+   "era": "Roma",
+   "description": "Violencia política, generales y guerras civiles.",
+   "affinity": [
+    "ancient",
+    "roman",
+    "european",
+    "political",
+    "biographies"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "03 · Roma",
+    "Crisis de la República"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0305",
+     "type": "person",
+     "title": "Tiberio Graco",
+     "definition": "Tribuno de la plebe que propuso una ley agraria.",
+     "explanation": "Quiso repartir tierra pública entre ciudadanos pobres y fue asesinado; su hermano Cayo retomó sus reformas.",
+     "date": {
+      "start": {
+       "year": -133
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "tribuno de la plebe; muerto en 133 a. C."
+     },
+     "fields": {
+      "location": "Roma",
+      "significance": "Inicio de la violencia política que llevó a las guerras civiles."
+     },
+     "examples": [
+      {
+       "text": "Inicio de la violencia política que llevó a las guerras civiles."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Tiberio Graco y dónde actuó?",
+       "a": "tribuno de la plebe; muerto en 133 a. C. Roma."
+      },
+      {
+       "q": "¿Por qué es relevante «Tiberio Graco»?",
+       "a": "Inicio de la violencia política que llevó a las guerras civiles."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Tiberio Sempronio Graco",
+       "url": "https://es.wikipedia.org/wiki/Tiberio_Sempronio_Graco",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0306",
+     "type": "person",
+     "title": "Julio César",
+     "definition": "General y político romano.",
+     "explanation": "Conquistó la Galia y ganó la guerra civil contra Pompeyo; dictador perpetuo.",
+     "date": {
+      "start": {
+       "year": -100
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": -44
+      },
+      "display": "c. 100–44 a. C. (algunos autores dan 101 o 102 como año de nacimiento)"
+     },
+     "fields": {
+      "location": "Roma, Galia",
+      "significance": "Su poder personal precipitó el fin de la República."
+     },
+     "examples": [
+      {
+       "text": "Su poder personal precipitó el fin de la República."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Julio César y dónde actuó?",
+       "a": "c. 100–44 a. C. (algunos autores dan 101 o 102 como año de nacimiento). Roma, Galia."
+      },
+      {
+       "q": "¿Por qué es relevante «Julio César»?",
+       "a": "Su poder personal precipitó el fin de la República."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Julio César",
+       "url": "https://es.wikipedia.org/wiki/Julio_César",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0307",
+     "type": "event",
+     "title": "Cruce del Rubicón",
+     "definition": "César cruza con su ejército el límite de su provincia.",
+     "explanation": "Hacerlo armado era ilegal: equivalía a declarar la guerra al Senado.",
+     "date": {
+      "start": {
+       "year": -49,
+       "month": 1
+      },
+      "precision": "month",
+      "certainty": "approximate",
+      "display": "enero de 49 a. C."
+     },
+     "fields": {
+      "location": "Río Rubicón (norte de Italia)",
+      "significance": "Inicio de la guerra civil; origen de la expresión «cruzar el Rubicón»."
+     },
+     "examples": [
+      {
+       "text": "Inicio de la guerra civil; origen de la expresión «cruzar el Rubicón»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Cruce del Rubicón?",
+       "a": "enero de 49 a. C. Río Rubicón (norte de Italia)."
+      },
+      {
+       "q": "¿Por qué es relevante «Cruce del Rubicón»?",
+       "a": "Inicio de la guerra civil; origen de la expresión «cruzar el Rubicón»."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Julio César",
+       "url": "https://es.wikipedia.org/wiki/Julio_César",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0308",
+     "type": "event",
+     "title": "Asesinato de Julio César",
+     "definition": "César es asesinado por un grupo de senadores.",
+     "explanation": "Entre los conjurados, Bruto y Casio.",
+     "date": {
+      "start": {
+       "year": -44,
+       "month": 3,
+       "day": 15
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "15 de marzo de 44 a. C. (idus de marzo)"
+     },
+     "fields": {
+      "location": "Roma",
+      "significance": "No salvó la República: abrió nuevas guerras civiles."
+     },
+     "examples": [
+      {
+       "text": "No salvó la República: abrió nuevas guerras civiles."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Asesinato de Julio César?",
+       "a": "15 de marzo de 44 a. C. (idus de marzo). Roma."
+      },
+      {
+       "q": "¿Por qué es relevante «Asesinato de Julio César»?",
+       "a": "No salvó la República: abrió nuevas guerras civiles."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Julio César",
+       "url": "https://es.wikipedia.org/wiki/Julio_César",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-03-09",
+   "order": 9,
+   "title": "Roma · Imperio y caída de Occidente",
+   "era": "Roma",
+   "description": "Augusto, el cristianismo y el final de Occidente.",
+   "affinity": [
+    "ancient",
+    "roman",
+    "european",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "03 · Roma",
+    "Imperio y caída de Occidente"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0309",
+     "type": "person",
+     "title": "Augusto",
+     "definition": "Primer emperador romano.",
+     "explanation": "Recibe el título de Augusto en 27 a. C.; mantiene la apariencia de República.",
+     "date": {
+      "start": {
+       "year": -63
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 14
+      },
+      "display": "63 a. C.–14 d. C."
+     },
+     "fields": {
+      "location": "Roma",
+      "significance": "Inicia el Principado y la Pax Romana."
+     },
+     "examples": [
+      {
+       "text": "Inicia el Principado y la Pax Romana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Augusto y dónde actuó?",
+       "a": "63 a. C.–14 d. C. Roma."
+      },
+      {
+       "q": "¿Por qué es relevante «Augusto»?",
+       "a": "Inicia el Principado y la Pax Romana."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Augusto",
+       "url": "https://es.wikipedia.org/wiki/Augusto",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0310",
+     "type": "event",
+     "title": "Edicto de Milán",
+     "definition": "Acuerdo de Constantino y Licinio que da libertad de culto.",
+     "explanation": "Pone fin a la persecución de los cristianos.",
+     "date": {
+      "start": {
+       "year": 313
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "313"
+     },
+     "fields": {
+      "location": "Imperio romano",
+      "significance": "Paso clave para la expansión del cristianismo."
+     },
+     "examples": [
+      {
+       "text": "Paso clave para la expansión del cristianismo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Edicto de Milán?",
+       "a": "313. Imperio romano."
+      },
+      {
+       "q": "¿Por qué es relevante «Edicto de Milán»?",
+       "a": "Paso clave para la expansión del cristianismo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Edicto de Milán",
+       "url": "https://es.wikipedia.org/wiki/Edicto_de_Milán",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0311",
+     "type": "event",
+     "title": "División del Imperio romano",
+     "definition": "A la muerte de Teodosio I el Imperio queda repartido entre sus hijos.",
+     "explanation": "Arcadio en Oriente y Honorio en Occidente.",
+     "date": {
+      "start": {
+       "year": 395
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "395"
+     },
+     "fields": {
+      "location": "Imperio romano",
+      "significance": "Las dos partes siguen caminos distintos: Occidente cae, Oriente sigue (Bizancio)."
+     },
+     "examples": [
+      {
+       "text": "Las dos partes siguen caminos distintos: Occidente cae, Oriente sigue (Bizancio)."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: División del Imperio romano?",
+       "a": "395. Imperio romano."
+      },
+      {
+       "q": "¿Por qué es relevante «División del Imperio romano»?",
+       "a": "Las dos partes siguen caminos distintos: Occidente cae, Oriente sigue (Bizancio)."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Teodosio I el Grande",
+       "url": "https://es.wikipedia.org/wiki/Teodosio_I_el_Grande",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0312",
+     "type": "event",
+     "title": "Caída del Imperio romano de Occidente",
+     "definition": "Odoacro depone a Rómulo Augústulo.",
+     "explanation": "La fecha es simbólica: el proceso fue largo.",
+     "date": {
+      "start": {
+       "year": 476
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "476"
+     },
+     "fields": {
+      "location": "Italia",
+      "significance": "Se usa como fin de la Edad Antigua.",
+      "causes": [
+       "Presión de pueblos germánicos",
+       "Crisis económica y política"
+      ]
+     },
+     "examples": [
+      {
+       "text": "Se usa como fin de la Edad Antigua."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Caída del Imperio romano de Occidente?",
+       "a": "476. Italia."
+      },
+      {
+       "q": "¿Por qué es relevante «Caída del Imperio romano de Occidente»?",
+       "a": "Se usa como fin de la Edad Antigua."
+      },
+      {
+       "q": "Di al menos una causa de «Caída del Imperio romano de Occidente».",
+       "a": "Presión de pueblos germánicos; Crisis económica y política"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Caída del Imperio romano de Occidente",
+       "url": "https://es.wikipedia.org/wiki/Caída_del_Imperio_romano_de_Occidente",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-04-10",
+   "order": 10,
+   "title": "Alta Edad Media · Reinos germánicos y Carlomagno",
+   "era": "Alta Edad Media",
+   "description": "Del fin de Roma a los nuevos reinos.",
+   "affinity": [
+    "medieval",
+    "european",
+    "spanish"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "04 · Alta Edad Media",
+    "Reinos germánicos y Carlomagno"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0401",
+     "type": "concept",
+     "title": "Reino visigodo",
+     "definition": "Reino de los visigodos, con capital final en Toledo.",
+     "explanation": "Tras ser expulsados de la Galia, se asentaron en Hispania.",
+     "date": {
+      "start": {
+       "year": 418
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 711
+      },
+      "display": "418–711"
+     },
+     "fields": {
+      "location": "Galia y península ibérica",
+      "significance": "Primera unidad política de casi toda la península tras Roma."
+     },
+     "examples": [
+      {
+       "text": "Primera unidad política de casi toda la península tras Roma."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Reino visigodo?",
+       "a": "418–711. Galia y península ibérica."
+      },
+      {
+       "q": "¿Por qué es relevante «Reino visigodo»?",
+       "a": "Primera unidad política de casi toda la península tras Roma."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Reino visigodo",
+       "url": "https://es.wikipedia.org/wiki/Reino_visigodo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0402",
+     "type": "event",
+     "title": "III Concilio de Toledo",
+     "definition": "Concilio en que el rey Recaredo abandona el arrianismo y adopta el catolicismo.",
+     "explanation": "Unifica la religión de godos e hispanorromanos.",
+     "date": {
+      "start": {
+       "year": 589
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "589"
+     },
+     "fields": {
+      "location": "Toledo",
+      "significance": "Refuerza la unidad del reino visigodo."
+     },
+     "examples": [
+      {
+       "text": "Refuerza la unidad del reino visigodo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: III Concilio de Toledo?",
+       "a": "589. Toledo."
+      },
+      {
+       "q": "¿Por qué es relevante «III Concilio de Toledo»?",
+       "a": "Refuerza la unidad del reino visigodo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): III Concilio de Toledo",
+       "url": "https://es.wikipedia.org/wiki/III_Concilio_de_Toledo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0403",
+     "type": "person",
+     "title": "Clodoveo I",
+     "definition": "Rey de los francos.",
+     "explanation": "Unificó a los francos y se convirtió al catolicismo.",
+     "date": {
+      "start": {
+       "year": 466
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": 511
+      },
+      "display": "c. 466–511"
+     },
+     "fields": {
+      "location": "Galia",
+      "significance": "Base del futuro reino de Francia."
+     },
+     "examples": [
+      {
+       "text": "Base del futuro reino de Francia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Clodoveo I y dónde actuó?",
+       "a": "c. 466–511. Galia."
+      },
+      {
+       "q": "¿Por qué es relevante «Clodoveo I»?",
+       "a": "Base del futuro reino de Francia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Clodoveo I",
+       "url": "https://es.wikipedia.org/wiki/Clodoveo_I",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0404",
+     "type": "event",
+     "title": "Coronación de Carlomagno",
+     "definition": "El papa León III corona emperador a Carlomagno.",
+     "explanation": "Restaura un título imperial en Occidente.",
+     "date": {
+      "start": {
+       "year": 800,
+       "month": 12,
+       "day": 25
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "25 de diciembre de 800"
+     },
+     "fields": {
+      "location": "Roma",
+      "significance": "Alianza entre el papado y los francos; idea de Europa cristiana."
+     },
+     "examples": [
+      {
+       "text": "Alianza entre el papado y los francos; idea de Europa cristiana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Coronación de Carlomagno?",
+       "a": "25 de diciembre de 800. Roma."
+      },
+      {
+       "q": "¿Por qué es relevante «Coronación de Carlomagno»?",
+       "a": "Alianza entre el papado y los francos; idea de Europa cristiana."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Carlomagno",
+       "url": "https://es.wikipedia.org/wiki/Carlomagno",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-04-11",
+   "order": 11,
+   "title": "Alta Edad Media · Bizancio",
+   "era": "Alta Edad Media",
+   "description": "El Imperio romano de Oriente.",
+   "affinity": [
+    "medieval",
+    "european",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "04 · Alta Edad Media",
+    "Bizancio"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0405",
+     "type": "person",
+     "title": "Justiniano I",
+     "definition": "Emperador bizantino.",
+     "explanation": "Recuperó Italia, el norte de África y parte de Hispania.",
+     "date": {
+      "start": {
+       "year": 527
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 565
+      },
+      "display": "reinó 527–565"
+     },
+     "fields": {
+      "location": "Constantinopla",
+      "significance": "Último intento de restaurar el Imperio romano."
+     },
+     "examples": [
+      {
+       "text": "Último intento de restaurar el Imperio romano."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Justiniano I y dónde actuó?",
+       "a": "reinó 527–565. Constantinopla."
+      },
+      {
+       "q": "¿Por qué es relevante «Justiniano I»?",
+       "a": "Último intento de restaurar el Imperio romano."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Justiniano I",
+       "url": "https://es.wikipedia.org/wiki/Justiniano_I",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0406",
+     "type": "concept",
+     "title": "Corpus iuris civilis",
+     "definition": "Recopilación del derecho romano ordenada por Justiniano.",
+     "explanation": "Incluye el Código, el Digesto, las Instituciones y las Novelas.",
+     "date": {
+      "start": {
+       "year": 529
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 534
+      },
+      "display": "529–534 (las Novelas, después)"
+     },
+     "fields": {
+      "location": "Constantinopla",
+      "significance": "Base del derecho civil europeo."
+     },
+     "examples": [
+      {
+       "text": "Base del derecho civil europeo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Corpus iuris civilis?",
+       "a": "529–534 (las Novelas, después). Constantinopla."
+      },
+      {
+       "q": "¿Por qué es relevante «Corpus iuris civilis»?",
+       "a": "Base del derecho civil europeo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Corpus iuris civilis",
+       "url": "https://es.wikipedia.org/wiki/Corpus_iuris_civilis",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0407",
+     "type": "concept",
+     "title": "Santa Sofía",
+     "definition": "Gran basílica construida por Justiniano.",
+     "explanation": "Su cúpula fue una proeza técnica; luego mezquita, museo y, desde 2020, de nuevo mezquita.",
+     "date": {
+      "start": {
+       "year": 532
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 537
+      },
+      "display": "532–537"
+     },
+     "fields": {
+      "location": "Constantinopla (Estambul)",
+      "significance": "Símbolo de Bizancio y de la arquitectura de su tiempo."
+     },
+     "examples": [
+      {
+       "text": "Símbolo de Bizancio y de la arquitectura de su tiempo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Santa Sofía?",
+       "a": "532–537. Constantinopla (Estambul)."
+      },
+      {
+       "q": "¿Por qué es relevante «Santa Sofía»?",
+       "a": "Símbolo de Bizancio y de la arquitectura de su tiempo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Santa Sofía",
+       "url": "https://es.wikipedia.org/wiki/Santa_Sofía",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0408",
+     "type": "process",
+     "title": "Iconoclasia",
+     "definition": "Conflicto sobre la veneración de imágenes religiosas.",
+     "explanation": "Emperadores iconoclastas prohibieron los iconos; en 843 se restauraron.",
+     "date": {
+      "start": {
+       "year": 726
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": 843
+      },
+      "display": "726–843 (con interrupciones)"
+     },
+     "fields": {
+      "location": "Imperio bizantino",
+      "significance": "Mostró tensiones entre poder imperial, Iglesia y sociedad."
+     },
+     "examples": [
+      {
+       "text": "Mostró tensiones entre poder imperial, Iglesia y sociedad."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Iconoclasia?",
+       "a": "726–843 (con interrupciones). Imperio bizantino."
+      },
+      {
+       "q": "¿Por qué es relevante «Iconoclasia»?",
+       "a": "Mostró tensiones entre poder imperial, Iglesia y sociedad."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Iconoclasia",
+       "url": "https://es.wikipedia.org/wiki/Iconoclasia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-04-12",
+   "order": 12,
+   "title": "Alta Edad Media · Islam y al-Ándalus",
+   "era": "Alta Edad Media",
+   "description": "La expansión del islam y la península.",
+   "affinity": [
+    "medieval",
+    "european",
+    "spanish",
+    "world"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "04 · Alta Edad Media",
+    "Islam y al-Ándalus"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0409",
+     "type": "event",
+     "title": "Hégira",
+     "definition": "Emigración de Mahoma de La Meca a Medina.",
+     "explanation": "Marca el año 1 del calendario islámico.",
+     "date": {
+      "start": {
+       "year": 622
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "622"
+     },
+     "fields": {
+      "location": "La Meca–Medina",
+      "significance": "Inicio de la comunidad política musulmana."
+     },
+     "examples": [
+      {
+       "text": "Inicio de la comunidad política musulmana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Hégira?",
+       "a": "622. La Meca–Medina."
+      },
+      {
+       "q": "¿Por qué es relevante «Hégira»?",
+       "a": "Inicio de la comunidad política musulmana."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Hégira",
+       "url": "https://es.wikipedia.org/wiki/Hégira",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0410",
+     "type": "event",
+     "title": "Batalla de Guadalete",
+     "definition": "Derrota del rey visigodo Rodrigo ante Táriq.",
+     "explanation": "Abre la conquista musulmana de casi toda la península.",
+     "date": {
+      "start": {
+       "year": 711
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "display": "711 (algunas fuentes: 712)"
+     },
+     "fields": {
+      "location": "Sur de la península ibérica",
+      "significance": "Fin del reino visigodo e inicio de al-Ándalus."
+     },
+     "examples": [
+      {
+       "text": "Fin del reino visigodo e inicio de al-Ándalus."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Guadalete?",
+       "a": "711 (algunas fuentes: 712). Sur de la península ibérica."
+      },
+      {
+       "q": "¿Por qué es relevante «Batalla de Guadalete»?",
+       "a": "Fin del reino visigodo e inicio de al-Ándalus."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Guadalete",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Guadalete",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0411",
+     "type": "event",
+     "title": "Batalla de Covadonga",
+     "definition": "Victoria de Pelayo sobre una fuerza musulmana.",
+     "explanation": "Tradicionalmente vista como el inicio de la Reconquista; su dimensión es discutida.",
+     "date": {
+      "start": {
+       "year": 718
+      },
+      "precision": "year",
+      "certainty": "disputed",
+      "end": {
+       "year": 722
+      },
+      "display": "718 o 722 (fecha discutida)"
+     },
+     "fields": {
+      "location": "Asturias",
+      "significance": "Origen del reino de Asturias."
+     },
+     "examples": [
+      {
+       "text": "Origen del reino de Asturias."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Covadonga?",
+       "a": "718 o 722 (fecha discutida). Asturias."
+      },
+      {
+       "q": "¿Por qué es relevante «Batalla de Covadonga»?",
+       "a": "Origen del reino de Asturias."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Covadonga",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Covadonga",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0412",
+     "type": "event",
+     "title": "Califato de Córdoba",
+     "definition": "Abderramán III se proclama califa.",
+     "explanation": "Córdoba se convierte en una de las mayores ciudades de Europa.",
+     "date": {
+      "start": {
+       "year": 929
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1031
+      },
+      "display": "929–1031"
+     },
+     "fields": {
+      "location": "Al-Ándalus",
+      "significance": "Apogeo político y cultural de al-Ándalus."
+     },
+     "examples": [
+      {
+       "text": "Apogeo político y cultural de al-Ándalus."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Califato de Córdoba?",
+       "a": "929–1031. Al-Ándalus."
+      },
+      {
+       "q": "¿Por qué es relevante «Califato de Córdoba»?",
+       "a": "Apogeo político y cultural de al-Ándalus."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Califato de Córdoba",
+       "url": "https://es.wikipedia.org/wiki/Califato_de_Córdoba",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-05-13",
+   "order": 13,
+   "title": "Plena y Baja Edad Media · Feudalismo y cruzadas",
+   "era": "Plena y Baja Edad Media",
+   "description": "Señores, vasallos y cruzadas.",
+   "affinity": [
+    "medieval",
+    "european",
+    "military"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "05 · Plena y Baja Edad Media",
+    "Feudalismo y cruzadas"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0501",
+     "type": "concept",
+     "title": "Feudalismo",
+     "definition": "Sistema de relaciones de dependencia entre señores y vasallos.",
+     "explanation": "El vasallo jura fidelidad a cambio de un feudo; los campesinos trabajan la tierra del señor.",
+     "date": {
+      "start": {
+       "year": 900
+      },
+      "precision": "century",
+      "certainty": "disputed",
+      "end": {
+       "year": 1300
+      },
+      "display": "c. s. IX–XIII (periodización discutida)"
+     },
+     "fields": {
+      "location": "Europa occidental",
+      "significance": "Organización social y política dominante en la Europa medieval."
+     },
+     "examples": [
+      {
+       "text": "Organización social y política dominante en la Europa medieval."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Feudalismo?",
+       "a": "c. s. IX–XIII (periodización discutida). Europa occidental."
+      },
+      {
+       "q": "¿Por qué es relevante «Feudalismo»?",
+       "a": "Organización social y política dominante en la Europa medieval."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Feudalismo",
+       "url": "https://es.wikipedia.org/wiki/Feudalismo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0502",
+     "type": "event",
+     "title": "Primera cruzada",
+     "definition": "Expedición militar convocada por el papa Urbano II.",
+     "explanation": "Termina con la toma de Jerusalén en 1099.",
+     "date": {
+      "start": {
+       "year": 1096
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1099
+      },
+      "display": "1096–1099"
+     },
+     "fields": {
+      "location": "Anatolia, Siria, Palestina",
+      "significance": "Inicio de dos siglos de cruzadas y contacto (y choque) entre Europa y Oriente."
+     },
+     "examples": [
+      {
+       "text": "Inicio de dos siglos de cruzadas y contacto (y choque) entre Europa y Oriente."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Primera cruzada?",
+       "a": "1096–1099. Anatolia, Siria, Palestina."
+      },
+      {
+       "q": "¿Por qué es relevante «Primera cruzada»?",
+       "a": "Inicio de dos siglos de cruzadas y contacto (y choque) entre Europa y Oriente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Primera cruzada",
+       "url": "https://es.wikipedia.org/wiki/Primera_cruzada",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0503",
+     "type": "concept",
+     "title": "Carta Magna",
+     "definition": "Documento que limita el poder del rey Juan sin Tierra.",
+     "explanation": "Impuesto por los barones; reconoce derechos y el sometimiento del rey a la ley.",
+     "date": {
+      "start": {
+       "year": 1215,
+       "month": 6,
+       "day": 15
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "15 de junio de 1215"
+     },
+     "fields": {
+      "location": "Inglaterra",
+      "significance": "Referencia histórica del constitucionalismo."
+     },
+     "examples": [
+      {
+       "text": "Referencia histórica del constitucionalismo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Carta Magna?",
+       "a": "15 de junio de 1215. Inglaterra."
+      },
+      {
+       "q": "¿Por qué es relevante «Carta Magna»?",
+       "a": "Referencia histórica del constitucionalismo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Carta Magna",
+       "url": "https://es.wikipedia.org/wiki/Carta_Magna",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0504",
+     "type": "process",
+     "title": "Renacimiento del siglo XII",
+     "definition": "Renovación cultural: universidades, traducciones y derecho.",
+     "explanation": "Toledo como centro de traducción del árabe al latín.",
+     "date": {
+      "start": {
+       "year": 1100
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "end": {
+       "year": 1200
+      },
+      "display": "s. XII"
+     },
+     "fields": {
+      "location": "Europa occidental",
+      "significance": "Base intelectual de la Baja Edad Media."
+     },
+     "examples": [
+      {
+       "text": "Base intelectual de la Baja Edad Media."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Renacimiento del siglo XII?",
+       "a": "s. XII. Europa occidental."
+      },
+      {
+       "q": "¿Por qué es relevante «Renacimiento del siglo XII»?",
+       "a": "Base intelectual de la Baja Edad Media."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Renacimiento del siglo XII",
+       "url": "https://es.wikipedia.org/wiki/Renacimiento_del_siglo_XII",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-05-14",
+   "order": 14,
+   "title": "Plena y Baja Edad Media · Reinos cristianos peninsulares",
+   "era": "Plena y Baja Edad Media",
+   "description": "De las taifas a la unión de Castilla y Aragón.",
+   "affinity": [
+    "medieval",
+    "european",
+    "spanish",
+    "military"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "05 · Plena y Baja Edad Media",
+    "Reinos cristianos peninsulares"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0505",
+     "type": "event",
+     "title": "Toma de Toledo",
+     "definition": "Alfonso VI de Castilla conquista la taifa de Toledo.",
+     "explanation": "Primera gran ciudad de al-Ándalus conquistada.",
+     "date": {
+      "start": {
+       "year": 1085,
+       "month": 5,
+       "day": 25
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "25 de mayo de 1085"
+     },
+     "fields": {
+      "location": "Toledo",
+      "significance": "Desplaza la frontera al Tajo."
+     },
+     "examples": [
+      {
+       "text": "Desplaza la frontera al Tajo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Toma de Toledo?",
+       "a": "25 de mayo de 1085. Toledo."
+      },
+      {
+       "q": "¿Por qué es relevante «Toma de Toledo»?",
+       "a": "Desplaza la frontera al Tajo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Alfonso VI de León",
+       "url": "https://es.wikipedia.org/wiki/Alfonso_VI_de_León",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0506",
+     "type": "event",
+     "title": "Batalla de las Navas de Tolosa",
+     "definition": "Victoria de Castilla, Aragón y Navarra sobre los almohades.",
+     "explanation": "Coalición liderada por Alfonso VIII.",
+     "date": {
+      "start": {
+       "year": 1212,
+       "month": 7,
+       "day": 16
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "16 de julio de 1212"
+     },
+     "fields": {
+      "location": "Jaén",
+      "significance": "Abre el valle del Guadalquivir a la conquista cristiana."
+     },
+     "examples": [
+      {
+       "text": "Abre el valle del Guadalquivir a la conquista cristiana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de las Navas de Tolosa?",
+       "a": "16 de julio de 1212. Jaén."
+      },
+      {
+       "q": "¿Por qué es relevante «Batalla de las Navas de Tolosa»?",
+       "a": "Abre el valle del Guadalquivir a la conquista cristiana."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Las Navas de Tolosa",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Las_Navas_de_Tolosa",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0507",
+     "type": "event",
+     "title": "Matrimonio de los Reyes Católicos",
+     "definition": "Boda de Isabel de Castilla y Fernando de Aragón.",
+     "explanation": "Unión dinástica: cada reino mantuvo sus leyes.",
+     "date": {
+      "start": {
+       "year": 1469,
+       "month": 10,
+       "day": 19
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "19 de octubre de 1469"
+     },
+     "fields": {
+      "location": "Valladolid",
+      "significance": "Base de la Monarquía Hispánica."
+     },
+     "examples": [
+      {
+       "text": "Base de la Monarquía Hispánica."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Matrimonio de los Reyes Católicos?",
+       "a": "19 de octubre de 1469. Valladolid."
+      },
+      {
+       "q": "¿Por qué es relevante «Matrimonio de los Reyes Católicos»?",
+       "a": "Base de la Monarquía Hispánica."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Reyes Católicos",
+       "url": "https://es.wikipedia.org/wiki/Reyes_Católicos",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0508",
+     "type": "event",
+     "title": "Toma de Granada",
+     "definition": "Rendición del reino nazarí de Granada.",
+     "explanation": "Boabdil entrega la ciudad a los Reyes Católicos.",
+     "date": {
+      "start": {
+       "year": 1492,
+       "month": 1,
+       "day": 2
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "2 de enero de 1492"
+     },
+     "fields": {
+      "location": "Granada",
+      "significance": "Fin del último estado musulmán de la península."
+     },
+     "examples": [
+      {
+       "text": "Fin del último estado musulmán de la península."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Toma de Granada?",
+       "a": "2 de enero de 1492. Granada."
+      },
+      {
+       "q": "¿Por qué es relevante «Toma de Granada»?",
+       "a": "Fin del último estado musulmán de la península."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerra de Granada",
+       "url": "https://es.wikipedia.org/wiki/Guerra_de_Granada",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-05-15",
+   "order": 15,
+   "title": "Plena y Baja Edad Media · La crisis del siglo XIV",
+   "era": "Plena y Baja Edad Media",
+   "description": "Peste, guerra y cisma.",
+   "affinity": [
+    "medieval",
+    "european",
+    "world"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "05 · Plena y Baja Edad Media",
+    "La crisis del siglo XIV"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0509",
+     "type": "event",
+     "title": "Peste negra",
+     "definition": "Pandemia de peste.",
+     "explanation": "Mató a una parte enorme de la población europea (las estimaciones varían).",
+     "date": {
+      "start": {
+       "year": 1347
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1353
+      },
+      "display": "1347–1353 (Europa; con rebrotes posteriores)"
+     },
+     "fields": {
+      "location": "Europa, Asia y norte de África",
+      "significance": "Crisis demográfica que transformó la economía y la sociedad.",
+      "consequences": [
+       "Caída de la población",
+       "Escasez de mano de obra"
+      ]
+     },
+     "examples": [
+      {
+       "text": "Crisis demográfica que transformó la economía y la sociedad."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Peste negra?",
+       "a": "1347–1353 (Europa; con rebrotes posteriores). Europa, Asia y norte de África."
+      },
+      {
+       "q": "¿Por qué es relevante «Peste negra»?",
+       "a": "Crisis demográfica que transformó la economía y la sociedad."
+      },
+      {
+       "q": "Di al menos una consecuencia de «Peste negra».",
+       "a": "Caída de la población; Escasez de mano de obra"
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Peste negra",
+       "url": "https://es.wikipedia.org/wiki/Peste_negra",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0510",
+     "type": "event",
+     "title": "Guerra de los Cien Años",
+     "definition": "Serie de conflictos entre Inglaterra y Francia.",
+     "explanation": "Juana de Arco; victoria final francesa.",
+     "date": {
+      "start": {
+       "year": 1337
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1453
+      },
+      "display": "1337–1453"
+     },
+     "fields": {
+      "location": "Francia",
+      "significance": "Refuerza las monarquías y las identidades nacionales."
+     },
+     "examples": [
+      {
+       "text": "Refuerza las monarquías y las identidades nacionales."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Guerra de los Cien Años?",
+       "a": "1337–1453. Francia."
+      },
+      {
+       "q": "¿Por qué es relevante «Guerra de los Cien Años»?",
+       "a": "Refuerza las monarquías y las identidades nacionales."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerra de los Cien Años",
+       "url": "https://es.wikipedia.org/wiki/Guerra_de_los_Cien_Años",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0511",
+     "type": "event",
+     "title": "Cisma de Occidente",
+     "definition": "División de la Iglesia con dos (y luego tres) papas rivales.",
+     "explanation": "Se resolvió en el Concilio de Constanza.",
+     "date": {
+      "start": {
+       "year": 1378
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1417
+      },
+      "display": "1378–1417"
+     },
+     "fields": {
+      "location": "Europa occidental",
+      "significance": "Debilitó la autoridad del papado."
+     },
+     "examples": [
+      {
+       "text": "Debilitó la autoridad del papado."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Cisma de Occidente?",
+       "a": "1378–1417. Europa occidental."
+      },
+      {
+       "q": "¿Por qué es relevante «Cisma de Occidente»?",
+       "a": "Debilitó la autoridad del papado."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Cisma de Occidente",
+       "url": "https://es.wikipedia.org/wiki/Cisma_de_Occidente",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0512",
+     "type": "event",
+     "title": "Caída de Constantinopla",
+     "definition": "Los otomanos de Mehmed II conquistan la ciudad.",
+     "explanation": "Fin del Imperio bizantino.",
+     "date": {
+      "start": {
+       "year": 1453,
+       "month": 5,
+       "day": 29
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "29 de mayo de 1453"
+     },
+     "fields": {
+      "location": "Constantinopla",
+      "significance": "Se usa a menudo como fin de la Edad Media."
+     },
+     "examples": [
+      {
+       "text": "Se usa a menudo como fin de la Edad Media."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Caída de Constantinopla?",
+       "a": "29 de mayo de 1453. Constantinopla."
+      },
+      {
+       "q": "¿Por qué es relevante «Caída de Constantinopla»?",
+       "a": "Se usa a menudo como fin de la Edad Media."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Caída de Constantinopla",
+       "url": "https://es.wikipedia.org/wiki/Caída_de_Constantinopla",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-06-16",
+   "order": 16,
+   "title": "Edad Moderna (1450–1600) · Renacimiento e imprenta",
+   "era": "Edad Moderna (1450–1600)",
+   "description": "Humanismo, arte e imprenta.",
+   "affinity": [
+    "modern",
+    "european",
+    "intellectual"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "06 · Edad Moderna (1450–1600)",
+    "Renacimiento e imprenta"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0601",
+     "type": "concept",
+     "title": "Imprenta de Gutenberg",
+     "definition": "Imprenta de tipos móviles metálicos.",
+     "explanation": "La Biblia de 42 líneas se terminó en 1455.",
+     "date": {
+      "start": {
+       "year": 1450
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": 1455
+      },
+      "display": "c. 1450 (Biblia de 42 líneas, 1452–1455)"
+     },
+     "fields": {
+      "location": "Maguncia (Alemania)",
+      "significance": "Abarató los libros y aceleró la difusión de ideas."
+     },
+     "examples": [
+      {
+       "text": "Abarató los libros y aceleró la difusión de ideas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Imprenta de Gutenberg?",
+       "a": "c. 1450 (Biblia de 42 líneas, 1452–1455). Maguncia (Alemania)."
+      },
+      {
+       "q": "¿Por qué es relevante «Imprenta de Gutenberg»?",
+       "a": "Abarató los libros y aceleró la difusión de ideas."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Johannes Gutenberg",
+       "url": "https://es.wikipedia.org/wiki/Johannes_Gutenberg",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0602",
+     "type": "process",
+     "title": "Renacimiento",
+     "definition": "Movimiento cultural que recupera la Antigüedad clásica.",
+     "explanation": "Humanismo, perspectiva en pintura, mecenazgo.",
+     "date": {
+      "start": {
+       "year": 1400
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "end": {
+       "year": 1600
+      },
+      "display": "s. XV–XVI"
+     },
+     "fields": {
+      "location": "Italia y luego Europa",
+      "significance": "Cambia la visión del ser humano y del arte."
+     },
+     "examples": [
+      {
+       "text": "Cambia la visión del ser humano y del arte."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Renacimiento?",
+       "a": "s. XV–XVI. Italia y luego Europa."
+      },
+      {
+       "q": "¿Por qué es relevante «Renacimiento»?",
+       "a": "Cambia la visión del ser humano y del arte."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Renacimiento",
+       "url": "https://es.wikipedia.org/wiki/Renacimiento",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0603",
+     "type": "person",
+     "title": "Leonardo da Vinci",
+     "definition": "Pintor, inventor y científico renacentista.",
+     "explanation": "La Gioconda, La última cena, cuadernos de anatomía e ingeniería.",
+     "date": {
+      "start": {
+       "year": 1452
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1519
+      },
+      "display": "1452–1519"
+     },
+     "fields": {
+      "location": "Italia y Francia",
+      "significance": "Ideal del «hombre del Renacimiento»."
+     },
+     "examples": [
+      {
+       "text": "Ideal del «hombre del Renacimiento»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Leonardo da Vinci y dónde actuó?",
+       "a": "1452–1519. Italia y Francia."
+      },
+      {
+       "q": "¿Por qué es relevante «Leonardo da Vinci»?",
+       "a": "Ideal del «hombre del Renacimiento»."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Leonardo da Vinci",
+       "url": "https://es.wikipedia.org/wiki/Leonardo_da_Vinci",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0604",
+     "type": "concept",
+     "title": "El príncipe de Maquiavelo",
+     "definition": "Tratado político de Nicolás Maquiavelo.",
+     "explanation": "Analiza cómo conquistar y conservar el poder.",
+     "date": {
+      "start": {
+       "year": 1513
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "escrito en 1513; publicado en 1532"
+     },
+     "fields": {
+      "location": "Florencia",
+      "significance": "Fundador del pensamiento político moderno."
+     },
+     "examples": [
+      {
+       "text": "Fundador del pensamiento político moderno."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: El príncipe de Maquiavelo?",
+       "a": "escrito en 1513; publicado en 1532. Florencia."
+      },
+      {
+       "q": "¿Por qué es relevante «El príncipe de Maquiavelo»?",
+       "a": "Fundador del pensamiento político moderno."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): El príncipe",
+       "url": "https://es.wikipedia.org/wiki/El_príncipe",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-06-17",
+   "order": 17,
+   "title": "Edad Moderna (1450–1600) · Reforma y Contrarreforma",
+   "era": "Edad Moderna (1450–1600)",
+   "description": "La ruptura religiosa de Europa.",
+   "affinity": [
+    "modern",
+    "european",
+    "intellectual"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "06 · Edad Moderna (1450–1600)",
+    "Reforma y Contrarreforma"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0605",
+     "type": "event",
+     "title": "Las 95 tesis de Lutero",
+     "definition": "Martín Lutero critica la venta de indulgencias.",
+     "explanation": "Las envió con una carta al arzobispo Alberto de Brandeburgo; que las clavara en la puerta de una iglesia es incierto. Se difundieron gracias a la imprenta.",
+     "date": {
+      "start": {
+       "year": 1517,
+       "month": 10,
+       "day": 31
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "31 de octubre de 1517"
+     },
+     "fields": {
+      "location": "Wittenberg",
+      "significance": "Inicio de la Reforma protestante."
+     },
+     "examples": [
+      {
+       "text": "Inicio de la Reforma protestante."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Las 95 tesis de Lutero?",
+       "a": "31 de octubre de 1517. Wittenberg."
+      },
+      {
+       "q": "¿Por qué es relevante «Las 95 tesis de Lutero»?",
+       "a": "Inicio de la Reforma protestante."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Noventa y cinco tesis",
+       "url": "https://es.wikipedia.org/wiki/Noventa_y_cinco_tesis",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0606",
+     "type": "event",
+     "title": "Dieta de Worms",
+     "definition": "Asamblea del Imperio ante Carlos V en la que Lutero se niega a retractarse.",
+     "explanation": "Lutero es declarado proscrito.",
+     "date": {
+      "start": {
+       "year": 1521
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1521"
+     },
+     "fields": {
+      "location": "Worms",
+      "significance": "Consolida la ruptura con Roma."
+     },
+     "examples": [
+      {
+       "text": "Consolida la ruptura con Roma."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Dieta de Worms?",
+       "a": "1521. Worms."
+      },
+      {
+       "q": "¿Por qué es relevante «Dieta de Worms»?",
+       "a": "Consolida la ruptura con Roma."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Dieta de Worms",
+       "url": "https://es.wikipedia.org/wiki/Dieta_de_Worms",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0607",
+     "type": "event",
+     "title": "Paz de Augsburgo",
+     "definition": "Acuerdo entre católicos y luteranos en el Imperio.",
+     "explanation": "Principio «cuius regio, eius religio».",
+     "date": {
+      "start": {
+       "year": 1555
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1555"
+     },
+     "fields": {
+      "location": "Sacro Imperio",
+      "significance": "Reconoce la división religiosa de Alemania."
+     },
+     "examples": [
+      {
+       "text": "Reconoce la división religiosa de Alemania."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Paz de Augsburgo?",
+       "a": "1555. Sacro Imperio."
+      },
+      {
+       "q": "¿Por qué es relevante «Paz de Augsburgo»?",
+       "a": "Reconoce la división religiosa de Alemania."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Paz de Augsburgo",
+       "url": "https://es.wikipedia.org/wiki/Paz_de_Augsburgo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0608",
+     "type": "event",
+     "title": "Concilio de Trento",
+     "definition": "Concilio de la Iglesia católica.",
+     "explanation": "Define la doctrina católica frente al protestantismo.",
+     "date": {
+      "start": {
+       "year": 1545
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1563
+      },
+      "display": "1545–1563"
+     },
+     "fields": {
+      "location": "Trento (Italia)",
+      "significance": "Base de la Contrarreforma."
+     },
+     "examples": [
+      {
+       "text": "Base de la Contrarreforma."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Concilio de Trento?",
+       "a": "1545–1563. Trento (Italia)."
+      },
+      {
+       "q": "¿Por qué es relevante «Concilio de Trento»?",
+       "a": "Base de la Contrarreforma."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Concilio de Trento",
+       "url": "https://es.wikipedia.org/wiki/Concilio_de_Trento",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-06-18",
+   "order": 18,
+   "title": "Edad Moderna (1450–1600) · Descubrimientos y Monarquía Hispánica",
+   "era": "Edad Moderna (1450–1600)",
+   "description": "Colón, Tordesillas y el imperio de Carlos V.",
+   "affinity": [
+    "modern",
+    "european",
+    "spanish",
+    "world"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "06 · Edad Moderna (1450–1600)",
+    "Descubrimientos y Monarquía Hispánica"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0609",
+     "type": "event",
+     "title": "Llegada de Colón a América",
+     "definition": "Primer viaje de Cristóbal Colón al servicio de Castilla.",
+     "explanation": "Buscaba una ruta a Asia por el oeste.",
+     "date": {
+      "start": {
+       "year": 1492,
+       "month": 10,
+       "day": 12
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "12 de octubre de 1492"
+     },
+     "fields": {
+      "location": "Guanahaní (Bahamas)",
+      "significance": "Inicio del contacto permanente entre Europa y América."
+     },
+     "examples": [
+      {
+       "text": "Inicio del contacto permanente entre Europa y América."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Llegada de Colón a América?",
+       "a": "12 de octubre de 1492. Guanahaní (Bahamas)."
+      },
+      {
+       "q": "¿Por qué es relevante «Llegada de Colón a América»?",
+       "a": "Inicio del contacto permanente entre Europa y América."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Descubrimiento de América",
+       "url": "https://es.wikipedia.org/wiki/Descubrimiento_de_América",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0610",
+     "type": "concept",
+     "title": "Tratado de Tordesillas",
+     "definition": "Reparto de las zonas de navegación entre Castilla y Portugal.",
+     "explanation": "Una línea a 370 leguas al oeste de Cabo Verde.",
+     "date": {
+      "start": {
+       "year": 1494,
+       "month": 6,
+       "day": 7
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "7 de junio de 1494"
+     },
+     "fields": {
+      "location": "Tordesillas",
+      "significance": "Explica por qué Brasil habla portugués."
+     },
+     "examples": [
+      {
+       "text": "Explica por qué Brasil habla portugués."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Tratado de Tordesillas?",
+       "a": "7 de junio de 1494. Tordesillas."
+      },
+      {
+       "q": "¿Por qué es relevante «Tratado de Tordesillas»?",
+       "a": "Explica por qué Brasil habla portugués."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Tratado de Tordesillas",
+       "url": "https://es.wikipedia.org/wiki/Tratado_de_Tordesillas",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0611",
+     "type": "event",
+     "title": "Primera vuelta al mundo",
+     "definition": "Expedición de Magallanes, completada por Elcano.",
+     "explanation": "Magallanes murió en Mactán (Filipinas) en 1521; volvió una sola nave, la Victoria.",
+     "date": {
+      "start": {
+       "year": 1519,
+       "month": 9,
+       "day": 20
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "end": {
+       "year": 1522,
+       "month": 9,
+       "day": 6
+      },
+      "display": "20 de septiembre de 1519–6 de septiembre de 1522"
+     },
+     "fields": {
+      "location": "Océanos Atlántico, Pacífico e Índico",
+      "significance": "Demostró la circunnavegación y la extensión del Pacífico."
+     },
+     "examples": [
+      {
+       "text": "Demostró la circunnavegación y la extensión del Pacífico."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Primera vuelta al mundo?",
+       "a": "20 de septiembre de 1519–6 de septiembre de 1522. Océanos Atlántico, Pacífico e Índico."
+      },
+      {
+       "q": "¿Por qué es relevante «Primera vuelta al mundo»?",
+       "a": "Demostró la circunnavegación y la extensión del Pacífico."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Juan Sebastián Elcano",
+       "url": "https://es.wikipedia.org/wiki/Juan_Sebastián_Elcano",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0612",
+     "type": "person",
+     "title": "Carlos V",
+     "definition": "Rey de España (Carlos I) y emperador.",
+     "explanation": "Heredó un imperio enorme; luchó contra Francia, los otomanos y los protestantes.",
+     "date": {
+      "start": {
+       "year": 1500
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1558
+      },
+      "display": "1500–1558"
+     },
+     "fields": {
+      "location": "España y Sacro Imperio",
+      "significance": "Su reinado define la hegemonía hispánica en Europa."
+     },
+     "examples": [
+      {
+       "text": "Su reinado define la hegemonía hispánica en Europa."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Carlos V y dónde actuó?",
+       "a": "1500–1558. España y Sacro Imperio."
+      },
+      {
+       "q": "¿Por qué es relevante «Carlos V»?",
+       "a": "Su reinado define la hegemonía hispánica en Europa."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Carlos I de España",
+       "url": "https://es.wikipedia.org/wiki/Carlos_I_de_España",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-07-19",
+   "order": 19,
+   "title": "Edad Moderna (1600–1789) · Guerra de los Treinta Años y Westfalia",
+   "era": "Edad Moderna (1600–1789)",
+   "description": "La gran guerra europea del siglo XVII.",
+   "affinity": [
+    "modern",
+    "european",
+    "military",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "07 · Edad Moderna (1600–1789)",
+    "Guerra de los Treinta Años y Westfalia"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0701",
+     "type": "event",
+     "title": "Defenestración de Praga",
+     "definition": "Nobles protestantes arrojan por una ventana a representantes imperiales.",
+     "explanation": "Rebelión de Bohemia contra los Habsburgo.",
+     "date": {
+      "start": {
+       "year": 1618,
+       "month": 5,
+       "day": 23
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "23 de mayo de 1618"
+     },
+     "fields": {
+      "location": "Praga",
+      "significance": "Detonante de la Guerra de los Treinta Años."
+     },
+     "examples": [
+      {
+       "text": "Detonante de la Guerra de los Treinta Años."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Defenestración de Praga?",
+       "a": "23 de mayo de 1618. Praga."
+      },
+      {
+       "q": "¿Por qué es relevante «Defenestración de Praga»?",
+       "a": "Detonante de la Guerra de los Treinta Años."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Defenestraciones de Praga",
+       "url": "https://es.wikipedia.org/wiki/Defenestraciones_de_Praga",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0702",
+     "type": "event",
+     "title": "Guerra de los Treinta Años",
+     "definition": "Guerra religiosa y política que implicó a gran parte de Europa.",
+     "explanation": "Comenzó como conflicto religioso en el Imperio y se convirtió en lucha de potencias.",
+     "date": {
+      "start": {
+       "year": 1618
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1648
+      },
+      "display": "1618–1648"
+     },
+     "fields": {
+      "location": "Europa central",
+      "significance": "Devastó Alemania y redibujó el equilibrio europeo."
+     },
+     "examples": [
+      {
+       "text": "Devastó Alemania y redibujó el equilibrio europeo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Guerra de los Treinta Años?",
+       "a": "1618–1648. Europa central."
+      },
+      {
+       "q": "¿Por qué es relevante «Guerra de los Treinta Años»?",
+       "a": "Devastó Alemania y redibujó el equilibrio europeo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerra de los Treinta Años",
+       "url": "https://es.wikipedia.org/wiki/Guerra_de_los_Treinta_Años",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0703",
+     "type": "event",
+     "title": "Batalla de Rocroi",
+     "definition": "Derrota de los tercios españoles ante Francia.",
+     "explanation": "Símbolo del declive militar español.",
+     "date": {
+      "start": {
+       "year": 1643,
+       "month": 5,
+       "day": 19
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "19 de mayo de 1643"
+     },
+     "fields": {
+      "location": "Rocroi (Francia)",
+      "significance": "Marca el ascenso de Francia como potencia."
+     },
+     "examples": [
+      {
+       "text": "Marca el ascenso de Francia como potencia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Rocroi?",
+       "a": "19 de mayo de 1643. Rocroi (Francia)."
+      },
+      {
+       "q": "¿Por qué es relevante «Batalla de Rocroi»?",
+       "a": "Marca el ascenso de Francia como potencia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Rocroi",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Rocroi",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0704",
+     "type": "event",
+     "title": "Paz de Westfalia",
+     "definition": "Tratados que ponen fin a la Guerra de los Treinta Años.",
+     "explanation": "Reconocen la independencia de las Provincias Unidas.",
+     "date": {
+      "start": {
+       "year": 1648
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1648"
+     },
+     "fields": {
+      "location": "Münster y Osnabrück",
+      "significance": "Referencia del sistema de estados soberanos."
+     },
+     "examples": [
+      {
+       "text": "Referencia del sistema de estados soberanos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Paz de Westfalia?",
+       "a": "1648. Münster y Osnabrück."
+      },
+      {
+       "q": "¿Por qué es relevante «Paz de Westfalia»?",
+       "a": "Referencia del sistema de estados soberanos."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Paz de Westfalia",
+       "url": "https://es.wikipedia.org/wiki/Paz_de_Westfalia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-07-20",
+   "order": 20,
+   "title": "Edad Moderna (1600–1789) · Revolución científica",
+   "era": "Edad Moderna (1600–1789)",
+   "description": "Copérnico, Kepler, Galileo y Newton.",
+   "affinity": [
+    "modern",
+    "european",
+    "intellectual"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "07 · Edad Moderna (1600–1789)",
+    "Revolución científica"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0705",
+     "type": "concept",
+     "title": "Heliocentrismo de Copérnico",
+     "definition": "Teoría de que la Tierra gira alrededor del Sol.",
+     "explanation": "Publicada en «De revolutionibus orbium coelestium».",
+     "date": {
+      "start": {
+       "year": 1543
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1543"
+     },
+     "fields": {
+      "location": "Polonia",
+      "significance": "Inicia la Revolución científica."
+     },
+     "examples": [
+      {
+       "text": "Inicia la Revolución científica."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Heliocentrismo de Copérnico?",
+       "a": "1543. Polonia."
+      },
+      {
+       "q": "¿Por qué es relevante «Heliocentrismo de Copérnico»?",
+       "a": "Inicia la Revolución científica."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Nicolás Copérnico",
+       "url": "https://es.wikipedia.org/wiki/Nicolás_Copérnico",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0706",
+     "type": "person",
+     "title": "Johannes Kepler",
+     "definition": "Astrónomo alemán.",
+     "explanation": "Formuló las leyes del movimiento planetario (órbitas elípticas).",
+     "date": {
+      "start": {
+       "year": 1571
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1630
+      },
+      "display": "1571–1630"
+     },
+     "fields": {
+      "location": "Sacro Imperio",
+      "significance": "Dio base matemática al heliocentrismo."
+     },
+     "examples": [
+      {
+       "text": "Dio base matemática al heliocentrismo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Johannes Kepler y dónde actuó?",
+       "a": "1571–1630. Sacro Imperio."
+      },
+      {
+       "q": "¿Por qué es relevante «Johannes Kepler»?",
+       "a": "Dio base matemática al heliocentrismo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Johannes Kepler",
+       "url": "https://es.wikipedia.org/wiki/Johannes_Kepler",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0707",
+     "type": "person",
+     "title": "Galileo Galilei",
+     "definition": "Astrónomo y físico.",
+     "explanation": "Usó el telescopio para observar el cielo; condenado por la Inquisición en 1633.",
+     "date": {
+      "start": {
+       "year": 1564
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1642
+      },
+      "display": "1564–1642"
+     },
+     "fields": {
+      "location": "Italia",
+      "significance": "Símbolo del método experimental."
+     },
+     "examples": [
+      {
+       "text": "Símbolo del método experimental."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Galileo Galilei y dónde actuó?",
+       "a": "1564–1642. Italia."
+      },
+      {
+       "q": "¿Por qué es relevante «Galileo Galilei»?",
+       "a": "Símbolo del método experimental."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Galileo Galilei",
+       "url": "https://es.wikipedia.org/wiki/Galileo_Galilei",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0708",
+     "type": "concept",
+     "title": "Principia de Newton",
+     "definition": "Obra en la que Isaac Newton formula las leyes del movimiento y la gravitación universal.",
+     "explanation": "Unifica la física del cielo y de la Tierra.",
+     "date": {
+      "start": {
+       "year": 1687
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1687"
+     },
+     "fields": {
+      "location": "Inglaterra",
+      "significance": "Culmina la Revolución científica."
+     },
+     "examples": [
+      {
+       "text": "Culmina la Revolución científica."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Principia de Newton?",
+       "a": "1687. Inglaterra."
+      },
+      {
+       "q": "¿Por qué es relevante «Principia de Newton»?",
+       "a": "Culmina la Revolución científica."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Philosophiæ naturalis principia mathematica",
+       "url": "https://es.wikipedia.org/wiki/Philosophiæ_naturalis_principia_mathematica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-07-21",
+   "order": 21,
+   "title": "Edad Moderna (1600–1789) · Ilustración y absolutismo",
+   "era": "Edad Moderna (1600–1789)",
+   "description": "El Rey Sol, los Borbones y la razón.",
+   "affinity": [
+    "modern",
+    "european",
+    "intellectual",
+    "political",
+    "spanish"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "07 · Edad Moderna (1600–1789)",
+    "Ilustración y absolutismo"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0709",
+     "type": "person",
+     "title": "Luis XIV",
+     "definition": "Rey de Francia, el «Rey Sol».",
+     "explanation": "Versalles y el poder centralizado en el monarca.",
+     "date": {
+      "start": {
+       "year": 1643
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1715
+      },
+      "display": "reinó 1643–1715"
+     },
+     "fields": {
+      "location": "Francia",
+      "significance": "Modelo del absolutismo."
+     },
+     "examples": [
+      {
+       "text": "Modelo del absolutismo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Luis XIV y dónde actuó?",
+       "a": "reinó 1643–1715. Francia."
+      },
+      {
+       "q": "¿Por qué es relevante «Luis XIV»?",
+       "a": "Modelo del absolutismo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Luis XIV de Francia",
+       "url": "https://es.wikipedia.org/wiki/Luis_XIV_de_Francia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0710",
+     "type": "event",
+     "title": "Guerra de Sucesión Española",
+     "definition": "Guerra por el trono de España tras la muerte de Carlos II.",
+     "explanation": "Felipe V (Borbón) frente al archiduque Carlos.",
+     "date": {
+      "start": {
+       "year": 1701
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1714
+      },
+      "display": "1701–1714 (Utrecht 1713, Rastatt 1714)"
+     },
+     "fields": {
+      "location": "España y Europa",
+      "significance": "Llega la dinastía Borbón a España; Gibraltar pasa a Gran Bretaña."
+     },
+     "examples": [
+      {
+       "text": "Llega la dinastía Borbón a España; Gibraltar pasa a Gran Bretaña."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Guerra de Sucesión Española?",
+       "a": "1701–1714 (Utrecht 1713, Rastatt 1714). España y Europa."
+      },
+      {
+       "q": "¿Por qué es relevante «Guerra de Sucesión Española»?",
+       "a": "Llega la dinastía Borbón a España; Gibraltar pasa a Gran Bretaña."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerra de sucesión española",
+       "url": "https://es.wikipedia.org/wiki/Guerra_de_sucesión_española",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0711",
+     "type": "process",
+     "title": "Ilustración",
+     "definition": "Movimiento intelectual que defiende la razón, la ciencia y la crítica.",
+     "explanation": "Voltaire, Montesquieu, Rousseau, Kant.",
+     "date": {
+      "start": {
+       "year": 1700
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "end": {
+       "year": 1800
+      },
+      "display": "s. XVIII"
+     },
+     "fields": {
+      "location": "Europa",
+      "significance": "Base intelectual de las revoluciones liberales."
+     },
+     "examples": [
+      {
+       "text": "Base intelectual de las revoluciones liberales."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Ilustración?",
+       "a": "s. XVIII. Europa."
+      },
+      {
+       "q": "¿Por qué es relevante «Ilustración»?",
+       "a": "Base intelectual de las revoluciones liberales."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Ilustración",
+       "url": "https://es.wikipedia.org/wiki/Ilustración",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0712",
+     "type": "concept",
+     "title": "Encyclopédie",
+     "definition": "Enciclopedia dirigida por Diderot y D'Alembert.",
+     "explanation": "Reúne el saber de su tiempo con espíritu crítico.",
+     "date": {
+      "start": {
+       "year": 1751
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1772
+      },
+      "display": "1751–1772"
+     },
+     "fields": {
+      "location": "Francia",
+      "significance": "Símbolo de la Ilustración."
+     },
+     "examples": [
+      {
+       "text": "Símbolo de la Ilustración."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Encyclopédie?",
+       "a": "1751–1772. Francia."
+      },
+      {
+       "q": "¿Por qué es relevante «Encyclopédie»?",
+       "a": "Símbolo de la Ilustración."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Denis Diderot",
+       "url": "https://es.wikipedia.org/wiki/Denis_Diderot",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-08-22",
+   "order": 22,
+   "title": "Era de las revoluciones · Independencia de Estados Unidos",
+   "era": "Era de las revoluciones",
+   "description": "Las trece colonias se independizan.",
+   "affinity": [
+    "contemporary",
+    "political",
+    "world"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "08 · Era de las revoluciones",
+    "Independencia de Estados Unidos"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0801",
+     "type": "event",
+     "title": "Motín del té",
+     "definition": "Colonos arrojan al mar un cargamento de té británico.",
+     "explanation": "Protesta contra los impuestos sin representación.",
+     "date": {
+      "start": {
+       "year": 1773,
+       "month": 12,
+       "day": 16
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "16 de diciembre de 1773"
+     },
+     "fields": {
+      "location": "Boston",
+      "significance": "Escalada hacia la guerra de independencia."
+     },
+     "examples": [
+      {
+       "text": "Escalada hacia la guerra de independencia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Motín del té?",
+       "a": "16 de diciembre de 1773. Boston."
+      },
+      {
+       "q": "¿Por qué es relevante «Motín del té»?",
+       "a": "Escalada hacia la guerra de independencia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Motín del té",
+       "url": "https://es.wikipedia.org/wiki/Motín_del_té",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0802",
+     "type": "concept",
+     "title": "Declaración de Independencia de Estados Unidos",
+     "definition": "Documento que proclama la independencia de las trece colonias.",
+     "explanation": "Redactada principalmente por Thomas Jefferson.",
+     "date": {
+      "start": {
+       "year": 1776,
+       "month": 7,
+       "day": 4
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "4 de julio de 1776"
+     },
+     "fields": {
+      "location": "Filadelfia",
+      "significance": "Afirma derechos naturales e inspira otras revoluciones."
+     },
+     "examples": [
+      {
+       "text": "Afirma derechos naturales e inspira otras revoluciones."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Declaración de Independencia de Estados Unidos?",
+       "a": "4 de julio de 1776. Filadelfia."
+      },
+      {
+       "q": "¿Por qué es relevante «Declaración de Independencia de Estados Unidos»?",
+       "a": "Afirma derechos naturales e inspira otras revoluciones."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Declaración de Independencia de los Estados Unidos",
+       "url": "https://es.wikipedia.org/wiki/Declaración_de_Independencia_de_los_Estados_Unidos",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0803",
+     "type": "event",
+     "title": "Asedio de Yorktown",
+     "definition": "Rendición del ejército británico de Cornwallis.",
+     "explanation": "Con apoyo francés decisivo.",
+     "date": {
+      "start": {
+       "year": 1781,
+       "month": 9,
+       "day": 26
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "end": {
+       "year": 1781,
+       "month": 10,
+       "day": 19
+      },
+      "display": "26 de septiembre–19 de octubre de 1781"
+     },
+     "fields": {
+      "location": "Virginia",
+      "significance": "Decide la guerra; la paz llega en 1783."
+     },
+     "examples": [
+      {
+       "text": "Decide la guerra; la paz llega en 1783."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Asedio de Yorktown?",
+       "a": "26 de septiembre–19 de octubre de 1781. Virginia."
+      },
+      {
+       "q": "¿Por qué es relevante «Asedio de Yorktown»?",
+       "a": "Decide la guerra; la paz llega en 1783."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Yorktown (1781)",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Yorktown_(1781)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0804",
+     "type": "concept",
+     "title": "Constitución de los Estados Unidos",
+     "definition": "Constitución federal del nuevo país.",
+     "explanation": "Separación de poderes y sistema federal.",
+     "date": {
+      "start": {
+       "year": 1787
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1787"
+     },
+     "fields": {
+      "location": "Filadelfia",
+      "significance": "Una de las constituciones escritas más antiguas en vigor."
+     },
+     "examples": [
+      {
+       "text": "Una de las constituciones escritas más antiguas en vigor."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Constitución de los Estados Unidos?",
+       "a": "1787. Filadelfia."
+      },
+      {
+       "q": "¿Por qué es relevante «Constitución de los Estados Unidos»?",
+       "a": "Una de las constituciones escritas más antiguas en vigor."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Constitución de los Estados Unidos",
+       "url": "https://es.wikipedia.org/wiki/Constitución_de_los_Estados_Unidos",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-08-23",
+   "order": 23,
+   "title": "Era de las revoluciones · Revolución francesa y Napoleón",
+   "era": "Era de las revoluciones",
+   "description": "Del fin del Antiguo Régimen a Waterloo.",
+   "affinity": [
+    "contemporary",
+    "political",
+    "european",
+    "military"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "08 · Era de las revoluciones",
+    "Revolución francesa y Napoleón"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0805",
+     "type": "event",
+     "title": "Toma de la Bastilla",
+     "definition": "Asalto popular a la fortaleza-prisión de la Bastilla.",
+     "explanation": "Símbolo del fin del Antiguo Régimen.",
+     "date": {
+      "start": {
+       "year": 1789,
+       "month": 7,
+       "day": 14
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "14 de julio de 1789"
+     },
+     "fields": {
+      "location": "París",
+      "significance": "Fiesta nacional de Francia."
+     },
+     "examples": [
+      {
+       "text": "Fiesta nacional de Francia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Toma de la Bastilla?",
+       "a": "14 de julio de 1789. París."
+      },
+      {
+       "q": "¿Por qué es relevante «Toma de la Bastilla»?",
+       "a": "Fiesta nacional de Francia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Toma de la Bastilla",
+       "url": "https://es.wikipedia.org/wiki/Toma_de_la_Bastilla",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0806",
+     "type": "concept",
+     "title": "Declaración de los Derechos del Hombre y del Ciudadano",
+     "definition": "Texto de la Asamblea Nacional sobre derechos individuales.",
+     "explanation": "Libertad, igualdad ante la ley, soberanía nacional.",
+     "date": {
+      "start": {
+       "year": 1789,
+       "month": 8,
+       "day": 26
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "26 de agosto de 1789"
+     },
+     "fields": {
+      "location": "París",
+      "significance": "Base del constitucionalismo liberal."
+     },
+     "examples": [
+      {
+       "text": "Base del constitucionalismo liberal."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Declaración de los Derechos del Hombre y del Ciudadano?",
+       "a": "26 de agosto de 1789. París."
+      },
+      {
+       "q": "¿Por qué es relevante «Declaración de los Derechos del Hombre y del Ciudadano»?",
+       "a": "Base del constitucionalismo liberal."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Declaración de los Derechos del Hombre y del Ciudadano",
+       "url": "https://es.wikipedia.org/wiki/Declaración_de_los_Derechos_del_Hombre_y_del_Ciudadano",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0807",
+     "type": "person",
+     "title": "Napoleón Bonaparte",
+     "definition": "General y emperador de los franceses (1804).",
+     "explanation": "Código Civil y conquista de gran parte de Europa.",
+     "date": {
+      "start": {
+       "year": 1769
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1821
+      },
+      "display": "1769–1821"
+     },
+     "fields": {
+      "location": "Francia y Europa",
+      "significance": "Difundió por Europa ideas y leyes de la Revolución."
+     },
+     "examples": [
+      {
+       "text": "Difundió por Europa ideas y leyes de la Revolución."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Napoleón Bonaparte y dónde actuó?",
+       "a": "1769–1821. Francia y Europa."
+      },
+      {
+       "q": "¿Por qué es relevante «Napoleón Bonaparte»?",
+       "a": "Difundió por Europa ideas y leyes de la Revolución."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Napoleón Bonaparte",
+       "url": "https://es.wikipedia.org/wiki/Napoleón_Bonaparte",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0808",
+     "type": "event",
+     "title": "Batalla de Waterloo",
+     "definition": "Derrota final de Napoleón.",
+     "explanation": "Ante Wellington y Blücher.",
+     "date": {
+      "start": {
+       "year": 1815,
+       "month": 6,
+       "day": 18
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "18 de junio de 1815"
+     },
+     "fields": {
+      "location": "Waterloo (Bélgica)",
+      "significance": "Fin de las guerras napoleónicas."
+     },
+     "examples": [
+      {
+       "text": "Fin de las guerras napoleónicas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Waterloo?",
+       "a": "18 de junio de 1815. Waterloo (Bélgica)."
+      },
+      {
+       "q": "¿Por qué es relevante «Batalla de Waterloo»?",
+       "a": "Fin de las guerras napoleónicas."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Waterloo",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Waterloo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-08-24",
+   "order": 24,
+   "title": "Era de las revoluciones · España, Hispanoamérica y liberalismo",
+   "era": "Era de las revoluciones",
+   "description": "Cádiz, las independencias y 1848.",
+   "affinity": [
+    "contemporary",
+    "political",
+    "spanish",
+    "world"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "08 · Era de las revoluciones",
+    "España, Hispanoamérica y liberalismo"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0809",
+     "type": "event",
+     "title": "Guerra de la Independencia Española",
+     "definition": "Guerra contra la ocupación napoleónica.",
+     "explanation": "Guerrillas y apoyo británico.",
+     "date": {
+      "start": {
+       "year": 1808
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1814
+      },
+      "display": "1808–1814"
+     },
+     "fields": {
+      "location": "España",
+      "significance": "Crisis de la monarquía y nacimiento del liberalismo español."
+     },
+     "examples": [
+      {
+       "text": "Crisis de la monarquía y nacimiento del liberalismo español."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Guerra de la Independencia Española?",
+       "a": "1808–1814. España."
+      },
+      {
+       "q": "¿Por qué es relevante «Guerra de la Independencia Española»?",
+       "a": "Crisis de la monarquía y nacimiento del liberalismo español."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerra de la Independencia Española",
+       "url": "https://es.wikipedia.org/wiki/Guerra_de_la_Independencia_Española",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0810",
+     "type": "concept",
+     "title": "Constitución de Cádiz",
+     "definition": "Primera constitución propiamente española, «La Pepa» (el Estatuto de Bayona de 1808 fue una carta otorgada).",
+     "explanation": "Soberanía nacional y separación de poderes.",
+     "date": {
+      "start": {
+       "year": 1812,
+       "month": 3,
+       "day": 19
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "19 de marzo de 1812"
+     },
+     "fields": {
+      "location": "Cádiz",
+      "significance": "Referente del liberalismo en Europa y América."
+     },
+     "examples": [
+      {
+       "text": "Referente del liberalismo en Europa y América."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Constitución de Cádiz?",
+       "a": "19 de marzo de 1812. Cádiz."
+      },
+      {
+       "q": "¿Por qué es relevante «Constitución de Cádiz»?",
+       "a": "Referente del liberalismo en Europa y América."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Constitución española de 1812",
+       "url": "https://es.wikipedia.org/wiki/Constitución_española_de_1812",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0811",
+     "type": "event",
+     "title": "Batalla de Ayacucho",
+     "definition": "Victoria independentista sobre el ejército realista.",
+     "explanation": "Dirigida por Antonio José de Sucre.",
+     "date": {
+      "start": {
+       "year": 1824,
+       "month": 12,
+       "day": 9
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "9 de diciembre de 1824"
+     },
+     "fields": {
+      "location": "Perú",
+      "significance": "Sella la independencia de la América española continental."
+     },
+     "examples": [
+      {
+       "text": "Sella la independencia de la América española continental."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Ayacucho?",
+       "a": "9 de diciembre de 1824. Perú."
+      },
+      {
+       "q": "¿Por qué es relevante «Batalla de Ayacucho»?",
+       "a": "Sella la independencia de la América española continental."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Ayacucho",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Ayacucho",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0812",
+     "type": "event",
+     "title": "Revoluciones de 1848",
+     "definition": "Oleada revolucionaria liberal y nacionalista.",
+     "explanation": "Francia, estados alemanes, Imperio austríaco, Italia.",
+     "date": {
+      "start": {
+       "year": 1848
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1848"
+     },
+     "fields": {
+      "location": "Europa",
+      "significance": "Fin del sistema de Metternich; avances del sufragio y del nacionalismo."
+     },
+     "examples": [
+      {
+       "text": "Fin del sistema de Metternich; avances del sufragio y del nacionalismo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Revoluciones de 1848?",
+       "a": "1848. Europa."
+      },
+      {
+       "q": "¿Por qué es relevante «Revoluciones de 1848»?",
+       "a": "Fin del sistema de Metternich; avances del sufragio y del nacionalismo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Revoluciones de 1848",
+       "url": "https://es.wikipedia.org/wiki/Revoluciones_de_1848",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-09-25",
+   "order": 25,
+   "title": "Siglo XIX · Revolución industrial",
+   "era": "Siglo XIX",
+   "description": "Vapor, fábricas y movimiento obrero.",
+   "affinity": [
+    "contemporary",
+    "economic",
+    "european"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "09 · Siglo XIX",
+    "Revolución industrial"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0901",
+     "type": "process",
+     "title": "Revolución industrial",
+     "definition": "Paso de la producción manual a la mecanizada.",
+     "explanation": "Textil, carbón, hierro y vapor.",
+     "date": {
+      "start": {
+       "year": 1760
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "end": {
+       "year": 1840
+      },
+      "display": "segunda mitad del siglo XVIII–c. 1820/1840 (primera fase)"
+     },
+     "fields": {
+      "location": "Gran Bretaña y luego Europa",
+      "significance": "Transformó el trabajo, las ciudades y la economía mundial."
+     },
+     "examples": [
+      {
+       "text": "Transformó el trabajo, las ciudades y la economía mundial."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Revolución industrial?",
+       "a": "segunda mitad del siglo XVIII–c. 1820/1840 (primera fase). Gran Bretaña y luego Europa."
+      },
+      {
+       "q": "¿Por qué es relevante «Revolución industrial»?",
+       "a": "Transformó el trabajo, las ciudades y la economía mundial."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Revolución Industrial",
+       "url": "https://es.wikipedia.org/wiki/Revolución_Industrial",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0902",
+     "type": "concept",
+     "title": "Máquina de vapor de Watt",
+     "definition": "Mejora de James Watt con condensador separado.",
+     "explanation": "Aumentó mucho la eficiencia del vapor.",
+     "date": {
+      "start": {
+       "year": 1769
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "patente de 1769"
+     },
+     "fields": {
+      "location": "Gran Bretaña",
+      "significance": "Motor de la industrialización."
+     },
+     "examples": [
+      {
+       "text": "Motor de la industrialización."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Máquina de vapor de Watt?",
+       "a": "patente de 1769. Gran Bretaña."
+      },
+      {
+       "q": "¿Por qué es relevante «Máquina de vapor de Watt»?",
+       "a": "Motor de la industrialización."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): James Watt",
+       "url": "https://es.wikipedia.org/wiki/James_Watt",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0903",
+     "type": "event",
+     "title": "Ferrocarril Liverpool–Mánchester",
+     "definition": "Primera línea interurbana con locomotoras de vapor y horarios.",
+     "explanation": "Locomotora Rocket de Stephenson.",
+     "date": {
+      "start": {
+       "year": 1830
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1830"
+     },
+     "fields": {
+      "location": "Inglaterra",
+      "significance": "Inicio de la era del ferrocarril."
+     },
+     "examples": [
+      {
+       "text": "Inicio de la era del ferrocarril."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Ferrocarril Liverpool–Mánchester?",
+       "a": "1830. Inglaterra."
+      },
+      {
+       "q": "¿Por qué es relevante «Ferrocarril Liverpool–Mánchester»?",
+       "a": "Inicio de la era del ferrocarril."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Ferrocarril de Liverpool y Mánchester",
+       "url": "https://es.wikipedia.org/wiki/Ferrocarril_de_Liverpool_y_Mánchester",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0904",
+     "type": "concept",
+     "title": "Manifiesto comunista",
+     "definition": "Texto de Marx y Engels.",
+     "explanation": "Lucha de clases y crítica del capitalismo.",
+     "date": {
+      "start": {
+       "year": 1848
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1848"
+     },
+     "fields": {
+      "location": "Londres",
+      "significance": "Influencia decisiva en el movimiento obrero."
+     },
+     "examples": [
+      {
+       "text": "Influencia decisiva en el movimiento obrero."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Manifiesto comunista?",
+       "a": "1848. Londres."
+      },
+      {
+       "q": "¿Por qué es relevante «Manifiesto comunista»?",
+       "a": "Influencia decisiva en el movimiento obrero."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Manifiesto del Partido Comunista",
+       "url": "https://es.wikipedia.org/wiki/Manifiesto_del_Partido_Comunista",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-09-26",
+   "order": 26,
+   "title": "Siglo XIX · Nacionalismos y unificaciones",
+   "era": "Siglo XIX",
+   "description": "Nacen Italia y Alemania.",
+   "affinity": [
+    "contemporary",
+    "political",
+    "european"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "09 · Siglo XIX",
+    "Nacionalismos y unificaciones"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0905",
+     "type": "event",
+     "title": "Congreso de Viena",
+     "definition": "Conferencia que reorganiza Europa tras Napoleón.",
+     "explanation": "Restauración de monarquías y equilibrio de poder.",
+     "date": {
+      "start": {
+       "year": 1814
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1815
+      },
+      "display": "1814–1815"
+     },
+     "fields": {
+      "location": "Viena",
+      "significance": "Marco de Europa hasta 1848."
+     },
+     "examples": [
+      {
+       "text": "Marco de Europa hasta 1848."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Congreso de Viena?",
+       "a": "1814–1815. Viena."
+      },
+      {
+       "q": "¿Por qué es relevante «Congreso de Viena»?",
+       "a": "Marco de Europa hasta 1848."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Congreso de Viena",
+       "url": "https://es.wikipedia.org/wiki/Congreso_de_Viena",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0906",
+     "type": "event",
+     "title": "Unificación de Italia",
+     "definition": "Proceso que une los estados italianos.",
+     "explanation": "Cavour, Garibaldi y Víctor Manuel II.",
+     "date": {
+      "start": {
+       "year": 1848
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1870
+      },
+      "display": "1848–1870 (Reino de Italia en 1861; Roma se une en 1870)"
+     },
+     "fields": {
+      "location": "Italia",
+      "significance": "Nace el estado italiano."
+     },
+     "examples": [
+      {
+       "text": "Nace el estado italiano."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Unificación de Italia?",
+       "a": "1848–1870 (Reino de Italia en 1861; Roma se une en 1870). Italia."
+      },
+      {
+       "q": "¿Por qué es relevante «Unificación de Italia»?",
+       "a": "Nace el estado italiano."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Risorgimento",
+       "url": "https://es.wikipedia.org/wiki/Risorgimento",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0907",
+     "type": "person",
+     "title": "Otto von Bismarck",
+     "definition": "Canciller prusiano y alemán.",
+     "explanation": "Guerras contra Dinamarca, Austria y Francia.",
+     "date": {
+      "start": {
+       "year": 1815
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1898
+      },
+      "display": "1815–1898"
+     },
+     "fields": {
+      "location": "Prusia y Alemania",
+      "significance": "Artífice de la unificación alemana."
+     },
+     "examples": [
+      {
+       "text": "Artífice de la unificación alemana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Otto von Bismarck y dónde actuó?",
+       "a": "1815–1898. Prusia y Alemania."
+      },
+      {
+       "q": "¿Por qué es relevante «Otto von Bismarck»?",
+       "a": "Artífice de la unificación alemana."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Otto von Bismarck",
+       "url": "https://es.wikipedia.org/wiki/Otto_von_Bismarck",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0908",
+     "type": "event",
+     "title": "Proclamación del Imperio alemán",
+     "definition": "Guillermo I es proclamado emperador alemán.",
+     "explanation": "Tras la victoria sobre Francia.",
+     "date": {
+      "start": {
+       "year": 1871,
+       "month": 1,
+       "day": 18
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "18 de enero de 1871"
+     },
+     "fields": {
+      "location": "Versalles",
+      "significance": "Nueva gran potencia en el centro de Europa."
+     },
+     "examples": [
+      {
+       "text": "Nueva gran potencia en el centro de Europa."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Proclamación del Imperio alemán?",
+       "a": "18 de enero de 1871. Versalles."
+      },
+      {
+       "q": "¿Por qué es relevante «Proclamación del Imperio alemán»?",
+       "a": "Nueva gran potencia en el centro de Europa."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Unificación de Alemania",
+       "url": "https://es.wikipedia.org/wiki/Unificación_de_Alemania",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-09-27",
+   "order": 27,
+   "title": "Siglo XIX · Imperialismo",
+   "era": "Siglo XIX",
+   "description": "El reparto del mundo.",
+   "affinity": [
+    "contemporary",
+    "world",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "09 · Siglo XIX",
+    "Imperialismo"
+   ],
+   "cards": [
+    {
+     "uid": "hi-0909",
+     "type": "event",
+     "title": "Primera guerra del opio",
+     "definition": "Guerra entre Gran Bretaña y China por el comercio de opio.",
+     "explanation": "Tratado de Nankín: cesión de Hong Kong.",
+     "date": {
+      "start": {
+       "year": 1839
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1842
+      },
+      "display": "1839–1842"
+     },
+     "fields": {
+      "location": "China",
+      "significance": "Inicio de los «tratados desiguales»."
+     },
+     "examples": [
+      {
+       "text": "Inicio de los «tratados desiguales»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Primera guerra del opio?",
+       "a": "1839–1842. China."
+      },
+      {
+       "q": "¿Por qué es relevante «Primera guerra del opio»?",
+       "a": "Inicio de los «tratados desiguales»."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Primera guerra del opio",
+       "url": "https://es.wikipedia.org/wiki/Primera_guerra_del_opio",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0910",
+     "type": "event",
+     "title": "Rebelión de la India de 1857",
+     "definition": "Levantamiento contra la Compañía Británica de las Indias Orientales.",
+     "explanation": "Iniciado por soldados (cipayos).",
+     "date": {
+      "start": {
+       "year": 1857
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1858
+      },
+      "display": "1857–1858"
+     },
+     "fields": {
+      "location": "India",
+      "significance": "La Corona británica asume el gobierno directo de la India."
+     },
+     "examples": [
+      {
+       "text": "La Corona británica asume el gobierno directo de la India."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Rebelión de la India de 1857?",
+       "a": "1857–1858. India."
+      },
+      {
+       "q": "¿Por qué es relevante «Rebelión de la India de 1857»?",
+       "a": "La Corona británica asume el gobierno directo de la India."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Rebelión de la India de 1857",
+       "url": "https://es.wikipedia.org/wiki/Rebelión_de_la_India_de_1857",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0911",
+     "type": "event",
+     "title": "Conferencia de Berlín",
+     "definition": "Reunión de potencias europeas sobre África.",
+     "explanation": "Fija reglas para ocupar territorios africanos.",
+     "date": {
+      "start": {
+       "year": 1884
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1885
+      },
+      "display": "1884–1885"
+     },
+     "fields": {
+      "location": "Berlín",
+      "significance": "Acelera el reparto de África."
+     },
+     "examples": [
+      {
+       "text": "Acelera el reparto de África."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Conferencia de Berlín?",
+       "a": "1884–1885. Berlín."
+      },
+      {
+       "q": "¿Por qué es relevante «Conferencia de Berlín»?",
+       "a": "Acelera el reparto de África."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Conferencia de Berlín",
+       "url": "https://es.wikipedia.org/wiki/Conferencia_de_Berlín",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-0912",
+     "type": "event",
+     "title": "Guerra hispano-estadounidense",
+     "definition": "Guerra entre España y Estados Unidos.",
+     "explanation": "España pierde sus últimas colonias importantes («Desastre del 98»).",
+     "date": {
+      "start": {
+       "year": 1898
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1898"
+     },
+     "fields": {
+      "location": "Cuba, Puerto Rico, Filipinas",
+      "significance": "EE. UU. emerge como potencia; crisis de identidad en España."
+     },
+     "examples": [
+      {
+       "text": "EE. UU. emerge como potencia; crisis de identidad en España."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Guerra hispano-estadounidense?",
+       "a": "1898. Cuba, Puerto Rico, Filipinas."
+      },
+      {
+       "q": "¿Por qué es relevante «Guerra hispano-estadounidense»?",
+       "a": "EE. UU. emerge como potencia; crisis de identidad en España."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerra hispano-estadounidense",
+       "url": "https://es.wikipedia.org/wiki/Guerra_hispano-estadounidense",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-10-28",
+   "order": 28,
+   "title": "Siglo XX (1914–1945) · Primera Guerra Mundial",
+   "era": "Siglo XX (1914–1945)",
+   "description": "La Gran Guerra.",
+   "affinity": [
+    "contemporary",
+    "military",
+    "world",
+    "european"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "10 · Siglo XX (1914–1945)",
+    "Primera Guerra Mundial"
+   ],
+   "cards": [
+    {
+     "uid": "hi-1001",
+     "type": "event",
+     "title": "Asesinato de Francisco Fernando",
+     "definition": "Asesinato del heredero austrohúngaro.",
+     "explanation": "Por Gavrilo Princip.",
+     "date": {
+      "start": {
+       "year": 1914,
+       "month": 6,
+       "day": 28
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "28 de junio de 1914"
+     },
+     "fields": {
+      "location": "Sarajevo",
+      "significance": "Desencadena la crisis de julio y la guerra."
+     },
+     "examples": [
+      {
+       "text": "Desencadena la crisis de julio y la guerra."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Asesinato de Francisco Fernando?",
+       "a": "28 de junio de 1914. Sarajevo."
+      },
+      {
+       "q": "¿Por qué es relevante «Asesinato de Francisco Fernando»?",
+       "a": "Desencadena la crisis de julio y la guerra."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Atentado de Sarajevo",
+       "url": "https://es.wikipedia.org/wiki/Atentado_de_Sarajevo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1002",
+     "type": "event",
+     "title": "Batalla del Somme",
+     "definition": "Ofensiva británica y francesa contra Alemania.",
+     "explanation": "Más de un millón de bajas en total.",
+     "date": {
+      "start": {
+       "year": 1916,
+       "month": 7,
+       "day": 1
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "end": {
+       "year": 1916,
+       "month": 11,
+       "day": 21
+      },
+      "display": "1 de julio–noviembre de 1916"
+     },
+     "fields": {
+      "location": "Norte de Francia",
+      "significance": "Símbolo de la guerra de trincheras."
+     },
+     "examples": [
+      {
+       "text": "Símbolo de la guerra de trincheras."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla del Somme?",
+       "a": "1 de julio–noviembre de 1916. Norte de Francia."
+      },
+      {
+       "q": "¿Por qué es relevante «Batalla del Somme»?",
+       "a": "Símbolo de la guerra de trincheras."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla del Somme",
+       "url": "https://es.wikipedia.org/wiki/Batalla_del_Somme",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1003",
+     "type": "event",
+     "title": "Entrada de Estados Unidos en la Primera Guerra Mundial",
+     "definition": "EE. UU. declara la guerra a Alemania.",
+     "explanation": "Tras la guerra submarina y el telegrama Zimmermann.",
+     "date": {
+      "start": {
+       "year": 1917
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1917"
+     },
+     "fields": {
+      "location": "Estados Unidos",
+      "significance": "Inclina la balanza hacia los aliados."
+     },
+     "examples": [
+      {
+       "text": "Inclina la balanza hacia los aliados."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Entrada de Estados Unidos en la Primera Guerra Mundial?",
+       "a": "1917. Estados Unidos."
+      },
+      {
+       "q": "¿Por qué es relevante «Entrada de Estados Unidos en la Primera Guerra Mundial»?",
+       "a": "Inclina la balanza hacia los aliados."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Primera Guerra Mundial",
+       "url": "https://es.wikipedia.org/wiki/Primera_Guerra_Mundial",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1004",
+     "type": "concept",
+     "title": "Tratado de Versalles",
+     "definition": "Tratado de paz con Alemania.",
+     "explanation": "Culpa de guerra, reparaciones y pérdidas territoriales.",
+     "date": {
+      "start": {
+       "year": 1919,
+       "month": 6,
+       "day": 28
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "28 de junio de 1919"
+     },
+     "fields": {
+      "location": "Versalles",
+      "significance": "Su dureza alimentó el resentimiento alemán."
+     },
+     "examples": [
+      {
+       "text": "Su dureza alimentó el resentimiento alemán."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Tratado de Versalles?",
+       "a": "28 de junio de 1919. Versalles."
+      },
+      {
+       "q": "¿Por qué es relevante «Tratado de Versalles»?",
+       "a": "Su dureza alimentó el resentimiento alemán."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Tratado de Versalles",
+       "url": "https://es.wikipedia.org/wiki/Tratado_de_Versalles",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-10-29",
+   "order": 29,
+   "title": "Siglo XX (1914–1945) · Entreguerras",
+   "era": "Siglo XX (1914–1945)",
+   "description": "Revoluciones, fascismos y crisis.",
+   "affinity": [
+    "contemporary",
+    "political",
+    "economic",
+    "spanish"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "10 · Siglo XX (1914–1945)",
+    "Entreguerras"
+   ],
+   "cards": [
+    {
+     "uid": "hi-1005",
+     "type": "event",
+     "title": "Revolución de Octubre",
+     "definition": "Los bolcheviques toman el poder en Rusia.",
+     "explanation": "Dirigidos por Lenin.",
+     "date": {
+      "start": {
+       "year": 1917,
+       "month": 11,
+       "day": 7
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "7 de noviembre de 1917 (25 de octubre en el calendario juliano)"
+     },
+     "fields": {
+      "location": "Petrogrado",
+      "significance": "Nace el primer estado comunista."
+     },
+     "examples": [
+      {
+       "text": "Nace el primer estado comunista."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Revolución de Octubre?",
+       "a": "7 de noviembre de 1917 (25 de octubre en el calendario juliano). Petrogrado."
+      },
+      {
+       "q": "¿Por qué es relevante «Revolución de Octubre»?",
+       "a": "Nace el primer estado comunista."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Revolución de Octubre",
+       "url": "https://es.wikipedia.org/wiki/Revolución_de_Octubre",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1006",
+     "type": "event",
+     "title": "Marcha sobre Roma",
+     "definition": "Movilización fascista que lleva a Mussolini al poder.",
+     "explanation": "El rey le encarga formar gobierno.",
+     "date": {
+      "start": {
+       "year": 1922,
+       "month": 10,
+       "day": 27
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "end": {
+       "year": 1922,
+       "month": 10,
+       "day": 29
+      },
+      "display": "27–29 de octubre de 1922"
+     },
+     "fields": {
+      "location": "Roma",
+      "significance": "Primer régimen fascista."
+     },
+     "examples": [
+      {
+       "text": "Primer régimen fascista."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Marcha sobre Roma?",
+       "a": "27–29 de octubre de 1922. Roma."
+      },
+      {
+       "q": "¿Por qué es relevante «Marcha sobre Roma»?",
+       "a": "Primer régimen fascista."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Marcha sobre Roma",
+       "url": "https://es.wikipedia.org/wiki/Marcha_sobre_Roma",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1007",
+     "type": "event",
+     "title": "Crac del 29",
+     "definition": "Hundimiento de la bolsa de Wall Street.",
+     "explanation": "Inicio de la Gran Depresión.",
+     "date": {
+      "start": {
+       "year": 1929,
+       "month": 10,
+       "day": 24
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "end": {
+       "year": 1929,
+       "month": 10,
+       "day": 29
+      },
+      "display": "24–29 de octubre de 1929"
+     },
+     "fields": {
+      "location": "Nueva York",
+      "significance": "Crisis mundial que favoreció a los extremismos."
+     },
+     "examples": [
+      {
+       "text": "Crisis mundial que favoreció a los extremismos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Crac del 29?",
+       "a": "24–29 de octubre de 1929. Nueva York."
+      },
+      {
+       "q": "¿Por qué es relevante «Crac del 29»?",
+       "a": "Crisis mundial que favoreció a los extremismos."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Crac del 29",
+       "url": "https://es.wikipedia.org/wiki/Crac_del_29",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1008",
+     "type": "event",
+     "title": "Guerra civil española",
+     "definition": "Guerra entre el bando republicano y el sublevado.",
+     "explanation": "Tras un golpe militar parcialmente fallido.",
+     "date": {
+      "start": {
+       "year": 1936,
+       "month": 7,
+       "day": 17
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "end": {
+       "year": 1939,
+       "month": 4,
+       "day": 1
+      },
+      "display": "17 de julio de 1936–1 de abril de 1939"
+     },
+     "fields": {
+      "location": "España",
+      "significance": "Dictadura de Franco durante casi cuarenta años."
+     },
+     "examples": [
+      {
+       "text": "Dictadura de Franco durante casi cuarenta años."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Guerra civil española?",
+       "a": "17 de julio de 1936–1 de abril de 1939. España."
+      },
+      {
+       "q": "¿Por qué es relevante «Guerra civil española»?",
+       "a": "Dictadura de Franco durante casi cuarenta años."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerra civil española",
+       "url": "https://es.wikipedia.org/wiki/Guerra_civil_española",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-10-30",
+   "order": 30,
+   "title": "Siglo XX (1914–1945) · Segunda Guerra Mundial",
+   "era": "Siglo XX (1914–1945)",
+   "description": "La guerra total.",
+   "affinity": [
+    "contemporary",
+    "military",
+    "world",
+    "european"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "10 · Siglo XX (1914–1945)",
+    "Segunda Guerra Mundial"
+   ],
+   "cards": [
+    {
+     "uid": "hi-1009",
+     "type": "event",
+     "title": "Invasión alemana de Polonia",
+     "definition": "Alemania invade Polonia.",
+     "explanation": "Francia y Reino Unido declaran la guerra el 3 de septiembre.",
+     "date": {
+      "start": {
+       "year": 1939,
+       "month": 9,
+       "day": 1
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "1 de septiembre de 1939"
+     },
+     "fields": {
+      "location": "Polonia",
+      "significance": "Inicio de la Segunda Guerra Mundial en Europa."
+     },
+     "examples": [
+      {
+       "text": "Inicio de la Segunda Guerra Mundial en Europa."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Invasión alemana de Polonia?",
+       "a": "1 de septiembre de 1939. Polonia."
+      },
+      {
+       "q": "¿Por qué es relevante «Invasión alemana de Polonia»?",
+       "a": "Inicio de la Segunda Guerra Mundial en Europa."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Invasión de Polonia",
+       "url": "https://es.wikipedia.org/wiki/Invasión_de_Polonia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1010",
+     "type": "event",
+     "title": "Operación Barbarroja",
+     "definition": "Invasión alemana de la URSS.",
+     "explanation": "La mayor operación terrestre de la guerra.",
+     "date": {
+      "start": {
+       "year": 1941,
+       "month": 6,
+       "day": 22
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "22 de junio de 1941"
+     },
+     "fields": {
+      "location": "Unión Soviética",
+      "significance": "Abre el frente oriental, decisivo en la derrota alemana."
+     },
+     "examples": [
+      {
+       "text": "Abre el frente oriental, decisivo en la derrota alemana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Operación Barbarroja?",
+       "a": "22 de junio de 1941. Unión Soviética."
+      },
+      {
+       "q": "¿Por qué es relevante «Operación Barbarroja»?",
+       "a": "Abre el frente oriental, decisivo en la derrota alemana."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Operación Barbarroja",
+       "url": "https://es.wikipedia.org/wiki/Operación_Barbarroja",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1011",
+     "type": "event",
+     "title": "Desembarco de Normandía",
+     "definition": "Desembarco aliado en Francia (Día D).",
+     "explanation": "La mayor operación anfibia de la historia.",
+     "date": {
+      "start": {
+       "year": 1944,
+       "month": 6,
+       "day": 6
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "6 de junio de 1944"
+     },
+     "fields": {
+      "location": "Normandía (Francia)",
+      "significance": "Abre el frente occidental."
+     },
+     "examples": [
+      {
+       "text": "Abre el frente occidental."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Desembarco de Normandía?",
+       "a": "6 de junio de 1944. Normandía (Francia)."
+      },
+      {
+       "q": "¿Por qué es relevante «Desembarco de Normandía»?",
+       "a": "Abre el frente occidental."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Normandía",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Normandía",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1012",
+     "type": "event",
+     "title": "Bombardeos atómicos de Hiroshima y Nagasaki",
+     "definition": "EE. UU. lanza dos bombas atómicas.",
+     "explanation": "Japón anuncia su rendición el 15 de agosto y la firma el 2 de septiembre de 1945.",
+     "date": {
+      "start": {
+       "year": 1945,
+       "month": 8,
+       "day": 6
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "end": {
+       "year": 1945,
+       "month": 8,
+       "day": 9
+      },
+      "display": "6 y 9 de agosto de 1945"
+     },
+     "fields": {
+      "location": "Japón",
+      "significance": "Primer y único uso bélico de armas nucleares."
+     },
+     "examples": [
+      {
+       "text": "Primer y único uso bélico de armas nucleares."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Bombardeos atómicos de Hiroshima y Nagasaki?",
+       "a": "6 y 9 de agosto de 1945. Japón."
+      },
+      {
+       "q": "¿Por qué es relevante «Bombardeos atómicos de Hiroshima y Nagasaki»?",
+       "a": "Primer y único uso bélico de armas nucleares."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Bombardeos atómicos de Hiroshima y Nagasaki",
+       "url": "https://es.wikipedia.org/wiki/Bombardeos_atómicos_de_Hiroshima_y_Nagasaki",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-11-31",
+   "order": 31,
+   "title": "Siglo XX (1945–1991) · Guerra Fría",
+   "era": "Siglo XX (1945–1991)",
+   "description": "El mundo bipolar.",
+   "affinity": [
+    "contemporary",
+    "political",
+    "world"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "11 · Siglo XX (1945–1991)",
+    "Guerra Fría"
+   ],
+   "cards": [
+    {
+     "uid": "hi-1101",
+     "type": "concept",
+     "title": "Plan Marshall",
+     "definition": "Programa de ayuda económica de EE. UU.",
+     "explanation": "Para reconstruir Europa tras la guerra.",
+     "date": {
+      "start": {
+       "year": 1948
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1952
+      },
+      "display": "1948–1952"
+     },
+     "fields": {
+      "location": "Europa occidental",
+      "significance": "Reforzó el bloque occidental."
+     },
+     "examples": [
+      {
+       "text": "Reforzó el bloque occidental."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Plan Marshall?",
+       "a": "1948–1952. Europa occidental."
+      },
+      {
+       "q": "¿Por qué es relevante «Plan Marshall»?",
+       "a": "Reforzó el bloque occidental."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Plan Marshall",
+       "url": "https://es.wikipedia.org/wiki/Plan_Marshall",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1102",
+     "type": "event",
+     "title": "Bloqueo de Berlín",
+     "definition": "La URSS bloquea los accesos terrestres a Berlín occidental.",
+     "explanation": "Los aliados responden con un puente aéreo.",
+     "date": {
+      "start": {
+       "year": 1948
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1949
+      },
+      "display": "1948–1949"
+     },
+     "fields": {
+      "location": "Berlín",
+      "significance": "Primera gran crisis de la Guerra Fría."
+     },
+     "examples": [
+      {
+       "text": "Primera gran crisis de la Guerra Fría."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Bloqueo de Berlín?",
+       "a": "1948–1949. Berlín."
+      },
+      {
+       "q": "¿Por qué es relevante «Bloqueo de Berlín»?",
+       "a": "Primera gran crisis de la Guerra Fría."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Bloqueo de Berlín",
+       "url": "https://es.wikipedia.org/wiki/Bloqueo_de_Berlín",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1103",
+     "type": "event",
+     "title": "Construcción del Muro de Berlín",
+     "definition": "La RDA levanta un muro entre Berlín este y oeste.",
+     "explanation": "Para frenar la huida de población.",
+     "date": {
+      "start": {
+       "year": 1961,
+       "month": 8,
+       "day": 13
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "13 de agosto de 1961"
+     },
+     "fields": {
+      "location": "Berlín",
+      "significance": "Símbolo de la división de Europa."
+     },
+     "examples": [
+      {
+       "text": "Símbolo de la división de Europa."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Construcción del Muro de Berlín?",
+       "a": "13 de agosto de 1961. Berlín."
+      },
+      {
+       "q": "¿Por qué es relevante «Construcción del Muro de Berlín»?",
+       "a": "Símbolo de la división de Europa."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Muro de Berlín",
+       "url": "https://es.wikipedia.org/wiki/Muro_de_Berlín",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1104",
+     "type": "event",
+     "title": "Crisis de los misiles de Cuba",
+     "definition": "Enfrentamiento por misiles soviéticos en Cuba.",
+     "explanation": "Trece días de tensión entre Kennedy y Jrushchov.",
+     "date": {
+      "start": {
+       "year": 1962,
+       "month": 10
+      },
+      "precision": "month",
+      "certainty": "certain",
+      "display": "octubre de 1962"
+     },
+     "fields": {
+      "location": "Cuba",
+      "significance": "El momento más cercano a una guerra nuclear."
+     },
+     "examples": [
+      {
+       "text": "El momento más cercano a una guerra nuclear."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Crisis de los misiles de Cuba?",
+       "a": "octubre de 1962. Cuba."
+      },
+      {
+       "q": "¿Por qué es relevante «Crisis de los misiles de Cuba»?",
+       "a": "El momento más cercano a una guerra nuclear."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Crisis de los misiles en Cuba",
+       "url": "https://es.wikipedia.org/wiki/Crisis_de_los_misiles_en_Cuba",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-11-32",
+   "order": 32,
+   "title": "Siglo XX (1945–1991) · Descolonización",
+   "era": "Siglo XX (1945–1991)",
+   "description": "El fin de los imperios coloniales.",
+   "affinity": [
+    "contemporary",
+    "world",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "11 · Siglo XX (1945–1991)",
+    "Descolonización"
+   ],
+   "cards": [
+    {
+     "uid": "hi-1105",
+     "type": "event",
+     "title": "Independencia de la India",
+     "definition": "Fin del dominio británico; partición entre India y Pakistán.",
+     "explanation": "Movimiento liderado por Gandhi y Nehru.",
+     "date": {
+      "start": {
+       "year": 1947,
+       "month": 8,
+       "day": 15
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "15 de agosto de 1947"
+     },
+     "fields": {
+      "location": "India",
+      "significance": "Abre la ola de descolonización."
+     },
+     "examples": [
+      {
+       "text": "Abre la ola de descolonización."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Independencia de la India?",
+       "a": "15 de agosto de 1947. India."
+      },
+      {
+       "q": "¿Por qué es relevante «Independencia de la India»?",
+       "a": "Abre la ola de descolonización."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Independencia de la India",
+       "url": "https://es.wikipedia.org/wiki/Independencia_de_la_India",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1106",
+     "type": "event",
+     "title": "Conferencia de Bandung",
+     "definition": "Reunión de países de Asia y África.",
+     "explanation": "Rechazo del colonialismo.",
+     "date": {
+      "start": {
+       "year": 1955,
+       "month": 4
+      },
+      "precision": "month",
+      "certainty": "certain",
+      "display": "abril de 1955"
+     },
+     "fields": {
+      "location": "Bandung (Indonesia)",
+      "significance": "Precedente del Movimiento de Países No Alineados."
+     },
+     "examples": [
+      {
+       "text": "Precedente del Movimiento de Países No Alineados."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Conferencia de Bandung?",
+       "a": "abril de 1955. Bandung (Indonesia)."
+      },
+      {
+       "q": "¿Por qué es relevante «Conferencia de Bandung»?",
+       "a": "Precedente del Movimiento de Países No Alineados."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Conferencia de Bandung",
+       "url": "https://es.wikipedia.org/wiki/Conferencia_de_Bandung",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1107",
+     "type": "event",
+     "title": "Guerra de Independencia de Argelia",
+     "definition": "Guerra contra el dominio francés.",
+     "explanation": "Muy violenta; provocó una crisis política en Francia.",
+     "date": {
+      "start": {
+       "year": 1954
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "end": {
+       "year": 1962
+      },
+      "display": "1954–1962"
+     },
+     "fields": {
+      "location": "Argelia",
+      "significance": "Independencia de Argelia en 1962."
+     },
+     "examples": [
+      {
+       "text": "Independencia de Argelia en 1962."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Guerra de Independencia de Argelia?",
+       "a": "1954–1962. Argelia."
+      },
+      {
+       "q": "¿Por qué es relevante «Guerra de Independencia de Argelia»?",
+       "a": "Independencia de Argelia en 1962."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerra de Independencia de Argelia",
+       "url": "https://es.wikipedia.org/wiki/Guerra_de_Independencia_de_Argelia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1108",
+     "type": "event",
+     "title": "Año de África",
+     "definition": "Diecisiete países africanos se independizan.",
+     "explanation": "Sobre todo antiguas colonias francesas.",
+     "date": {
+      "start": {
+       "year": 1960
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1960"
+     },
+     "fields": {
+      "location": "África",
+      "significance": "Momento cumbre de la descolonización africana."
+     },
+     "examples": [
+      {
+       "text": "Momento cumbre de la descolonización africana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Año de África?",
+       "a": "1960. África."
+      },
+      {
+       "q": "¿Por qué es relevante «Año de África»?",
+       "a": "Momento cumbre de la descolonización africana."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Año de África",
+       "url": "https://es.wikipedia.org/wiki/Año_de_África",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-11-33",
+   "order": 33,
+   "title": "Siglo XX (1945–1991) · Fin del bloque soviético y Transición española",
+   "era": "Siglo XX (1945–1991)",
+   "description": "1975–1991: Transición y fin de la URSS.",
+   "affinity": [
+    "contemporary",
+    "political",
+    "spanish",
+    "european"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "11 · Siglo XX (1945–1991)",
+    "Fin del bloque soviético y Transición española"
+   ],
+   "cards": [
+    {
+     "uid": "hi-1109",
+     "type": "event",
+     "title": "Muerte de Franco",
+     "definition": "Muere el dictador Francisco Franco.",
+     "explanation": "Juan Carlos I es proclamado rey dos días después.",
+     "date": {
+      "start": {
+       "year": 1975,
+       "month": 11,
+       "day": 20
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "20 de noviembre de 1975"
+     },
+     "fields": {
+      "location": "Madrid",
+      "significance": "Inicio de la Transición a la democracia."
+     },
+     "examples": [
+      {
+       "text": "Inicio de la Transición a la democracia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Muerte de Franco?",
+       "a": "20 de noviembre de 1975. Madrid."
+      },
+      {
+       "q": "¿Por qué es relevante «Muerte de Franco»?",
+       "a": "Inicio de la Transición a la democracia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Transición española",
+       "url": "https://es.wikipedia.org/wiki/Transición_española",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1110",
+     "type": "concept",
+     "title": "Constitución española de 1978",
+     "definition": "Constitución democrática vigente.",
+     "explanation": "Monarquía parlamentaria y Estado de las autonomías.",
+     "date": {
+      "start": {
+       "year": 1978,
+       "month": 12,
+       "day": 6
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "referéndum del 6 de diciembre de 1978"
+     },
+     "fields": {
+      "location": "España",
+      "significance": "Cierra jurídicamente la Transición."
+     },
+     "examples": [
+      {
+       "text": "Cierra jurídicamente la Transición."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Constitución española de 1978?",
+       "a": "referéndum del 6 de diciembre de 1978. España."
+      },
+      {
+       "q": "¿Por qué es relevante «Constitución española de 1978»?",
+       "a": "Cierra jurídicamente la Transición."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Transición española",
+       "url": "https://es.wikipedia.org/wiki/Transición_española",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1111",
+     "type": "event",
+     "title": "Caída del Muro de Berlín",
+     "definition": "Apertura de la frontera entre Berlín este y oeste.",
+     "explanation": "Tras protestas masivas en la RDA.",
+     "date": {
+      "start": {
+       "year": 1989,
+       "month": 11,
+       "day": 9
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "9 de noviembre de 1989"
+     },
+     "fields": {
+      "location": "Berlín",
+      "significance": "Símbolo del fin de la Guerra Fría; reunificación alemana en 1990."
+     },
+     "examples": [
+      {
+       "text": "Símbolo del fin de la Guerra Fría; reunificación alemana en 1990."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Caída del Muro de Berlín?",
+       "a": "9 de noviembre de 1989. Berlín."
+      },
+      {
+       "q": "¿Por qué es relevante «Caída del Muro de Berlín»?",
+       "a": "Símbolo del fin de la Guerra Fría; reunificación alemana en 1990."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Muro de Berlín",
+       "url": "https://es.wikipedia.org/wiki/Muro_de_Berlín",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-1112",
+     "type": "event",
+     "title": "Disolución de la Unión Soviética",
+     "definition": "Fin formal de la Unión Soviética.",
+     "explanation": "Gorbachov había dimitido el día anterior.",
+     "date": {
+      "start": {
+       "year": 1991,
+       "month": 12,
+       "day": 26
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "26 de diciembre de 1991"
+     },
+     "fields": {
+      "location": "URSS",
+      "significance": "Fin de la Guerra Fría y de un mundo bipolar."
+     },
+     "examples": [
+      {
+       "text": "Fin de la Guerra Fría y de un mundo bipolar."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Disolución de la Unión Soviética?",
+       "a": "26 de diciembre de 1991. URSS."
+      },
+      {
+       "q": "¿Por qué es relevante «Disolución de la Unión Soviética»?",
+       "a": "Fin de la Guerra Fría y de un mundo bipolar."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Disolución de la Unión Soviética",
+       "url": "https://es.wikipedia.org/wiki/Disolución_de_la_Unión_Soviética",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  }
+ ]
+}

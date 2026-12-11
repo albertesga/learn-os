@@ -14,6 +14,8 @@ fn dom(id: &str) -> DomainInput {
         skills_due: vec![],
         goals: vec![],
         video_available: false,
+        starter_current: None,
+        starter_unimported: None,
     }
 }
 
@@ -212,4 +214,54 @@ fn no_pending_work_says_so() {
     let p = build_plan(&input(vec![dom("en")]));
     assert!(p.blocks.is_empty());
     assert!(!p.notes.is_empty());
+}
+
+#[test]
+fn starter_module_in_progress_titles_the_new_block() {
+    let mut d = dom("en");
+    d.new_cards = 6;
+    d.starter_current = Some(StarterBrief {
+        title: "Verbos base".into(),
+        order: 2,
+        pending: 6,
+    });
+    let plain = build_plan(&input(vec![{
+        let mut p = d.clone();
+        p.starter_current = None;
+        p
+    }]));
+    let p = build_plan(&input(vec![d]));
+    let b = p.blocks.iter().find(|b| b.kind == "new").unwrap();
+    assert_eq!(b.title, "Ruta de inicio · Verbos base");
+    assert_eq!(
+        (b.linked_kind.as_deref(), b.linked_id),
+        (None, None),
+        "calendar links cannot point at topics"
+    );
+    assert!(b.reasons[0]
+        .text
+        .contains("6 tarjetas pendientes del módulo 2 de la ruta"));
+    // Same minutes as without the path: the rule does not change the allocation.
+    let mins = |p: &Plan| {
+        p.blocks
+            .iter()
+            .map(|b| (b.kind.clone(), b.minutes))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(mins(&p), mins(&plain));
+}
+
+#[test]
+fn starter_module_to_import_is_a_note_not_a_block() {
+    let mut d = dom("hi");
+    d.starter_unimported = Some(("Mesopotamia".into(), 3));
+    let p = build_plan(&input(vec![d]));
+    assert!(p.blocks.iter().all(|b| b.kind != "new"));
+    assert!(
+        p.notes
+            .iter()
+            .any(|n| n.contains("módulo 3 de la ruta de HI")),
+        "{:?}",
+        p.notes
+    );
 }

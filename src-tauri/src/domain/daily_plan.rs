@@ -46,6 +46,17 @@ pub struct DomainInput {
     pub skills_due: Vec<SkillBrief>,
     pub goals: Vec<GoalBrief>,
     pub video_available: bool,
+    /// Starter path module in progress (cards without evidence).
+    pub starter_current: Option<StarterBrief>,
+    /// Next starter path module still to import: (title, order).
+    pub starter_unimported: Option<(String, u32)>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StarterBrief {
+    pub title: String,
+    pub order: u32,
+    pub pending: u32,
 }
 
 #[derive(Debug, Clone)]
@@ -443,11 +454,32 @@ pub fn build_plan(i: &PlanInput) -> Plan {
                 });
                 ("goal".to_string(), g.id)
             });
-            (
-                format!("Aprender material nuevo de {}", d.name),
-                reasons,
-                link,
-            )
+            match &d.starter_current {
+                Some(st) => {
+                    reasons.insert(
+                        0,
+                        Reason {
+                            rule: "starter_path".into(),
+                            text: format!(
+                                "Ruta de inicio: {} tarjetas pendientes del módulo {} de la ruta («{}»); la sesión Focus empieza por ellas.",
+                                st.pending, st.order, st.title
+                            ),
+                        },
+                    );
+                    (
+                        format!("Ruta de inicio · {}", st.title),
+                        reasons,
+                        // Calendar links cannot point at topics; a domain-scoped Focus
+                        // session already starts with the path cards in order.
+                        link,
+                    )
+                }
+                None => (
+                    format!("Aprender material nuevo de {}", d.name),
+                    reasons,
+                    link,
+                ),
+            }
         },
     );
     // Skill practice.
@@ -488,6 +520,14 @@ pub fn build_plan(i: &PlanInput) -> Plan {
             .then(w(&b.domain_id).cmp(&w(&a.domain_id)))
             .then(a.id.cmp(&b.id))
     });
+    for (n, d) in doms.iter().enumerate() {
+        if let (0, Some((title, order))) = (new_cards[n], &d.starter_unimported) {
+            notes.push(format!(
+                "Te queda el módulo {order} de la ruta de {} («{title}»): impórtalo desde Ruta de inicio.",
+                d.name
+            ));
+        }
+    }
     let planned: u32 = blocks.iter().map(|b| b.minutes).sum();
     if planned < budget {
         notes.push(format!(

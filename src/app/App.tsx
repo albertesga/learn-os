@@ -13,6 +13,7 @@ import { ReportsHome } from '@/features/reports/ReportsHome';
 import { GoalsHome } from '@/features/goals/GoalsHome';
 import { GraphHome } from '@/features/graph/GraphHome';
 import { PlannerHome } from '@/features/planner/PlannerHome';
+import { StarterPathHome } from '@/features/starter/StarterPathHome';
 import type { CalItem } from '@/lib/ipc/calendar';
 import type { Recommendation } from '@/lib/ipc/planning';
 import { InboxHome } from '@/features/capture/InboxHome';
@@ -72,7 +73,8 @@ function Sections() {
   const focus = section === 'focus' && <FocusHome key={jump.n} entry={jump.focus} onImmersiveChange={onImmersiveChange} />;
   return (
     <AppShell section={section} onNavigate={navigate} bare={immersive && section === 'focus'}>
-      {section === 'plan' && <PlannerHome key={jump.n} onLaunch={launch} onOpenRecommendation={openRecommendation} onOpenProfile={() => navigate('profile')} />}
+      {section === 'plan' && <PlannerHome key={jump.n} onLaunch={launch} onOpenRecommendation={openRecommendation} onOpenProfile={() => navigate('profile')} onOpenStarter={() => navigate('starter')} />}
+      {section === 'starter' && <StarterPathHome key={jump.n} />}
       {section === 'inbox' && <InboxHome key={jump.n} onOpenItem={openItem} onOpenSource={openSource} />}
       {section === 'library' && <KnowledgeLibrary key={jump.n} initialItemId={jump.itemId} onStartFocus={startFocus} />}
       {section === 'sources' && (

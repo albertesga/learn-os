@@ -1,9 +1,0 @@
-- [ ] 1. `domain/export/` modelo `learn-os.export` v1 y CSV/Markdown. Test: ida y vuelta JSON, CSV RFC 4180.
-- [ ] 2. Manifiesto y hashes (`domain/backup/`). Test: detección de corrupción y esquema futuro.
-- [ ] 3. Instantánea consistente de SQLite + empaquetado ZIP (verificar crates). Test con app "abierta".
-- [ ] 4. Restauración con copia previa e intercambio atómico. Test: ida y vuelta, fallo a mitad, históricos intactos.
-- [ ] 5. Migración `backup_log`/`privacy_event`; borrado por alcance con confirmación. Test: alcance y registro sin contenido.
-- [ ] 6. Exportar/borrar audio (si Fase 7 en main; si no, interfaz vacía). Test: archivo eliminado, fila con `deleted_at`.
-- [ ] 7. Comandos IPC con rutas por diálogo nativo; wrappers TS. Test: rechazo de rutas del frontend.
-- [ ] 8. UI de exportación, copia, restauración y privacidad (PDF por impresión). Test de componentes.
-- [ ] 9. Auditoría `tauri-security-auditor` y prueba offline en macOS.

@@ -1,4 +1,0 @@
-- [ ] 1. `domain/integration/manifest.rs`: tipos y validación (fuentes oficiales, credenciales, red). Test: rechazos.
-- [ ] 2. Traits de adaptadores y `CaptureItem` → bandeja (sin sobrescribir). Test con adaptador fixture en memoria.
-- [ ] 3. Registro vacío por defecto; test de arranque sin integraciones.
-- [ ] 4. `docs/architecture/local-first-sync.md` con investigación y referencias; añadir KLEPPMANN-2019 a `sources.md`.

@@ -1,6 +1,8 @@
+pub mod analytics;
 pub mod app;
 pub mod calendar;
 pub mod capture;
+pub mod data;
 pub mod focus;
 pub mod goals;
 pub mod graph;
@@ -11,6 +13,7 @@ pub mod organization;
 pub mod planning;
 pub mod practice;
 pub mod profile;
+pub mod reports;
 pub mod retrieval;
 pub mod review;
 pub mod skills;

@@ -19,6 +19,7 @@ pub fn run() {
         )
         .manage(commands::import::ImportPreviews::default())
         .manage(commands::video::PickedVideos::default())
+        .manage(commands::data::PickedBackup::default())
         .setup(|app| {
             // A database failure is reported in the UI (every command returns it) instead of crashing.
             let state = app
@@ -39,6 +40,22 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::app::app_info,
+            commands::analytics::analytics_dashboard,
+            commands::analytics::analytics_domain,
+            commands::analytics::analytics_cross_domain,
+            commands::reports::generate_report,
+            commands::reports::list_reports,
+            commands::reports::get_report,
+            commands::reports::list_timeline,
+            commands::reports::add_milestone,
+            commands::data::data_status,
+            commands::data::list_data_events,
+            commands::data::data_export,
+            commands::data::backup_create,
+            commands::data::backup_pick,
+            commands::data::backup_restore,
+            commands::data::data_reset,
+            commands::data::audio_delete_all,
             commands::profile::get_learning_profile,
             commands::profile::save_learning_profile,
             commands::profile::create_custom_domain,

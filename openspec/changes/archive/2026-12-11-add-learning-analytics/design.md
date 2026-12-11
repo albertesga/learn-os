@@ -33,3 +33,9 @@ Se añaden a `sources.md` y al registro de evidencia: KLEPPMANN-2019 (cambio 4),
 - Zona horaria del usuario pasada explícitamente a la capa de dominio para agrupar por día.
 - Umbrales (10 observaciones, intervalo largo plazo) son convenciones configurables.
 - Los proveedores de Fases 7 y 9 se implementan como traits con implementación `Absent`.
+
+## Implementación (notas)
+- Migración `0028_analytics_references.sql` (solo datos: JEONG-2015, NEWCOMBE-1998 y su enlace a métodos con rúbrica y a `ge_recall`). La Fase 7 deberá renumerar las suyas a partir de 0029.
+- Indicadores de speaking (minutos/sesiones de audio) y metas con progreso detallado quedan fuera hasta integrar Fase 7: no hay proveedor, por lo que no aparecen (no se muestra 0). Las metas se cuentan por estado.
+- Los indicadores de Humor/Historia/Retórica reutilizan la analítica genérica por dominio y la práctica por capacidad (`capability_dimension`); no se han creado indicadores específicos adicionales sin fuente de datos.
+- Newcombe: fórmula implementada según su forma publicada habitual; `TODO(verify)` contra el artículo original.

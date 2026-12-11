@@ -1,3 +1,4 @@
+pub mod analytics;
 pub mod app;
 pub mod calendar;
 pub mod capture;

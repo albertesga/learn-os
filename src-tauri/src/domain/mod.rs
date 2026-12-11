@@ -1,4 +1,5 @@
 //! Pure, deterministic domain logic (no I/O).
+pub mod analytics;
 pub mod calendar;
 pub mod capture;
 pub mod daily_plan;

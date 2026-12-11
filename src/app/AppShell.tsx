@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen, BookOpenText, CalendarDays, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
+import { BarChart3, BookOpen, BookOpenText, CalendarDays, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getAppInfo } from '@/lib/ipc/app';
 import { QuickCapture } from '@/features/capture/QuickCapture';
 import { useInboxCounts } from '@/features/capture/useCapture';
 import { cn } from '@/lib/utils';
 
-export type Section = 'plan' | 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'graph' | 'methods' | 'profile';
+export type Section = 'plan' | 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'analytics' | 'graph' | 'methods' | 'profile';
 
 const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'plan', label: 'Plan', icon: CalendarDays },
@@ -18,6 +18,7 @@ const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'video', label: 'Vídeo', icon: MonitorPlay },
   { id: 'practice', label: 'Practicar', icon: Dumbbell },
   { id: 'goals', label: 'Metas', icon: Target },
+  { id: 'analytics', label: 'Progreso', icon: BarChart3 },
   { id: 'graph', label: 'Grafo', icon: Network },
   { id: 'methods', label: 'Métodos', icon: FlaskConical },
   { id: 'profile', label: 'Perfil', icon: UserRound },

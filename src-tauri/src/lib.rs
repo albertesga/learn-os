@@ -39,6 +39,9 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::app::app_info,
+            commands::analytics::analytics_dashboard,
+            commands::analytics::analytics_domain,
+            commands::analytics::analytics_cross_domain,
             commands::profile::get_learning_profile,
             commands::profile::save_learning_profile,
             commands::profile::create_custom_domain,

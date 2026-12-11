@@ -22,7 +22,7 @@ export function FocusSummaryView({ session: s, onBack }: { session: FocusSession
         <Button variant="ghost" size="sm" onClick={onBack}>
           ← Focus
         </Button>
-        <h1 className="text-2xl font-semibold tracking-tight">Registro de la sesión</h1>
+        <h1 className="page-title">Registro de la sesión</h1>
         <p className="text-sm text-muted-foreground">
           {localDateTime(s.startedAt)} · {s.domainName} · {ORIGIN_LABELS[s.origin]}
           {s.topicName ? ` «${s.topicName}»` : ''}

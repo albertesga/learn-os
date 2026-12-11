@@ -112,7 +112,7 @@ export function CardDetail({
           {item.archivedAt ? ' · archivada' : ''}
           {item.capturedFrom ? ` · Creada desde captura (${formatDate(item.capturedFrom.createdAt)})` : ''}
         </p>
-        <h1 className="text-2xl font-semibold tracking-tight">{c.title}</h1>
+        <h1 className="page-title">{c.title}</h1>
         {c.shortDefinition && <p className="text-muted-foreground">{c.shortDefinition}</p>}
         {c.tags.length > 0 && (
           <p className="flex flex-wrap gap-1 pt-1">

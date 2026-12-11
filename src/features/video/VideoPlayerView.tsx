@@ -111,7 +111,7 @@ function Loaded({
           <Button variant="ghost" size="sm" onClick={onBack}>
             <ArrowLeft /> Volver
           </Button>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">{s.title}</h1>
+          <h1 className="page-title mt-1">{s.title}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={openOutside}>

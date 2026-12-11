@@ -57,7 +57,7 @@ export function SourceDetailView({ detail, onBack, onEdit, onWatch, onOpenItem, 
           <Button variant="ghost" size="sm" onClick={onBack}>
             <ArrowLeft /> Fuentes
           </Button>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">{s.title}</h1>
+          <h1 className="page-title mt-1">{s.title}</h1>
           <p className="text-sm text-muted-foreground">
             {SOURCE_KIND_LABELS[s.kind]}
             {isVideo && s.mediaKind ? ` · ${MEDIA_KIND_LABELS[s.mediaKind]}` : ''}

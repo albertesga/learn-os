@@ -97,7 +97,7 @@ export function BudgetStep({ data, onChange, errors }: StepProps) {
           Asignado a tus áreas: <strong>{allocatedMinutes(data)} min/semana</strong> de {b.weeklyMinutes} min
         </p>
         {warnings.map((w) => (
-          <p key={w} role="status" className="flex items-center gap-2 text-sm text-warning">
+          <p key={w} role="status" className="flex items-center gap-2 text-sm text-warning-foreground">
             <AlertTriangle aria-hidden className="size-4" /> {w}
           </p>
         ))}

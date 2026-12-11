@@ -2,11 +2,11 @@ import { STRENGTH_HELP, STRENGTH_LABELS, VERIFICATION_LABELS, type EvidenceStren
 import { cn } from '@/lib/utils';
 
 const STRENGTH_STYLE: Record<EvidenceStrength, string> = {
-  strong: 'border-emerald-600/40 bg-emerald-50 text-emerald-900',
-  moderate: 'border-sky-600/40 bg-sky-50 text-sky-900',
-  limited: 'border-amber-600/40 bg-amber-50 text-amber-900',
-  practical_heuristic: 'border-slate-400/60 bg-slate-50 text-slate-800',
-  experimental: 'border-fuchsia-600/40 bg-fuchsia-50 text-fuchsia-900',
+  strong: 'border-success/40 bg-success-soft text-success-foreground',
+  moderate: 'border-info/40 bg-info-soft text-info-foreground',
+  limited: 'border-warning/50 bg-warning-soft text-warning-foreground',
+  practical_heuristic: 'border-border bg-neutral-soft text-neutral-foreground',
+  experimental: 'border-experimental-foreground/40 bg-experimental-soft text-experimental-foreground',
 };
 
 export function EvidenceBadge({ strength }: { strength: EvidenceStrength }) {
@@ -26,7 +26,7 @@ export function VerificationBadge({ verification }: { verification: Verification
     <span
       className={cn(
         'inline-flex rounded border px-1.5 text-xs',
-        verification === 'verified' ? 'border-emerald-600/40 text-emerald-800' : 'border-amber-600/50 bg-amber-50 text-amber-900',
+        verification === 'verified' ? 'border-success/40 text-success-foreground' : 'border-warning/50 bg-warning-soft text-warning-foreground',
       )}
     >
       {VERIFICATION_LABELS[verification]}

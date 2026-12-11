@@ -69,7 +69,7 @@ export function ImportExportPanel({ domains, searchQuery, onBack, onOpen }: Prop
   return (
     <section className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">Importar y exportar</h1>
+        <h1 className="page-title">Importar y exportar</h1>
         <Button variant="ghost" onClick={onBack}>
           Volver
         </Button>
@@ -192,7 +192,7 @@ export function ImportExportPanel({ domains, searchQuery, onBack, onOpen }: Prop
                     <td className="py-2 pr-3">
                       {c.title}
                       {c.warnings.map((w) => (
-                        <p key={w} className="text-xs text-amber-700 dark:text-amber-400">
+                        <p key={w} className="text-xs text-warning-foreground">
                           {w}
                         </p>
                       ))}

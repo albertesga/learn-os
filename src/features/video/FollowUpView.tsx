@@ -29,7 +29,7 @@ export function FollowUpView({
         <Button variant="ghost" size="sm" onClick={onBack}>
           <ArrowLeft /> Volver
         </Button>
-        <h1 className="text-2xl font-semibold tracking-tight">Seguimiento hecho</h1>
+        <h1 className="page-title">Seguimiento hecho</h1>
         <section aria-label="Tus notas" className="space-y-1 rounded-md border bg-card p-4 text-sm">
           <h2 className="font-semibold">Tus notas de la sesión</h2>
           {r.notes.length === 0 && <p className="text-muted-foreground">No tomaste notas.</p>}
@@ -74,7 +74,7 @@ export function FollowUpView({
       <Button variant="ghost" size="sm" onClick={onBack}>
         <ArrowLeft /> Volver
       </Button>
-      <h1 className="text-2xl font-semibold tracking-tight">Seguimiento: {followUp.sourceTitle}</h1>
+      <h1 className="page-title">Seguimiento: {followUp.sourceTitle}</h1>
       <p className="text-sm text-muted-foreground">Responde de memoria, sin mirar tus notas. Después las verás.</p>
       {concepts.length > 0 && <p className="text-sm">Conceptos del vídeo: {concepts.join(', ')}</p>}
       <form

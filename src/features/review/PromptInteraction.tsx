@@ -199,7 +199,7 @@ export function PromptInteraction({
       {revealed && (
         <div className="space-y-1 rounded-md border bg-card p-3" aria-live="polite">
           {verdict !== null && (
-            <p className={cn('text-sm font-medium', verdict ? 'text-green-700' : 'text-destructive')}>{verdict ? 'Correcto' : 'No coincide'}</p>
+            <p className={cn('text-sm font-medium', verdict ? 'text-success-foreground' : 'text-destructive')}>{verdict ? 'Correcto' : 'No coincide'}</p>
           )}
           {type !== 'timeline_reconstruction' && (
             <p>

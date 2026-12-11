@@ -24,6 +24,8 @@ export function GraphCanvas({ graph, domains, selected, onSelect }: Props) {
 
   useEffect(() => {
     if (!host.current) return;
+    const dark = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const ink = dark ? '#e5e7eb' : '#111827';
     const core = cytoscape({
       container: host.current,
       elements: [
@@ -42,8 +44,8 @@ export function GraphCanvas({ graph, domains, selected, onSelect }: Props) {
         })),
       ],
       style: [
-        { selector: 'node', style: { label: 'data(label)', 'background-color': 'data(color)', shape: 'data(shape)' as never, 'font-size': 11, color: '#111827', 'text-valign': 'bottom', 'text-margin-y': 4, 'text-wrap': 'ellipsis', 'text-max-width': '110px', width: 22, height: 22 } },
-        { selector: 'node:selected', style: { 'border-width': 3, 'border-color': '#111827' } },
+        { selector: 'node', style: { label: 'data(label)', 'background-color': 'data(color)', shape: 'data(shape)' as never, 'font-size': 11, color: ink, 'text-valign': 'bottom', 'text-margin-y': 4, 'text-wrap': 'ellipsis', 'text-max-width': '110px', width: 22, height: 22 } },
+        { selector: 'node:selected', style: { 'border-width': 3, 'border-color': ink } },
         { selector: 'edge', style: { width: 1.5, 'line-color': '#9ca3af', 'target-arrow-color': '#9ca3af', 'target-arrow-shape': 'triangle', 'curve-style': 'bezier', 'line-style': 'solid' } },
         { selector: 'edge[?derived]', style: { 'line-style': 'dashed' } },
         { selector: 'edge[?cross]', style: { width: 3, 'line-color': '#c2410c', 'target-arrow-color': '#c2410c' } },

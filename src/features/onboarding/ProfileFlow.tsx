@@ -124,7 +124,7 @@ function Flow({ profile }: { profile: LearningProfile }) {
         </ol>
       ) : null}
 
-      <h1 className="text-2xl font-semibold tracking-tight">
+      <h1 className="page-title">
         {completed && step === STEP.summary ? `Tu perfil de aprendizaje, ${profile.data.profile.nickname}` : title}
       </h1>
 
@@ -137,12 +137,12 @@ function Flow({ profile }: { profile: LearningProfile }) {
       )}
       {step === STEP.domainConfig &&
         [...new Set(checkStep(step, draft).warnings)].map((w) => (
-          <p key={w} role="status" className="text-sm text-warning">
+          <p key={w} role="status" className="text-sm text-warning-foreground">
             {w}
           </p>
         ))}
       {notices.length > 0 && (
-        <ul role="status" className="rounded-md border border-warning/40 p-3 text-sm text-warning">
+        <ul role="status" className="rounded-md border border-warning/40 p-3 text-sm text-warning-foreground">
           {notices.map((m) => (
             <li key={m}>{m}</li>
           ))}

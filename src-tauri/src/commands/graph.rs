@@ -16,7 +16,11 @@ pub async fn create_graph_link(db: State<'_, DbState>, input: LinkInput) -> AppR
 }
 
 #[tauri::command]
-pub async fn update_graph_link(db: State<'_, DbState>, id: i64, input: LinkUpdate) -> AppResult<()> {
+pub async fn update_graph_link(
+    db: State<'_, DbState>,
+    id: i64,
+    input: LinkUpdate,
+) -> AppResult<()> {
     db.with(|c| repo::update_link(c, id, &input))
 }
 
@@ -26,6 +30,9 @@ pub async fn remove_graph_link(db: State<'_, DbState>, id: i64) -> AppResult<()>
 }
 
 #[tauri::command]
-pub async fn get_graph_link_history(db: State<'_, DbState>, id: i64) -> AppResult<Vec<LinkHistory>> {
+pub async fn get_graph_link_history(
+    db: State<'_, DbState>,
+    id: i64,
+) -> AppResult<Vec<LinkHistory>> {
     db.with(|c| repo::link_history(c, id))
 }

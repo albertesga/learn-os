@@ -13,11 +13,22 @@ pub async fn list_goals(
     status: Option<String>,
     utc_offset_minutes: Option<i32>,
 ) -> AppResult<Vec<Goal>> {
-    db.with(|c| repo::list_goals(c, domain_id.as_deref(), status.as_deref(), utc_offset_minutes))
+    db.with(|c| {
+        repo::list_goals(
+            c,
+            domain_id.as_deref(),
+            status.as_deref(),
+            utc_offset_minutes,
+        )
+    })
 }
 
 #[tauri::command]
-pub async fn get_goal(db: State<'_, DbState>, id: i64, utc_offset_minutes: Option<i32>) -> AppResult<Goal> {
+pub async fn get_goal(
+    db: State<'_, DbState>,
+    id: i64,
+    utc_offset_minutes: Option<i32>,
+) -> AppResult<Goal> {
     db.with(|c| repo::get_goal(c, id, utc_offset_minutes))
 }
 
@@ -60,7 +71,16 @@ pub async fn add_goal_check(
     rubric_ratio: Option<f64>,
     utc_offset_minutes: Option<i32>,
 ) -> AppResult<Goal> {
-    db.with(|c| repo::add_check(c, goal_id, occurred_on.as_deref(), &note, rubric_ratio, utc_offset_minutes))
+    db.with(|c| {
+        repo::add_check(
+            c,
+            goal_id,
+            occurred_on.as_deref(),
+            &note,
+            rubric_ratio,
+            utc_offset_minutes,
+        )
+    })
 }
 
 #[tauri::command]
@@ -73,7 +93,10 @@ pub async fn void_goal_check(
 }
 
 #[tauri::command]
-pub async fn get_goal_history(db: State<'_, DbState>, goal_id: i64) -> AppResult<Vec<HistoryEntry>> {
+pub async fn get_goal_history(
+    db: State<'_, DbState>,
+    goal_id: i64,
+) -> AppResult<Vec<HistoryEntry>> {
     db.with(|c| repo::history(c, goal_id))
 }
 

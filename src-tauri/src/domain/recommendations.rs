@@ -17,7 +17,12 @@ pub struct Thresholds {
 
 impl Default for Thresholds {
     fn default() -> Self {
-        Self { receptive_min_cards: 3, timeline_min_events: 5, timeline_days: 14, skill_extra_days: 7 }
+        Self {
+            receptive_min_cards: 3,
+            timeline_min_events: 5,
+            timeline_days: 14,
+            skill_extra_days: 7,
+        }
     }
 }
 
@@ -157,12 +162,20 @@ pub fn fingerprint(parts: &[&str]) -> String {
 }
 
 fn why(rule: &str, text: String) -> Reason {
-    Reason { rule: rule.into(), text }
+    Reason {
+        rule: rule.into(),
+        text,
+    }
 }
 
 fn names(cards: &[CardRef], max: usize) -> String {
     let rest = cards.len().saturating_sub(max);
-    let mut out = cards.iter().take(max).map(|c| c.title.as_str()).collect::<Vec<_>>().join(", ");
+    let mut out = cards
+        .iter()
+        .take(max)
+        .map(|c| c.title.as_str())
+        .collect::<Vec<_>>()
+        .join(", ");
     if rest > 0 {
         out.push_str(&format!(" y {rest} más"));
     }
@@ -184,7 +197,9 @@ fn rank(rule: &str) -> u8 {
 
 fn hidden(f: &[Feedback], r: &Recommendation, today: &str) -> bool {
     // Only the latest feedback of the subject counts (list is in chronological order).
-    let last = f.iter().rev().find(|x| x.rule_key == r.rule_key && x.subject_kind == r.subject_kind && x.subject_id == r.subject_id);
+    let last = f.iter().rev().find(|x| {
+        x.rule_key == r.rule_key && x.subject_kind == r.subject_kind && x.subject_id == r.subject_id
+    });
     match last {
         Some(x) if x.action == "dismissed" => x.fingerprint == r.fingerprint,
         Some(x) if x.action == "snoozed" => x.until_on.as_deref().is_some_and(|u| u > today),
@@ -194,9 +209,27 @@ fn hidden(f: &[Feedback], r: &Recommendation, today: &str) -> bool {
 
 pub fn recommend(s: &Snapshot, t: &Thresholds, show_all: bool) -> Recommendations {
     let mut out: Vec<Recommendation> = Vec::new();
-    let mut push = |rule_key: &str, rule_name: &str, condition: &str, kind: &str, id: String, title: String, why: Vec<Reason>, action: Action, data: String| {
+    let mut push = |rule_key: &str,
+                    rule_name: &str,
+                    condition: &str,
+                    kind: &str,
+                    id: String,
+                    title: String,
+                    why: Vec<Reason>,
+                    action: Action,
+                    data: String| {
         let fp = fingerprint(&[rule_key, kind, &id, &data]);
-        out.push(Recommendation { rule_key: rule_key.into(), rule_name: rule_name.into(), condition: condition.into(), subject_kind: kind.into(), subject_id: id, title, why, action, fingerprint: fp });
+        out.push(Recommendation {
+            rule_key: rule_key.into(),
+            rule_name: rule_name.into(),
+            condition: condition.into(),
+            subject_kind: kind.into(),
+            subject_id: id,
+            title,
+            why,
+            action,
+            fingerprint: fp,
+        });
     };
 
     if let Some(o) = &s.overdue {
@@ -230,7 +263,10 @@ pub fn recommend(s: &Snapshot, t: &Thresholds, show_all: bool) -> Recommendation
     for g in &s.timelines {
         let stale = g.days_since_attempt.is_none_or(|d| d >= t.timeline_days);
         if g.events.len() as u32 >= t.timeline_min_events && stale {
-            let since = g.days_since_attempt.map_or("nunca has intentado una cronología con ellos".to_string(), |d| format!("el último intento de cronología fue hace {d} días"));
+            let since = g.days_since_attempt.map_or(
+                "nunca has intentado una cronología con ellos".to_string(),
+                |d| format!("el último intento de cronología fue hace {d} días"),
+            );
             push(
                 "timeline_reconstruction",
                 "Reconstruir cronología",
@@ -249,12 +285,26 @@ pub fn recommend(s: &Snapshot, t: &Thresholds, show_all: bool) -> Recommendation
             push(
                 "skill_stale",
                 "Habilidad sin practicar",
-                &format!("Un plan activo lleva sin práctica más que su intervalo esperado + {} días.", t.skill_extra_days),
+                &format!(
+                    "Un plan activo lleva sin práctica más que su intervalo esperado + {} días.",
+                    t.skill_extra_days
+                ),
                 "skill_plan",
                 k.plan_id.to_string(),
                 format!("Retoma la práctica de {}", k.label),
-                vec![why("skill_stale", format!("{} ({}): {} días sin practicar; el intervalo esperado es de {} días.", k.label, k.domain_name, k.days_since, k.interval_days))],
-                Action { screen: "review".into(), label: "Ver práctica".into(), target_id: Some(k.plan_id), target_ids: vec![] },
+                vec![why(
+                    "skill_stale",
+                    format!(
+                        "{} ({}): {} días sin practicar; el intervalo esperado es de {} días.",
+                        k.label, k.domain_name, k.days_since, k.interval_days
+                    ),
+                )],
+                Action {
+                    screen: "review".into(),
+                    label: "Ver práctica".into(),
+                    target_id: Some(k.plan_id),
+                    target_ids: vec![],
+                },
                 format!("{}", k.interval_days),
             );
         }
@@ -273,7 +323,11 @@ pub fn recommend(s: &Snapshot, t: &Thresholds, show_all: bool) -> Recommendation
         );
     }
     for r in &s.revisit {
-        let at = if r.locator.is_empty() { String::new() } else { format!(" en {}", r.locator) };
+        let at = if r.locator.is_empty() {
+            String::new()
+        } else {
+            format!(" en {}", r.locator)
+        };
         push(
             "revisit_source",
             "Revisitar fuente",
@@ -318,11 +372,19 @@ pub fn recommend(s: &Snapshot, t: &Thresholds, show_all: bool) -> Recommendation
             .then(a.subject_id.cmp(&b.subject_id))
     });
     let total = out.len() as u32;
-    let more = if show_all { 0 } else { total.saturating_sub(MAX_SHOWN as u32) };
+    let more = if show_all {
+        0
+    } else {
+        total.saturating_sub(MAX_SHOWN as u32)
+    };
     if !show_all {
         out.truncate(MAX_SHOWN);
     }
-    Recommendations { items: out, more, total }
+    Recommendations {
+        items: out,
+        more,
+        total,
+    }
 }
 
 #[cfg(test)]

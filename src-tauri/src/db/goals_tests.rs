@@ -18,11 +18,25 @@ fn type_id(conn: &Connection, domain: &str, key: &str) -> i64 {
 
 fn card(conn: &mut Connection, domain: &str, key: &str, title: &str) -> i64 {
     let card_type_id = type_id(conn, domain, key);
-    kn::create_item(conn, &ItemInput { title: title.into(), domain_id: domain.into(), card_type_id, ..Default::default() }).unwrap().id
+    kn::create_item(
+        conn,
+        &ItemInput {
+            title: title.into(),
+            domain_id: domain.into(),
+            card_type_id,
+            ..Default::default()
+        },
+    )
+    .unwrap()
+    .id
 }
 
 fn set_status_sql(conn: &Connection, id: i64, st: &str) {
-    conn.execute("UPDATE knowledge_item SET status = ?2 WHERE id = ?1", params![id, st]).unwrap();
+    conn.execute(
+        "UPDATE knowledge_item SET status = ?2 WHERE id = ?1",
+        params![id, st],
+    )
+    .unwrap();
 }
 
 fn base(kind: MeasureKind) -> GoalInput {
@@ -51,7 +65,11 @@ fn count(conn: &Connection, sql: &str) -> i64 {
 fn new_goal_starts_active_at_zero() {
     let mut c = fresh();
     let mut i = base(MeasureKind::CardsStatus);
-    i.measure = Measure { card_type_key: Some("expression".into()), min_status: Some("consolidated".into()), ..Default::default() };
+    i.measure = Measure {
+        card_type_key: Some("expression".into()),
+        min_status: Some("consolidated".into()),
+        ..Default::default()
+    };
     let goal = save_goal(&mut c, None, &i, None).unwrap();
     assert_eq!(goal.status, "active");
     assert_eq!((goal.progress.current, goal.progress.target), (0, 100));
@@ -67,22 +85,38 @@ fn cards_status_counts_only_scope_and_status() {
     set_status_sql(&c, a, "consolidated");
     set_status_sql(&c, b, "practiced");
     let mut i = base(MeasureKind::CardsStatus);
-    i.measure = Measure { card_type_key: Some("expression".into()), min_status: Some("consolidated".into()), ..Default::default() };
-    assert_eq!(save_goal(&mut c, None, &i, None).unwrap().progress.current, 1);
+    i.measure = Measure {
+        card_type_key: Some("expression".into()),
+        min_status: Some("consolidated".into()),
+        ..Default::default()
+    };
+    assert_eq!(
+        save_goal(&mut c, None, &i, None).unwrap().progress.current,
+        1
+    );
     i.measure.min_status = Some("practiced".into());
-    assert_eq!(save_goal(&mut c, None, &i, None).unwrap().progress.current, 2);
+    assert_eq!(
+        save_goal(&mut c, None, &i, None).unwrap().progress.current,
+        2
+    );
 }
 
 #[test]
 fn linked_cards_define_the_scope() {
     let mut c = fresh();
-    let ids: Vec<i64> = (0..3).map(|n| card(&mut c, "english", "expression", &format!("e{n}"))).collect();
+    let ids: Vec<i64> = (0..3)
+        .map(|n| card(&mut c, "english", "expression", &format!("e{n}")))
+        .collect();
     let other = card(&mut c, "english", "expression", "otra");
     for id in ids.iter().chain([&other]) {
         set_status_sql(&c, *id, "consolidated");
     }
     let mut i = base(MeasureKind::CardsStatus);
-    i.measure = Measure { min_status: Some("consolidated".into()), linked_cards: true, ..Default::default() };
+    i.measure = Measure {
+        min_status: Some("consolidated".into()),
+        linked_cards: true,
+        ..Default::default()
+    };
     i.card_ids = ids.clone();
     let g = save_goal(&mut c, None, &i, None).unwrap();
     assert_eq!(g.progress.current, 3);
@@ -98,9 +132,15 @@ fn cards_created_respects_start_date_and_type() {
     let mut i = base(MeasureKind::CardsCreated);
     i.domain_id = "humor".into();
     i.measure.card_type_key = Some("observation".into());
-    assert_eq!(save_goal(&mut c, None, &i, None).unwrap().progress.current, 2);
+    assert_eq!(
+        save_goal(&mut c, None, &i, None).unwrap().progress.current,
+        2
+    );
     i.started_on = Some("2999-01-01".into());
-    assert_eq!(save_goal(&mut c, None, &i, None).unwrap().progress.current, 0);
+    assert_eq!(
+        save_goal(&mut c, None, &i, None).unwrap().progress.current,
+        0
+    );
 }
 
 #[test]
@@ -109,10 +149,20 @@ fn manual_checks_are_immutable_and_corrections_void() {
     let mut i = base(MeasureKind::ManualChecks);
     i.target_value = 1;
     let g = save_goal(&mut c, None, &i, None).unwrap();
-    let g = add_check(&mut c, g.id, None, "Expliqué la caída de Roma, 5 min", None, None).unwrap();
+    let g = add_check(
+        &mut c,
+        g.id,
+        None,
+        "Expliqué la caída de Roma, 5 min",
+        None,
+        None,
+    )
+    .unwrap();
     assert_eq!(g.progress.current, 1);
     let check = g.checks[0].id;
-    assert!(c.execute("UPDATE study_goal_check SET note = 'x'", []).is_err());
+    assert!(c
+        .execute("UPDATE study_goal_check SET note = 'x'", [])
+        .is_err());
     assert!(c.execute("DELETE FROM study_goal_check", []).is_err());
     let g = void_check(&mut c, check, None).unwrap();
     assert_eq!(g.progress.current, 0);
@@ -143,15 +193,29 @@ fn practice_successes_use_skill_methods() {
 #[test]
 fn milestones_reach_automatically_and_keep_manual_mark_on_edit() {
     let mut c = fresh();
-    let ids: Vec<i64> = (0..2).map(|n| card(&mut c, "english", "expression", &format!("e{n}"))).collect();
+    let ids: Vec<i64> = (0..2)
+        .map(|n| card(&mut c, "english", "expression", &format!("e{n}")))
+        .collect();
     for id in &ids {
         set_status_sql(&c, *id, "consolidated");
     }
     let mut i = base(MeasureKind::CardsStatus);
-    i.measure = Measure { min_status: Some("consolidated".into()), card_type_key: Some("expression".into()), ..Default::default() };
+    i.measure = Measure {
+        min_status: Some("consolidated".into()),
+        card_type_key: Some("expression".into()),
+        ..Default::default()
+    };
     i.milestones = vec![
-        MilestoneInput { id: None, title: "2 expresiones".into(), target_value: Some(2) },
-        MilestoneInput { id: None, title: "Hito libre".into(), target_value: None },
+        MilestoneInput {
+            id: None,
+            title: "2 expresiones".into(),
+            target_value: Some(2),
+        },
+        MilestoneInput {
+            id: None,
+            title: "Hito libre".into(),
+            target_value: None,
+        },
     ];
     let g = save_goal(&mut c, None, &i, None).unwrap();
     assert!(g.milestones[0].reached && g.milestones[0].done_at.is_none());
@@ -159,7 +223,15 @@ fn milestones_reach_automatically_and_keep_manual_mark_on_edit() {
     let g = set_milestone_done(&mut c, g.milestones[1].id, true, None).unwrap();
     assert!(g.milestones[1].reached);
     // Editing the goal keeps the manual mark of a kept milestone.
-    i.milestones = g.milestones.iter().map(|m| MilestoneInput { id: Some(m.id), title: m.title.clone(), target_value: m.target_value }).collect();
+    i.milestones = g
+        .milestones
+        .iter()
+        .map(|m| MilestoneInput {
+            id: Some(m.id),
+            title: m.title.clone(),
+            target_value: m.target_value,
+        })
+        .collect();
     i.title = "Otro título".into();
     let g = save_goal(&mut c, Some(g.id), &i, None).unwrap();
     assert!(g.milestones[1].done_at.is_some());
@@ -178,7 +250,9 @@ fn edits_keep_immutable_history_and_goals_are_never_deleted() {
     assert_eq!(h.len(), 2);
     assert_eq!(h[1].snapshot["targetValue"], 100);
     assert_eq!(h[0].snapshot["targetValue"], 150);
-    assert!(c.execute("UPDATE study_goal_history SET snapshot_json = '{}'", []).is_err());
+    assert!(c
+        .execute("UPDATE study_goal_history SET snapshot_json = '{}'", [])
+        .is_err());
     assert!(c.execute("DELETE FROM study_goal_history", []).is_err());
     assert!(c.execute("DELETE FROM study_goal", []).is_err());
 }

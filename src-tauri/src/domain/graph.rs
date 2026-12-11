@@ -28,7 +28,9 @@ impl NodeKind {
         }
     }
     pub fn parse(s: &str) -> Option<Self> {
-        [Self::Card, Self::Topic, Self::Source].into_iter().find(|k| k.as_str() == s)
+        [Self::Card, Self::Topic, Self::Source]
+            .into_iter()
+            .find(|k| k.as_str() == s)
     }
 }
 
@@ -88,7 +90,10 @@ impl RelationType {
 
     /// Symmetric relations have no direction: A–B is the same as B–A.
     pub fn is_symmetric(self) -> bool {
-        matches!(self, Self::RelatedTo | Self::OppositeOf | Self::AssociatedWith)
+        matches!(
+            self,
+            Self::RelatedTo | Self::OppositeOf | Self::AssociatedWith
+        )
     }
 
     /// Spanish verb phrase read as "<origin> <label> <destination>".
@@ -120,10 +125,16 @@ pub fn normalize(from: NodeRef, to: NodeRef, t: RelationType) -> (NodeRef, NodeR
 pub fn validate_link(from: NodeRef, to: NodeRef, explanation: &str) -> Vec<Issue> {
     let mut v = Vec::new();
     if from == to {
-        v.push(Issue::new("toId", "Un nodo no puede relacionarse consigo mismo"));
+        v.push(Issue::new(
+            "toId",
+            "Un nodo no puede relacionarse consigo mismo",
+        ));
     }
     if explanation.chars().count() > EXPLANATION_MAX {
-        v.push(Issue::new("explanation", "La explicación admite hasta 1000 caracteres"));
+        v.push(Issue::new(
+            "explanation",
+            "La explicación admite hasta 1000 caracteres",
+        ));
     }
     v
 }
@@ -185,7 +196,14 @@ mod tests {
         v.iter().map(|s| s.to_string()).collect()
     }
     fn edge(a: NodeRef, b: NodeRef) -> Edge {
-        Edge { key: format!("{a:?}{b:?}"), from: a, to: b, relation: RelationType::RelatedTo, origin: Origin::Manual, cross_domain: false }
+        Edge {
+            key: format!("{a:?}{b:?}"),
+            from: a,
+            to: b,
+            relation: RelationType::RelatedTo,
+            origin: Origin::Manual,
+            cross_domain: false,
+        }
     }
 
     #[test]
@@ -200,15 +218,28 @@ mod tests {
 
     #[test]
     fn only_three_types_are_symmetric() {
-        let sym: Vec<_> = RelationType::ALL.into_iter().filter(|t| t.is_symmetric()).collect();
-        assert_eq!(sym, vec![RelationType::RelatedTo, RelationType::OppositeOf, RelationType::AssociatedWith]);
+        let sym: Vec<_> = RelationType::ALL
+            .into_iter()
+            .filter(|t| t.is_symmetric())
+            .collect();
+        assert_eq!(
+            sym,
+            vec![
+                RelationType::RelatedTo,
+                RelationType::OppositeOf,
+                RelationType::AssociatedWith
+            ]
+        );
     }
 
     #[test]
     fn symmetric_relations_normalize_both_directions_to_one() {
         let a = n(NodeKind::Card, 1);
         let b = n(NodeKind::Card, 2);
-        assert_eq!(normalize(a, b, RelationType::OppositeOf), normalize(b, a, RelationType::OppositeOf));
+        assert_eq!(
+            normalize(a, b, RelationType::OppositeOf),
+            normalize(b, a, RelationType::OppositeOf)
+        );
         // Directed relations keep their direction.
         assert_eq!(normalize(b, a, RelationType::InfluencedBy), (b, a));
     }
@@ -217,14 +248,20 @@ mod tests {
     fn self_relation_and_long_explanation_are_rejected() {
         let a = n(NodeKind::Card, 1);
         assert_eq!(validate_link(a, a, "").len(), 1);
-        assert_eq!(validate_link(a, n(NodeKind::Topic, 1), &"x".repeat(1001)).len(), 1);
+        assert_eq!(
+            validate_link(a, n(NodeKind::Topic, 1), &"x".repeat(1001)).len(),
+            1
+        );
         assert!(validate_link(a, n(NodeKind::Topic, 1), "ok").is_empty());
     }
 
     #[test]
     fn cross_domain_needs_disjoint_non_empty_sets() {
         assert!(is_cross_domain(&set(&["history"]), &set(&["rhetoric"])));
-        assert!(!is_cross_domain(&set(&["history"]), &set(&["history", "rhetoric"])));
+        assert!(!is_cross_domain(
+            &set(&["history"]),
+            &set(&["history", "rhetoric"])
+        ));
         assert!(!is_cross_domain(&set(&[]), &set(&["rhetoric"])));
         // A documentary cited by history cards is cross-domain with an English expression.
         assert!(is_cross_domain(&set(&["history"]), &set(&["english"])));
@@ -233,9 +270,17 @@ mod tests {
     #[test]
     fn neighborhood_respects_hops_and_ignores_direction() {
         let c: Vec<_> = (1..=5).map(|i| n(NodeKind::Card, i)).collect();
-        let edges = vec![edge(c[0], c[1]), edge(c[2], c[1]), edge(c[2], c[3]), edge(c[3], c[4])];
+        let edges = vec![
+            edge(c[0], c[1]),
+            edge(c[2], c[1]),
+            edge(c[2], c[3]),
+            edge(c[3], c[4]),
+        ];
         assert_eq!(neighborhood(c[0], 1, &edges), BTreeSet::from([c[0], c[1]]));
-        assert_eq!(neighborhood(c[0], 2, &edges), BTreeSet::from([c[0], c[1], c[2]]));
+        assert_eq!(
+            neighborhood(c[0], 2, &edges),
+            BTreeSet::from([c[0], c[1], c[2]])
+        );
         assert_eq!(neighborhood(c[0], 3, &edges).len(), 4);
         // Capped at 3 hops.
         assert_eq!(neighborhood(c[0], 9, &edges).len(), 4);

@@ -6,7 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Deserialize;
 
-use super::calendar::{self as cal_db, availability, create_entry, day_info, local_date_of, session_max, today_string};
+use super::calendar::{
+    self as cal_db, availability, create_entry, day_info, local_date_of, session_max, today_string,
+};
 use super::focus::count_new;
 use super::goals::list_goals;
 use super::review::{get_queue, get_settings as review_settings};
@@ -15,7 +17,10 @@ use crate::domain::calendar::{self as cal, EntryInput};
 use crate::domain::daily_plan::{build_plan, DomainInput, GoalBrief, Plan, PlanInput, SkillBrief};
 use crate::domain::goals::Deadline;
 use crate::domain::historical_date::iso_day_number;
-use crate::domain::recommendations::{recommend, CardRef, Feedback, GoalPace, Overdue, Pair, Recommendations, Revisit, Snapshot, StaleSkill, Thresholds, TimelineGroup};
+use crate::domain::recommendations::{
+    recommend, CardRef, Feedback, GoalPace, Overdue, Pair, Recommendations, Revisit, Snapshot,
+    StaleSkill, Thresholds, TimelineGroup,
+};
 use crate::domain::review::{local_date_string, local_day, parse_iso_secs};
 use crate::error::{AppError, AppResult, Issue};
 
@@ -30,13 +35,20 @@ fn no_profile(date: &str) -> Plan {
         budget_minutes: 0,
         planned_minutes: 0,
         blocks: vec![],
-        notes: vec!["Completa tu perfil de aprendizaje (presupuesto de tiempo) para ver un plan diario.".into()],
+        notes: vec![
+            "Completa tu perfil de aprendizaje (presupuesto de tiempo) para ver un plan diario."
+                .into(),
+        ],
         light: false,
     }
 }
 
 /// Minutes of completed Focus and video sessions per local date (last `days` days).
-fn spent_by_day(conn: &Connection, off: i32, from_day: i64) -> AppResult<Vec<(String, String, i64)>> {
+fn spent_by_day(
+    conn: &Connection,
+    off: i32,
+    from_day: i64,
+) -> AppResult<Vec<(String, String, i64)>> {
     let lo = format!("{}T00:00:00Z", local_date_string(from_day - 1));
     let mut out = Vec::new();
     for sql in [
@@ -54,15 +66,29 @@ fn spent_by_day(conn: &Connection, off: i32, from_day: i64) -> AppResult<Vec<(St
     Ok(out)
 }
 
-pub fn get_plan(conn: &Connection, date: Option<&str>, light: bool, o: Option<i32>) -> AppResult<Plan> {
+pub fn get_plan(
+    conn: &Connection,
+    date: Option<&str>,
+    light: bool,
+    o: Option<i32>,
+) -> AppResult<Plan> {
     let (today_s, today_day, off) = today_string(conn, o)?;
     let date = date.unwrap_or(&today_s).to_string();
-    let Some(day) = iso_day_number(&date) else { return Err(invalid("date", "Fecha no válida")) };
+    let Some(day) = iso_day_number(&date) else {
+        return Err(invalid("date", "Fecha no válida"));
+    };
     if date < today_s {
-        return Err(invalid("date", "El plan solo se calcula para hoy o días futuros"));
+        return Err(invalid(
+            "date",
+            "El plan solo se calcula para hoy o días futuros",
+        ));
     }
     let completed: Option<String> = conn
-        .query_row("SELECT onboarding_completed_at FROM user_profile WHERE id = 1", [], |r| r.get(0))
+        .query_row(
+            "SELECT onboarding_completed_at FROM user_profile WHERE id = 1",
+            [],
+            |r| r.get(0),
+        )
         .optional()?
         .flatten();
     if completed.is_none() {
@@ -78,11 +104,26 @@ pub fn get_plan(conn: &Connection, date: Option<&str>, light: bool, o: Option<i3
     let week_start = today_day - i64::from(cal::weekday_mon0(today_day));
     let spent = spent_by_day(conn, off, week_start)?;
     let week_start_s = local_date_string(week_start);
-    let spent_week: i64 = spent.iter().filter(|s| s.0 >= week_start_s && s.0 <= today_s).map(|s| s.2).sum();
-    let spent_today: i64 = if date == today_s { spent.iter().filter(|s| s.0 == today_s).map(|s| s.2).sum() } else { 0 };
+    let spent_week: i64 = spent
+        .iter()
+        .filter(|s| s.0 >= week_start_s && s.0 <= today_s)
+        .map(|s| s.2)
+        .sum();
+    let spent_today: i64 = if date == today_s {
+        spent.iter().filter(|s| s.0 == today_s).map(|s| s.2).sum()
+    } else {
+        0
+    };
 
-    let launchable: BTreeSet<String> = cal_db::list_kinds(conn)?.into_iter().filter(|k| k.launchable).map(|k| k.key).collect();
-    let video_available: bool = conn.query_row("SELECT EXISTS (SELECT 1 FROM video_source)", [], |r| r.get::<_, i64>(0))? == 1;
+    let launchable: BTreeSet<String> = cal_db::list_kinds(conn)?
+        .into_iter()
+        .filter(|k| k.launchable)
+        .map(|k| k.key)
+        .collect();
+    let video_available: bool =
+        conn.query_row("SELECT EXISTS (SELECT 1 FROM video_source)", [], |r| {
+            r.get::<_, i64>(0)
+        })? == 1;
     let rs = review_settings(conn)?;
 
     let mut domains = Vec::new();
@@ -93,16 +134,35 @@ pub fn get_plan(conn: &Connection, date: Option<&str>, light: bool, o: Option<i3
              WHERE c.is_selected = 1 AND d.archived_at IS NULL ORDER BY d.sort_order, d.id",
         )?;
         let rows = st
-            .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, u32>(2)?, r.get::<_, Option<u32>>(3)?, r.get::<_, String>(4)?)))?
+            .query_map([], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, u32>(2)?,
+                    r.get::<_, Option<u32>>(3)?,
+                    r.get::<_, String>(4)?,
+                ))
+            })?
             .collect::<Result<Vec<_>, _>>()?;
         for (id, name, weekly_minutes, priority_rank, preferred_format) in rows {
             let q = get_queue(conn, Some(&id), Some(off))?;
             let due = q.items.iter().filter(|i| !i.is_new).count() as u32;
-            let review_minutes = if due == 0 { 0 } else { (due * rs.default_seconds_per_review).div_ceil(60).max(crate::domain::daily_plan::MIN_BLOCK) };
+            let review_minutes = if due == 0 {
+                0
+            } else {
+                (due * rs.default_seconds_per_review)
+                    .div_ceil(60)
+                    .max(crate::domain::daily_plan::MIN_BLOCK)
+            };
             let skills = skill_queue(conn, Some(&id), Some(off))?
                 .today
                 .into_iter()
-                .filter_map(|s| s.plan_id.map(|p| SkillBrief { plan_id: p, label: s.skill_label.unwrap_or(s.title) }))
+                .filter_map(|s| {
+                    s.plan_id.map(|p| SkillBrief {
+                        plan_id: p,
+                        label: s.skill_label.unwrap_or(s.title),
+                    })
+                })
                 .collect();
             let goals = list_goals(conn, Some(&id), Some("active"), Some(off))?
                 .into_iter()
@@ -117,7 +177,11 @@ pub fn get_plan(conn: &Connection, date: Option<&str>, light: bool, o: Option<i3
                 })
                 .collect();
             domains.push(DomainInput {
-                spent_week_minutes: spent.iter().filter(|s| s.1 == id && s.0 >= week_start_s && s.0 <= today_s).map(|s| s.2).sum(),
+                spent_week_minutes: spent
+                    .iter()
+                    .filter(|s| s.1 == id && s.0 >= week_start_s && s.0 <= today_s)
+                    .map(|s| s.2)
+                    .sum(),
                 new_cards: count_new(conn, &id)?,
                 id,
                 name,
@@ -166,7 +230,11 @@ pub struct AcceptBlock {
 
 /// Creates one planned calendar entry (origin `plan`) per accepted block. Nothing is started.
 /// All blocks are validated first so a bad one does not leave the others half-created.
-pub fn accept_blocks(conn: &mut Connection, date: &str, blocks: &[AcceptBlock]) -> AppResult<Vec<i64>> {
+pub fn accept_blocks(
+    conn: &mut Connection,
+    date: &str,
+    blocks: &[AcceptBlock],
+) -> AppResult<Vec<i64>> {
     if blocks.is_empty() {
         return Err(invalid("blocks", "No hay bloques que aceptar"));
     }
@@ -198,7 +266,10 @@ pub fn accept_blocks(conn: &mut Connection, date: &str, blocks: &[AcceptBlock]) 
     if !issues.is_empty() {
         return Err(AppError::issues(issues));
     }
-    inputs.iter().map(|i| create_entry(conn, i, "plan")).collect()
+    inputs
+        .iter()
+        .map(|i| create_entry(conn, i, "plan"))
+        .collect()
 }
 
 // ---------- recommendations ----------
@@ -209,13 +280,23 @@ fn days_since(iso: &str, today_day: i64, off: i32) -> Option<i64> {
 
 fn card_refs(conn: &Connection, sql: &str) -> AppResult<Vec<CardRef>> {
     let mut st = conn.prepare(sql)?;
-    let v = st.query_map([], |r| Ok(CardRef { id: r.get(0)?, title: r.get(1)? }))?.collect::<Result<Vec<_>, _>>()?;
+    let v = st
+        .query_map([], |r| {
+            Ok(CardRef {
+                id: r.get(0)?,
+                title: r.get(1)?,
+            })
+        })?
+        .collect::<Result<Vec<_>, _>>()?;
     Ok(v)
 }
 
 fn snapshot(conn: &Connection, o: Option<i32>) -> AppResult<Snapshot> {
     let (today_s, today_day, off) = today_string(conn, o)?;
-    let mut s = Snapshot { today: today_s.clone(), ..Default::default() };
+    let mut s = Snapshot {
+        today: today_s.clone(),
+        ..Default::default()
+    };
 
     // overdue_review
     let mut count = 0u32;
@@ -224,14 +305,20 @@ fn snapshot(conn: &Connection, o: Option<i32>) -> AppResult<Snapshot> {
         "SELECT s.due_at FROM review_schedule s JOIN retrieval_prompt p ON p.id = s.prompt_id JOIN knowledge_item i ON i.id = p.item_id
          WHERE p.archived_at IS NULL AND i.archived_at IS NULL AND s.due_at < ?1",
     )?;
-    for r in st.query_map([format!("{}T23:59:59Z", local_date_string(today_day))], |r| r.get::<_, String>(0))? {
+    for r in st.query_map(
+        [format!("{}T23:59:59Z", local_date_string(today_day))],
+        |r| r.get::<_, String>(0),
+    )? {
         if let Some(d) = days_since(&r?, today_day, off).filter(|d| *d > 0) {
             count += 1;
             oldest = oldest.max(d);
         }
     }
     if count > 0 {
-        s.overdue = Some(Overdue { count, oldest_days: oldest });
+        s.overdue = Some(Overdue {
+            count,
+            oldest_days: oldest,
+        });
     }
 
     // receptive_only_vocabulary (English): receptive retrieval and no oral production at all.
@@ -261,7 +348,15 @@ fn snapshot(conn: &Connection, o: Option<i32>) -> AppResult<Snapshot> {
              ORDER BY i.id",
         )?;
         for r in st.query_map([], |r| {
-            Ok((CardRef { id: r.get(0)?, title: r.get(1)? }, r.get::<_, String>(2)?, r.get::<_, Option<i64>>(3)?, r.get::<_, Option<String>>(4)?))
+            Ok((
+                CardRef {
+                    id: r.get(0)?,
+                    title: r.get(1)?,
+                },
+                r.get::<_, String>(2)?,
+                r.get::<_, Option<i64>>(3)?,
+                r.get::<_, Option<String>>(4)?,
+            ))
         })? {
             let (card, dom, tid, tname) = r?;
             let key = match (tid, tname) {
@@ -275,7 +370,11 @@ fn snapshot(conn: &Connection, o: Option<i32>) -> AppResult<Snapshot> {
         if events.len() < 5 {
             continue;
         }
-        let list = events.iter().map(|c| c.id.to_string()).collect::<Vec<_>>().join(",");
+        let list = events
+            .iter()
+            .map(|c| c.id.to_string())
+            .collect::<Vec<_>>()
+            .join(",");
         let last: Option<String> = conn.query_row(
             &format!(
                 "SELECT max(t) FROM (
@@ -288,11 +387,23 @@ fn snapshot(conn: &Connection, o: Option<i32>) -> AppResult<Snapshot> {
             |r| r.get(0),
         )?;
         let name = if kind == "domain" {
-            conn.query_row("SELECT name FROM learning_domain WHERE id = ?1", [&id], |r| r.get(0)).optional()?.unwrap_or(name)
+            conn.query_row(
+                "SELECT name FROM learning_domain WHERE id = ?1",
+                [&id],
+                |r| r.get(0),
+            )
+            .optional()?
+            .unwrap_or(name)
         } else {
             name
         };
-        s.timelines.push(TimelineGroup { kind, id, name, events, days_since_attempt: last.and_then(|l| days_since(&l, today_day, off)) });
+        s.timelines.push(TimelineGroup {
+            kind,
+            id,
+            name,
+            events,
+            days_since_attempt: last.and_then(|l| days_since(&l, today_day, off)),
+        });
     }
 
     // skill_stale
@@ -303,10 +414,24 @@ fn snapshot(conn: &Connection, o: Option<i32>) -> AppResult<Snapshot> {
              FROM skill_practice_plan p JOIN practice_skill k ON k.key = p.skill_key JOIN learning_domain d ON d.id = p.domain_id
              WHERE p.status = 'active' ORDER BY p.id",
         )?;
-        for r in st.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?, r.get::<_, i64>(3)?, r.get::<_, String>(4)?)))? {
+        for r in st.query_map([], |r| {
+            Ok((
+                r.get::<_, i64>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, String>(2)?,
+                r.get::<_, i64>(3)?,
+                r.get::<_, String>(4)?,
+            ))
+        })? {
             let (plan_id, label, domain_name, freq, last) = r?;
             if let Some(days) = days_since(&last, today_day, off) {
-                s.stale_skills.push(StaleSkill { plan_id, label, domain_name, interval_days: (7 + freq - 1) / freq.max(1), days_since: days });
+                s.stale_skills.push(StaleSkill {
+                    plan_id,
+                    label,
+                    domain_name,
+                    interval_days: (7 + freq - 1) / freq.max(1),
+                    days_since: days,
+                });
             }
         }
     }
@@ -327,7 +452,19 @@ fn snapshot(conn: &Connection, o: Option<i32>) -> AppResult<Snapshot> {
                                AND ((g.from_id = p.lo AND g.to_id = p.hi) OR (g.from_id = p.hi AND g.to_id = p.lo)))
              GROUP BY p.lo, p.hi ORDER BY p.lo, p.hi LIMIT 30",
         )?;
-        for r in st.query_map([], |r| Ok(Pair { a: CardRef { id: r.get(0)?, title: r.get(1)? }, b: CardRef { id: r.get(2)?, title: r.get(3)? }, topic: r.get(4)? }))? {
+        for r in st.query_map([], |r| {
+            Ok(Pair {
+                a: CardRef {
+                    id: r.get(0)?,
+                    title: r.get(1)?,
+                },
+                b: CardRef {
+                    id: r.get(2)?,
+                    title: r.get(3)?,
+                },
+                topic: r.get(4)?,
+            })
+        })? {
             s.unconnected.push(r?);
         }
     }
@@ -342,7 +479,16 @@ fn snapshot(conn: &Connection, o: Option<i32>) -> AppResult<Snapshot> {
              ORDER BY i.id LIMIT 30",
         )?;
         for r in st.query_map([], |r| {
-            Ok((CardRef { id: r.get(0)?, title: r.get(1)? }, r.get::<_, i64>(2)?, r.get::<_, String>(3)?, r.get::<_, String>(4)?, r.get::<_, Option<i64>>(5)?))
+            Ok((
+                CardRef {
+                    id: r.get(0)?,
+                    title: r.get(1)?,
+                },
+                r.get::<_, i64>(2)?,
+                r.get::<_, String>(3)?,
+                r.get::<_, String>(4)?,
+                r.get::<_, Option<i64>>(5)?,
+            ))
         })? {
             let (card, source_id, source_title, page, ts) = r?;
             let locator = if !page.trim().is_empty() {
@@ -350,13 +496,22 @@ fn snapshot(conn: &Connection, o: Option<i32>) -> AppResult<Snapshot> {
             } else {
                 ts.map_or(String::new(), |t| format!("{:02}:{:02}", t / 60, t % 60))
             };
-            s.revisit.push(Revisit { card, source_id, source_title, locator });
+            s.revisit.push(Revisit {
+                card,
+                source_id,
+                source_title,
+                locator,
+            });
         }
     }
 
     // goal_pace: pace since the goal started (convention), only for goals with a deadline.
     for g in list_goals(conn, None, Some("active"), Some(off))? {
-        if let Deadline::Pace { per_week, days_left } = g.deadline {
+        if let Deadline::Pace {
+            per_week,
+            days_left,
+        } = g.deadline
+        {
             let start = iso_day_number(&g.started_on).unwrap_or(today_day);
             let days = (today_day - start).max(0);
             let weeks = (days.max(7) as f64) / 7.0;
@@ -377,15 +532,30 @@ fn snapshot(conn: &Connection, o: Option<i32>) -> AppResult<Snapshot> {
 
     let mut st = conn.prepare("SELECT rule_key, subject_kind, subject_id, fingerprint, action, until_on FROM recommendation_feedback ORDER BY id")?;
     for r in st.query_map([], |r| {
-        Ok(Feedback { rule_key: r.get(0)?, subject_kind: r.get(1)?, subject_id: r.get(2)?, fingerprint: r.get(3)?, action: r.get(4)?, until_on: r.get(5)? })
+        Ok(Feedback {
+            rule_key: r.get(0)?,
+            subject_kind: r.get(1)?,
+            subject_id: r.get(2)?,
+            fingerprint: r.get(3)?,
+            action: r.get(4)?,
+            until_on: r.get(5)?,
+        })
     })? {
         s.feedback.push(r?);
     }
     Ok(s)
 }
 
-pub fn get_recommendations(conn: &Connection, show_all: bool, o: Option<i32>) -> AppResult<Recommendations> {
-    Ok(recommend(&snapshot(conn, o)?, &Thresholds::default(), show_all))
+pub fn get_recommendations(
+    conn: &Connection,
+    show_all: bool,
+    o: Option<i32>,
+) -> AppResult<Recommendations> {
+    Ok(recommend(
+        &snapshot(conn, o)?,
+        &Thresholds::default(),
+        show_all,
+    ))
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -398,13 +568,32 @@ pub struct FeedbackInput {
     pub until_on: Option<String>,
 }
 
-const RULES: [&str; 7] = ["overdue_review", "receptive_only_vocabulary", "timeline_reconstruction", "skill_stale", "connect_concepts", "revisit_source", "goal_pace"];
+const RULES: [&str; 7] = [
+    "overdue_review",
+    "receptive_only_vocabulary",
+    "timeline_reconstruction",
+    "skill_stale",
+    "connect_concepts",
+    "revisit_source",
+    "goal_pace",
+];
 
-fn record_feedback(conn: &Connection, i: &FeedbackInput, action: &str, until: Option<&str>) -> AppResult<()> {
+fn record_feedback(
+    conn: &Connection,
+    i: &FeedbackInput,
+    action: &str,
+    until: Option<&str>,
+) -> AppResult<()> {
     if !RULES.contains(&i.rule_key.as_str()) {
         return Err(invalid("ruleKey", "Regla desconocida"));
     }
-    if i.subject_kind.trim().is_empty() || i.subject_id.trim().is_empty() || i.fingerprint.trim().is_empty() || [&i.subject_kind, &i.subject_id, &i.fingerprint].iter().any(|v| v.len() > 100) {
+    if i.subject_kind.trim().is_empty()
+        || i.subject_id.trim().is_empty()
+        || i.fingerprint.trim().is_empty()
+        || [&i.subject_kind, &i.subject_id, &i.fingerprint]
+            .iter()
+            .any(|v| v.len() > 100)
+    {
         return Err(invalid("subjectId", "Recomendación no válida"));
     }
     conn.execute(
@@ -422,8 +611,15 @@ pub fn snooze(conn: &Connection, i: &FeedbackInput, o: Option<i32>) -> AppResult
     let (today_s, today_day, _) = today_string(conn, o)?;
     let until = i.until_on.as_deref().unwrap_or_default();
     match iso_day_number(until) {
-        Some(d) if until > today_s.as_str() && d - today_day <= 90 && local_date_string(d) == until => {}
-        _ => return Err(invalid("untilOn", "Elige una fecha futura (máximo 90 días)")),
+        Some(d)
+            if until > today_s.as_str() && d - today_day <= 90 && local_date_string(d) == until => {
+        }
+        _ => {
+            return Err(invalid(
+                "untilOn",
+                "Elige una fecha futura (máximo 90 días)",
+            ))
+        }
     }
     record_feedback(conn, i, "snoozed", Some(until))
 }

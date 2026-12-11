@@ -42,7 +42,10 @@ fn cal(c: &Connection, from: &str, to: &str) -> Calendar {
 fn registry_has_the_four_types_and_walk_talk_is_plannable_but_not_launchable() {
     let mut c = fresh();
     let kinds = list_kinds(&c).unwrap();
-    assert_eq!(kinds.iter().map(|k| k.key.as_str()).collect::<Vec<_>>(), vec!["focus", "video", "walk_talk", "practice"]);
+    assert_eq!(
+        kinds.iter().map(|k| k.key.as_str()).collect::<Vec<_>>(),
+        vec!["focus", "video", "walk_talk", "practice"]
+    );
     let mut e = entry(&day_str(1), 30);
     e.kind_key = "walk_talk".into();
     create_entry(&mut c, &e, "manual").unwrap();
@@ -65,7 +68,9 @@ fn a_new_kind_needs_no_schema_change() {
 #[test]
 fn session_max_is_enforced_with_a_split_offer_and_is_configurable() {
     let mut c = fresh();
-    let err = create_entry(&mut c, &entry(&day_str(1), 60), "manual").unwrap_err().to_string();
+    let err = create_entry(&mut c, &entry(&day_str(1), 60), "manual")
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("45 min") && err.contains("30+30"), "{err}");
     set_session_max(&c, 90).unwrap();
     assert!(create_entry(&mut c, &entry(&day_str(1), 60), "manual").is_ok());
@@ -83,28 +88,71 @@ fn a_mixed_day_shows_planned_done_and_derived_items_with_types_and_states() {
         [format!("{today}T10:00:00.000Z")],
     )
     .unwrap();
-    let g = gl::save_goal(&mut c, None, &GoalInput {
-        domain_id: "history".into(), title: "Explicar 20 acontecimientos".into(), start_level: String::new(), target_value: 20, unit: "x".into(),
-        deadline_on: Some(today.clone()), priority: 2, measure_kind: MeasureKind::CardsCreated, measure: Measure::default(), started_on: None,
-        milestones: vec![], card_ids: vec![], skill_keys: vec![],
-    }, Some(0)).unwrap();
+    let g = gl::save_goal(
+        &mut c,
+        None,
+        &GoalInput {
+            domain_id: "history".into(),
+            title: "Explicar 20 acontecimientos".into(),
+            start_level: String::new(),
+            target_value: 20,
+            unit: "x".into(),
+            deadline_on: Some(today.clone()),
+            priority: 2,
+            measure_kind: MeasureKind::CardsCreated,
+            measure: Measure::default(),
+            started_on: None,
+            milestones: vec![],
+            card_ids: vec![],
+            skill_keys: vec![],
+        },
+        Some(0),
+    )
+    .unwrap();
     let out = cal(&c, &today, &today);
-    let kinds: Vec<_> = out.items.iter().map(|i| (i.kind.as_str(), i.source.as_str())).collect();
+    let kinds: Vec<_> = out
+        .items
+        .iter()
+        .map(|i| (i.kind.as_str(), i.source.as_str()))
+        .collect();
     assert!(kinds.contains(&("focus", "planned")));
     assert!(kinds.contains(&("focus", "done")));
-    assert!(out.items.iter().any(|i| i.kind == "goal_deadline" && i.linked_id == Some(g.id)));
+    assert!(out
+        .items
+        .iter()
+        .any(|i| i.kind == "goal_deadline" && i.linked_id == Some(g.id)));
     assert_eq!(out.days.len(), 1);
 }
 
 #[test]
 fn reviews_are_counted_per_day_and_overdue_ones_appear_once_today() {
     let mut c = fresh();
-    let t: i64 = c.query_row("SELECT id FROM knowledge_card_type WHERE domain_id='english' AND key='word'", [], |r| r.get(0)).unwrap();
-    let item = kn::create_item(&mut c, &ItemInput { title: "w".into(), domain_id: "english".into(), card_type_id: t, ..Default::default() }).unwrap().id;
+    let t: i64 = c
+        .query_row(
+            "SELECT id FROM knowledge_card_type WHERE domain_id='english' AND key='word'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap();
+    let item = kn::create_item(
+        &mut c,
+        &ItemInput {
+            title: "w".into(),
+            domain_id: "english".into(),
+            card_type_id: t,
+            ..Default::default()
+        },
+    )
+    .unwrap()
+    .id;
     let prompt = |due: &str, tpl: &str| {
         c.execute("INSERT INTO retrieval_prompt (item_id, template_key, knowledge_state, question_type, prompt, scheduler) VALUES (?1, NULL, 'meaning_recall', 'free_recall', ?2, 'fsrs')", params![item, tpl]).unwrap();
         let id = c.last_insert_rowid();
-        c.execute("INSERT INTO review_schedule (prompt_id, phase, due_at) VALUES (?1, 'review', ?2)", params![id, due]).unwrap();
+        c.execute(
+            "INSERT INTO review_schedule (prompt_id, phase, due_at) VALUES (?1, 'review', ?2)",
+            params![id, due],
+        )
+        .unwrap();
     };
     let now = db_now(&c).unwrap();
     let iso = |days: i64| crate::domain::review::iso_from_secs(now + days * SECS_PER_DAY);
@@ -115,8 +163,13 @@ fn reviews_are_counted_per_day_and_overdue_ones_appear_once_today() {
     let reviews: Vec<_> = out.items.iter().filter(|i| i.kind == "review").collect();
     assert_eq!(reviews.len(), 2, "overdue merged on today + one future day");
     let overdue = reviews.iter().find(|i| i.status == "overdue").unwrap();
-    assert_eq!((overdue.count, overdue.date.as_str()), (Some(2), day_str(0).as_str()));
-    assert!(reviews.iter().any(|i| i.status == "due" && i.count == Some(1)));
+    assert_eq!(
+        (overdue.count, overdue.date.as_str()),
+        (Some(2), day_str(0).as_str())
+    );
+    assert!(reviews
+        .iter()
+        .any(|i| i.status == "due" && i.count == Some(1)));
 }
 
 #[test]
@@ -126,7 +179,10 @@ fn a_missed_entry_stays_in_the_past_neutrally_and_does_not_reach_today() {
     let out = cal(&c, &day_str(-1), &day_str(0));
     let it = out.items.iter().find(|i| i.entry_id == Some(id)).unwrap();
     assert!(it.not_done && it.date == day_str(-1));
-    assert!(out.items.iter().all(|i| i.date != day_str(0) || i.entry_id != Some(id)));
+    assert!(out
+        .items
+        .iter()
+        .all(|i| i.date != day_str(0) || i.entry_id != Some(id)));
 }
 
 #[test]
@@ -151,9 +207,14 @@ fn moves_and_status_changes_keep_a_history() {
     move_entry(&mut c, id, Some(&day_str(5)), Some(0)).unwrap();
     set_entry_status(&mut c, id, "skipped", "").unwrap();
     let ev = entry_events(&c, id).unwrap();
-    assert_eq!(ev.iter().map(|e| e.kind.as_str()).collect::<Vec<_>>(), vec!["skip", "move", "move", "create"]);
+    assert_eq!(
+        ev.iter().map(|e| e.kind.as_str()).collect::<Vec<_>>(),
+        vec!["skip", "move", "move", "create"]
+    );
     assert_eq!(ev[1].from_on.as_deref(), Some(day_str(3).as_str()));
-    assert!(c.execute("UPDATE calendar_entry_event SET note = 'x'", []).is_err());
+    assert!(c
+        .execute("UPDATE calendar_entry_event SET note = 'x'", [])
+        .is_err());
     assert!(c.execute("DELETE FROM calendar_entry", []).is_err());
 }
 
@@ -177,7 +238,11 @@ fn rest_days_are_flagged_and_removable() {
     study_all_week(&c, 60);
     add_rest_day(&c, &day_str(2), "Navidad").unwrap();
     let out = cal(&c, &day_str(1), &day_str(3));
-    assert!(!out.days[1].is_study_day && out.days[1].is_rest_day && out.days[1].rest_reason == "Navidad");
+    assert!(
+        !out.days[1].is_study_day
+            && out.days[1].is_rest_day
+            && out.days[1].rest_reason == "Navidad"
+    );
     assert!(out.days[0].is_study_day);
     remove_rest_day(&c, &day_str(2)).unwrap();
     assert!(cal(&c, &day_str(2), &day_str(2)).days[0].is_study_day);
@@ -190,8 +255,15 @@ fn postponed_captures_show_as_deferred() {
     let c = fresh();
     c.execute("INSERT INTO capture_record (content, status, postponed_until) VALUES ('idea para mañana', 'postponed', ?1)", [format!("{}T09:00:00.000Z", day_str(2))]).unwrap();
     let out = cal(&c, &day_str(0), &day_str(4));
-    let it = out.items.iter().find(|i| i.kind == "deferred_capture").unwrap();
-    assert_eq!((it.date.as_str(), it.status.as_str()), (day_str(2).as_str(), "deferred"));
+    let it = out
+        .items
+        .iter()
+        .find(|i| i.kind == "deferred_capture")
+        .unwrap();
+    assert_eq!(
+        (it.date.as_str(), it.status.as_str()),
+        (day_str(2).as_str(), "deferred")
+    );
 }
 
 #[test]

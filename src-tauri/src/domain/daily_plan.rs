@@ -106,14 +106,27 @@ pub struct Plan {
     pub light: bool,
 }
 
+/// Title, reasons and optional (kind, id) link of one block.
+type Described = (String, Vec<Reason>, Option<(String, i64)>);
+
 fn rest(date: &str, msg: String) -> Plan {
-    Plan { date: date.into(), status: "rest".into(), budget_minutes: 0, planned_minutes: 0, blocks: vec![], notes: vec![msg], light: false }
+    Plan {
+        date: date.into(),
+        status: "rest".into(),
+        budget_minutes: 0,
+        planned_minutes: 0,
+        blocks: vec![],
+        notes: vec![msg],
+        light: false,
+    }
 }
 
 /// Ordering points of a domain (not shown as a score): pending weekly minutes + priority + goals.
 pub fn domain_weight(d: &DomainInput) -> u32 {
     let pending = (i64::from(d.weekly_minutes) - d.spent_week_minutes).max(0) as u32;
-    let rank = d.priority_rank.map_or(0, |r| 50u32.saturating_sub(r.min(10) * 5));
+    let rank = d
+        .priority_rank
+        .map_or(0, |r| 50u32.saturating_sub(r.min(10) * 5));
     let goals: u32 = d
         .goals
         .iter()
@@ -172,7 +185,9 @@ pub fn allocate(total: u32, cands: &[(u32, u32)]) -> Vec<u32> {
     }
     // Drop allocations below the minimum and give those minutes to the heaviest remaining one.
     loop {
-        let small: Vec<usize> = (0..n).filter(|i| out[*i] > 0 && out[*i] < MIN_BLOCK).collect();
+        let small: Vec<usize> = (0..n)
+            .filter(|i| out[*i] > 0 && out[*i] < MIN_BLOCK)
+            .collect();
         if small.is_empty() {
             break;
         }
@@ -180,7 +195,9 @@ pub fn allocate(total: u32, cands: &[(u32, u32)]) -> Vec<u32> {
         for i in &small {
             out[*i] = 0;
         }
-        let best = (0..n).filter(|i| out[*i] > 0 && out[*i] < cands[*i].1).max_by(|a, b| cands[*a].0.cmp(&cands[*b].0).then(b.cmp(a)));
+        let best = (0..n)
+            .filter(|i| out[*i] > 0 && out[*i] < cands[*i].1)
+            .max_by(|a, b| cands[*a].0.cmp(&cands[*b].0).then(b.cmp(a)));
         match best {
             Some(b) => out[b] += freed.min(cands[b].1 - out[b]),
             None => break,
@@ -189,23 +206,59 @@ pub fn allocate(total: u32, cands: &[(u32, u32)]) -> Vec<u32> {
     out
 }
 
-fn format_for(d: &DomainInput, kind: &str, launchable: &BTreeSet<String>) -> (String, Option<Reason>) {
+fn format_for(
+    d: &DomainInput,
+    kind: &str,
+    launchable: &BTreeSet<String>,
+) -> (String, Option<Reason>) {
     if kind == "review" {
         return ("focus".into(), None);
     }
     match d.preferred_format.as_str() {
-        "video" if d.video_available && launchable.contains("video") && kind == "new" => ("video".into(), Some(Reason { rule: "format".into(), text: "Tu formato preferido en este dominio es el vídeo.".into() })),
-        "video" => ("focus".into(), Some(Reason { rule: "format".into(), text: "Prefieres vídeo pero no hay vídeos disponibles para este bloque; se usa Focus.".into() })),
-        "walk_talk" if launchable.contains("walk_talk") => ("walk_talk".into(), Some(Reason { rule: "format".into(), text: "Tu formato preferido en este dominio es Walk & Talk.".into() })),
-        "walk_talk" => ("focus".into(), Some(Reason { rule: "format".into(), text: "Prefieres Walk & Talk, que no está disponible todavía; se usa Focus.".into() })),
+        "video" if d.video_available && launchable.contains("video") && kind == "new" => (
+            "video".into(),
+            Some(Reason {
+                rule: "format".into(),
+                text: "Tu formato preferido en este dominio es el vídeo.".into(),
+            }),
+        ),
+        "video" => (
+            "focus".into(),
+            Some(Reason {
+                rule: "format".into(),
+                text:
+                    "Prefieres vídeo pero no hay vídeos disponibles para este bloque; se usa Focus."
+                        .into(),
+            }),
+        ),
+        "walk_talk" if launchable.contains("walk_talk") => (
+            "walk_talk".into(),
+            Some(Reason {
+                rule: "format".into(),
+                text: "Tu formato preferido en este dominio es Walk & Talk.".into(),
+            }),
+        ),
+        "walk_talk" => (
+            "focus".into(),
+            Some(Reason {
+                rule: "format".into(),
+                text: "Prefieres Walk & Talk, que no está disponible todavía; se usa Focus.".into(),
+            }),
+        ),
         _ => ("focus".into(), None),
     }
 }
 
 pub fn build_plan(i: &PlanInput) -> Plan {
     if !i.is_study_day && !i.light {
-        let why = i.rest_reason.as_ref().map_or(String::new(), |r| format!(" ({r})"));
-        return rest(&i.date, format!("Hoy es día de descanso{why}. Puedes planificar algo ligero si te apetece."));
+        let why = i
+            .rest_reason
+            .as_ref()
+            .map_or(String::new(), |r| format!(" ({r})"));
+        return rest(
+            &i.date,
+            format!("Hoy es día de descanso{why}. Puedes planificar algo ligero si te apetece."),
+        );
     }
     let mut notes = Vec::new();
     let base = if i.light {
@@ -217,18 +270,35 @@ pub fn build_plan(i: &PlanInput) -> Plan {
     let weekly_left = i.weekly_minutes - i.spent_week;
     let budget = after_today.min(weekly_left).max(0);
     if i.spent_today > 0 {
-        notes.push(format!("Hoy ya has dedicado {} min de {base}.", i.spent_today));
+        notes.push(format!(
+            "Hoy ya has dedicado {} min de {base}.",
+            i.spent_today
+        ));
     }
     if weekly_left < after_today {
-        notes.push(format!("Te quedan {} min de tu presupuesto semanal ({}): el plan no pasa de ahí.", weekly_left.max(0), i.weekly_minutes));
+        notes.push(format!(
+            "Te quedan {} min de tu presupuesto semanal ({}): el plan no pasa de ahí.",
+            weekly_left.max(0),
+            i.weekly_minutes
+        ));
     }
     if i.light {
-        notes.push("Plan ligero en día de descanso (mitad de tu presupuesto diario); es opcional.".into());
+        notes.push(
+            "Plan ligero en día de descanso (mitad de tu presupuesto diario); es opcional.".into(),
+        );
     }
     let budget = budget as u32;
     if budget < MIN_BLOCK {
         notes.push("No queda tiempo suficiente para un bloque de al menos 5 min.".into());
-        return Plan { date: i.date.clone(), status: "ready".into(), budget_minutes: budget, planned_minutes: 0, blocks: vec![], notes, light: i.light };
+        return Plan {
+            date: i.date.clone(),
+            status: "ready".into(),
+            budget_minutes: budget,
+            planned_minutes: 0,
+            blocks: vec![],
+            notes,
+            light: i.light,
+        };
     }
 
     let doms = &i.domains;
@@ -239,13 +309,22 @@ pub fn build_plan(i: &PlanInput) -> Plan {
     let review_total = review_need.min(review_cap);
     let rest_min = budget - review_total;
     let has_skills = doms.iter().any(|d| !d.skills_due.is_empty());
-    let new_cards: Vec<u32> = doms.iter().map(|d| d.new_cards.min(i.max_new_concepts)).collect();
+    let new_cards: Vec<u32> = doms
+        .iter()
+        .map(|d| d.new_cards.min(i.max_new_concepts))
+        .collect();
     let has_new = new_cards.iter().any(|n| *n > 0);
-    let skill_cap: u32 = doms.iter().map(|d| d.skills_due.len() as u32 * MIN_PER_SKILL).sum();
+    let skill_cap: u32 = doms
+        .iter()
+        .map(|d| d.skills_due.len() as u32 * MIN_PER_SKILL)
+        .sum();
     let new_cap: u32 = new_cards.iter().map(|n| n * MIN_PER_NEW_CARD).sum();
     let (skill_total, new_total) = match (has_skills, has_new) {
         (true, true) => {
-            let s = (rest_min * SKILL_SHARE_PCT / 100).max(MIN_BLOCK).min(skill_cap).min(rest_min);
+            let s = (rest_min * SKILL_SHARE_PCT / 100)
+                .max(MIN_BLOCK)
+                .min(skill_cap)
+                .min(rest_min);
             (s, (rest_min - s).min(new_cap))
         }
         (true, false) => (rest_min.min(skill_cap), 0),
@@ -257,7 +336,10 @@ pub fn build_plan(i: &PlanInput) -> Plan {
     }
 
     let mut blocks: Vec<Block> = Vec::new();
-    let mut push = |kind: &str, total: u32, per_domain: Vec<(usize, u32)>, describe: &dyn Fn(&DomainInput) -> (String, Vec<Reason>, Option<(String, i64)>)| {
+    let mut push = |kind: &str,
+                    total: u32,
+                    per_domain: Vec<(usize, u32)>,
+                    describe: &dyn Fn(&DomainInput) -> Described| {
         let _ = total;
         for (idx, mins) in per_domain {
             if mins == 0 {
@@ -277,7 +359,14 @@ pub fn build_plan(i: &PlanInput) -> Plan {
             for (n, m) in parts.iter().enumerate() {
                 let mut r = reasons.clone();
                 if many {
-                    r.push(Reason { rule: "session_max".into(), text: format!("Se divide en {} bloques porque tu sesión máxima es de {} min.", parts.len(), i.session_max) });
+                    r.push(Reason {
+                        rule: "session_max".into(),
+                        text: format!(
+                            "Se divide en {} bloques porque tu sesión máxima es de {} min.",
+                            parts.len(),
+                            i.session_max
+                        ),
+                    });
                 }
                 blocks.push(Block {
                     id: format!("{kind}:{}:{n}", d.id),
@@ -286,7 +375,11 @@ pub fn build_plan(i: &PlanInput) -> Plan {
                     domain_name: d.name.clone(),
                     minutes: *m,
                     entry_kind: entry.clone(),
-                    title: if many { format!("{title} ({}/{})", n + 1, parts.len()) } else { title.clone() },
+                    title: if many {
+                        format!("{title} ({}/{})", n + 1, parts.len())
+                    } else {
+                        title.clone()
+                    },
                     linked_kind: link.as_ref().map(|l| l.0.clone()),
                     linked_id: link.as_ref().map(|l| l.1),
                     reasons: r,
@@ -296,52 +389,124 @@ pub fn build_plan(i: &PlanInput) -> Plan {
     };
 
     // Reviews.
-    let cands: Vec<(usize, (u32, u32))> = doms.iter().enumerate().filter(|(_, d)| d.review_minutes >= MIN_BLOCK).map(|(n, d)| (n, (weights[n], d.review_minutes))).collect();
+    let cands: Vec<(usize, (u32, u32))> = doms
+        .iter()
+        .enumerate()
+        .filter(|(_, d)| d.review_minutes >= MIN_BLOCK)
+        .map(|(n, d)| (n, (weights[n], d.review_minutes)))
+        .collect();
     let alloc = allocate(review_total, &cands.iter().map(|c| c.1).collect::<Vec<_>>());
-    push("review", review_total, cands.iter().map(|c| c.0).zip(alloc).collect(), &|d| {
-        (
-            format!("Repasar {} tarjetas de {}", d.due_reviews, d.name),
-            vec![Reason { rule: "due_reviews".into(), text: format!("{} repasos pendientes en {} (≈ {} min).", d.due_reviews, d.name, d.review_minutes) }],
-            None,
-        )
-    });
+    push(
+        "review",
+        review_total,
+        cands.iter().map(|c| c.0).zip(alloc).collect(),
+        &|d| {
+            (
+                format!("Repasar {} tarjetas de {}", d.due_reviews, d.name),
+                vec![Reason {
+                    rule: "due_reviews".into(),
+                    text: format!(
+                        "{} repasos pendientes en {} (≈ {} min).",
+                        d.due_reviews, d.name, d.review_minutes
+                    ),
+                }],
+                None,
+            )
+        },
+    );
     // New material.
-    let cands: Vec<(usize, (u32, u32))> = doms.iter().enumerate().filter(|(n, _)| new_cards[*n] > 0).map(|(n, _)| (n, (weights[n], new_cards[n] * MIN_PER_NEW_CARD))).collect();
+    let cands: Vec<(usize, (u32, u32))> = doms
+        .iter()
+        .enumerate()
+        .filter(|(n, _)| new_cards[*n] > 0)
+        .map(|(n, _)| (n, (weights[n], new_cards[n] * MIN_PER_NEW_CARD)))
+        .collect();
     let alloc = allocate(new_total, &cands.iter().map(|c| c.1).collect::<Vec<_>>());
     let nc = new_cards.clone();
-    push("new", new_total, cands.iter().map(|c| c.0).zip(alloc).collect(), &|d| {
-        let n = nc[doms.iter().position(|x| x.id == d.id).unwrap_or(0)];
-        let mut reasons = vec![Reason { rule: "new_material".into(), text: format!("{n} tarjetas nuevas o sin consolidar en {} (máximo {} al día en tu presupuesto).", d.name, i.max_new_concepts) }];
-        let goal = d.goals.iter().max_by_key(|g| g.priority);
-        let link = goal.map(|g| {
-            reasons.push(Reason { rule: "goal".into(), text: format!("Meta activa: «{}»{}.", g.title, g.days_left.map_or(String::new(), |n| format!(" (quedan {n} días)"))) });
-            ("goal".to_string(), g.id)
-        });
-        (format!("Aprender material nuevo de {}", d.name), reasons, link)
-    });
+    push(
+        "new",
+        new_total,
+        cands.iter().map(|c| c.0).zip(alloc).collect(),
+        &|d| {
+            let n = nc[doms.iter().position(|x| x.id == d.id).unwrap_or(0)];
+            let mut reasons = vec![Reason { rule: "new_material".into(), text: format!("{n} tarjetas nuevas o sin consolidar en {} (máximo {} al día en tu presupuesto).", d.name, i.max_new_concepts) }];
+            let goal = d.goals.iter().max_by_key(|g| g.priority);
+            let link = goal.map(|g| {
+                reasons.push(Reason {
+                    rule: "goal".into(),
+                    text: format!(
+                        "Meta activa: «{}»{}.",
+                        g.title,
+                        g.days_left
+                            .map_or(String::new(), |n| format!(" (quedan {n} días)"))
+                    ),
+                });
+                ("goal".to_string(), g.id)
+            });
+            (
+                format!("Aprender material nuevo de {}", d.name),
+                reasons,
+                link,
+            )
+        },
+    );
     // Skill practice.
-    let cands: Vec<(usize, (u32, u32))> = doms.iter().enumerate().filter(|(_, d)| !d.skills_due.is_empty()).map(|(n, d)| (n, (weights[n], d.skills_due.len() as u32 * MIN_PER_SKILL))).collect();
+    let cands: Vec<(usize, (u32, u32))> = doms
+        .iter()
+        .enumerate()
+        .filter(|(_, d)| !d.skills_due.is_empty())
+        .map(|(n, d)| (n, (weights[n], d.skills_due.len() as u32 * MIN_PER_SKILL)))
+        .collect();
     let alloc = allocate(skill_total, &cands.iter().map(|c| c.1).collect::<Vec<_>>());
-    push("skill", skill_total, cands.iter().map(|c| c.0).zip(alloc).collect(), &|d| {
-        let first = &d.skills_due[0];
-        (
+    push(
+        "skill",
+        skill_total,
+        cands.iter().map(|c| c.0).zip(alloc).collect(),
+        &|d| {
+            let first = &d.skills_due[0];
+            (
             format!("Practicar {} ({})", first.label, d.name),
             vec![Reason { rule: "skill_due".into(), text: format!("{} práctica(s) de habilidad pendiente(s) en {}; se programan por tu último rendimiento, no por memoria.", d.skills_due.len(), d.name) }],
             Some(("skill_plan".to_string(), first.plan_id)),
         )
-    });
+        },
+    );
 
-    let kind_order = |k: &str| match k { "review" => 0, "new" => 1, _ => 2 };
-    let w = |id: &str| doms.iter().position(|d| d.id == id).map_or(0, |p| weights[p]);
-    blocks.sort_by(|a, b| kind_order(&a.kind).cmp(&kind_order(&b.kind)).then(w(&b.domain_id).cmp(&w(&a.domain_id))).then(a.id.cmp(&b.id)));
+    let kind_order = |k: &str| match k {
+        "review" => 0,
+        "new" => 1,
+        _ => 2,
+    };
+    let w = |id: &str| {
+        doms.iter()
+            .position(|d| d.id == id)
+            .map_or(0, |p| weights[p])
+    };
+    blocks.sort_by(|a, b| {
+        kind_order(&a.kind)
+            .cmp(&kind_order(&b.kind))
+            .then(w(&b.domain_id).cmp(&w(&a.domain_id)))
+            .then(a.id.cmp(&b.id))
+    });
     let planned: u32 = blocks.iter().map(|b| b.minutes).sum();
     if planned < budget {
-        notes.push(format!("Sobran {} min: no hay más material pendiente que proponer hoy.", budget - planned));
+        notes.push(format!(
+            "Sobran {} min: no hay más material pendiente que proponer hoy.",
+            budget - planned
+        ));
     }
     if blocks.is_empty() {
         notes.push("No hay repasos, material nuevo ni prácticas pendientes.".into());
     }
-    Plan { date: i.date.clone(), status: "ready".into(), budget_minutes: budget, planned_minutes: planned, blocks, notes, light: i.light }
+    Plan {
+        date: i.date.clone(),
+        status: "ready".into(),
+        budget_minutes: budget,
+        planned_minutes: planned,
+        blocks,
+        notes,
+        light: i.light,
+    }
 }
 
 #[cfg(test)]

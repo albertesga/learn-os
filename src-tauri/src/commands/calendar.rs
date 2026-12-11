@@ -27,12 +27,21 @@ pub async fn create_calendar_entry(db: State<'_, DbState>, input: EntryInput) ->
 }
 
 #[tauri::command]
-pub async fn update_calendar_entry(db: State<'_, DbState>, id: i64, input: EntryInput) -> AppResult<()> {
+pub async fn update_calendar_entry(
+    db: State<'_, DbState>,
+    id: i64,
+    input: EntryInput,
+) -> AppResult<()> {
     db.with(|c| repo::update_entry(c, id, &input))
 }
 
 #[tauri::command]
-pub async fn set_entry_status(db: State<'_, DbState>, id: i64, status: String, note: Option<String>) -> AppResult<()> {
+pub async fn set_entry_status(
+    db: State<'_, DbState>,
+    id: i64,
+    status: String,
+    note: Option<String>,
+) -> AppResult<()> {
     db.with(|c| repo::set_entry_status(c, id, &status, note.as_deref().unwrap_or("")))
 }
 
@@ -63,7 +72,11 @@ pub async fn set_session_max_minutes(db: State<'_, DbState>, minutes: u32) -> Ap
 }
 
 #[tauri::command]
-pub async fn add_rest_day(db: State<'_, DbState>, date: String, reason: Option<String>) -> AppResult<()> {
+pub async fn add_rest_day(
+    db: State<'_, DbState>,
+    date: String,
+    reason: Option<String>,
+) -> AppResult<()> {
     db.with(|c| repo::add_rest_day(c, &date, reason.as_deref().unwrap_or("")))
 }
 

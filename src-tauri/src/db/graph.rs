@@ -122,19 +122,46 @@ fn load_nodes(conn: &Connection) -> AppResult<BTreeMap<NodeRef, GraphNode>> {
         })
     })? {
         let n = r?;
-        out.insert(NodeRef { kind: n.kind, id: n.id }, n);
+        out.insert(
+            NodeRef {
+                kind: n.kind,
+                id: n.id,
+            },
+            n,
+        );
     }
-    let mut st = conn.prepare("SELECT id, name, domain_id FROM knowledge_topic WHERE archived_at IS NULL")?;
+    let mut st =
+        conn.prepare("SELECT id, name, domain_id FROM knowledge_topic WHERE archived_at IS NULL")?;
     for r in st.query_map([], |r| {
         let d: Option<String> = r.get(2)?;
-        Ok(GraphNode { kind: NodeKind::Topic, id: r.get(0)?, title: r.get(1)?, domains: d.into_iter().collect(), subtype: "Tema".into(), card_type_key: None })
+        Ok(GraphNode {
+            kind: NodeKind::Topic,
+            id: r.get(0)?,
+            title: r.get(1)?,
+            domains: d.into_iter().collect(),
+            subtype: "Tema".into(),
+            card_type_key: None,
+        })
     })? {
         let n = r?;
-        out.insert(NodeRef { kind: n.kind, id: n.id }, n);
+        out.insert(
+            NodeRef {
+                kind: n.kind,
+                id: n.id,
+            },
+            n,
+        );
     }
-    let mut st = conn.prepare("SELECT id, title, kind FROM knowledge_source WHERE archived_at IS NULL")?;
+    let mut st =
+        conn.prepare("SELECT id, title, kind FROM knowledge_source WHERE archived_at IS NULL")?;
     let sources = st
-        .query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?)))?
+        .query_map([], |r| {
+            Ok((
+                r.get::<_, i64>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, String>(2)?,
+            ))
+        })?
         .collect::<Result<Vec<_>, _>>()?;
     // A source's domains are those of the cards that cite it.
     let mut st = conn.prepare(
@@ -149,7 +176,20 @@ fn load_nodes(conn: &Connection) -> AppResult<BTreeMap<NodeRef, GraphNode>> {
     for (id, title, kind) in sources {
         let mut domains = by_source.remove(&id).unwrap_or_default();
         domains.sort();
-        out.insert(NodeRef { kind: NodeKind::Source, id }, GraphNode { kind: NodeKind::Source, id, title, domains, subtype: kind, card_type_key: None });
+        out.insert(
+            NodeRef {
+                kind: NodeKind::Source,
+                id,
+            },
+            GraphNode {
+                kind: NodeKind::Source,
+                id,
+                title,
+                domains,
+                subtype: kind,
+                card_type_key: None,
+            },
+        );
     }
     Ok(out)
 }
@@ -174,12 +214,21 @@ fn manual_edges(conn: &Connection) -> AppResult<Vec<RawEdge>> {
     )?;
     let rows = st
         .query_map([], |r| {
-            Ok((r.get::<_, i64>(0)?, kind_of(r.get(1)?)?, r.get::<_, i64>(2)?, kind_of(r.get(3)?)?, r.get::<_, i64>(4)?, r.get::<_, String>(5)?, r.get::<_, String>(6)?))
+            Ok((
+                r.get::<_, i64>(0)?,
+                kind_of(r.get(1)?)?,
+                r.get::<_, i64>(2)?,
+                kind_of(r.get(3)?)?,
+                r.get::<_, i64>(4)?,
+                r.get::<_, String>(5)?,
+                r.get::<_, String>(6)?,
+            ))
         })?
         .collect::<Result<Vec<_>, _>>()?;
     let mut out = Vec::new();
     for (id, fk, fi, tk, ti, t, explanation) in rows {
-        let relation = RelationType::parse(&t).ok_or_else(|| AppError::Internal("tipo de relación desconocido".into()))?;
+        let relation = RelationType::parse(&t)
+            .ok_or_else(|| AppError::Internal("tipo de relación desconocido".into()))?;
         out.push(RawEdge {
             key: format!("m{id}"),
             from: NodeRef { kind: fk, id: fi },
@@ -196,13 +245,20 @@ fn manual_edges(conn: &Connection) -> AppResult<Vec<RawEdge>> {
 
 fn derived_edges(conn: &Connection) -> AppResult<Vec<RawEdge>> {
     let mut out = Vec::new();
-    let mut st = conn.prepare("SELECT low_id, high_id FROM knowledge_relation WHERE removed_at IS NULL")?;
+    let mut st =
+        conn.prepare("SELECT low_id, high_id FROM knowledge_relation WHERE removed_at IS NULL")?;
     for r in st.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?)))? {
         let (a, b) = r?;
         out.push(RawEdge {
             key: format!("d:rel:{a}-{b}"),
-            from: NodeRef { kind: NodeKind::Card, id: a },
-            to: NodeRef { kind: NodeKind::Card, id: b },
+            from: NodeRef {
+                kind: NodeKind::Card,
+                id: a,
+            },
+            to: NodeRef {
+                kind: NodeKind::Card,
+                id: b,
+            },
             relation: RelationType::RelatedTo,
             origin: Origin::Derived,
             origin_label: "derivada: vínculo «relacionada» de la biblioteca".into(),
@@ -215,8 +271,14 @@ fn derived_edges(conn: &Connection) -> AppResult<Vec<RawEdge>> {
         let (i, t) = r?;
         out.push(RawEdge {
             key: format!("d:topic:{i}-{t}"),
-            from: NodeRef { kind: NodeKind::Card, id: i },
-            to: NodeRef { kind: NodeKind::Topic, id: t },
+            from: NodeRef {
+                kind: NodeKind::Card,
+                id: i,
+            },
+            to: NodeRef {
+                kind: NodeKind::Topic,
+                id: t,
+            },
             relation: RelationType::PartOf,
             origin: Origin::Derived,
             origin_label: "derivada: pertenece al tema".into(),
@@ -224,13 +286,21 @@ fn derived_edges(conn: &Connection) -> AppResult<Vec<RawEdge>> {
             link_id: None,
         });
     }
-    let mut st = conn.prepare("SELECT DISTINCT item_id, source_id FROM knowledge_item_source WHERE removed_at IS NULL")?;
+    let mut st = conn.prepare(
+        "SELECT DISTINCT item_id, source_id FROM knowledge_item_source WHERE removed_at IS NULL",
+    )?;
     for r in st.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?)))? {
         let (i, s) = r?;
         out.push(RawEdge {
             key: format!("d:src:{i}-{s}"),
-            from: NodeRef { kind: NodeKind::Card, id: i },
-            to: NodeRef { kind: NodeKind::Source, id: s },
+            from: NodeRef {
+                kind: NodeKind::Card,
+                id: i,
+            },
+            to: NodeRef {
+                kind: NodeKind::Source,
+                id: s,
+            },
             relation: RelationType::DerivedFrom,
             origin: Origin::Derived,
             origin_label: "derivada: la tarjeta cita esta fuente".into(),
@@ -259,8 +329,12 @@ pub fn get_graph(conn: &Connection, f: &GraphFilter) -> AppResult<Graph> {
         }
     }
     let passes = |n: &GraphNode| {
-        f.domain_id.as_ref().is_none_or(|d| n.domains.is_empty() || n.domains.contains(d))
-            && (f.card_type_key.is_none() || n.kind != NodeKind::Card || n.card_type_key == f.card_type_key)
+        f.domain_id
+            .as_ref()
+            .is_none_or(|d| n.domains.is_empty() || n.domains.contains(d))
+            && (f.card_type_key.is_none()
+                || n.kind != NodeKind::Card
+                || n.card_type_key == f.card_type_key)
     };
     let mut edges: Vec<(RawEdge, bool)> = Vec::new();
     for e in raw {
@@ -286,14 +360,26 @@ pub fn get_graph(conn: &Connection, f: &GraphFilter) -> AppResult<Graph> {
     }
     let skeleton: Vec<Edge> = edges
         .iter()
-        .map(|(e, c)| Edge { key: e.key.clone(), from: e.from, to: e.to, relation: e.relation, origin: e.origin, cross_domain: *c })
+        .map(|(e, c)| Edge {
+            key: e.key.clone(),
+            from: e.from,
+            to: e.to,
+            relation: e.relation,
+            origin: e.origin,
+            cross_domain: *c,
+        })
         .collect();
     let mut keep: BTreeSet<NodeRef> = match f.center {
         Some(c) => g::neighborhood(c, f.hops.unwrap_or(1), &skeleton),
         None => skeleton.iter().flat_map(|e| [e.from, e.to]).collect(),
     };
     if f.include_isolated && f.center.is_none() {
-        keep.extend(nodes.iter().filter(|(_, n)| n.kind == NodeKind::Card && passes(n)).map(|(r, _)| *r));
+        keep.extend(
+            nodes
+                .iter()
+                .filter(|(_, n)| n.kind == NodeKind::Card && passes(n))
+                .map(|(r, _)| *r),
+        );
     }
     if let Some(c) = f.center {
         if nodes.contains_key(&c) {
@@ -302,7 +388,12 @@ pub fn get_graph(conn: &Connection, f: &GraphFilter) -> AppResult<Graph> {
     }
     let total = keep.len();
     if total > f.max_nodes.unwrap_or(DEFAULT_MAX_NODES) {
-        return Ok(Graph { nodes: vec![], edges: vec![], truncated: true, total_nodes: total });
+        return Ok(Graph {
+            nodes: vec![],
+            edges: vec![],
+            truncated: true,
+            total_nodes: total,
+        });
     }
     let out_edges = edges
         .into_iter()
@@ -321,16 +412,27 @@ pub fn get_graph(conn: &Connection, f: &GraphFilter) -> AppResult<Graph> {
         })
         .collect();
     let out_nodes = keep.iter().filter_map(|r| nodes.get(r).cloned()).collect();
-    Ok(Graph { nodes: out_nodes, edges: out_edges, truncated: false, total_nodes: total })
+    Ok(Graph {
+        nodes: out_nodes,
+        edges: out_edges,
+        truncated: false,
+        total_nodes: total,
+    })
 }
 
 // ---------- writing ----------
 
 fn node_exists(conn: &Connection, n: NodeRef) -> AppResult<bool> {
     let sql = match n.kind {
-        NodeKind::Card => "SELECT count(*) FROM knowledge_item WHERE id = ?1 AND archived_at IS NULL",
-        NodeKind::Topic => "SELECT count(*) FROM knowledge_topic WHERE id = ?1 AND archived_at IS NULL",
-        NodeKind::Source => "SELECT count(*) FROM knowledge_source WHERE id = ?1 AND archived_at IS NULL",
+        NodeKind::Card => {
+            "SELECT count(*) FROM knowledge_item WHERE id = ?1 AND archived_at IS NULL"
+        }
+        NodeKind::Topic => {
+            "SELECT count(*) FROM knowledge_topic WHERE id = ?1 AND archived_at IS NULL"
+        }
+        NodeKind::Source => {
+            "SELECT count(*) FROM knowledge_source WHERE id = ?1 AND archived_at IS NULL"
+        }
     };
     Ok(conn.query_row(sql, [n.id], |r| r.get::<_, i64>(0))? > 0)
 }
@@ -344,7 +446,13 @@ fn log(conn: &Connection, id: i64, change: &str) -> AppResult<()> {
     Ok(())
 }
 
-fn duplicate(conn: &Connection, from: NodeRef, to: NodeRef, t: RelationType, except: Option<i64>) -> AppResult<bool> {
+fn duplicate(
+    conn: &Connection,
+    from: NodeRef,
+    to: NodeRef,
+    t: RelationType,
+    except: Option<i64>,
+) -> AppResult<bool> {
     let n: i64 = conn.query_row(
         "SELECT count(*) FROM graph_link WHERE removed_at IS NULL AND from_kind = ?1 AND from_id = ?2
            AND to_kind = ?3 AND to_id = ?4 AND relation_type = ?5 AND id IS NOT ?6",
@@ -361,7 +469,10 @@ pub fn create_link(conn: &mut Connection, i: &LinkInput) -> AppResult<i64> {
     }
     let tx = conn.transaction()?;
     if !node_exists(&tx, i.from)? || !node_exists(&tx, i.to)? {
-        return Err(invalid("toId", "Alguno de los nodos no existe o está archivado"));
+        return Err(invalid(
+            "toId",
+            "Alguno de los nodos no existe o está archivado",
+        ));
     }
     let (from, to) = g::normalize(i.from, i.to, i.relation_type);
     if duplicate(&tx, from, to, i.relation_type, None)? {
@@ -379,7 +490,10 @@ pub fn create_link(conn: &mut Connection, i: &LinkInput) -> AppResult<i64> {
 
 pub fn update_link(conn: &mut Connection, id: i64, u: &LinkUpdate) -> AppResult<()> {
     if u.explanation.chars().count() > g::EXPLANATION_MAX {
-        return Err(invalid("explanation", "La explicación admite hasta 1000 caracteres"));
+        return Err(invalid(
+            "explanation",
+            "La explicación admite hasta 1000 caracteres",
+        ));
     }
     let tx = conn.transaction()?;
     let cur = tx
@@ -390,7 +504,16 @@ pub fn update_link(conn: &mut Connection, id: i64, u: &LinkUpdate) -> AppResult<
         )
         .optional()?
         .ok_or_else(|| AppError::NotFound("La relación no existe".into()))?;
-    let (mut from, mut to) = (NodeRef { kind: cur.0, id: cur.1 }, NodeRef { kind: cur.2, id: cur.3 });
+    let (mut from, mut to) = (
+        NodeRef {
+            kind: cur.0,
+            id: cur.1,
+        },
+        NodeRef {
+            kind: cur.2,
+            id: cur.3,
+        },
+    );
     if u.reverse {
         std::mem::swap(&mut from, &mut to);
     }
@@ -432,8 +555,14 @@ pub fn link_history(conn: &Connection, id: i64) -> AppResult<Vec<LinkHistory>> {
             Ok(LinkHistory {
                 id: r.get(0)?,
                 change_kind: r.get(1)?,
-                from: NodeRef { kind: kind_of(r.get(2)?)?, id: r.get(3)? },
-                to: NodeRef { kind: kind_of(r.get(4)?)?, id: r.get(5)? },
+                from: NodeRef {
+                    kind: kind_of(r.get(2)?)?,
+                    id: r.get(3)?,
+                },
+                to: NodeRef {
+                    kind: kind_of(r.get(4)?)?,
+                    id: r.get(5)?,
+                },
                 relation_type: r.get(6)?,
                 explanation: r.get(7)?,
                 created_at: r.get(8)?,

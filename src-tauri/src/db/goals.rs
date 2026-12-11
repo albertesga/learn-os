@@ -96,7 +96,11 @@ fn skill_methods(conn: &Connection, keys: &[String]) -> AppResult<Vec<String>> {
     let mut out = Vec::new();
     for k in keys {
         let raw: Option<String> = conn
-            .query_row("SELECT method_keys_json FROM practice_skill WHERE key = ?1", [k], |r| r.get(0))
+            .query_row(
+                "SELECT method_keys_json FROM practice_skill WHERE key = ?1",
+                [k],
+                |r| r.get(0),
+            )
             .optional()?;
         if let Some(raw) = raw {
             out.extend(serde_json::from_str::<Vec<String>>(&raw)?);
@@ -107,7 +111,13 @@ fn skill_methods(conn: &Connection, keys: &[String]) -> AppResult<Vec<String>> {
     Ok(out)
 }
 
-fn measure_current(conn: &Connection, id: i64, goal: &GoalRow, cards: &[i64], skills: &[String]) -> AppResult<i64> {
+fn measure_current(
+    conn: &Connection,
+    id: i64,
+    goal: &GoalRow,
+    cards: &[i64],
+    skills: &[String],
+) -> AppResult<i64> {
     let m = &goal.measure;
     match goal.kind {
         MeasureKind::CardsCreated | MeasureKind::CardsStatus => {
@@ -117,11 +127,17 @@ fn measure_current(conn: &Connection, id: i64, goal: &GoalRow, cards: &[i64], sk
             );
             let mut args: Vec<rusqlite::types::Value> = vec![goal.domain_id.clone().into()];
             if goal.kind == MeasureKind::CardsCreated {
-                sql.push_str(&format!(" AND substr(i.created_at, 1, 10) >= ?{}", args.len() + 1));
+                sql.push_str(&format!(
+                    " AND substr(i.created_at, 1, 10) >= ?{}",
+                    args.len() + 1
+                ));
                 args.push(goal.started_on.clone().into());
             }
             if m.linked_cards {
-                sql.push_str(&format!(" AND i.id IN (SELECT item_id FROM study_goal_card WHERE goal_id = ?{})", args.len() + 1));
+                sql.push_str(&format!(
+                    " AND i.id IN (SELECT item_id FROM study_goal_card WHERE goal_id = ?{})",
+                    args.len() + 1
+                ));
                 args.push(id.into());
             }
             if let Some(t) = &m.card_type_key {
@@ -129,7 +145,10 @@ fn measure_current(conn: &Connection, id: i64, goal: &GoalRow, cards: &[i64], sk
                 args.push(t.clone().into());
             }
             if let Some(t) = m.topic_id {
-                sql.push_str(&format!(" AND i.id IN (SELECT item_id FROM knowledge_item_topic WHERE topic_id = ?{})", args.len() + 1));
+                sql.push_str(&format!(
+                    " AND i.id IN (SELECT item_id FROM knowledge_item_topic WHERE topic_id = ?{})",
+                    args.len() + 1
+                ));
                 args.push(t.into());
             }
             if goal.kind == MeasureKind::CardsStatus {
@@ -137,7 +156,10 @@ fn measure_current(conn: &Connection, id: i64, goal: &GoalRow, cards: &[i64], sk
                 if set.is_empty() {
                     return Ok(0);
                 }
-                let ph = (0..set.len()).map(|n| format!("?{}", args.len() + n + 1)).collect::<Vec<_>>().join(",");
+                let ph = (0..set.len())
+                    .map(|n| format!("?{}", args.len() + n + 1))
+                    .collect::<Vec<_>>()
+                    .join(",");
                 sql.push_str(&format!(" AND i.status IN ({ph})"));
                 args.extend(set.into_iter().map(|s| s.to_string().into()));
             }
@@ -152,12 +174,18 @@ fn measure_current(conn: &Connection, id: i64, goal: &GoalRow, cards: &[i64], sk
             if methods.is_empty() {
                 return Ok(0);
             }
-            let ph = (0..methods.len()).map(|n| format!("?{}", n + 3)).collect::<Vec<_>>().join(",");
+            let ph = (0..methods.len())
+                .map(|n| format!("?{}", n + 3))
+                .collect::<Vec<_>>()
+                .join(",");
             let sql = format!(
                 "SELECT count(*) FROM practice_attempt WHERE domain_id = ?1 AND outcome = 'success'
                    AND substr(occurred_at, 1, 10) >= ?2 AND method_key IN ({ph})"
             );
-            let mut args: Vec<rusqlite::types::Value> = vec![goal.domain_id.clone().into(), goal.started_on.clone().into()];
+            let mut args: Vec<rusqlite::types::Value> = vec![
+                goal.domain_id.clone().into(),
+                goal.started_on.clone().into(),
+            ];
             args.extend(methods.into_iter().map(Into::into));
             Ok(conn.query_row(&sql, params_from_iter(args), |r| r.get(0))?)
         }
@@ -198,15 +226,29 @@ fn load_goal(conn: &Connection, id: i64, today_day: i64) -> AppResult<Goal> {
         )
         .optional()?
         .ok_or_else(|| AppError::NotFound("La meta no existe".into()))?;
-    let kind = MeasureKind::parse(&row.9).ok_or_else(|| AppError::Internal("método de medición desconocido".into()))?;
+    let kind = MeasureKind::parse(&row.9)
+        .ok_or_else(|| AppError::Internal("método de medición desconocido".into()))?;
     let measure: Measure = json(row.10)?;
-    let card_ids = ids(conn, "SELECT item_id FROM study_goal_card WHERE goal_id = ?1 ORDER BY item_id", id)?;
+    let card_ids = ids(
+        conn,
+        "SELECT item_id FROM study_goal_card WHERE goal_id = ?1 ORDER BY item_id",
+        id,
+    )?;
     let skill_keys = {
-        let mut st = conn.prepare("SELECT skill_key FROM study_goal_skill WHERE goal_id = ?1 ORDER BY skill_key")?;
-        let v = st.query_map([id], |r| r.get::<_, String>(0))?.collect::<Result<Vec<_>, _>>()?;
+        let mut st = conn.prepare(
+            "SELECT skill_key FROM study_goal_skill WHERE goal_id = ?1 ORDER BY skill_key",
+        )?;
+        let v = st
+            .query_map([id], |r| r.get::<_, String>(0))?
+            .collect::<Result<Vec<_>, _>>()?;
         v
     };
-    let grow = GoalRow { domain_id: row.1.clone(), kind, measure: measure.clone(), started_on: row.11.clone() };
+    let grow = GoalRow {
+        domain_id: row.1.clone(),
+        kind,
+        measure: measure.clone(),
+        started_on: row.11.clone(),
+    };
     let current = measure_current(conn, id, &grow, &card_ids, &skill_keys)?;
     let milestones = {
         let mut st = conn.prepare("SELECT id, title, target_value, done_at FROM study_goal_milestone WHERE goal_id = ?1 ORDER BY sort_order, id")?;
@@ -214,7 +256,13 @@ fn load_goal(conn: &Connection, id: i64, today_day: i64) -> AppResult<Goal> {
             .query_map([id], |r| {
                 let target: Option<i64> = r.get(2)?;
                 let done: Option<String> = r.get(3)?;
-                Ok(Milestone { id: r.get(0)?, title: r.get(1)?, target_value: target, reached: g::milestone_reached(target, done.is_some(), current), done_at: done })
+                Ok(Milestone {
+                    id: r.get(0)?,
+                    title: r.get(1)?,
+                    target_value: target,
+                    reached: g::milestone_reached(target, done.is_some(), current),
+                    done_at: done,
+                })
             })?
             .collect::<Result<Vec<_>, _>>()?;
         v
@@ -226,7 +274,17 @@ fn load_goal(conn: &Connection, id: i64, today_day: i64) -> AppResult<Goal> {
              FROM study_goal_check c WHERE c.goal_id = ?1 ORDER BY c.id DESC",
         )?;
         let v = st
-            .query_map([id], |r| Ok(Check { id: r.get(0)?, occurred_on: r.get(1)?, note: r.get(2)?, rubric_ratio: r.get(3)?, voids_id: r.get(4)?, voided: r.get::<_, i64>(5)? == 1, created_at: r.get(6)? }))?
+            .query_map([id], |r| {
+                Ok(Check {
+                    id: r.get(0)?,
+                    occurred_on: r.get(1)?,
+                    note: r.get(2)?,
+                    rubric_ratio: r.get(3)?,
+                    voids_id: r.get(4)?,
+                    voided: r.get::<_, i64>(5)? == 1,
+                    created_at: r.get(6)?,
+                })
+            })?
             .collect::<Result<Vec<_>, _>>()?;
         v
     } else {
@@ -234,7 +292,11 @@ fn load_goal(conn: &Connection, id: i64, today_day: i64) -> AppResult<Goal> {
     };
     let status: String = row.8.clone();
     let explanation = g::explain(kind, &measure, &row.11, card_ids.len());
-    let progress = Progress { current, target: row.4, explanation };
+    let progress = Progress {
+        current,
+        target: row.4,
+        explanation,
+    };
     let deadline = if status == "abandoned" || status == "paused" {
         Deadline::None
     } else if status == "achieved" {
@@ -243,15 +305,34 @@ fn load_goal(conn: &Connection, id: i64, today_day: i64) -> AppResult<Goal> {
         g::deadline_state(current, row.4, row.6.as_deref(), today_day)
     };
     Ok(Goal {
-        id: row.0, domain_id: row.1, title: row.2, start_level: row.3, target_value: row.4, unit: row.5,
-        deadline_on: row.6, priority: row.7, status, measure_kind: kind, measure, started_on: row.11,
-        created_at: row.12, updated_at: row.13, milestones, card_ids, skill_keys, checks, progress, deadline,
+        id: row.0,
+        domain_id: row.1,
+        title: row.2,
+        start_level: row.3,
+        target_value: row.4,
+        unit: row.5,
+        deadline_on: row.6,
+        priority: row.7,
+        status,
+        measure_kind: kind,
+        measure,
+        started_on: row.11,
+        created_at: row.12,
+        updated_at: row.13,
+        milestones,
+        card_ids,
+        skill_keys,
+        checks,
+        progress,
+        deadline,
     })
 }
 
 fn ids(conn: &Connection, sql: &str, id: i64) -> AppResult<Vec<i64>> {
     let mut st = conn.prepare(sql)?;
-    let v = st.query_map([id], |r| r.get::<_, i64>(0))?.collect::<Result<Vec<_>, _>>()?;
+    let v = st
+        .query_map([id], |r| r.get::<_, i64>(0))?
+        .collect::<Result<Vec<_>, _>>()?;
     Ok(v)
 }
 
@@ -260,14 +341,21 @@ pub fn get_goal(conn: &Connection, id: i64, offset: Option<i32>) -> AppResult<Go
     load_goal(conn, id, day)
 }
 
-pub fn list_goals(conn: &Connection, domain_id: Option<&str>, status: Option<&str>, offset: Option<i32>) -> AppResult<Vec<Goal>> {
+pub fn list_goals(
+    conn: &Connection,
+    domain_id: Option<&str>,
+    status: Option<&str>,
+    offset: Option<i32>,
+) -> AppResult<Vec<Goal>> {
     let (day, _) = today(conn, offset)?;
     let mut st = conn.prepare(
         "SELECT id FROM study_goal WHERE (?1 IS NULL OR domain_id = ?1) AND (?2 IS NULL OR status = ?2)
          ORDER BY CASE status WHEN 'active' THEN 0 WHEN 'paused' THEN 1 WHEN 'achieved' THEN 2 ELSE 3 END,
                   priority DESC, ifnull(deadline_on, '9999-12-31'), id",
     )?;
-    let ids = st.query_map(params![domain_id, status], |r| r.get::<_, i64>(0))?.collect::<Result<Vec<_>, _>>()?;
+    let ids = st
+        .query_map(params![domain_id, status], |r| r.get::<_, i64>(0))?
+        .collect::<Result<Vec<_>, _>>()?;
     ids.into_iter().map(|id| load_goal(conn, id, day)).collect()
 }
 
@@ -283,18 +371,30 @@ fn snapshot(tx: &Transaction, id: i64, today_day: i64) -> AppResult<()> {
 }
 
 fn check_refs(tx: &Transaction, i: &GoalInput) -> AppResult<()> {
-    let exists: i64 = tx.query_row("SELECT count(*) FROM learning_domain WHERE id = ?1", [&i.domain_id], |r| r.get(0))?;
+    let exists: i64 = tx.query_row(
+        "SELECT count(*) FROM learning_domain WHERE id = ?1",
+        [&i.domain_id],
+        |r| r.get(0),
+    )?;
     if exists == 0 {
         return Err(invalid("domainId", "El dominio no existe"));
     }
     for c in &i.card_ids {
-        let n: i64 = tx.query_row("SELECT count(*) FROM knowledge_item WHERE id = ?1", [c], |r| r.get(0))?;
+        let n: i64 = tx.query_row(
+            "SELECT count(*) FROM knowledge_item WHERE id = ?1",
+            [c],
+            |r| r.get(0),
+        )?;
         if n == 0 {
             return Err(invalid("cardIds", "Alguna tarjeta vinculada no existe"));
         }
     }
     for k in &i.skill_keys {
-        let n: i64 = tx.query_row("SELECT count(*) FROM practice_skill WHERE key = ?1", [k], |r| r.get(0))?;
+        let n: i64 = tx.query_row(
+            "SELECT count(*) FROM practice_skill WHERE key = ?1",
+            [k],
+            |r| r.get(0),
+        )?;
         if n == 0 {
             return Err(invalid("skillKeys", "Alguna habilidad no existe"));
         }
@@ -303,7 +403,12 @@ fn check_refs(tx: &Transaction, i: &GoalInput) -> AppResult<()> {
 }
 
 /// Creates (`id = None`) or edits a goal atomically and keeps a snapshot of the resulting state.
-pub fn save_goal(conn: &mut Connection, id: Option<i64>, i: &GoalInput, offset: Option<i32>) -> AppResult<Goal> {
+pub fn save_goal(
+    conn: &mut Connection,
+    id: Option<i64>,
+    i: &GoalInput,
+    offset: Option<i32>,
+) -> AppResult<Goal> {
     let issues = g::validate(i);
     if !issues.is_empty() {
         return Err(AppError::issues(issues));
@@ -340,7 +445,11 @@ pub fn save_goal(conn: &mut Connection, id: Option<i64>, i: &GoalInput, offset: 
     };
     // Milestones: keep (and update) the listed existing ones, drop the rest, insert the new ones.
     let keep: Vec<i64> = i.milestones.iter().filter_map(|m| m.id).collect();
-    let existing = ids(&tx, "SELECT id FROM study_goal_milestone WHERE goal_id = ?1", id)?;
+    let existing = ids(
+        &tx,
+        "SELECT id FROM study_goal_milestone WHERE goal_id = ?1",
+        id,
+    )?;
     for e in existing.iter().filter(|e| !keep.contains(e)) {
         tx.execute("DELETE FROM study_goal_milestone WHERE id = ?1", [e])?;
     }
@@ -356,11 +465,17 @@ pub fn save_goal(conn: &mut Connection, id: Option<i64>, i: &GoalInput, offset: 
     }
     tx.execute("DELETE FROM study_goal_card WHERE goal_id = ?1", [id])?;
     for c in &i.card_ids {
-        tx.execute("INSERT OR IGNORE INTO study_goal_card (goal_id, item_id) VALUES (?1, ?2)", params![id, c])?;
+        tx.execute(
+            "INSERT OR IGNORE INTO study_goal_card (goal_id, item_id) VALUES (?1, ?2)",
+            params![id, c],
+        )?;
     }
     tx.execute("DELETE FROM study_goal_skill WHERE goal_id = ?1", [id])?;
     for k in &i.skill_keys {
-        tx.execute("INSERT OR IGNORE INTO study_goal_skill (goal_id, skill_key) VALUES (?1, ?2)", params![id, k])?;
+        tx.execute(
+            "INSERT OR IGNORE INTO study_goal_skill (goal_id, skill_key) VALUES (?1, ?2)",
+            params![id, k],
+        )?;
     }
     snapshot(&tx, id, day)?;
     let goal = load_goal(&tx, id, day)?;
@@ -368,7 +483,12 @@ pub fn save_goal(conn: &mut Connection, id: Option<i64>, i: &GoalInput, offset: 
     Ok(goal)
 }
 
-pub fn set_status(conn: &mut Connection, id: i64, status: &str, offset: Option<i32>) -> AppResult<Goal> {
+pub fn set_status(
+    conn: &mut Connection,
+    id: i64,
+    status: &str,
+    offset: Option<i32>,
+) -> AppResult<Goal> {
     if !["active", "paused", "achieved", "abandoned"].contains(&status) {
         return Err(invalid("status", "Estado no válido"));
     }
@@ -384,11 +504,20 @@ pub fn set_status(conn: &mut Connection, id: i64, status: &str, offset: Option<i
     Ok(goal)
 }
 
-pub fn set_milestone_done(conn: &mut Connection, milestone_id: i64, done: bool, offset: Option<i32>) -> AppResult<Goal> {
+pub fn set_milestone_done(
+    conn: &mut Connection,
+    milestone_id: i64,
+    done: bool,
+    offset: Option<i32>,
+) -> AppResult<Goal> {
     let (day, _) = today(conn, offset)?;
     let tx = conn.transaction()?;
     let goal_id: i64 = tx
-        .query_row("SELECT goal_id FROM study_goal_milestone WHERE id = ?1", [milestone_id], |r| r.get(0))
+        .query_row(
+            "SELECT goal_id FROM study_goal_milestone WHERE id = ?1",
+            [milestone_id],
+            |r| r.get(0),
+        )
         .optional()?
         .ok_or_else(|| AppError::NotFound("El hito no existe".into()))?;
     tx.execute(
@@ -401,22 +530,39 @@ pub fn set_milestone_done(conn: &mut Connection, milestone_id: i64, done: bool, 
     Ok(goal)
 }
 
-pub fn add_check(conn: &mut Connection, goal_id: i64, occurred_on: Option<&str>, note: &str, rubric_ratio: Option<f64>, offset: Option<i32>) -> AppResult<Goal> {
+pub fn add_check(
+    conn: &mut Connection,
+    goal_id: i64,
+    occurred_on: Option<&str>,
+    note: &str,
+    rubric_ratio: Option<f64>,
+    offset: Option<i32>,
+) -> AppResult<Goal> {
     let (day, today_s) = today(conn, offset)?;
     let on = occurred_on.map(str::to_string).unwrap_or(today_s);
     if !g::is_valid_date(&on) {
         return Err(invalid("occurredOn", "Fecha no válida (AAAA-MM-DD)"));
     }
     if rubric_ratio.is_some_and(|r| !(0.0..=1.0).contains(&r)) {
-        return Err(invalid("rubricRatio", "El porcentaje de rúbrica va de 0 a 1"));
+        return Err(invalid(
+            "rubricRatio",
+            "El porcentaje de rúbrica va de 0 a 1",
+        ));
     }
     let tx = conn.transaction()?;
     let kind: String = tx
-        .query_row("SELECT measure_kind FROM study_goal WHERE id = ?1", [goal_id], |r| r.get(0))
+        .query_row(
+            "SELECT measure_kind FROM study_goal WHERE id = ?1",
+            [goal_id],
+            |r| r.get(0),
+        )
         .optional()?
         .ok_or_else(|| AppError::NotFound("La meta no existe".into()))?;
     if kind != "manual_checks" {
-        return Err(invalid("goalId", "Esta meta no se mide con comprobaciones manuales"));
+        return Err(invalid(
+            "goalId",
+            "Esta meta no se mide con comprobaciones manuales",
+        ));
     }
     tx.execute("INSERT INTO study_goal_check (goal_id, occurred_on, note, rubric_ratio) VALUES (?1,?2,?3,?4)", params![goal_id, on, note.trim(), rubric_ratio])?;
     snapshot(&tx, goal_id, day)?;
@@ -429,13 +575,21 @@ pub fn void_check(conn: &mut Connection, check_id: i64, offset: Option<i32>) -> 
     let (day, _) = today(conn, offset)?;
     let tx = conn.transaction()?;
     let (goal_id, on, voids): (i64, String, Option<i64>) = tx
-        .query_row("SELECT goal_id, occurred_on, voids_id FROM study_goal_check WHERE id = ?1", [check_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+        .query_row(
+            "SELECT goal_id, occurred_on, voids_id FROM study_goal_check WHERE id = ?1",
+            [check_id],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )
         .optional()?
         .ok_or_else(|| AppError::NotFound("La comprobación no existe".into()))?;
     if voids.is_some() {
         return Err(invalid("checkId", "Una anulación no se puede anular"));
     }
-    let already: i64 = tx.query_row("SELECT count(*) FROM study_goal_check WHERE voids_id = ?1", [check_id], |r| r.get(0))?;
+    let already: i64 = tx.query_row(
+        "SELECT count(*) FROM study_goal_check WHERE voids_id = ?1",
+        [check_id],
+        |r| r.get(0),
+    )?;
     if already > 0 {
         return Err(invalid("checkId", "La comprobación ya está anulada"));
     }
@@ -448,8 +602,24 @@ pub fn void_check(conn: &mut Connection, check_id: i64, offset: Option<i32>) -> 
 
 pub fn history(conn: &Connection, goal_id: i64) -> AppResult<Vec<HistoryEntry>> {
     let mut st = conn.prepare("SELECT id, created_at, snapshot_json FROM study_goal_history WHERE goal_id = ?1 ORDER BY id DESC")?;
-    let rows = st.query_map([goal_id], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?)))?.collect::<Result<Vec<_>, _>>()?;
-    rows.into_iter().map(|(id, created_at, s)| Ok(HistoryEntry { id, created_at, snapshot: serde_json::from_str(&s)? })).collect()
+    let rows = st
+        .query_map([goal_id], |r| {
+            Ok((
+                r.get::<_, i64>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, String>(2)?,
+            ))
+        })?
+        .collect::<Result<Vec<_>, _>>()?;
+    rows.into_iter()
+        .map(|(id, created_at, s)| {
+            Ok(HistoryEntry {
+                id,
+                created_at,
+                snapshot: serde_json::from_str(&s)?,
+            })
+        })
+        .collect()
 }
 
 pub fn templates(domain_id: Option<&str>) -> Vec<Template> {
@@ -457,12 +627,20 @@ pub fn templates(domain_id: Option<&str>) -> Vec<Template> {
 }
 
 /// Active goals with their deadline day, for the calendar and the daily plan.
-pub fn active_deadlines(conn: &Connection, from: &str, to: &str) -> AppResult<Vec<(i64, String, String, String)>> {
+pub fn active_deadlines(
+    conn: &Connection,
+    from: &str,
+    to: &str,
+) -> AppResult<Vec<(i64, String, String, String)>> {
     let mut st = conn.prepare(
         "SELECT id, domain_id, title, deadline_on FROM study_goal
          WHERE status = 'active' AND deadline_on BETWEEN ?1 AND ?2 ORDER BY deadline_on, id",
     )?;
-    let v = st.query_map([from, to], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?.collect::<Result<Vec<_>, _>>()?;
+    let v = st
+        .query_map([from, to], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))
+        })?
+        .collect::<Result<Vec<_>, _>>()?;
     let _ = iso_day_number;
     Ok(v)
 }

@@ -93,27 +93,42 @@ pub fn validate(i: &GoalInput) -> Vec<Issue> {
     let mut v = Vec::new();
     let t = i.title.trim();
     if t.is_empty() || t.chars().count() > TITLE_MAX {
-        v.push(Issue::new("title", "El título es obligatorio (máx. 200 caracteres)"));
+        v.push(Issue::new(
+            "title",
+            "El título es obligatorio (máx. 200 caracteres)",
+        ));
     }
     if !(1..=TARGET_MAX).contains(&i.target_value) {
-        v.push(Issue::new("targetValue", "El objetivo debe ser un número entre 1 y 100000"));
+        v.push(Issue::new(
+            "targetValue",
+            "El objetivo debe ser un número entre 1 y 100000",
+        ));
     }
     if !(1..=3).contains(&i.priority) {
         v.push(Issue::new("priority", "La prioridad va de 1 a 3"));
     }
     if let Some(d) = &i.deadline_on {
         if !is_valid_date(d) {
-            v.push(Issue::new("deadlineOn", "Fecha límite no válida (AAAA-MM-DD)"));
+            v.push(Issue::new(
+                "deadlineOn",
+                "Fecha límite no válida (AAAA-MM-DD)",
+            ));
         }
     }
     if let Some(d) = &i.started_on {
         if !is_valid_date(d) {
-            v.push(Issue::new("startedOn", "Fecha de inicio no válida (AAAA-MM-DD)"));
+            v.push(Issue::new(
+                "startedOn",
+                "Fecha de inicio no válida (AAAA-MM-DD)",
+            ));
         }
     }
     if let (Some(a), Some(b)) = (&i.started_on, &i.deadline_on) {
         if is_valid_date(a) && is_valid_date(b) && b < a {
-            v.push(Issue::new("deadlineOn", "La fecha límite es anterior al inicio"));
+            v.push(Issue::new(
+                "deadlineOn",
+                "La fecha límite es anterior al inicio",
+            ));
         }
     }
     if let Some(s) = &i.measure.min_status {
@@ -122,25 +137,40 @@ pub fn validate(i: &GoalInput) -> Vec<Issue> {
         }
     }
     if i.measure_kind == MeasureKind::CardsStatus && i.measure.min_status.is_none() {
-        v.push(Issue::new("measure.minStatus", "Elige el estado que deben alcanzar las tarjetas"));
+        v.push(Issue::new(
+            "measure.minStatus",
+            "Elige el estado que deben alcanzar las tarjetas",
+        ));
     }
     if i.measure.linked_cards && i.card_ids.is_empty() && i.measure_kind == MeasureKind::CardsStatus
     {
-        v.push(Issue::new("cardIds", "Vincula al menos una tarjeta o desactiva «solo tarjetas vinculadas»"));
+        v.push(Issue::new(
+            "cardIds",
+            "Vincula al menos una tarjeta o desactiva «solo tarjetas vinculadas»",
+        ));
     }
     if i.measure_kind == MeasureKind::PracticeSuccesses
         && i.measure.method_key.is_none()
         && i.skill_keys.is_empty()
     {
-        v.push(Issue::new("measure.methodKey", "Indica un método o vincula una habilidad"));
+        v.push(Issue::new(
+            "measure.methodKey",
+            "Indica un método o vincula una habilidad",
+        ));
     }
     for (n, m) in i.milestones.iter().enumerate() {
         if m.title.trim().is_empty() {
-            v.push(Issue::new(format!("milestones.{n}.title"), "El hito necesita título"));
+            v.push(Issue::new(
+                format!("milestones.{n}.title"),
+                "El hito necesita título",
+            ));
         }
         if let Some(t) = m.target_value {
             if !(1..=i.target_value.max(1)).contains(&t) {
-                v.push(Issue::new(format!("milestones.{n}.targetValue"), "El valor del hito debe estar entre 1 y el objetivo"));
+                v.push(Issue::new(
+                    format!("milestones.{n}.targetValue"),
+                    "El valor del hito debe estar entre 1 y el objetivo",
+                ));
             }
         }
     }
@@ -199,11 +229,18 @@ pub fn milestone_reached(target: Option<i64>, done: bool, current: i64) -> bool 
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
-#[serde(rename_all = "camelCase", rename_all_fields = "camelCase", tag = "state")]
+#[serde(
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase",
+    tag = "state"
+)]
 pub enum Deadline {
     None,
     /// Units per week still needed (informative only).
-    Pace { per_week: f64, days_left: i64 },
+    Pace {
+        per_week: f64,
+        days_left: i64,
+    },
     /// Neutral notice: no counter of days overdue is exposed.
     Passed,
     Achieved,
@@ -227,7 +264,10 @@ pub fn deadline_state(
     }
     let weeks = (left.max(1) as f64) / 7.0;
     let per_week = ((target - current) as f64 / weeks * 10.0).round() / 10.0;
-    Deadline::Pace { per_week, days_left: left }
+    Deadline::Pace {
+        per_week,
+        days_left: left,
+    }
 }
 
 /// Plantillas de ejemplo (solo rellenan el formulario; no crean nada).
@@ -248,18 +288,138 @@ pub struct Template {
 pub fn templates(domain_id: Option<&str>) -> Vec<Template> {
     use MeasureKind::*;
     let all = [
-        t("en_100_expressions", "english", "Aprender 100 expresiones", "expresiones", 100, CardsStatus, Some("expression"), Some("consolidated"), None),
-        t("en_explain_5min", "english", "Dar una explicación de 5 minutos en inglés", "explicaciones", 1, ManualChecks, None, None, None),
-        t("en_fluency_task", "english", "Mejorar la fluidez oral en una tarea elegida", "prácticas correctas", 5, PracticeSuccesses, None, None, Some("speaking")),
-        t("hi_roman_republic", "history", "Entender la República romana", "conceptos consolidados", 20, CardsStatus, Some("concept"), Some("consolidated"), None),
-        t("hi_20_events", "history", "Explicar 20 acontecimientos históricos", "acontecimientos", 20, CardsStatus, Some("event"), Some("applied"), None),
-        t("hi_timeline", "history", "Construir una cronología de un periodo", "cronologías", 1, ManualChecks, None, None, None),
-        t("rh_3min_argument", "rhetoric", "Pronunciar un argumento de 3 minutos", "argumentos", 1, ManualChecks, None, None, None),
-        t("rh_5_speeches", "rhetoric", "Analizar cinco discursos", "discursos", 5, CardsStatus, Some("speech"), Some("understanding"), None),
-        t("rh_structured_arg", "rhetoric", "Construir un argumento estructurado", "prácticas correctas", 3, PracticeSuccesses, None, None, Some("argument_building")),
-        t("hu_30_observations", "humor", "Crear 30 observaciones originales", "observaciones", 30, CardsCreated, Some("observation"), None, None),
-        t("hu_10_premises", "humor", "Desarrollar diez premisas originales", "premisas", 10, CardsCreated, Some("premise"), None, None),
-        t("hu_notebook", "humor", "Montar un cuaderno de comedia personal", "entradas", 20, CardsCreated, None, None, None),
+        t(
+            "en_100_expressions",
+            "english",
+            "Aprender 100 expresiones",
+            "expresiones",
+            100,
+            CardsStatus,
+            Some("expression"),
+            Some("consolidated"),
+            None,
+        ),
+        t(
+            "en_explain_5min",
+            "english",
+            "Dar una explicación de 5 minutos en inglés",
+            "explicaciones",
+            1,
+            ManualChecks,
+            None,
+            None,
+            None,
+        ),
+        t(
+            "en_fluency_task",
+            "english",
+            "Mejorar la fluidez oral en una tarea elegida",
+            "prácticas correctas",
+            5,
+            PracticeSuccesses,
+            None,
+            None,
+            Some("speaking"),
+        ),
+        t(
+            "hi_roman_republic",
+            "history",
+            "Entender la República romana",
+            "conceptos consolidados",
+            20,
+            CardsStatus,
+            Some("concept"),
+            Some("consolidated"),
+            None,
+        ),
+        t(
+            "hi_20_events",
+            "history",
+            "Explicar 20 acontecimientos históricos",
+            "acontecimientos",
+            20,
+            CardsStatus,
+            Some("event"),
+            Some("applied"),
+            None,
+        ),
+        t(
+            "hi_timeline",
+            "history",
+            "Construir una cronología de un periodo",
+            "cronologías",
+            1,
+            ManualChecks,
+            None,
+            None,
+            None,
+        ),
+        t(
+            "rh_3min_argument",
+            "rhetoric",
+            "Pronunciar un argumento de 3 minutos",
+            "argumentos",
+            1,
+            ManualChecks,
+            None,
+            None,
+            None,
+        ),
+        t(
+            "rh_5_speeches",
+            "rhetoric",
+            "Analizar cinco discursos",
+            "discursos",
+            5,
+            CardsStatus,
+            Some("speech"),
+            Some("understanding"),
+            None,
+        ),
+        t(
+            "rh_structured_arg",
+            "rhetoric",
+            "Construir un argumento estructurado",
+            "prácticas correctas",
+            3,
+            PracticeSuccesses,
+            None,
+            None,
+            Some("argument_building"),
+        ),
+        t(
+            "hu_30_observations",
+            "humor",
+            "Crear 30 observaciones originales",
+            "observaciones",
+            30,
+            CardsCreated,
+            Some("observation"),
+            None,
+            None,
+        ),
+        t(
+            "hu_10_premises",
+            "humor",
+            "Desarrollar diez premisas originales",
+            "premisas",
+            10,
+            CardsCreated,
+            Some("premise"),
+            None,
+            None,
+        ),
+        t(
+            "hu_notebook",
+            "humor",
+            "Montar un cuaderno de comedia personal",
+            "entradas",
+            20,
+            CardsCreated,
+            None,
+            None,
+            None,
+        ),
     ];
     all.into_iter()
         .filter(|x| domain_id.is_none_or(|d| x.domain_id == d))
@@ -278,7 +438,17 @@ fn t(
     min_status: Option<&'static str>,
     skill_key: Option<&'static str>,
 ) -> Template {
-    Template { key, domain_id, title, unit, target_value, measure_kind, card_type_key, min_status, skill_key }
+    Template {
+        key,
+        domain_id,
+        title,
+        unit,
+        target_value,
+        measure_kind,
+        card_type_key,
+        min_status,
+        skill_key,
+    }
 }
 
 #[cfg(test)]
@@ -344,8 +514,14 @@ mod tests {
     #[test]
     fn milestone_value_cannot_exceed_target() {
         let mut i = input();
-        i.milestones = vec![MilestoneInput { id: None, title: "25".into(), target_value: Some(150) }];
-        assert!(validate(&i).iter().any(|x| x.path == "milestones.0.targetValue"));
+        i.milestones = vec![MilestoneInput {
+            id: None,
+            title: "25".into(),
+            target_value: Some(150),
+        }];
+        assert!(validate(&i)
+            .iter()
+            .any(|x| x.path == "milestones.0.targetValue"));
     }
 
     #[test]
@@ -360,15 +536,24 @@ mod tests {
     fn pace_is_informative_and_passed_deadline_is_neutral() {
         let today = iso_day_number("2026-12-10").unwrap();
         match deadline_state(30, 100, Some("2027-01-07"), today) {
-            Deadline::Pace { per_week, days_left } => {
+            Deadline::Pace {
+                per_week,
+                days_left,
+            } => {
                 assert_eq!(days_left, 28);
                 assert!((per_week - 17.5).abs() < 1e-9);
             }
             o => panic!("{o:?}"),
         }
-        assert_eq!(deadline_state(30, 100, Some("2026-12-01"), today), Deadline::Passed);
+        assert_eq!(
+            deadline_state(30, 100, Some("2026-12-01"), today),
+            Deadline::Passed
+        );
         assert_eq!(deadline_state(30, 100, None, today), Deadline::None);
-        assert_eq!(deadline_state(100, 100, Some("2026-12-01"), today), Deadline::Achieved);
+        assert_eq!(
+            deadline_state(100, 100, Some("2026-12-01"), today),
+            Deadline::Achieved
+        );
     }
 
     #[test]
@@ -376,7 +561,12 @@ mod tests {
         let i = input();
         let e = explain(i.measure_kind, &i.measure, "2026-12-01", 0);
         assert!(e.contains("consolidated") && e.contains("expression"));
-        let e = explain(MeasureKind::CardsCreated, &Measure::default(), "2026-12-01", 0);
+        let e = explain(
+            MeasureKind::CardsCreated,
+            &Measure::default(),
+            "2026-12-01",
+            0,
+        );
         assert!(e.contains("2026-12-01"));
     }
 

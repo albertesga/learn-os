@@ -41,20 +41,33 @@ fn full_domain() -> DomainInput {
     d.due_reviews = 40;
     d.review_minutes = 40;
     d.new_cards = 6;
-    d.skills_due = vec![SkillBrief { plan_id: 3, label: "Speaking".into() }];
+    d.skills_due = vec![SkillBrief {
+        plan_id: 3,
+        label: "Speaking".into(),
+    }];
     d
 }
 
 #[test]
 fn plan_is_deterministic() {
-    let i = input(vec![full_domain(), { let mut d = dom("hi"); d.new_cards = 4; d }]);
+    let i = input(vec![full_domain(), {
+        let mut d = dom("hi");
+        d.new_cards = 4;
+        d
+    }]);
     assert_eq!(build_plan(&i), build_plan(&i));
 }
 
 #[test]
 fn review_is_capped_and_plan_mixes_kinds() {
     let p = build_plan(&input(vec![full_domain()]));
-    let sum = |k: &str| p.blocks.iter().filter(|b| b.kind == k).map(|b| b.minutes).sum::<u32>();
+    let sum = |k: &str| {
+        p.blocks
+            .iter()
+            .filter(|b| b.kind == k)
+            .map(|b| b.minutes)
+            .sum::<u32>()
+    };
     assert_eq!(sum("review"), 30);
     assert!(sum("new") > 0 && sum("skill") > 0);
     assert!(p.planned_minutes <= p.budget_minutes);
@@ -121,12 +134,24 @@ fn video_preference_used_when_available() {
     d.preferred_format = "video".into();
     d.video_available = true;
     let p = build_plan(&input(vec![d]));
-    assert_eq!(p.blocks.iter().find(|b| b.kind == "new").unwrap().entry_kind, "video");
+    assert_eq!(
+        p.blocks
+            .iter()
+            .find(|b| b.kind == "new")
+            .unwrap()
+            .entry_kind,
+        "video"
+    );
 }
 
 #[test]
 fn blocks_respect_session_max() {
-    let mut i = input(vec![{ let mut d = dom("en"); d.review_minutes = 90; d.due_reviews = 90; d }]);
+    let mut i = input(vec![{
+        let mut d = dom("en");
+        d.review_minutes = 90;
+        d.due_reviews = 90;
+        d
+    }]);
     i.daily_minutes = 120;
     i.available_today = 120;
     i.weekly_minutes = 600;
@@ -135,7 +160,10 @@ fn blocks_respect_session_max() {
     let p = build_plan(&i);
     assert!(p.blocks.len() >= 3);
     assert!(p.blocks.iter().all(|b| b.minutes <= 30));
-    assert!(p.blocks.iter().all(|b| b.reasons.iter().any(|r| r.rule == "session_max")));
+    assert!(p
+        .blocks
+        .iter()
+        .all(|b| b.reasons.iter().any(|r| r.rule == "session_max")));
 }
 
 #[test]
@@ -154,7 +182,13 @@ fn heavier_domain_gets_more_time() {
     b.review_minutes = 60;
     b.priority_rank = Some(9);
     let p = build_plan(&input(vec![a, b]));
-    let m = |id: &str| p.blocks.iter().filter(|x| x.domain_id == id).map(|x| x.minutes).sum::<u32>();
+    let m = |id: &str| {
+        p.blocks
+            .iter()
+            .filter(|x| x.domain_id == id)
+            .map(|x| x.minutes)
+            .sum::<u32>()
+    };
     assert!(m("a") > m("b"));
 }
 

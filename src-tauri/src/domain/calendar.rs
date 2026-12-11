@@ -57,7 +57,10 @@ pub fn split_minutes(total: u32, max: u32) -> Option<Vec<u32>> {
 pub fn validate_entry(i: &EntryInput, session_max: u32) -> Vec<Issue> {
     let mut v = Vec::new();
     if i.title.trim().is_empty() || i.title.chars().count() > 200 {
-        v.push(Issue::new("title", "El título es obligatorio (máx. 200 caracteres)"));
+        v.push(Issue::new(
+            "title",
+            "El título es obligatorio (máx. 200 caracteres)",
+        ));
     }
     if !super::goals::is_valid_date(&i.planned_on) {
         v.push(Issue::new("plannedOn", "Fecha no válida (AAAA-MM-DD)"));
@@ -66,10 +69,19 @@ pub fn validate_entry(i: &EntryInput, session_max: u32) -> Vec<Issue> {
         v.push(Issue::new("startTime", "Hora no válida (HH:MM)"));
     }
     if !(MIN_MINUTES..=MAX_MINUTES).contains(&i.planned_minutes) {
-        v.push(Issue::new("plannedMinutes", "La duración va de 5 a 240 minutos"));
+        v.push(Issue::new(
+            "plannedMinutes",
+            "La duración va de 5 a 240 minutos",
+        ));
     } else if i.planned_minutes > session_max {
         let hint = split_minutes(i.planned_minutes, session_max)
-            .map(|p| format!(" Puedes dividirlo en {} sesiones de {} min.", p.len(), p.iter().map(u32::to_string).collect::<Vec<_>>().join("+")))
+            .map(|p| {
+                format!(
+                    " Puedes dividirlo en {} sesiones de {} min.",
+                    p.len(),
+                    p.iter().map(u32::to_string).collect::<Vec<_>>().join("+")
+                )
+            })
             .unwrap_or_default();
         v.push(Issue::new(
             "plannedMinutes",
@@ -77,7 +89,10 @@ pub fn validate_entry(i: &EntryInput, session_max: u32) -> Vec<Issue> {
         ));
     }
     if i.linked_kind.is_some() != i.linked_id.is_some() {
-        v.push(Issue::new("linkedKind", "El vínculo necesita tipo e identificador"));
+        v.push(Issue::new(
+            "linkedKind",
+            "El vínculo necesita tipo e identificador",
+        ));
     }
     if let Some(k) = &i.linked_kind {
         if !LINK_KINDS.contains(&k.as_str()) {
@@ -152,7 +167,13 @@ mod tests {
         i.planned_minutes = 2;
         i.linked_kind = Some("goal".into());
         let paths: Vec<_> = validate_entry(&i, 45).into_iter().map(|x| x.path).collect();
-        for p in ["title", "plannedOn", "startTime", "plannedMinutes", "linkedKind"] {
+        for p in [
+            "title",
+            "plannedOn",
+            "startTime",
+            "plannedMinutes",
+            "linkedKind",
+        ] {
             assert!(paths.contains(&p.to_string()), "{p}");
         }
     }
@@ -169,9 +190,18 @@ mod tests {
     fn next_study_day_skips_rest_and_full_days() {
         // Days 0 and 1 are not study days; day 2 is full; day 3 has room.
         let ctx = |d: i64| match d {
-            0 | 1 => DayCtx { is_study: false, free_minutes: 0 },
-            2 => DayCtx { is_study: true, free_minutes: 10 },
-            _ => DayCtx { is_study: true, free_minutes: 60 },
+            0 | 1 => DayCtx {
+                is_study: false,
+                free_minutes: 0,
+            },
+            2 => DayCtx {
+                is_study: true,
+                free_minutes: 10,
+            },
+            _ => DayCtx {
+                is_study: true,
+                free_minutes: 60,
+            },
         };
         assert_eq!(next_study_day(0, 30, ctx), Some(3));
         assert_eq!(next_study_day(0, 5, ctx), Some(2));
@@ -179,7 +209,10 @@ mod tests {
 
     #[test]
     fn next_study_day_gives_up_after_sixty_days() {
-        let never = |_d: i64| DayCtx { is_study: false, free_minutes: 0 };
+        let never = |_d: i64| DayCtx {
+            is_study: false,
+            free_minutes: 0,
+        };
         assert_eq!(next_study_day(0, 5, never), None);
     }
 }

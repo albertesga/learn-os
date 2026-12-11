@@ -1,10 +1,14 @@
 pub mod app;
+pub mod calendar;
 pub mod capture;
 pub mod focus;
+pub mod goals;
+pub mod graph;
 pub mod import;
 pub mod knowledge;
 pub mod methodology;
 pub mod organization;
+pub mod planning;
 pub mod practice;
 pub mod profile;
 pub mod retrieval;

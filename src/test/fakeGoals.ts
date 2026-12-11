@@ -1,0 +1,25 @@
+import type { Goal } from '@/lib/ipc/goals';
+
+export const fakeGoal = (over: Partial<Goal> = {}): Goal => ({
+  id: 1,
+  domainId: 'english',
+  title: 'Aprender 100 expresiones',
+  startLevel: 'B1',
+  targetValue: 100,
+  unit: 'expresiones',
+  deadlineOn: null,
+  priority: 2,
+  status: 'active',
+  measureKind: 'cards_status',
+  measure: { cardTypeKey: 'expression', minStatus: 'consolidated', linkedCards: false },
+  startedOn: '2026-12-01',
+  createdAt: '2026-12-01T10:00:00.000Z',
+  updatedAt: '2026-12-01T10:00:00.000Z',
+  milestones: [{ id: 1, title: '25 expresiones', targetValue: 25, doneAt: null, reached: true }],
+  cardIds: [],
+  skillKeys: [],
+  checks: [],
+  progress: { current: 37, target: 100, explanation: 'Tarjetas con estado «consolidated» o superior (tipo «expression»).' },
+  deadline: { state: 'none' },
+  ...over,
+});

@@ -14,9 +14,13 @@ import { FocusSummaryView, minutesOf } from './FocusSummary';
 import { useDailyPlan, useFocusHistory, useFocusSession, useFocusSetup, useOpenSession, usePlanPreview, useStartSession } from './useFocus';
 
 export interface FocusEntry {
-  itemId: number;
-  itemTitle: string;
+  /** Card to study (button in the card detail); absent when launched from the calendar. */
+  itemId?: number;
+  itemTitle?: string;
   domainId: string;
+  /** Prefilled from a calendar entry. */
+  minutes?: number;
+  objective?: string;
 }
 
 interface Props {
@@ -152,10 +156,10 @@ function StartForm({ entry, plan, onStarted }: { entry?: FocusEntry; plan: Extra
   const [domainId, setDomainId] = useState<string | null>(plan?.domainId ?? entry?.domainId ?? null);
   const current = domainId ?? domains[0]?.id ?? null;
   const setup = useFocusSetup(current);
-  const [origin, setOrigin] = useState<FocusOrigin>(plan ? 'daily_plan' : entry ? 'card' : 'domain');
+  const [origin, setOrigin] = useState<FocusOrigin>(plan ? 'daily_plan' : entry?.itemId ? 'card' : 'domain');
   const [topicId, setTopicId] = useState<number | null>(null);
-  const [objective, setObjective] = useState('');
-  const [minutes, setMinutes] = useState<number | null>(plan?.minutes ?? null);
+  const [objective, setObjective] = useState(entry?.objective ?? '');
+  const [minutes, setMinutes] = useState<number | null>(plan?.minutes ?? entry?.minutes ?? null);
   const [custom, setCustom] = useState('');
   const [choices, setChoices] = useState<Record<string, StageChoice> | null>(null);
   const start = useStartSession();
@@ -191,8 +195,8 @@ function StartForm({ entry, plan, onStarted }: { entry?: FocusEntry; plan: Extra
   if (profile.isPending) return <p className="text-muted-foreground">Cargando…</p>;
 
   const originDisabled = (o: FocusOrigin): string | null => {
-    if (o === 'card' && !entry) return 'Abre una tarjeta en la Biblioteca y pulsa «Sesión Focus».';
-    if (o === 'card' && entry && entry.domainId !== current) return 'La tarjeta es de otro dominio.';
+    if (o === 'card' && !entry?.itemId) return 'Abre una tarjeta en la Biblioteca y pulsa «Sesión Focus».';
+    if (o === 'card' && entry?.itemId && entry.domainId !== current) return 'La tarjeta es de otro dominio.';
     if (o === 'review_queue' && setup.data?.dueCount === 0) return 'No hay repasos vencidos en este dominio.';
     if (o === 'daily_plan' && !plan) return 'Pulsa «Usar este plan» en el plan diario.';
     return null;
@@ -234,7 +238,7 @@ function StartForm({ entry, plan, onStarted }: { entry?: FocusEntry; plan: Extra
               );
             })}
           </div>
-          {origin === 'card' && entry && <p className="mt-1 text-muted-foreground">Tarjeta: {entry.itemTitle}</p>}
+          {origin === 'card' && entry?.itemId && <p className="mt-1 text-muted-foreground">Tarjeta: {entry.itemTitle}</p>}
           {setup.data?.dueCount === 0 && <p className="mt-1 text-xs text-muted-foreground">Cola de repaso: {originDisabled('review_queue')}</p>}
         </fieldset>
       </div>

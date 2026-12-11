@@ -12,6 +12,7 @@ pub mod organization;
 pub mod planning;
 pub mod practice;
 pub mod profile;
+pub mod reports;
 pub mod retrieval;
 pub mod review;
 pub mod skills;

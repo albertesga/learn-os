@@ -19,14 +19,14 @@ pub const LONG_TERM_DAYS: f64 = 30.0;
 /// Minimum comparable observations per period to declare a trend (product convention).
 pub const MIN_OBSERVATIONS: u32 = crate::domain::analytics::stats::DEFAULT_MIN_OBSERVATIONS;
 
-const SECS: &str = "CAST(strftime('%s', {c}) AS INTEGER)";
+pub(crate) const SECS: &str = "CAST(strftime('%s', {c}) AS INTEGER)";
 
-fn secs(col: &str) -> String {
+pub(crate) fn secs(col: &str) -> String {
     SECS.replace("{c}", col)
 }
 
 /// `[start, end)` filter over a timestamp column, parameters ?1 and ?2.
-fn within(col: &str) -> String {
+pub(crate) fn within(col: &str) -> String {
     format!("{s} >= ?1 AND {s} < ?2", s = secs(col))
 }
 
@@ -51,7 +51,8 @@ pub struct DimensionResult {
 pub struct DomainAnalytics {
     pub domain_id: String,
     pub domain_name: String,
-    pub period: Period,
+    /// `None` for custom windows such as a calendar month or year (reports).
+    pub period: Option<Period>,
     pub windows: Windows,
     pub groups: Vec<IndicatorGroup>,
     pub practice_by_dimension: Vec<DimensionResult>,
@@ -72,7 +73,7 @@ fn domain_name(conn: &Connection, id: &str) -> AppResult<String> {
     })
 }
 
-fn scalar(
+pub(crate) fn scalar(
     conn: &Connection,
     sql: &str,
     start: i64,
@@ -183,10 +184,21 @@ pub fn domain_analytics(
     period: Period,
     offset_minutes: Option<i32>,
 ) -> AppResult<DomainAnalytics> {
-    let name = domain_name(conn, domain_id)?;
     let (_, _, off) = today_string(conn, offset_minutes)?;
     let now = db_now(conn)?;
     let w = windows(period, now, off);
+    domain_analytics_in(conn, domain_id, Some(period), w, off)
+}
+
+/// Analytics of one domain over explicit windows (current and optional previous).
+pub fn domain_analytics_in(
+    conn: &Connection,
+    domain_id: &str,
+    period: Option<Period>,
+    w: Windows,
+    off: i32,
+) -> AppResult<DomainAnalytics> {
+    let name = domain_name(conn, domain_id)?;
     let d = Some(domain_id);
     use IndicatorKind::*;
 

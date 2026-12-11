@@ -75,7 +75,7 @@ const windowsSchema = z.object({
 export const domainAnalyticsSchema = z.object({
   domainId: z.string(),
   domainName: z.string(),
-  period: z.enum(PERIODS),
+  period: z.enum(PERIODS).nullable(),
   windows: windowsSchema,
   groups: z.array(z.object({ kind: kindSchema, title: z.string(), indicators: z.array(indicatorSchema) })),
   practiceByDimension: z.array(z.object({ dimensionKey: z.string(), label: z.string(), comparison: comparisonModel })),

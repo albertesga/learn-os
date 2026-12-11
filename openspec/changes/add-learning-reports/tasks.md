@@ -1,7 +1,0 @@
-- [ ] 1. `domain/reports/` secciones mensual y anual sobre consultas de analítica. Test: coherencia con analítica y clasificación consumo/recuerdo/aplicación.
-- [ ] 2. Reglas de atención y sugerencias deterministas. Test: umbrales y datos insuficientes.
-- [ ] 3. Migración `report_snapshot` + `milestone` con triggers append-only. Test: UPDATE/DELETE rechazados; migración conserva datos.
-- [ ] 4. `db/reports.rs` + hitos derivados. Test con BD en memoria.
-- [ ] 5. Comandos IPC y `src/lib/ipc/reports.ts`.
-- [ ] 6. UI informe mensual, anual y línea de tiempo (vista imprimible).
-- [ ] 7. Tests de componentes y prueba offline.

@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { BarChart3, BookOpen, BookOpenText, CalendarDays, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
+import { BarChart3, BookOpen, FileText, BookOpenText, CalendarDays, Dumbbell, FlaskConical, RotateCcw, Inbox, Library, MonitorPlay, Network, Target, Timer, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getAppInfo } from '@/lib/ipc/app';
 import { QuickCapture } from '@/features/capture/QuickCapture';
 import { useInboxCounts } from '@/features/capture/useCapture';
 import { cn } from '@/lib/utils';
 
-export type Section = 'plan' | 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'analytics' | 'graph' | 'methods' | 'profile';
+export type Section = 'plan' | 'inbox' | 'library' | 'sources' | 'focus' | 'review' | 'video' | 'practice' | 'goals' | 'analytics' | 'reports' | 'graph' | 'methods' | 'profile';
 
 const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'plan', label: 'Plan', icon: CalendarDays },
@@ -19,6 +19,7 @@ const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'practice', label: 'Practicar', icon: Dumbbell },
   { id: 'goals', label: 'Metas', icon: Target },
   { id: 'analytics', label: 'Progreso', icon: BarChart3 },
+  { id: 'reports', label: 'Informes', icon: FileText },
   { id: 'graph', label: 'Grafo', icon: Network },
   { id: 'methods', label: 'Métodos', icon: FlaskConical },
   { id: 'profile', label: 'Perfil', icon: UserRound },
@@ -39,7 +40,7 @@ export function AppShell({ children, section, onNavigate, bare = false }: Props)
     <div className="flex min-h-screen flex-col">
       {/* `bare` unmounts the header only; <main> keeps its slot so the children keep their state. */}
       {!bare && (
-        <header className="flex items-center justify-between border-b bg-card px-6 py-3">
+        <header className="flex items-center justify-between border-b bg-card px-6 py-3 print:hidden">
           <div className="flex items-center gap-2 font-semibold tracking-tight">
             <BookOpen aria-hidden className="size-5 text-primary" />
             LEARN OS

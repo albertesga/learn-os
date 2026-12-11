@@ -14,6 +14,7 @@ pub mod migrations;
 pub mod planning;
 pub mod practice;
 pub mod profile;
+pub mod reports;
 pub mod retrieval_prompts;
 pub mod review;
 pub mod skill_practice;

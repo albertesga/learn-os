@@ -10,3 +10,9 @@
 ## Supuestos
 - Mes natural en zona local; año natural.
 - Un informe con datos insuficientes lo declara en la sección en vez de omitirla.
+
+## Implementación (notas)
+- Migración `0029_learning_reports.sql` (`report_snapshot`, `milestone`, ambas append-only con triggers). La Fase 7 deberá renumerar a partir de 0030.
+- Las secciones del informe reutilizan `domain_analytics_in` sobre ventanas de mes/año natural, de modo que las cifras coinciden con la analítica (test de coherencia).
+- El PDF se obtiene con `window.print()` (diálogo del sistema; solo macOS): vista imprimible sin navegación.
+- "Habilidades practicadas" muestra intentos de práctica por capacidad; no se infieren niveles.

@@ -16,6 +16,7 @@ pub mod methodology;
 pub mod profile;
 pub mod profile_rules;
 pub mod recommendations;
+pub mod reports;
 pub mod retrieval_prompt;
 pub mod review;
 pub mod review_queue;

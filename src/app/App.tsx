@@ -18,7 +18,8 @@ import type { Recommendation } from '@/lib/ipc/planning';
 import { InboxHome } from '@/features/capture/InboxHome';
 import { ExtractionPanel } from '@/features/sources/ExtractionPanel';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
-import { AppShell, type Section } from './AppShell';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { AppShell, SECTION_LABELS, type Section } from './AppShell';
 import { Providers } from './providers';
 
 function Sections() {
@@ -70,30 +71,39 @@ function Sections() {
   // Until onboarding is finished the profile is the natural starting point.
   const section: Section = chosen ?? (profile.data?.onboardingCompletedAt ? 'library' : 'profile');
   const focus = section === 'focus' && <FocusHome key={jump.n} entry={jump.focus} onImmersiveChange={onImmersiveChange} />;
+  // A crash in one screen stays inside it: the sidebar keeps working and the user can leave or retry.
+  const fallback: Section = section === 'plan' ? 'library' : 'plan';
   return (
     <AppShell section={section} onNavigate={navigate} bare={immersive && section === 'focus'}>
-      {section === 'plan' && <PlannerHome key={jump.n} onLaunch={launch} onOpenRecommendation={openRecommendation} onOpenProfile={() => navigate('profile')} />}
-      {section === 'inbox' && <InboxHome key={jump.n} onOpenItem={openItem} onOpenSource={openSource} />}
-      {section === 'library' && <KnowledgeLibrary key={jump.n} initialItemId={jump.itemId} onStartFocus={startFocus} />}
-      {section === 'sources' && (
-        <SourcesHome
-          key={jump.n}
-          onOpenItem={openItem}
-          initialSourceId={jump.sourceId}
-          renderExtraction={(d) => <ExtractionPanel detail={d} domains={profile.data?.catalog ?? []} onOpenItem={openItem} />}
-        />
-      )}
-      {focus}
-      {section === 'review' && <ReviewHome key={jump.n} />}
-      {section === 'video' && <VideoSessionsHome key={jump.n} initialSourceId={jump.sourceId} onOpenItem={openItem} onStartFocus={startFocus} />}
-      {section === 'practice' && <PracticeHome />}
-      {section === 'goals' && <GoalsHome />}
-      {section === 'analytics' && <AnalyticsHome key={jump.n} />}
-      {section === 'reports' && <ReportsHome key={jump.n} />}
-      {section === 'data' && <DataHome key={jump.n} />}
-      {section === 'graph' && <GraphHome key={jump.n} onOpenItem={openItem} />}
-      {section === 'methods' && <MethodsExplorer />}
-      {section === 'profile' && <ProfileFlow />}
+      <ErrorBoundary
+        key={`${section}:${jump.n}`}
+        label={SECTION_LABELS[section]}
+        onLeave={() => navigate(fallback)}
+        leaveLabel={`Ir a ${SECTION_LABELS[fallback]}`}
+      >
+        {section === 'plan' && <PlannerHome key={jump.n} onLaunch={launch} onOpenRecommendation={openRecommendation} onOpenProfile={() => navigate('profile')} />}
+        {section === 'inbox' && <InboxHome key={jump.n} onOpenItem={openItem} onOpenSource={openSource} />}
+        {section === 'library' && <KnowledgeLibrary key={jump.n} initialItemId={jump.itemId} onStartFocus={startFocus} />}
+        {section === 'sources' && (
+          <SourcesHome
+            key={jump.n}
+            onOpenItem={openItem}
+            initialSourceId={jump.sourceId}
+            renderExtraction={(d) => <ExtractionPanel detail={d} domains={profile.data?.catalog ?? []} onOpenItem={openItem} />}
+          />
+        )}
+        {focus}
+        {section === 'review' && <ReviewHome key={jump.n} />}
+        {section === 'video' && <VideoSessionsHome key={jump.n} initialSourceId={jump.sourceId} onOpenItem={openItem} onStartFocus={startFocus} />}
+        {section === 'practice' && <PracticeHome />}
+        {section === 'goals' && <GoalsHome />}
+        {section === 'analytics' && <AnalyticsHome key={jump.n} />}
+        {section === 'reports' && <ReportsHome key={jump.n} />}
+        {section === 'data' && <DataHome key={jump.n} />}
+        {section === 'graph' && <GraphHome key={jump.n} onOpenItem={openItem} />}
+        {section === 'methods' && <MethodsExplorer />}
+        {section === 'profile' && <ProfileFlow />}
+      </ErrorBoundary>
     </AppShell>
   );
 }
@@ -101,7 +111,9 @@ function Sections() {
 export function App() {
   return (
     <Providers>
-      <Sections />
+      <ErrorBoundary label="LEARN OS" onLeave={() => window.location.reload()} leaveLabel="Recargar">
+        <Sections />
+      </ErrorBoundary>
     </Providers>
   );
 }

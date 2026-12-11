@@ -26,6 +26,8 @@ const NAV: { id: Section; label: string; icon: typeof Library }[] = [
   { id: 'profile', label: 'Perfil', icon: UserRound },
 ];
 
+export const SECTION_LABELS = Object.fromEntries(NAV.map((n) => [n.id, n.label])) as Record<Section, string>;
+
 interface Props {
   children: ReactNode;
   section?: Section;

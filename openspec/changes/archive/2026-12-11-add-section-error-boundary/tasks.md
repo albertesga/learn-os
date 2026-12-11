@@ -1,0 +1,2 @@
+- [x] 1. `src/components/ErrorBoundary.tsx` con mensaje, detalle, Reintentar y salida. Test: `src/app/SectionErrorBoundary.test.tsx`.
+- [x] 2. Envolver cada sección en `App.tsx` con un límite por sección (clave sección + salto) y un límite global con Recargar. Test: fallo simulado en Progreso, navegación lateral y botón "Ir a Plan".

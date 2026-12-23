@@ -1,13 +1,14 @@
 //! Repository of learning goals: CRUD with immutable history, links, manual checks and the
 //! deterministic measurement queries. Nothing is deleted; there is no aggregate across goals.
+use std::collections::HashMap;
+
 use rusqlite::{params, params_from_iter, Connection, OptionalExtension, Transaction};
 use serde::Serialize;
 
 use super::knowledge::json;
 use super::review::{db_now, get_settings as review_settings, remember_offset};
-use crate::domain::goals::{
-    self as g, Deadline, GoalInput, Measure, MeasureKind, Progress, Template,
-};
+use crate::domain::goal_templates::{self, Template};
+use crate::domain::goals::{self as g, Deadline, GoalInput, Measure, MeasureKind, Progress};
 use crate::domain::historical_date::iso_day_number;
 use crate::domain::knowledge::KnowledgeStatus;
 use crate::domain::review::{local_date_string, local_day};
@@ -146,7 +147,10 @@ fn measure_current(
             }
             if let Some(t) = m.topic_id {
                 sql.push_str(&format!(
-                    " AND i.id IN (SELECT item_id FROM knowledge_item_topic WHERE topic_id = ?{})",
+                    " AND i.id IN (SELECT item_id FROM knowledge_item_topic WHERE topic_id IN (
+                         WITH RECURSIVE sub(id) AS (
+                           SELECT ?{} UNION SELECT kt.id FROM knowledge_topic kt JOIN sub ON kt.parent_id = sub.id)
+                         SELECT id FROM sub))",
                     args.len() + 1
                 ));
                 args.push(t.into());
@@ -622,8 +626,48 @@ pub fn history(conn: &Connection, goal_id: i64) -> AppResult<Vec<HistoryEntry>> 
         .collect()
 }
 
-pub fn templates(domain_id: Option<&str>) -> Vec<Template> {
-    g::templates(domain_id)
+/// The fixed templates plus one per topic of the path that is in the library (and per period in
+/// history), each marked when the user already has that goal active.
+pub fn templates(conn: &Connection, domain_id: Option<&str>) -> AppResult<Vec<Template>> {
+    let mut out = goal_templates::templates(domain_id);
+    // Topics of the path with cards: the second level is a period in history and a topic elsewhere.
+    let rows: Vec<(String, i64, String, i64, i64)> = conn
+        .prepare(
+            "WITH RECURSIVE
+               linked AS (SELECT DISTINCT s.item_id, i.domain_id FROM starter_pack_item s
+                          JOIN knowledge_item i ON i.id = s.item_id WHERE i.archived_at IS NULL),
+               up(item_id, domain_id, id, parent_id, name) AS (
+                 SELECT l.item_id, l.domain_id, t.id, t.parent_id, t.name FROM linked l
+                 JOIN knowledge_item_topic it ON it.item_id = l.item_id JOIN knowledge_topic t ON t.id = it.topic_id
+                 UNION
+                 SELECT up.item_id, up.domain_id, t.id, t.parent_id, t.name FROM up JOIN knowledge_topic t ON t.id = up.parent_id)
+             SELECT up.domain_id, up.id, up.name, count(DISTINCT up.item_id),
+                    EXISTS (SELECT 1 FROM knowledge_topic c WHERE c.parent_id = up.id)
+             FROM up JOIN knowledge_topic root ON root.id = up.parent_id OR root.id = (SELECT parent_id FROM knowledge_topic WHERE id = up.parent_id)
+             WHERE root.parent_id IS NULL AND root.name LIKE 'Ruta de inicio · %' AND (?1 IS NULL OR up.domain_id = ?1)
+             GROUP BY up.domain_id, up.id ORDER BY up.domain_id, up.name",
+        )?
+        .query_map([domain_id], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
+        })?
+        .collect::<Result<_, _>>()?;
+    out.extend(rows.into_iter().map(|(domain, id, name, cards, parent)| {
+        goal_templates::topic_template(&domain, id, &name, cards, parent != 0)
+    }));
+    let mut active: HashMap<(String, String), i64> = HashMap::new();
+    for row in conn
+        .prepare(
+            "SELECT domain_id, title, id FROM study_goal WHERE status = 'active' ORDER BY id DESC",
+        )?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
+    {
+        let (domain, title, id) = row?;
+        active.insert((domain, title), id);
+    }
+    for t in &mut out {
+        t.active_goal_id = active.get(&(t.domain_id.clone(), t.title.clone())).copied();
+    }
+    Ok(out)
 }
 
 /// Active goals with their deadline day, for the calendar and the daily plan.

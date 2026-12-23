@@ -1,0 +1,1027 @@
+//! Guided sessions and exercise rounds: reads the library, asks the pure composer for the steps and
+//! records the session as a Focus session, so its time counts like any other study time. Answers
+//! are saved one by one with the existing review and practice commands.
+use std::collections::{BTreeMap, HashMap, HashSet};
+
+use rusqlite::{params, Connection, OptionalExtension};
+use serde::{Deserialize, Serialize};
+
+use super::focus::{self, CompleteInput, FocusStartInput};
+use super::knowledge::json;
+use super::methodology::{ensure_domain, load_valid_registry};
+use super::practice::{card_from_row, CARD_SELECT};
+use super::review::{self, db_now, remember_offset};
+use super::starter_pack::{self as sp, DomainPath, ModuleStatus, StarterSelection};
+use crate::domain::answer_check::{self, Verdict};
+use crate::domain::exercise::{accepts, Rng};
+use crate::domain::exercise_format::{
+    self as ef, Format, FormatDef, Material, Record, Step, Target, CATALOGUE,
+};
+use crate::domain::focus::StageRequest;
+use crate::domain::goals::MeasureKind;
+use crate::domain::lesson::{self, Ask, Available, Fresh, PromptInfo, Selection, UseContext};
+use crate::domain::methodology::Registry;
+use crate::domain::retrieval_prompt::{KnowledgeState, QuestionType};
+use crate::domain::review_queue::Candidate;
+use crate::error::{AppError, AppResult, Issue};
+
+/// Marks the Focus sessions created here (their objective starts with it).
+const GUIDED: &str = "Sesión guiada";
+const MINUTES_MAX: u32 = 60;
+const ROUND_MAX: usize = 20;
+
+fn invalid(path: &str, msg: impl Into<String>) -> AppError {
+    AppError::issues(vec![Issue::new(path, msg)])
+}
+
+// ---------- reading the library ----------
+
+/// Active cards of a domain in path order, with their examples and translations.
+fn load_pool(conn: &Connection, domain_id: &str) -> AppResult<Vec<Material>> {
+    let mut pool: Vec<Material> = conn
+        .prepare(&format!(
+            "{CARD_SELECT} {} WHERE i.domain_id = ?1 AND i.archived_at IS NULL ORDER BY {}",
+            focus::PATH_JOIN,
+            focus::PATH_ORDER
+        ))?
+        .query_map([domain_id], card_from_row)?
+        .map(|r| {
+            r.map(|card| Material {
+                card,
+                examples: vec![],
+            })
+        })
+        .collect::<Result<_, _>>()?;
+    let mut by_item: HashMap<i64, Vec<(String, String)>> = HashMap::new();
+    for row in conn
+        .prepare(
+            "SELECT e.item_id, e.text, e.translation FROM knowledge_example e
+             JOIN knowledge_item i ON i.id = e.item_id
+             WHERE i.domain_id = ?1 AND e.archived_at IS NULL AND e.kind IN ('example', 'sentence', 'own')
+             ORDER BY e.item_id, e.sort_order, e.id",
+        )?
+        .query_map([domain_id], |r| {
+            Ok((r.get::<_, i64>(0)?, r.get(1)?, r.get(2)?))
+        })?
+    {
+        let (id, text, translation) = row?;
+        by_item.entry(id).or_default().push((text, translation));
+    }
+    for m in &mut pool {
+        m.examples = by_item.remove(&m.card.id).unwrap_or_default();
+        m.card.examples = m.examples.iter().map(|e| e.0.clone()).collect();
+    }
+    Ok(pool)
+}
+
+fn load_prompts(conn: &Connection, domain_id: &str) -> AppResult<HashMap<i64, PromptInfo>> {
+    let rows = conn
+        .prepare(
+            "SELECT p.id, p.item_id, p.knowledge_state, p.question_type, p.template_key IS NOT NULL, p.user_edited,
+                    p.prompt, p.answer, p.options_json, p.context_json
+             FROM retrieval_prompt p JOIN knowledge_item i ON i.id = p.item_id
+             WHERE i.domain_id = ?1 AND i.archived_at IS NULL AND p.archived_at IS NULL AND p.needs_review = 0",
+        )?
+        .query_map([domain_id], |r| {
+            Ok((
+                KnowledgeState::parse(&r.get::<_, String>(2)?),
+                QuestionType::parse(&r.get::<_, String>(3)?),
+                PromptInfo {
+                    id: r.get(0)?,
+                    item_id: r.get(1)?,
+                    state: KnowledgeState::MeaningRecall,
+                    question_type: QuestionType::FreeRecall,
+                    from_template: r.get(4)?,
+                    user_edited: r.get(5)?,
+                    prompt: r.get(6)?,
+                    answer: r.get(7)?,
+                    options: json(r.get(8)?)?,
+                    context: json(r.get(9)?)?,
+                },
+            ))
+        })?
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(rows
+        .into_iter()
+        .filter_map(|(state, qt, p)| {
+            Some((
+                p.id,
+                PromptInfo {
+                    state: state?,
+                    question_type: qt?,
+                    ..p
+                },
+            ))
+        })
+        .collect())
+}
+
+/// Card → position in the path of its module (cards outside the path are absent).
+fn module_items(conn: &Connection, domain_id: &str) -> AppResult<Vec<(i64, String)>> {
+    Ok(conn
+        .prepare("SELECT item_id, module_key FROM starter_pack_item WHERE domain_id = ?1 ORDER BY module_order, card_order")?
+        .query_map([domain_id], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<Result<_, _>>()?)
+}
+
+fn ask_of(c: &Candidate) -> Ask {
+    Ask {
+        prompt_id: c.prompt_id,
+        item_id: c.item_id,
+        state: c.state,
+        est_seconds: c.est_seconds,
+    }
+}
+
+/// The question that represents a state of a card: the generated one before the user's extra ones.
+fn best<'a>(
+    cands: impl Iterator<Item = &'a Candidate>,
+    prompts: &HashMap<i64, PromptInfo>,
+) -> Option<&'a Candidate> {
+    cands
+        .filter(|c| prompts.contains_key(&c.prompt_id))
+        .min_by_key(|c| (!prompts[&c.prompt_id].from_template, c.prompt_id))
+}
+
+/// What can be asked today, with new cards in path order.
+fn available(
+    conn: &Connection,
+    domain_id: &str,
+    pool: &[Material],
+    prompts: &HashMap<i64, PromptInfo>,
+) -> AppResult<Available> {
+    let c = review::lesson_candidates(conn, domain_id, db_now(conn)?)?;
+    let mut by_item: HashMap<i64, Vec<Candidate>> = HashMap::new();
+    for x in c.fresh {
+        by_item.entry(x.item_id).or_default().push(x);
+    }
+    let fresh = pool
+        .iter()
+        .filter_map(|m| {
+            let list = by_item.get(&m.card.id)?;
+            let pick =
+                |s: KnowledgeState| best(list.iter().filter(|x| x.state == s), prompts).map(ask_of);
+            let f = Fresh {
+                item_id: m.card.id,
+                recognition: pick(KnowledgeState::Recognition),
+                meaning: pick(KnowledgeState::MeaningRecall),
+            };
+            (f.recognition.is_some() || f.meaning.is_some()).then_some(f)
+        })
+        .collect();
+    // One new question per state and card: the extra wordings of a card stay in "Repasar".
+    let asked_states: HashSet<(i64, String)> = conn
+        .prepare("SELECT DISTINCT item_id, knowledge_state FROM review_log")?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<Result<_, _>>()?;
+    let mut groups: BTreeMap<(i64, &str), Vec<&Candidate>> = BTreeMap::new();
+    for x in &c.deeper {
+        if !asked_states.contains(&(x.item_id, x.state.as_str().to_string())) {
+            groups
+                .entry((x.item_id, x.state.as_str()))
+                .or_default()
+                .push(x);
+        }
+    }
+    let mut deeper: Vec<Ask> = groups
+        .into_values()
+        .filter_map(|g| best(g.into_iter(), prompts).map(ask_of))
+        .collect();
+    let order = |s: KnowledgeState| KnowledgeState::ALL.iter().position(|x| *x == s);
+    deeper.sort_by_key(|a| (order(a.state), a.item_id));
+    Ok(Available {
+        due: c.due.iter().map(ask_of).collect(),
+        deeper,
+        fresh,
+        new_room: c.new_room as usize,
+        review_room: c.review_room as usize,
+        new_paused: c.new_paused,
+    })
+}
+
+// ---------- today ----------
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SizePreview {
+    pub minutes: u32,
+    pub new_cards: usize,
+    pub reviews: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DomainToday {
+    pub domain_id: String,
+    pub name: String,
+    pub module_key: Option<String>,
+    pub module_title: Option<String>,
+    /// Cards that starting would add to the library (0 = nothing is added).
+    pub adds_cards: usize,
+    pub sizes: Vec<SizePreview>,
+    /// Active cards of the domain.
+    pub cards: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Today {
+    /// ready | rest | no_profile
+    pub status: String,
+    pub suggested_domain_id: Option<String>,
+    pub reason: String,
+    pub default_minutes: u32,
+    pub spent_minutes: i64,
+    pub new_paused: bool,
+    pub domains: Vec<DomainToday>,
+}
+
+/// Next module of a domain and whether starting it adds its cards.
+struct NextUp<'a> {
+    module: Option<&'a ModuleStatus>,
+    adds: bool,
+}
+
+fn target<'a>(path: Option<&'a DomainPath>, a: &Available, items: &[(i64, String)]) -> NextUp<'a> {
+    let find = |key: &str| path.and_then(|p| p.modules.iter().find(|m| m.key == key));
+    if let Some(f) = a.fresh.first() {
+        let key = items.iter().find(|(id, _)| *id == f.item_id).map(|x| &x.1);
+        return NextUp {
+            module: key.and_then(|k| find(k)),
+            adds: false,
+        };
+    }
+    let next = path
+        .and_then(|p| p.next.as_ref())
+        .and_then(|n| find(&n.key))
+        .filter(|m| !m.imported);
+    NextUp {
+        adds: next.is_some() && !a.new_paused && a.new_room > 0,
+        module: next,
+    }
+}
+
+/// Stand-ins for the cards of a module that is not in the library yet (only to count them).
+fn pretend(domain_id: &str, n: usize) -> Vec<Fresh> {
+    let ask = |i: usize, state| Ask {
+        prompt_id: 0,
+        item_id: -(i as i64) - 1,
+        state,
+        est_seconds: 20,
+    };
+    let recognised = ["english", "rhetoric"].contains(&domain_id);
+    (0..n)
+        .map(|i| Fresh {
+            item_id: -(i as i64) - 1,
+            recognition: recognised.then(|| ask(i, KnowledgeState::Recognition)),
+            meaning: Some(ask(i, KnowledgeState::MeaningRecall)),
+        })
+        .collect()
+}
+
+pub fn today(conn: &Connection, utc_offset: Option<i32>) -> AppResult<Today> {
+    remember_offset(conn, utc_offset)?;
+    let plan = super::planning::get_plan(conn, None, false, utc_offset)?;
+    let daily: i64 = conn.query_row(
+        "SELECT daily_minutes FROM learning_budget WHERE id = 1",
+        [],
+        |r| r.get(0),
+    )?;
+    let selected: Vec<(String, String)> = conn
+        .prepare(
+            "SELECT d.id, d.name FROM user_domain_config c JOIN learning_domain d ON d.id = c.domain_id
+             WHERE c.is_selected = 1 AND d.archived_at IS NULL
+             ORDER BY c.priority_rank IS NULL, c.priority_rank, d.sort_order, d.id",
+        )?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<Result<_, _>>()?;
+    let path = sp::get_path(conn)?;
+    let mut domains = vec![];
+    let mut new_paused = false;
+    for (id, name) in selected {
+        let pool = load_pool(conn, &id)?;
+        let prompts = load_prompts(conn, &id)?;
+        let mut a = available(conn, &id, &pool, &prompts)?;
+        new_paused |= a.new_paused;
+        let items = module_items(conn, &id)?;
+        let dp = path.domains.iter().find(|p| p.domain_id == id);
+        let t = target(dp, &a, &items);
+        let adds_cards = if t.adds {
+            t.module.map_or(0, |m| m.card_count)
+        } else {
+            0
+        };
+        if adds_cards > 0 {
+            a.fresh = pretend(&id, adds_cards);
+        }
+        let sizes = lesson::SIZES
+            .iter()
+            .map(|(minutes, _)| {
+                let s = lesson::select(*minutes, &a);
+                SizePreview {
+                    minutes: *minutes,
+                    new_cards: s.fresh.len(),
+                    reviews: s.asks.len(),
+                }
+            })
+            .collect();
+        domains.push(DomainToday {
+            module_key: t.module.map(|m| m.key.clone()),
+            module_title: t.module.map(|m| m.title.clone()),
+            adds_cards,
+            sizes,
+            cards: pool.len(),
+            domain_id: id,
+            name,
+        });
+    }
+    let first = plan.blocks.first();
+    let has = |id: &str| domains.iter().any(|d| d.domain_id == id);
+    let suggested = first
+        .map(|b| b.domain_id.clone())
+        .filter(|id| has(id))
+        .or_else(|| domains.first().map(|d| d.domain_id.clone()));
+    let reason = first
+        .and_then(|b| b.reasons.first())
+        .map(|r| r.text.clone())
+        .or_else(|| plan.notes.first().cloned())
+        .unwrap_or_default();
+    Ok(Today {
+        status: plan.status,
+        suggested_domain_id: suggested,
+        reason,
+        default_minutes: lesson::default_minutes(daily),
+        spent_minutes: super::planning::spent_today(conn, utc_offset)?,
+        new_paused,
+        domains,
+    })
+}
+
+// ---------- starting ----------
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LessonInput {
+    pub domain_id: String,
+    #[serde(default)]
+    pub module_key: Option<String>,
+    pub minutes: u32,
+    pub seed: u32,
+    /// The system has a local English voice.
+    #[serde(default)]
+    pub audio: bool,
+    #[serde(default)]
+    pub utc_offset_minutes: Option<i32>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LessonRun {
+    pub session_id: i64,
+    pub domain_id: String,
+    pub domain_name: String,
+    pub title: String,
+    pub minutes: u32,
+    pub added_cards: usize,
+    /// Why there are no new cards, when that is the case.
+    pub note: Option<String>,
+    pub steps: Vec<Step>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ModuleAdded {
+    pub created: usize,
+    pub linked: usize,
+}
+
+/// Adds a module of the path to the library: new cards are created and the user's own duplicates
+/// are linked without touching them. One transaction. Does nothing if it was already added.
+pub fn add_module(
+    conn: &mut Connection,
+    domain_id: &str,
+    module_key: &str,
+) -> AppResult<ModuleAdded> {
+    sp::module_cards(domain_id, module_key)?;
+    let done: bool = conn.query_row(
+        "SELECT EXISTS (SELECT 1 FROM starter_pack_import WHERE domain_id = ?1 AND module_key = ?2)",
+        params![domain_id, module_key],
+        |r| r.get(0),
+    )?;
+    if done {
+        return Ok(ModuleAdded {
+            created: 0,
+            linked: 0,
+        });
+    }
+    let pending = sp::prepare(
+        conn,
+        &StarterSelection {
+            domain_id: Some(domain_id.into()),
+            module_keys: vec![module_key.into()],
+        },
+    )?;
+    let s = sp::commit(conn, &pending, &[])?;
+    Ok(ModuleAdded {
+        created: s.created,
+        linked: s.skipped_duplicate,
+    })
+}
+
+fn accepts_fn(reg: &Registry) -> impl Fn(&str, &str) -> bool + '_ {
+    |method, type_key| {
+        reg.methods
+            .iter()
+            .find(|m| m.key == method)
+            .is_some_and(|m| accepts(m, type_key))
+    }
+}
+
+/// Fills in the rubric of the steps saved with a method that uses one.
+fn add_criteria(reg: &Registry, steps: &mut [Step]) {
+    for s in steps {
+        if let Record::Practice { method_key, .. } = &s.record {
+            s.criteria = reg
+                .methods
+                .iter()
+                .find(|m| &m.key == method_key)
+                .and_then(|m| reg.assessments.iter().find(|a| a.key == m.assessment_key))
+                .map(|a| a.criteria.clone())
+                .unwrap_or_default();
+        }
+    }
+}
+
+fn written_prompts(prompts: &HashMap<i64, PromptInfo>) -> HashMap<i64, i64> {
+    let mut out: HashMap<i64, i64> = HashMap::new();
+    for p in prompts
+        .values()
+        .filter(|p| p.state == KnowledgeState::WrittenProduction && p.from_template)
+    {
+        out.entry(p.item_id)
+            .and_modify(|x| *x = (*x).min(p.id))
+            .or_insert(p.id);
+    }
+    out
+}
+
+/// Session with cards already known when nothing else can be asked today: nothing is scored.
+fn free_practice(minutes: u32, pool: &[Material], module: Option<&HashSet<i64>>) -> Selection {
+    Selection {
+        fresh: pool
+            .iter()
+            .filter(|m| module.is_none_or(|s| s.contains(&m.card.id)))
+            .rev()
+            .take(lesson::new_cards_for(minutes))
+            .map(|m| Fresh {
+                item_id: m.card.id,
+                recognition: None,
+                meaning: None,
+            })
+            .collect(),
+        ..Default::default()
+    }
+}
+
+pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun> {
+    ensure_domain(conn, &input.domain_id)?;
+    if !(crate::domain::focus::MIN_MINUTES..=MINUTES_MAX).contains(&input.minutes) {
+        return Err(invalid("minutes", "Elige entre 5 y 60 minutos"));
+    }
+    remember_offset(conn, input.utc_offset_minutes)?;
+    close_abandoned(conn)?;
+    if focus::open_session_id(conn)?.is_some() {
+        return Err(AppError::Conflict(
+            "Tienes una sesión a medida abierta: síguela o termínala antes de empezar otra".into(),
+        ));
+    }
+    let domain = input.domain_id.as_str();
+    let mut added = 0;
+    if let Some(key) = &input.module_key {
+        added = add_module(conn, domain, key)?.created;
+    }
+    let mut pool = load_pool(conn, domain)?;
+    let mut prompts = load_prompts(conn, domain)?;
+    let mut a = available(conn, domain, &pool, &prompts)?;
+    let mut items = module_items(conn, domain)?;
+    let path = sp::get_path(conn)?;
+    let dp = path.domains.iter().find(|p| p.domain_id == domain);
+    let mut title = match &input.module_key {
+        Some(k) => dp
+            .and_then(|p| p.modules.iter().find(|m| &m.key == k))
+            .map(|m| m.title.clone()),
+        None => {
+            let t = target(dp, &a, &items);
+            if let (true, Some(m)) = (t.adds, t.module) {
+                added = add_module(conn, domain, &m.key)?.created;
+                pool = load_pool(conn, domain)?;
+                prompts = load_prompts(conn, domain)?;
+                a = available(conn, domain, &pool, &prompts)?;
+                items = module_items(conn, domain)?;
+            }
+            t.module.map(|m| m.title.clone())
+        }
+    };
+    let module: Option<HashSet<i64>> = input.module_key.as_ref().map(|k| {
+        items
+            .iter()
+            .filter(|(_, m)| m == k)
+            .map(|(id, _)| *id)
+            .collect()
+    });
+    if let Some(m) = &module {
+        a.fresh.retain(|f| m.contains(&f.item_id));
+        a.due.sort_by_key(|x| !m.contains(&x.item_id));
+        a.deeper.sort_by_key(|x| !m.contains(&x.item_id));
+    }
+    let mut sel = lesson::select(input.minutes, &a);
+    let note = if a.new_paused {
+        Some("Hoy sin tarjetas nuevas: primero, los repasos atrasados.".to_string())
+    } else if sel.fresh.is_empty() && !a.fresh.is_empty() {
+        Some("Ya has llegado al máximo de preguntas nuevas de hoy.".to_string())
+    } else {
+        None
+    };
+    if sel.fresh.is_empty() && sel.asks.is_empty() {
+        sel = free_practice(input.minutes, &pool, module.as_ref());
+    }
+    let reg = load_valid_registry(conn)?;
+    let written = written_prompts(&prompts);
+    let accepts = accepts_fn(&reg);
+    let mut steps = lesson::compose(
+        &sel,
+        input.minutes,
+        input.audio,
+        &pool,
+        &prompts,
+        &UseContext {
+            domain_id: domain,
+            accepts: &accepts,
+            written_prompt: &|id| written.get(&id).copied(),
+        },
+        input.seed,
+    );
+    if steps.is_empty() {
+        return Err(AppError::validation(
+            "Todavía no hay tarjetas en este dominio: captura algo o elige otro",
+        ));
+    }
+    add_criteria(&reg, &mut steps);
+    let title = title.take().unwrap_or_else(|| "Repaso".into());
+    let session = focus::start_session(
+        conn,
+        &FocusStartInput {
+            domain_id: domain.into(),
+            origin: "domain".into(),
+            topic_id: None,
+            item_id: None,
+            objective: format!("{GUIDED} · {title}"),
+            planned_minutes: input.minutes,
+            stages: vec![StageRequest {
+                stage: "retrieval".into(),
+                method_key: None,
+                minutes: None,
+            }],
+        },
+    )?;
+    let domain_name = conn.query_row(
+        "SELECT name FROM learning_domain WHERE id = ?1",
+        [domain],
+        |r| r.get(0),
+    )?;
+    Ok(LessonRun {
+        session_id: session.id,
+        domain_id: domain.into(),
+        domain_name,
+        title,
+        minutes: input.minutes,
+        added_cards: added,
+        note,
+        steps,
+    })
+}
+
+// ---------- finishing ----------
+
+fn is_guided(conn: &Connection, id: i64) -> AppResult<bool> {
+    Ok(conn
+        .query_row(
+            "SELECT objective LIKE ?2 || '%' FROM focus_session WHERE id = ?1",
+            params![id, GUIDED],
+            |r| r.get(0),
+        )
+        .optional()?
+        .unwrap_or(false))
+}
+
+/// Completes a guided session left open by an unexpected exit, with its time up to the last
+/// answer. Sessions the user configured are never closed here.
+pub fn close_abandoned(conn: &mut Connection) -> AppResult<bool> {
+    let Some(id) = focus::open_session_id(conn)? else {
+        return Ok(false);
+    };
+    if !is_guided(conn, id)? {
+        return Ok(false);
+    }
+    complete(conn, id)?;
+    Ok(true)
+}
+
+fn complete(conn: &mut Connection, id: i64) -> AppResult<()> {
+    focus::complete_session(
+        conn,
+        &CompleteInput {
+            session_id: id,
+            difficulties: String::new(),
+            reflection: String::new(),
+            confidence: None,
+        },
+    )?;
+    Ok(())
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NextReview {
+    pub title: String,
+    pub due_at: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GoalProgress {
+    pub title: String,
+    pub current: i64,
+    pub target: i64,
+    pub unit: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LessonSummary {
+    pub minutes: i64,
+    /// Questions answered without seeing the answer, and how many were right.
+    pub asked: i64,
+    pub recalled: i64,
+    pub new_cards: Vec<String>,
+    pub next_review: Option<NextReview>,
+    pub goal: Option<GoalProgress>,
+}
+
+pub fn finish(
+    conn: &mut Connection,
+    session_id: i64,
+    utc_offset: Option<i32>,
+) -> AppResult<LessonSummary> {
+    if !is_guided(conn, session_id)? {
+        return Err(AppError::NotFound("La sesión guiada no existe".into()));
+    }
+    if focus::open_session_id(conn)? == Some(session_id) {
+        complete(conn, session_id)?;
+    }
+    let (domain, seconds): (String, i64) = conn.query_row(
+        "SELECT domain_id, ifnull(active_seconds, 0) FROM focus_session WHERE id = ?1",
+        [session_id],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )?;
+    let (asked, recalled) = conn.query_row(
+        "SELECT count(*), ifnull(sum(l.outcome = 'success'), 0) FROM review_log l
+         WHERE l.focus_session_id = ?1 AND l.knowledge_state <> 'recognition'
+           AND NOT EXISTS (SELECT 1 FROM review_log v WHERE v.voids_id = l.id)",
+        [session_id],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )?;
+    let new_cards = conn
+        .prepare(
+            "SELECT i.title FROM knowledge_item i
+             JOIN (SELECT item_id, min(id) AS first FROM review_log GROUP BY item_id) f ON f.item_id = i.id
+             JOIN review_log l ON l.id = f.first
+             WHERE l.focus_session_id = ?1 ORDER BY f.first",
+        )?
+        .query_map([session_id], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
+    let next_review = conn
+        .query_row(
+            "SELECT i.title, s.due_at FROM review_schedule s
+             JOIN retrieval_prompt p ON p.id = s.prompt_id
+             JOIN knowledge_item i ON i.id = p.item_id
+             WHERE p.id IN (SELECT prompt_id FROM review_log WHERE focus_session_id = ?1)
+             ORDER BY s.due_at, p.id LIMIT 1",
+            [session_id],
+            |r| {
+                Ok(NextReview {
+                    title: r.get(0)?,
+                    due_at: r.get(1)?,
+                })
+            },
+        )
+        .optional()?;
+    let goal = super::goals::list_goals(conn, Some(&domain), Some("active"), utc_offset)?
+        .into_iter()
+        .find(|g| {
+            g.measure_kind != MeasureKind::ManualChecks && g.progress.current < g.progress.target
+        })
+        .map(|g| GoalProgress {
+            title: g.title,
+            current: g.progress.current,
+            target: g.progress.target,
+            unit: g.unit,
+        });
+    Ok(LessonSummary {
+        minutes: (seconds + 30) / 60,
+        asked,
+        recalled,
+        new_cards,
+        next_review,
+        goal,
+    })
+}
+
+// ---------- answers ----------
+
+pub fn check_answer(
+    conn: &Connection,
+    item_id: i64,
+    accepted: &[String],
+    given: &str,
+) -> AppResult<Verdict> {
+    if given.chars().count() > answer_check::GIVEN_MAX {
+        return Err(invalid("given", "La respuesta es demasiado larga"));
+    }
+    if accepted.is_empty() || accepted.len() > 10 || accepted.iter().any(|a| a.len() > 5_000) {
+        return Err(invalid("accepted", "Respuesta esperada no válida"));
+    }
+    let others: Vec<String> = conn
+        .prepare(
+            "SELECT o.title FROM knowledge_item i JOIN knowledge_item o ON o.domain_id = i.domain_id AND o.id <> i.id
+             WHERE i.id = ?1 AND o.archived_at IS NULL
+             UNION SELECT json_extract(o.type_fields_json, '$.spanish_meaning')
+             FROM knowledge_item i JOIN knowledge_item o ON o.domain_id = i.domain_id AND o.id <> i.id
+             WHERE i.id = ?1 AND o.archived_at IS NULL AND json_extract(o.type_fields_json, '$.spanish_meaning') IS NOT NULL",
+        )?
+        .query_map([item_id], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
+    Ok(answer_check::check(accepted, given, &others))
+}
+
+// ---------- gallery ----------
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FormatStatus {
+    pub key: String,
+    pub domain_id: String,
+    pub audio: bool,
+    pub available: bool,
+    /// What is missing, when it is not available.
+    pub missing: Option<String>,
+}
+
+fn applies(d: &FormatDef, domain_id: &str) -> bool {
+    d.domains.is_empty() || d.domains.contains(&domain_id)
+}
+
+/// Every format of each domain of the profile and whether the user's cards are enough for it.
+pub fn list_formats(conn: &Connection) -> AppResult<Vec<FormatStatus>> {
+    let domains: Vec<String> = conn
+        .prepare(
+            "SELECT d.id FROM learning_domain d LEFT JOIN user_domain_config c ON c.domain_id = d.id
+             WHERE d.archived_at IS NULL AND ifnull(c.is_selected, 0) = 1
+             ORDER BY c.priority_rank IS NULL, c.priority_rank, d.sort_order, d.id",
+        )?
+        .query_map([], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
+    let mut out = vec![];
+    for domain in domains {
+        let pool = load_pool(conn, &domain)?;
+        // Formats made for the domain first, then the generic ones.
+        let (own, any): (Vec<_>, Vec<_>) = CATALOGUE
+            .iter()
+            .filter(|d| applies(d, &domain))
+            .partition(|d| !d.domains.is_empty());
+        for d in own.into_iter().chain(any) {
+            let mut rng = Rng::new(1);
+            let ok = d.format == Format::Minute
+                || pool
+                    .iter()
+                    .any(|m| ef::build(d.format, m, &pool, &mut rng).is_some());
+            out.push(FormatStatus {
+                key: d.key.into(),
+                domain_id: domain.clone(),
+                audio: d.audio,
+                available: ok,
+                missing: (!ok).then(|| d.needs.to_string()),
+            });
+        }
+    }
+    Ok(out)
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RoundInput {
+    pub format: String,
+    pub domain_id: String,
+    #[serde(default)]
+    pub count: Option<usize>,
+    pub seed: u32,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Round {
+    pub format: String,
+    pub domain_id: String,
+    pub steps: Vec<Step>,
+}
+
+fn default_count(f: Format) -> usize {
+    match f {
+        Format::Match => 2,
+        Format::Timeline => 3,
+        Format::Minute | Format::Punchlines => 1,
+        _ => 8,
+    }
+}
+
+/// Questions that can be recorded today, by card and state. New ones count against the limit.
+struct Recordable {
+    due: HashMap<(i64, KnowledgeState), i64>,
+    new: HashMap<(i64, KnowledgeState), i64>,
+    room: usize,
+}
+
+impl Recordable {
+    fn take(&mut self, item_id: i64, state: KnowledgeState) -> Option<i64> {
+        if let Some(id) = self.due.remove(&(item_id, state)) {
+            return Some(id);
+        }
+        if self.room == 0 {
+            return None;
+        }
+        let id = self.new.remove(&(item_id, state))?;
+        self.room -= 1;
+        Some(id)
+    }
+}
+
+pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> {
+    ensure_domain(conn, &input.domain_id)?;
+    let def = CATALOGUE
+        .iter()
+        .find(|d| d.key == input.format)
+        .filter(|d| applies(d, &input.domain_id))
+        .ok_or_else(|| AppError::NotFound("Ese ejercicio no existe en este dominio".into()))?;
+    let count = input
+        .count
+        .unwrap_or_else(|| default_count(def.format))
+        .clamp(1, ROUND_MAX);
+    let pool = load_pool(conn, &input.domain_id)?;
+    let prompts = load_prompts(conn, &input.domain_id)?;
+    let a = available(conn, &input.domain_id, &pool, &prompts)?;
+    let mut rec = Recordable {
+        due: a
+            .due
+            .iter()
+            .map(|x| ((x.item_id, x.state), x.prompt_id))
+            .collect(),
+        new: a
+            .deeper
+            .iter()
+            .chain(
+                a.fresh
+                    .iter()
+                    .flat_map(|f| f.recognition.iter().chain(f.meaning.iter())),
+            )
+            .map(|x| ((x.item_id, x.state), x.prompt_id))
+            .collect(),
+        room: if a.new_paused { 0 } else { a.new_room },
+    };
+    let reg = load_valid_registry(conn)?;
+    let accepts = accepts_fn(&reg);
+    let written = written_prompts(&prompts);
+    let ctx = UseContext {
+        domain_id: &input.domain_id,
+        accepts: &accepts,
+        written_prompt: &|id| written.get(&id).copied(),
+    };
+    let mut rng = Rng::new(input.seed);
+    // Cards already started first (due ones before), then the rest.
+    let fresh: HashSet<i64> = a.fresh.iter().map(|f| f.item_id).collect();
+    let due: HashSet<i64> = a.due.iter().map(|x| x.item_id).collect();
+    let mut order: Vec<&Material> = pool.iter().collect();
+    rng.shuffle(&mut order);
+    order.sort_by_key(|m| (!due.contains(&m.card.id), fresh.contains(&m.card.id)));
+
+    let mut steps: Vec<Step> = vec![];
+    let mut used: HashSet<i64> = HashSet::new();
+    if def.format == Format::Minute {
+        steps.push(lesson::minute_step(&pool, &accepts, &mut rng));
+    }
+    for m in order {
+        if steps.len() >= count {
+            break;
+        }
+        if used.contains(&m.card.id) {
+            continue;
+        }
+        let step = match def.format {
+            Format::Minute => None,
+            Format::Punchlines if m.card.type_key == "technique" => {
+                Some(lesson::punchlines_step(m, &ctx, &mut rng))
+            }
+            Format::Match => {
+                // Each board brings four cards that the round has not used yet.
+                let rest: Vec<Material> = pool
+                    .iter()
+                    .filter(|x| !used.contains(&x.card.id))
+                    .cloned()
+                    .collect();
+                ef::build(def.format, m, &rest, &mut rng)
+            }
+            Format::Timeline => {
+                let rest: Vec<Material> = pool
+                    .iter()
+                    .filter(|x| {
+                        !used.contains(&x.card.id) && accepts("hi_timeline", &x.card.type_key)
+                    })
+                    .cloned()
+                    .collect();
+                accepts("hi_timeline", &m.card.type_key)
+                    .then(|| ef::build(def.format, m, &rest, &mut rng))
+                    .flatten()
+            }
+            f => ef::build(f, m, &pool, &mut rng),
+        };
+        let Some(mut s) = step else { continue };
+        if matches!(def.format, Format::Match | Format::Timeline) {
+            used.extend(&s.item_ids);
+        } else {
+            used.insert(m.card.id);
+        }
+        record_round_step(def, m, &mut s, &mut rec, &accepts);
+        steps.push(s);
+    }
+    if steps.is_empty() {
+        return Err(AppError::validation(def.needs));
+    }
+    for (i, s) in steps.iter_mut().enumerate() {
+        s.id = format!("r{i}");
+    }
+    add_criteria(&reg, &mut steps);
+    Ok(Round {
+        format: input.format.clone(),
+        domain_id: input.domain_id.clone(),
+        steps,
+    })
+}
+
+/// Chooses how each step is saved: a review of the question of that state, a practice attempt of
+/// the equivalent method, or nothing (warm-up).
+fn record_round_step(
+    def: &FormatDef,
+    m: &Material,
+    s: &mut Step,
+    rec: &mut Recordable,
+    accepts: &dyn Fn(&str, &str) -> bool,
+) {
+    match def.format {
+        Format::Match => {
+            for p in &mut s.pairs {
+                p.prompt_id = rec.take(p.item_id, KnowledgeState::Recognition);
+            }
+        }
+        Format::Listen | Format::Device | Format::Technique => {
+            if let Some(prompt_id) = rec.take(m.card.id, KnowledgeState::Recognition) {
+                s.record = Record::Review { prompt_id };
+            }
+        }
+        Format::Translate => {
+            let (state, method) = match s.target {
+                Some(Target::Term) => (KnowledgeState::FormRecall, "en_form_recall"),
+                _ => (KnowledgeState::MeaningRecall, "en_meaning_recall"),
+            };
+            if let Some(prompt_id) = rec.take(m.card.id, state) {
+                s.record = Record::Review { prompt_id };
+            } else if accepts(method, &m.card.type_key) {
+                s.record = Record::Practice {
+                    method_key: method.into(),
+                    item_ids: vec![m.card.id],
+                    prompt_id: None,
+                };
+            }
+        }
+        Format::Timeline => {
+            s.record = Record::Practice {
+                method_key: "hi_timeline".into(),
+                item_ids: s.item_ids.clone(),
+                prompt_id: None,
+            };
+        }
+        _ => {}
+    }
+}
+
+#[cfg(test)]
+#[path = "lesson_tests.rs"]
+mod tests;

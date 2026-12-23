@@ -298,9 +298,10 @@ struct ResolvedStart {
 }
 
 /// Starter-path cards first, in path order (module, position), then the rest by age.
-const PATH_JOIN: &str = "LEFT JOIN (SELECT item_id, min(module_order * 100000 + card_order) AS pos
+pub(crate) const PATH_JOIN: &str =
+    "LEFT JOIN (SELECT item_id, min(module_order * 100000 + card_order) AS pos
                           FROM starter_pack_item GROUP BY item_id) sp ON sp.item_id = i.id";
-const PATH_ORDER: &str = "sp.pos IS NULL, sp.pos, i.id";
+pub(crate) const PATH_ORDER: &str = "sp.pos IS NULL, sp.pos, i.id";
 
 pub(crate) fn domain_item_ids(conn: &Connection, domain_id: &str) -> AppResult<Vec<i64>> {
     Ok(conn
@@ -447,7 +448,7 @@ pub fn preview_plan(
         .collect())
 }
 
-fn open_session_id(conn: &Connection) -> AppResult<Option<i64>> {
+pub(crate) fn open_session_id(conn: &Connection) -> AppResult<Option<i64>> {
     Ok(conn
         .query_row(
             "SELECT id FROM focus_session WHERE status IN ('active', 'paused')",
@@ -916,7 +917,10 @@ fn recover_if_idle(conn: &mut Connection, id: i64) -> AppResult<bool> {
     let n = stage_count(conn, id)?;
     let events = load_events(conn, id)?;
     let last_attempt: Option<String> = conn.query_row(
-        "SELECT max(a.occurred_at) FROM practice_attempt a JOIN focus_session_attempt fa ON fa.attempt_id = a.id WHERE fa.session_id = ?1",
+        "SELECT max(at) FROM (
+           SELECT a.occurred_at AS at FROM practice_attempt a JOIN focus_session_attempt fa ON fa.attempt_id = a.id WHERE fa.session_id = ?1
+           UNION ALL SELECT reviewed_at FROM review_log WHERE focus_session_id = ?1
+           UNION ALL SELECT at FROM focus_session_item WHERE session_id = ?1)",
         [id],
         |r| r.get(0),
     )?;

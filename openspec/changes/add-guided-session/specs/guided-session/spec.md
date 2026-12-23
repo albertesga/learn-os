@@ -45,7 +45,7 @@ Una sesión SHALL hacer como máximo dos preguntas puntuadas por tarjeta, de est
 - **THEN** ve la respuesta correcta, se registra "Otra vez" y la pregunta reaparece una vez antes de terminar
 
 ### Requirement: Answer checking
-La respuesta SHALL permanecer oculta hasta el intento o "No lo sé" [ROEDIGER-KARPICKE-2006]. La corrección automática SHALL hacerse en el backend ignorando mayúsculas, tildes, artículos iniciales y aclaraciones entre paréntesis, SHALL aceptar cualquiera de los significados separados de la tarjeta y una errata leve, y SHALL permitir al usuario corregir el veredicto. Las respuestas abiertas SHALL autoevaluarse en tres opciones.
+La respuesta SHALL permanecer oculta hasta el intento o "No lo sé" [ROEDIGER-KARPICKE-2006]. La corrección de respuestas escritas SHALL hacerse en el backend ignorando mayúsculas, tildes, artículos iniciales y aclaraciones entre paréntesis, SHALL aceptar cualquiera de los significados separados de la tarjeta y una errata leve, y SHALL permitir al usuario corregir el veredicto. Las respuestas abiertas SHALL autoevaluarse en tres opciones.
 
 #### Scenario: Errata leve
 - **WHEN** la respuesta esperada es "to run out of" y el usuario escribe "run out off"

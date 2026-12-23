@@ -3,7 +3,8 @@ use tauri::State;
 
 use crate::db::goals::{self as repo, Goal, HistoryEntry};
 use crate::db::DbState;
-use crate::domain::goals::{GoalInput, Template};
+use crate::domain::goal_templates::Template;
+use crate::domain::goals::GoalInput;
 use crate::error::AppResult;
 
 #[tauri::command]
@@ -101,6 +102,9 @@ pub async fn get_goal_history(
 }
 
 #[tauri::command]
-pub async fn list_goal_templates(domain_id: Option<String>) -> AppResult<Vec<Template>> {
-    Ok(repo::templates(domain_id.as_deref()))
+pub async fn list_goal_templates(
+    db: State<'_, DbState>,
+    domain_id: Option<String>,
+) -> AppResult<Vec<Template>> {
+    db.with(|c| repo::templates(c, domain_id.as_deref()))
 }

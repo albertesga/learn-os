@@ -9,7 +9,9 @@ use serde::{Deserialize, Serialize};
 
 use super::knowledge::{self as kn, EvidenceInput};
 use super::retrieval_prompts::{get_prompt, RetrievalPrompt};
-use crate::domain::knowledge_status::{StateEvidence, StatePolicy, StatePolicyFacts};
+use crate::domain::knowledge_status::{
+    RetrievalOutcome, StateEvidence, StatePolicy, StatePolicyFacts,
+};
 use crate::domain::profile_rules::has_unsafe_chars;
 use crate::domain::retrieval_prompt::{KnowledgeState, Scheduler};
 use crate::domain::review::{
@@ -524,6 +526,9 @@ pub fn record_review_at(
         },
     )?;
     refresh_card_schedule(&tx, head.item_id)?;
+    if rating.outcome() == RetrievalOutcome::Success {
+        kn::advance_status_tx(&tx, head.item_id)?;
+    }
     tx.commit()?;
     Ok(ReviewResult {
         review_id,
@@ -901,6 +906,64 @@ fn done_today(conn: &Connection, settings: &Settings, now: i64) -> AppResult<Don
         new_introduced: new,
         seconds,
     })
+}
+
+/// What a guided session may ask about today in one domain, under the same daily limits as the
+/// queue. The backlog is judged over the whole library, as the limits are.
+pub(crate) fn lesson_candidates(
+    conn: &Connection,
+    domain_id: &str,
+    now: i64,
+) -> AppResult<LessonCandidates> {
+    let settings = get_settings(conn)?;
+    let done = done_today(conn, &settings, now)?;
+    let own: Vec<Candidate> = load_candidates(conn, Some(domain_id), &settings, now)?
+        .into_iter()
+        .map(|l| l.cand)
+        .collect();
+    let all: Vec<Candidate> = load_candidates(conn, None, &settings, now)?
+        .into_iter()
+        .map(|l| l.cand)
+        .collect();
+    let queue = build_queue(&own, &settings, done, now);
+    let by_id: HashMap<i64, &Candidate> = own.iter().map(|c| (c.prompt_id, c)).collect();
+    let due = queue
+        .entries
+        .iter()
+        .filter(|e| !e.is_new)
+        .filter_map(|e| by_id.get(&e.prompt_id).map(|c| (*c).clone()))
+        .collect();
+    let today = local_day(now, settings.utc_offset_minutes);
+    let (mut fresh, mut deeper) = (vec![], vec![]);
+    for c in &own {
+        if c.reviewed_before || c.due_secs > now {
+            continue;
+        }
+        match c.card_first_review_secs {
+            None => fresh.push(c.clone()),
+            Some(t) if local_day(t, settings.utc_offset_minutes) < today => deeper.push(c.clone()),
+            Some(_) => {}
+        }
+    }
+    Ok(LessonCandidates {
+        due,
+        fresh,
+        deeper,
+        new_room: settings.new_per_day.saturating_sub(done.new_introduced),
+        review_room: queue.remaining_reviews,
+        new_paused: build_queue(&all, &settings, done, now).new_paused,
+    })
+}
+
+pub(crate) struct LessonCandidates {
+    pub due: Vec<Candidate>,
+    /// Questions of cards never reviewed.
+    pub fresh: Vec<Candidate>,
+    /// New questions of cards whose first review was on a previous day.
+    pub deeper: Vec<Candidate>,
+    pub new_room: u32,
+    pub review_room: u32,
+    pub new_paused: bool,
 }
 
 fn prompt_texts(conn: &Connection, ids: &[i64]) -> AppResult<HashMap<i64, (i64, String, String)>> {

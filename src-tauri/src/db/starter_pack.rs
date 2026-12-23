@@ -56,6 +56,8 @@ pub struct ModuleStatus {
     /// Linked cards per status (only statuses with cards).
     pub status_counts: BTreeMap<String, u32>,
     pub pending_new: u32,
+    /// Linked cards remembered at least once without seeing the answer ("retrieved" or higher).
+    pub remembered: u32,
     pub affinity: Vec<AffinityMatch>,
     /// English module below the declared level ("repaso opcional").
     pub below_level: bool,
@@ -197,6 +199,12 @@ fn domain_path(conn: &Connection, pack: &PackFile) -> AppResult<DomainPath> {
             } else {
                 None
             },
+            remembered: cards
+                .iter()
+                .filter(|(st, _)| {
+                    KnowledgeStatus::parse(st).is_some_and(|s| s >= KnowledgeStatus::Retrieved)
+                })
+                .count() as u32,
             status_counts,
             pending_new,
             affinity: matched_options(m, &profile)

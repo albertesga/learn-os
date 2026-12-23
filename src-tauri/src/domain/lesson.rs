@@ -1,0 +1,495 @@
+//! Guided session: picks what fits in the chosen minutes and turns it into steps
+//! (Conoce → Reconoce → Recuerda → Usa). Pure and deterministic for the same data and seed. Sizes
+//! and seconds are product conventions; the daily limits come from the review settings.
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+
+use serde_json::Value;
+
+use super::exercise::Rng;
+use super::exercise_format::{self as ef, Format, Material, Phase, Record, Step, Target};
+use super::retrieval_prompt::{KnowledgeState, QuestionType};
+
+/// (minutes, new cards at most) of the three sizes on offer.
+pub const SIZES: [(u32, usize); 3] = [(5, 2), (12, 4), (20, 5)];
+/// Seconds of meeting and recognising one new card.
+const NEW_CARD_SECS: u32 = 45;
+/// Seconds kept for the final production.
+const USE_SECS: u32 = 75;
+/// Scored questions about the same card in one session.
+pub const MAX_PER_CARD: usize = 2;
+
+pub fn new_cards_for(minutes: u32) -> usize {
+    SIZES
+        .iter()
+        .rev()
+        .find(|(m, _)| minutes >= *m)
+        .map_or(SIZES[0].1, |s| s.1)
+}
+
+/// The offered size closest to the user's daily time.
+pub fn default_minutes(daily: i64) -> u32 {
+    SIZES
+        .iter()
+        .map(|s| s.0)
+        .min_by_key(|m| (i64::from(*m) - daily).abs())
+        .unwrap_or(SIZES[1].0)
+}
+
+/// A question that can be asked today.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Ask {
+    pub prompt_id: i64,
+    pub item_id: i64,
+    pub state: KnowledgeState,
+    pub est_seconds: u32,
+}
+
+/// A card never asked before, with its first-day questions.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Fresh {
+    pub item_id: i64,
+    pub recognition: Option<Ask>,
+    pub meaning: Option<Ask>,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct Available {
+    /// Due reviews in queue order.
+    pub due: Vec<Ask>,
+    /// New questions of cards started on a previous day.
+    pub deeper: Vec<Ask>,
+    /// Cards not started, in path order.
+    pub fresh: Vec<Fresh>,
+    /// New questions still allowed today.
+    pub new_room: usize,
+    /// Reviews still allowed today.
+    pub review_room: usize,
+    /// There is a backlog: no new questions today.
+    pub new_paused: bool,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Selection {
+    pub fresh: Vec<Fresh>,
+    pub asks: Vec<Ask>,
+    /// How many of `asks` are due reviews.
+    pub reviews: usize,
+}
+
+/// Chooses the content of a session. Cards started on other days get at most half of today's new
+/// questions unless there are no new cards to fill the rest.
+pub fn select(minutes: u32, a: &Available) -> Selection {
+    let mut out = Selection::default();
+    let mut left = (minutes * 60).saturating_sub(USE_SECS);
+    let mut per_card: BTreeMap<i64, BTreeSet<&'static str>> = BTreeMap::new();
+    let room = if a.new_paused { 0 } else { a.new_room };
+
+    let deeper_max = room.div_ceil(2).min(a.deeper.len());
+    let mut fresh_room = room - deeper_max;
+    for f in &a.fresh {
+        if out.fresh.len() >= new_cards_for(minutes) {
+            break;
+        }
+        let mut f = f.clone();
+        // Meaning first: it is the question that shows the card was learnt.
+        if f.meaning.is_some() {
+            if fresh_room == 0 {
+                break;
+            }
+            fresh_room -= 1;
+        }
+        if f.recognition.is_some() {
+            if fresh_room == 0 {
+                f.recognition = None;
+                if f.meaning.is_none() {
+                    break;
+                }
+            } else {
+                fresh_room -= 1;
+            }
+        }
+        left = left.saturating_sub(NEW_CARD_SECS + f.meaning.as_ref().map_or(0, |m| m.est_seconds));
+        out.fresh.push(f);
+    }
+
+    let mut take = |ask: &Ask, left: &mut u32| -> bool {
+        let states = per_card.entry(ask.item_id).or_default();
+        if states.len() >= MAX_PER_CARD || states.contains(ask.state.as_str()) {
+            return false;
+        }
+        if *left < ask.est_seconds {
+            return false;
+        }
+        states.insert(ask.state.as_str());
+        *left -= ask.est_seconds;
+        true
+    };
+    for ask in a.due.iter() {
+        if out.reviews >= a.review_room {
+            break;
+        }
+        if take(ask, &mut left) {
+            out.asks.push(ask.clone());
+            out.reviews += 1;
+        }
+    }
+    let deeper_room = deeper_max + fresh_room;
+    let mut used = 0;
+    for ask in &a.deeper {
+        if used >= deeper_room {
+            break;
+        }
+        if take(ask, &mut left) {
+            out.asks.push(ask.clone());
+            used += 1;
+        }
+    }
+    out
+}
+
+/// A stored question, as the composer needs it.
+#[derive(Debug, Clone)]
+pub struct PromptInfo {
+    pub id: i64,
+    pub item_id: i64,
+    pub state: KnowledgeState,
+    pub question_type: QuestionType,
+    pub from_template: bool,
+    pub user_edited: bool,
+    pub prompt: String,
+    pub answer: String,
+    pub options: Vec<String>,
+    pub context: Value,
+}
+
+/// Turns a stored question into the step that asks it, whatever its type.
+pub fn ask_step(p: &PromptInfo, pool: &[Material], rng: &mut Rng) -> Option<Step> {
+    let m = pool.iter().find(|m| m.card.id == p.item_id)?;
+    // The user's own wording is always respected: free recall with self-assessment.
+    let own_words = !p.from_template || p.user_edited;
+    let built = if own_words {
+        None
+    } else {
+        match (p.state, p.question_type) {
+            (KnowledgeState::Recognition, _) if normalized_eq(&p.answer, &m.card.title) => {
+                ef::choose_by_description(m, pool, Phase::Recall, rng)
+            }
+            (KnowledgeState::Recognition, _) => ef::choose_meaning(m, pool, Phase::Recall, rng),
+            (KnowledgeState::MeaningRecall, _) if m.card.field("t.spanish_meaning").is_some() => {
+                ef::translate(m, Target::Meaning, Phase::Recall)
+            }
+            (KnowledgeState::FormRecall, _) => ef::translate(m, Target::Term, Phase::Recall),
+            (_, QuestionType::Cloze) => gap_step(p, m),
+            (_, QuestionType::TimelineReconstruction) => {
+                ef::timeline(Some(m), pool, Phase::Recall, rng)
+            }
+            _ => None,
+        }
+    };
+    let mut s = built.unwrap_or_else(|| {
+        let mut s = Step::new(Phase::Recall, Format::Recall, &[m]);
+        s.question = p.prompt.clone();
+        s.answer = if p.answer.trim().is_empty() {
+            ef::gloss(&m.card).unwrap_or_default()
+        } else {
+            p.answer.clone()
+        };
+        let more = m.card.field("explanation").unwrap_or_default();
+        if !s.answer.contains(&more) {
+            s.explanation = more;
+        }
+        s
+    });
+    s.record = Record::Review { prompt_id: p.id };
+    Some(s)
+}
+
+fn normalized_eq(a: &str, b: &str) -> bool {
+    super::knowledge::normalize(a) == super::knowledge::normalize(b)
+}
+
+fn gap_step(p: &PromptInfo, m: &Material) -> Option<Step> {
+    let sentence = p.context.get("sentence").and_then(Value::as_str)?;
+    let mut s = Step::new(Phase::Recall, Format::Gap, &[m]);
+    s.question = sentence.to_string();
+    s.detail = ef::gloss(&m.card).unwrap_or_default();
+    s.accepted = vec![p.answer.clone()];
+    s.answer = p.answer.clone();
+    s.explanation = m
+        .examples
+        .iter()
+        .find(|(t, _)| sentence.replace("____", &p.answer) == *t)
+        .map(|(_, tr)| tr.clone())
+        .unwrap_or_default();
+    Some(s)
+}
+
+/// Warm-up formats of the recognise phase, by domain. Custom domains get the generic ones.
+fn warm_ups(domain_id: &str, audio: bool) -> Vec<Format> {
+    match domain_id {
+        "english" if audio => vec![Format::Listen, Format::OrderWords, Format::Dictation],
+        "english" => vec![Format::OrderWords, Format::Choice],
+        "history" => vec![
+            Format::Century,
+            Format::Who,
+            Format::Before,
+            Format::TrueFalse,
+        ],
+        "rhetoric" => vec![Format::Device, Format::TrueFalse],
+        "humor" => vec![Format::Technique, Format::TrueFalse],
+        _ => vec![Format::TrueFalse, Format::Choice],
+    }
+}
+
+fn recognise(
+    sel: &Selection,
+    domain_id: &str,
+    pool: &[Material],
+    minutes: u32,
+    audio: bool,
+    rng: &mut Rng,
+) -> Vec<Step> {
+    let targets: Vec<&Material> = sel
+        .fresh
+        .iter()
+        .filter_map(|f| pool.iter().find(|m| m.card.id == f.item_id))
+        .collect();
+    if targets.is_empty() {
+        return vec![];
+    }
+    let prompts: HashMap<i64, i64> = sel
+        .fresh
+        .iter()
+        .filter_map(|f| f.recognition.as_ref().map(|r| (f.item_id, r.prompt_id)))
+        .collect();
+    let mut out = vec![];
+    let mut on_board = BTreeSet::new();
+    if let Some(mut b) = ef::match_board(&targets, pool, Phase::Recognise, rng) {
+        for p in &mut b.pairs {
+            p.prompt_id = prompts.get(&p.item_id).copied();
+            on_board.insert(p.item_id);
+        }
+        out.push(b);
+    }
+    // New cards that did not fit on the board are asked one by one.
+    for t in targets.iter().filter(|t| !on_board.contains(&t.card.id)) {
+        if let Some(mut s) = ef::choose_meaning(t, pool, Phase::Recognise, rng) {
+            if let Some(id) = prompts.get(&t.card.id) {
+                s.record = Record::Review { prompt_id: *id };
+            }
+            out.push(s);
+        }
+    }
+    let extra = match minutes {
+        0..=5 => 1,
+        6..=14 => 2,
+        _ => 3,
+    };
+    let mut formats = warm_ups(domain_id, audio);
+    rng.shuffle(&mut formats);
+    let mut order = targets.clone();
+    rng.shuffle(&mut order);
+    let mut added = 0;
+    for (i, f) in formats.iter().enumerate() {
+        if added == extra {
+            break;
+        }
+        // Starts at a different card each time so the warm-ups do not repeat the same one.
+        let step = (0..order.len())
+            .map(|k| order[(i + k) % order.len()])
+            .find_map(|t| ef::build(*f, t, pool, rng));
+        if let Some(mut s) = step {
+            s.phase = Phase::Recognise;
+            s.record = Record::None;
+            out.push(s);
+            added += 1;
+        }
+    }
+    out
+}
+
+/// Reorders so that the same card is never asked twice in a row, whenever that is possible.
+pub fn spread<T>(items: Vec<T>, key: impl Fn(&T) -> i64) -> Vec<T> {
+    let mut rest = items;
+    let mut out: Vec<T> = Vec::with_capacity(rest.len());
+    while !rest.is_empty() {
+        let last = out.last().map(&key);
+        // The card with most questions left goes first when it would otherwise end up together.
+        let mut counts: BTreeMap<i64, usize> = BTreeMap::new();
+        for r in &rest {
+            *counts.entry(key(r)).or_default() += 1;
+        }
+        let crowded = counts
+            .iter()
+            .find(|(k, n)| **n * 2 > rest.len() && Some(**k) != last)
+            .map(|(k, _)| *k);
+        let i = rest
+            .iter()
+            .position(|r| crowded.map_or(Some(key(r)) != last, |k| key(r) == k))
+            .unwrap_or(0);
+        out.push(rest.remove(i));
+    }
+    out
+}
+
+/// What the final production uses.
+pub struct UseContext<'a> {
+    pub domain_id: &'a str,
+    /// Whether a method accepts a card type.
+    pub accepts: &'a dyn Fn(&str, &str) -> bool,
+    /// Production question (`written_production`) of a card.
+    pub written_prompt: &'a dyn Fn(i64) -> Option<i64>,
+}
+
+const EXAMPLES: &str = "ge_example_generation";
+
+fn use_step(sel: &Selection, pool: &[Material], ctx: &UseContext, rng: &mut Rng) -> Option<Step> {
+    let mut ids: Vec<i64> = sel.fresh.iter().map(|f| f.item_id).collect();
+    let mut others: Vec<i64> = sel.asks.iter().map(|a| a.item_id).collect();
+    rng.shuffle(&mut ids);
+    rng.shuffle(&mut others);
+    ids.extend(others);
+    let session: Vec<&Material> = ids
+        .iter()
+        .filter_map(|id| pool.iter().find(|m| m.card.id == *id))
+        .collect();
+    let first = session.first().copied()?;
+    let practice = |method: &str, items: Vec<i64>, prompt_id: Option<i64>| Record::Practice {
+        method_key: method.to_string(),
+        item_ids: items,
+        prompt_id,
+    };
+    match ctx.domain_id {
+        "history" => {
+            let accepted: Vec<Material> = pool
+                .iter()
+                .filter(|m| (ctx.accepts)("hi_timeline", &m.card.type_key))
+                .cloned()
+                .collect();
+            let anchor = accepted
+                .iter()
+                .find(|m| ids.contains(&m.card.id) && has_span(m));
+            if let Some(mut s) = ef::timeline(anchor, &accepted, Phase::Use, rng) {
+                s.record = practice("hi_timeline", s.item_ids.clone(), None);
+                return Some(s);
+            }
+        }
+        "rhetoric" => return Some(minute_step(pool, ctx.accepts, rng)),
+        "humor" => {
+            let t = session
+                .iter()
+                .copied()
+                .find(|m| m.card.type_key == "technique")
+                .or_else(|| pool.iter().find(|m| m.card.type_key == "technique"));
+            if let Some(t) = t {
+                return Some(punchlines_step(t, ctx, rng));
+            }
+        }
+        "english" => {
+            let vocab = session
+                .iter()
+                .copied()
+                .find(|m| (ctx.accepts)("en_productive_vocab", &m.card.type_key));
+            if let Some(m) = vocab {
+                let mut s = ef::own_sentence(m, Phase::Use);
+                s.record = practice(
+                    "en_productive_vocab",
+                    vec![m.card.id],
+                    (ctx.written_prompt)(m.card.id),
+                );
+                return Some(s);
+            }
+        }
+        _ => {}
+    }
+    let mut s = ef::own_sentence(first, Phase::Use);
+    s.record = practice(
+        EXAMPLES,
+        vec![first.card.id],
+        (ctx.written_prompt)(first.card.id),
+    );
+    Some(s)
+}
+
+fn has_span(m: &Material) -> bool {
+    ef::date_of(&m.card).as_ref().and_then(ef::span).is_some()
+}
+
+pub fn minute_step(pool: &[Material], accepts: &dyn Fn(&str, &str) -> bool, rng: &mut Rng) -> Step {
+    // The method needs one of these cards whenever the library has any.
+    let mut support: Vec<&Material> = pool
+        .iter()
+        .filter(|m| accepts("rh_one_minute", &m.card.type_key))
+        .collect();
+    rng.shuffle(&mut support);
+    let mut s = ef::minute(support.first().copied(), Phase::Use, rng);
+    s.record = Record::Practice {
+        method_key: "rh_one_minute".into(),
+        item_ids: s.item_ids.clone(),
+        prompt_id: None,
+    };
+    s
+}
+
+pub fn punchlines_step(t: &Material, ctx: &UseContext, rng: &mut Rng) -> Step {
+    let mut s = ef::punchlines(t, Phase::Use, rng);
+    s.record = Record::Practice {
+        method_key: EXAMPLES.into(),
+        item_ids: vec![t.card.id],
+        prompt_id: (ctx.written_prompt)(t.card.id),
+    };
+    s
+}
+
+/// All the steps of a session, numbered.
+pub fn compose(
+    sel: &Selection,
+    minutes: u32,
+    audio: bool,
+    pool: &[Material],
+    prompts: &HashMap<i64, PromptInfo>,
+    ctx: &UseContext,
+    seed: u32,
+) -> Vec<Step> {
+    let mut rng = Rng::new(seed);
+    let mut steps: Vec<Step> = sel
+        .fresh
+        .iter()
+        .filter_map(|f| pool.iter().find(|m| m.card.id == f.item_id))
+        .map(ef::card_step)
+        .collect();
+    steps.extend(recognise(
+        sel,
+        ctx.domain_id,
+        pool,
+        minutes,
+        audio,
+        &mut rng,
+    ));
+
+    let mut asks: Vec<&Ask> = sel
+        .asks
+        .iter()
+        .chain(sel.fresh.iter().filter_map(|f| f.meaning.as_ref()))
+        .collect();
+    rng.shuffle(&mut asks);
+    for a in spread(asks, |a| a.item_id) {
+        if let Some(s) = prompts
+            .get(&a.prompt_id)
+            .and_then(|p| ask_step(p, pool, &mut rng))
+        {
+            steps.push(s);
+        }
+    }
+    if !steps.is_empty() {
+        steps.extend(use_step(sel, pool, ctx, &mut rng));
+    }
+    for (i, s) in steps.iter_mut().enumerate() {
+        s.id = format!("s{i}");
+    }
+    steps
+}
+
+#[cfg(test)]
+#[path = "lesson_tests.rs"]
+mod tests;

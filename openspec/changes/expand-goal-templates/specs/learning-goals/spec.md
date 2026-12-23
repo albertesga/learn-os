@@ -26,11 +26,11 @@ El sistema SHALL ofrecer una plantilla por cada tema de la ruta con tarjetas en 
 
 #### Scenario: Tema en la biblioteca
 - **WHEN** el usuario tiene las 10 tarjetas del tema "Verbos base"
-- **THEN** la galería ofrece "Recordar todo Verbos base" con objetivo 10
+- **THEN** la galería ofrece "Recordar todo el tema «Verbos base»" con objetivo 10
 
 ### Requirement: Topic goals include subtopics
 Una meta limitada a un tema SHALL contar las tarjetas de ese tema y de todos sus subtemas, cada tarjeta una sola vez.
 
 #### Scenario: Época completa
-- **WHEN** el usuario añade "Recordar toda Roma" y sus tres etapas suman 12 tarjetas en la biblioteca, 5 de ellas recuperadas
+- **WHEN** el usuario añade "Recordar toda la época «Roma»" y sus tres etapas suman 12 tarjetas en la biblioteca, 5 de ellas recuperadas
 - **THEN** la meta muestra 5 de 12

@@ -20,10 +20,16 @@ Las piezas existen (plan diario, ruta, cola de repaso, preguntas por estado, pr�
 - **Lo que se conserva**: "Repasar" y "Sesión a medida" (Focus) siguen en Practicar para quien quiera control fino.
 
 ## Comandos IPC (Result<T, AppError>)
-- `compose_lesson({ domainId?, moduleKey?, minutes, seed }) -> Lesson { domainId, moduleTitle, reason, newCards, reviews, steps[] }`. Solo lectura. Errores: `validation`, `not_found`.
-- `check_answer({ promptId, given }) -> { verdict: correct|typo|wrong, expected, accepted[] }`. Solo lectura.
-- `start_module({ domainId, moduleKey }) -> { created, linked }`. Transacción única.
-- Guardado con `record_review`, `submit_practice_attempt`, `log_prompt_practice`, `start_focus_session` y `complete_focus_session`, ya existentes. No hacen falta permisos de capability nuevos.
+- `get_today({ utcOffsetMinutes }) -> Today { status, suggestedDomainId, reason, defaultMinutes, spentMinutes, domains[] }`. Cada dominio trae su tema, las tarjetas que se añadirían y, por duración, cuántas nuevas y repasos. Solo lectura.
+- `start_lesson({ domainId, moduleKey?, minutes, seed, audio }) -> LessonRun { sessionId, title, addedCards, note, steps[] }`. Añade el tema si hace falta, compone y abre la sesión de estudio.
+- `finish_lesson({ sessionId }) -> LessonSummary`. Cierra la sesión y resume. Repetirlo no cambia nada.
+- `close_abandoned_lesson() -> bool`. Al abrir la app: cierra solo una sesión guiada sin terminar; las sesiones a medida no se tocan.
+- `add_path_module({ domainId, moduleKey }) -> { created, linked }`. Transacción única; repetirlo no hace nada.
+- `check_answer({ itemId, accepted[], given }) -> correct | typo | wrong`. Solo lectura.
+- Guardado con `record_review`, `submit_practice_attempt` y `log_prompt_practice`, ya existentes. No hacen falta permisos de capability nuevos.
+
+## Decisión: estado de la tarjeta
+Hasta ahora el estado solo cambiaba a mano, así que una meta como "Recordar 50 tarjetas" no avanzaba al estudiar. Un acierto registrado sube la tarjeta al estado más alto que respalda su evidencia, con las reglas que ya existían. Una bajada (del usuario o por fallo tras consolidar) se respeta: después solo sube el usuario.
 
 ## Supuestos
 - Conoce, Reconoce, Recuerda y Usa es una secuencia del producto. Recuperar antes de ver la respuesta y espaciar tienen respaldo [DUNLOSKY-2013] [ROEDIGER-KARPICKE-2006]; el orden concreto, los tamaños y las duraciones son convenciones.

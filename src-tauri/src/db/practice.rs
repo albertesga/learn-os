@@ -505,6 +505,9 @@ pub(crate) fn submit_attempt_at(
             },
             "review",
         )?;
+        if outcome == Some(RetrievalOutcome::Success) {
+            kn::advance_status_tx(&tx, *id)?;
+        }
     }
     super::skill_practice::on_attempt(
         &tx,

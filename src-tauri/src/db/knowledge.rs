@@ -1388,6 +1388,50 @@ pub(crate) fn record_evidence_tx(
     Ok(())
 }
 
+/// Raises the card to the highest status its evidence supports, after a success. It never lowers a
+/// status, and leaves alone a card that was last lowered: only the user raises it again.
+pub(crate) fn advance_status_tx(tx: &Transaction, id: i64) -> AppResult<()> {
+    let from = item_status(tx, id)?;
+    let before: Option<Option<String>> = tx
+        .query_row(
+            "SELECT from_status FROM knowledge_status_history WHERE item_id = ?1 ORDER BY id DESC LIMIT 1",
+            [id],
+            |r| r.get(0),
+        )
+        .optional()?;
+    let lowered = before
+        .flatten()
+        .and_then(|s| KnowledgeStatus::parse(&s))
+        .is_some_and(|s| s > from);
+    if lowered {
+        return Ok(());
+    }
+    let recalled: bool = tx.query_row(
+        "SELECT EXISTS (SELECT 1 FROM review_log l WHERE l.item_id = ?1 AND l.outcome = 'success'
+                          AND l.knowledge_state <> 'recognition'
+                          AND NOT EXISTS (SELECT 1 FROM review_log v WHERE v.voids_id = l.id))
+             OR EXISTS (SELECT 1 FROM practice_attempt a JOIN practice_method m ON m.key = a.method_key
+                        WHERE a.item_id = ?1 AND a.outcome = 'success' AND m.interaction IN ('recall', 'cloze', 'ordering'))
+             OR EXISTS (SELECT 1 FROM knowledge_evidence e WHERE e.item_id = ?1 AND e.kind = 'retrieval'
+                          AND e.outcome = 'success' AND e.origin = 'manual')",
+        [id],
+        |r| r.get(0),
+    )?;
+    let f = current_facts(tx, id)?;
+    let to = rules::highest_supported(&f, recalled, &StatusRules::default());
+    if to > from {
+        insert_status_change(
+            tx,
+            id,
+            Some(from),
+            to,
+            "Automático: lo respalda la evidencia registrada",
+            Some(&f),
+        )?;
+    }
+    Ok(())
+}
+
 pub fn record_evidence(conn: &mut Connection, e: &EvidenceInput) -> AppResult<ItemDetail> {
     let tx = conn.transaction()?;
     record_evidence_tx(&tx, e, "manual")?;

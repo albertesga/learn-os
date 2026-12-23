@@ -14,4 +14,4 @@
 - [x] 3.3 Bienvenida de tres preguntas con valores por defecto y reanudación; tests, incluido un perfil ya existente.
 
 ## 4. Verificación
-- [ ] 4.1 Recorrido completo desde base vacía hasta fin de sesión con el backend real; `scripts/verify.sh`, `openspec validate --strict`, `spec-verifier` y `learning-evidence-reviewer`.
+- [x] 4.1 Recorrido completo desde base vacía hasta fin de sesión con el backend real; `scripts/verify.sh`, `openspec validate --strict`, `spec-verifier` y `learning-evidence-reviewer`.

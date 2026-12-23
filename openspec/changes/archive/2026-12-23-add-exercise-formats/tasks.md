@@ -10,4 +10,4 @@
 - [x] 2.4 Galería Practicar con acceso a Repasar, Sesión a medida y Por metodología; tests.
 
 ## 3. Verificación
-- [ ] 3.1 Una ronda de cada formato con el backend real, registro de evidencia comprobado, `scripts/verify.sh`, `openspec validate --strict`, `spec-verifier` y `learning-evidence-reviewer`.
+- [x] 3.1 Una ronda de cada formato con el backend real, registro de evidencia comprobado, `scripts/verify.sh`, `openspec validate --strict`, `spec-verifier` y `learning-evidence-reviewer`.

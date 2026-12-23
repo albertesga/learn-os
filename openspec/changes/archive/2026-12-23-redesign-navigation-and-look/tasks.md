@@ -12,4 +12,4 @@
 - [x] 3.4 Test que recorre el mapa completo de `design.md` y comprueba que cada pantalla anterior se alcanza en dos pulsaciones.
 
 ## 4. Verificación
-- [ ] 4.1 Capturas a 900 y 1280 px en claro y oscuro, `scripts/verify.sh` y `openspec validate --strict`.
+- [x] 4.1 Capturas a 900 y 1280 px en claro y oscuro, `scripts/verify.sh` y `openspec validate --strict`.

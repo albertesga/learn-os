@@ -79,11 +79,11 @@ Una versión nueva del paquete SHALL mostrar sus módulos nuevos como no importa
 - **THEN** ese módulo aparece sin importar y las tarjetas de Humor existentes no cambian
 
 ### Requirement: Empty library prompt
-Si la biblioteca no tiene tarjetas, Hoy y el plan diario SHALL mostrar un aviso con enlace a la ruta de inicio.
+Si la biblioteca no tiene tarjetas, Hoy SHALL proponer la primera sesión del tema recomendado de la ruta, con el botón "Empezar sesión".
 
 #### Scenario: Biblioteca vacía
-- **WHEN** el usuario termina el onboarding y abre Hoy
-- **THEN** ve "Aún no tienes tarjetas: empieza por la ruta de inicio" con enlace
+- **WHEN** el usuario termina la bienvenida y la biblioteca está vacía
+- **THEN** ve la primera sesión propuesta y puede empezarla con una pulsación
 
 ### Requirement: Core pack coverage
 El paquete `core` SHALL cubrir los cuatro dominios iniciales con el mapa de módulos de `design.md`: Inglés en 12 módulos ordenados por nivel orientativo de A1 a C1, Historia en 11 épocas con 3 etapas importables cada una, Retórica en 8 módulos y Humor en 7 módulos de técnicas concretas.
@@ -109,3 +109,21 @@ El contenido que no se haya podido comprobar SHALL NOT incluirse en el paquete; 
 #### Scenario: Marca pendiente
 - **WHEN** un archivo del paquete contiene "TODO(verify)"
 - **THEN** `cargo test` falla
+
+### Requirement: Path as main learning screen
+La sección Aprender SHALL mostrar el camino de un dominio como una secuencia visual de temas con tres situaciones (hecho, en curso, por empezar) y el tema recomendado destacado con su motivo. Un tema SHALL contar como hecho cuando todas sus tarjetas tienen al menos una recuperación acertada. Ningún tema SHALL estar bloqueado.
+
+#### Scenario: Saltar adelante
+- **WHEN** el usuario abre un tema que no es el recomendado
+- **THEN** puede ver sus tarjetas y empezar una sesión con él
+
+### Requirement: Add module on entry
+Pulsar "Empezar" en un tema sin importar SHALL añadir todas sus tarjetas en una transacción con las reglas de importación existentes, enlazando los duplicados a la tarjeta del usuario sin modificarla, y SHALL continuar con la sesión sin pantallas intermedias.
+
+#### Scenario: Tema nuevo
+- **WHEN** el usuario pulsa "Empezar" en un tema sin importar de 10 tarjetas, una de las cuales ya tenía
+- **THEN** se crean 9 tarjetas, la suya queda enlazada sin cambios y empieza la sesión
+
+#### Scenario: Error al añadir
+- **WHEN** la importación falla
+- **THEN** no se crea ninguna tarjeta y se muestra el motivo con la opción de reintentar

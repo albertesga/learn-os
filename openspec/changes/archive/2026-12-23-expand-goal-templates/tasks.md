@@ -6,4 +6,4 @@
 - [x] 2.1 Galería por dominio con Añadir, Deshacer y Personalizar; tests.
 
 ## 3. Verificación
-- [ ] 3.1 `scripts/verify.sh`, `openspec validate --strict`.
+- [x] 3.1 `scripts/verify.sh`, `openspec validate --strict`.

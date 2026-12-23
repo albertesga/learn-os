@@ -9,7 +9,7 @@ La navegación principal SHALL tener exactamente cinco secciones (Hoy, Aprender,
 
 #### Scenario: Teclado
 - **WHEN** el usuario recorre la barra con el tabulador y pulsa Intro en Biblioteca
-- **THEN** se abre Biblioteca y la barra marca esa sección como actual
+- **THEN** se abre Biblioteca, la barra marca esa sección como actual y sus pestañas se recorren con las flechas
 
 ### Requirement: No feature lost
 Toda pantalla disponible antes del rediseño SHALL seguir siendo alcanzable en un máximo de dos pulsaciones desde la barra, según el mapa de `design.md`.

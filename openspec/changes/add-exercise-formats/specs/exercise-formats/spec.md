@@ -1,0 +1,62 @@
+## ADDED Requirements
+
+### Requirement: Format catalogue
+La app SHALL ofrecer los catorce formatos de `design.md`, cada uno con su dominio, los datos que necesita y el estado de conocimiento que entrena. Un formato SHALL generarse en el backend desde las tarjetas del usuario, sin IA y de forma determinista para una misma semilla.
+
+#### Scenario: Ronda de emparejar
+- **WHEN** el usuario abre "Emparejar" con al menos cuatro tarjetas de Inglés con significado
+- **THEN** ve cuatro términos y cuatro significados desordenados de sus tarjetas
+
+#### Scenario: Misma semilla
+- **WHEN** se genera dos veces "¿Quién soy?" con las mismas tarjetas y semilla
+- **THEN** las pistas y opciones coinciden
+
+### Requirement: Missing data is explained
+Si no hay tarjetas suficientes para un formato, la galería SHALL decir qué falta y ofrecer el tema de la ruta que lo resuelve, y la sesión guiada SHALL elegir otro formato.
+
+#### Scenario: Faltan tarjetas con fecha
+- **WHEN** el usuario tiene una sola tarjeta de Historia con fecha y abre "¿Qué fue antes?"
+- **THEN** ve que hacen falta al menos dos tarjetas con fecha y un botón al siguiente tema de Historia
+
+### Requirement: Unambiguous options
+Las opciones incorrectas SHALL proceder de otras tarjetas del mismo dominio y SHALL NOT tener la misma respuesta que la correcta. Las preguntas de fechas SHALL excluir las tarjetas con fecha disputada, y las comparaciones SHALL excluir pares cuyas fechas se solapan. Las pistas y descripciones SHALL ocultar el nombre de la respuesta.
+
+#### Scenario: Fechas solapadas
+- **WHEN** dos acontecimientos tienen periodos que se solapan
+- **THEN** no aparecen juntos en "¿Qué fue antes?"
+
+#### Scenario: La pista contiene la respuesta
+- **WHEN** la definición de la tarjeta "Julio César" incluye "César"
+- **THEN** la pista muestra ese nombre tapado
+
+### Requirement: Evidence matches the format
+Cada respuesta SHALL registrarse solo como evidencia del estado que entrena su formato. Si la tarjeta tiene una pregunta de ese estado disponible hoy, SHALL registrarse como repaso; si no, SHALL registrarse como intento del método equivalente de `design.md`; los formatos sin equivalente SHALL tratarse como calentamiento y SHALL NOT crear evidencia.
+
+#### Scenario: Emparejar no es recordar
+- **WHEN** el usuario empareja bien "give up" con su significado
+- **THEN** la tarjeta gana como mucho evidencia de reconocimiento, nunca de recuerdo o producción
+
+#### Scenario: Calentamiento
+- **WHEN** el usuario acierta "Verdadero o falso"
+- **THEN** ve el resultado y su explicación, y el historial de la tarjeta no cambia
+
+### Requirement: Local speech
+Los formatos de audio SHALL usar solo voces del sistema instaladas en el equipo que funcionen sin red. Si no hay una voz inglesa local, SHALL ocultarse de la sesión guiada y la galería SHALL explicar cómo instalarla. Cada audio SHALL poder repetirse y escucharse más lento.
+
+#### Scenario: Sin voz inglesa
+- **WHEN** el sistema no tiene una voz inglesa local
+- **THEN** la sesión guiada no propone Dictado ni Escucha y elige, y Practicar indica cómo añadir la voz
+
+### Requirement: Visual practice gallery
+Practicar SHALL mostrar los formatos agrupados por dominio con ilustración, nombre y una línea de descripción, y SHALL iniciar una ronda con una pulsación. Repasar, Sesión a medida y Por metodología SHALL seguir disponibles en la misma sección.
+
+#### Scenario: Empezar una ronda
+- **WHEN** el usuario pulsa "¿En qué siglo?"
+- **THEN** empieza una ronda con sus tarjetas de Historia sin elegir metodología ni tarjetas
+
+### Requirement: Accessible interactions
+Todo formato SHALL poder completarse con teclado y sin arrastrar, SHALL anunciar el resultado a lectores de pantalla y SHALL NOT exigir tiempo límite para contestar, salvo los de hablar con temporizador.
+
+#### Scenario: Emparejar con teclado
+- **WHEN** el usuario elige un término con Intro y después su pareja con Intro
+- **THEN** la pareja queda formada y se anuncia si es correcta

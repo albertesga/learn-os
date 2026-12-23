@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play, Turtle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { mmss } from '@/features/practice/format';
 import { checkAnswer } from '@/lib/ipc/lesson';
 import { speak } from '@/lib/speech';
 import { Frame, OptionButton, useStepKeys } from './Frame';
 import { Listening, PlayButton, QuestionCard, type StepProps } from './closedSteps';
-import { stepTitle } from './copy';
+import { productionLabel, stepTitle } from './copy';
 
 /** A new card, before any question about it. */
 export function MeetStep({ step, onNext, canSpeak }: { step: StepProps['step']; onNext: () => void; canSpeak: boolean }) {
   useStepKeys({ onEnter: onNext });
   const [example, translation] = step.hints;
+  const said = step.speak && example && example !== step.speak ? `${step.speak}. ${example}` : step.speak;
   return (
     <Frame
       title={step.question}
@@ -30,15 +31,20 @@ export function MeetStep({ step, onNext, canSpeak }: { step: StepProps['step']; 
             {step.detail && <p className="font-display text-xl font-semibold">{step.detail}</p>}
             <p className="text-2xl leading-snug font-semibold text-balance">{step.answer}</p>
           </div>
-          {canSpeak && step.speak && (
-            <span className="rounded-full bg-domain-on/15 p-1.5">
-              <PlayButton text={example && example !== step.speak ? `${step.speak}. ${example}` : step.speak} />
-            </span>
+          {canSpeak && said && (
+            <div className="flex shrink-0 items-center gap-2">
+              <button type="button" aria-label="Más despacio" onClick={() => speak(said, 'slow')} className="grid size-11 place-items-center rounded-full hover:bg-domain-on/15">
+                <Turtle aria-hidden className="size-5" />
+              </button>
+              <span className="rounded-full bg-domain-on/15 p-1.5">
+                <PlayButton text={said} />
+              </span>
+            </div>
           )}
         </div>
         {step.explanation && step.explanation !== step.answer && <p className="text-lg leading-relaxed">{step.explanation}</p>}
         {example && (
-          <div className="rounded-2xl bg-domain-on/12 px-5 py-4 text-lg">
+          <div className="rounded-2xl bg-domain-on/8 px-5 py-4 text-lg">
             <p className="font-semibold">{example}</p>
             {translation && <p>{translation}</p>}
           </div>
@@ -48,13 +54,13 @@ export function MeetStep({ step, onNext, canSpeak }: { step: StepProps['step']; 
   );
 }
 
-/** Written answer checked by the backend: translation, gap and dictation. */
+/** Written answer checked by the backend: translation, correction, gap and dictation. */
 export function WriteStep({ step, domainId, answered, onAnswer }: StepProps) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const dictation = step.format === 'dictation';
-  const english = dictation || step.format === 'gap' || step.target === 'term';
+  const language = domainId !== 'english' ? 'any' : dictation || step.format !== 'translate' || step.target === 'term' ? 'en' : 'es';
   useEffect(() => {
     if (dictation && step.speak) speak(step.speak);
   }, [dictation, step]);
@@ -64,7 +70,7 @@ export function WriteStep({ step, domainId, answered, onAnswer }: StepProps) {
     setError('');
     try {
       const v = await checkAnswer(step.itemIds[0] ?? 0, step.accepted, text);
-      onAnswer({ ok: v !== 'wrong', rating: v === 'wrong' ? 1 : 3, text, ...(v === 'typo' ? { headline: 'Correcto, con una errata' } : {}) });
+      onAnswer({ ok: v !== 'wrong', rating: v === 'wrong' ? 1 : 3, text, ...(v === 'typo' ? { typo: true, headline: 'Correcto, con una errata' } : {}) });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo comprobar la respuesta');
     } finally {
@@ -91,7 +97,7 @@ export function WriteStep({ step, domainId, answered, onAnswer }: StepProps) {
       <input
         autoFocus
         aria-label="Tu respuesta"
-        lang={english ? 'en' : 'es'}
+        lang={language === 'en' ? 'en' : 'es'}
         autoComplete="off"
         autoCapitalize="off"
         autoCorrect="off"
@@ -100,7 +106,7 @@ export function WriteStep({ step, domainId, answered, onAnswer }: StepProps) {
         disabled={answered}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder={english ? 'Escribe en inglés' : 'Escribe en español'}
+        placeholder={{ en: 'Escribe en inglés', es: 'Escribe en español', any: 'Escribe tu respuesta' }[language]}
         className="w-full rounded-2xl border-2 bg-background px-5 py-4 text-2xl outline-none placeholder:text-muted-foreground focus:border-domain disabled:opacity-70"
       />
       {error && (
@@ -113,9 +119,9 @@ export function WriteStep({ step, domainId, answered, onAnswer }: StepProps) {
 }
 
 const SELF: { rating: 1 | 2 | 3; label: string; outcome: 'fail' | 'partial' | 'success' }[] = [
-  { rating: 1, label: 'No la recordaba', outcome: 'fail' },
-  { rating: 2, label: 'Con esfuerzo', outcome: 'partial' },
-  { rating: 3, label: 'La sabía', outcome: 'success' },
+  { rating: 1, label: 'No me salió', outcome: 'fail' },
+  { rating: 2, label: 'A medias', outcome: 'partial' },
+  { rating: 3, label: 'Me salió', outcome: 'success' },
 ];
 
 /** Free recall: the answer stays hidden until the attempt, then the user compares and judges. */
@@ -223,7 +229,7 @@ function Timer({ seconds, onEnd }: { seconds: number; onEnd: () => void }) {
   );
 }
 
-/** Own production: a sentence, three punchlines or a one-minute argument, judged with its rubric. */
+/** Own production: two sentences, three punchlines or a one-minute argument, judged with its rubric. */
 export function UseStep({ step, domainId, onAnswer }: StepProps) {
   const minute = step.format === 'minute';
   const [texts, setTexts] = useState(() => Array.from({ length: step.minResponses }, () => ''));
@@ -238,12 +244,13 @@ export function UseStep({ step, domainId, onAnswer }: StepProps) {
     const text = filled.join('\n');
     const attempt =
       step.record.kind === 'practice' && step.record.methodKey === 'en_productive_vocab'
-        ? { fields: { sentence_1: text }, rubric }
+        ? { fields: Object.fromEntries(filled.map((t, i) => [`sentence_${i + 1}`, t])), rubric }
         : minute
           ? { text, rubric }
           : { responses: filled, rubric };
     onAnswer({ ok: met.length > 0, rating: met.length === step.criteria.length ? 3 : met.length > 0 ? 2 : 1, text: minute ? text : '', attempt });
   };
+  const label = (i: number) => (minute ? 'Tu idea principal (opcional)' : texts.length > 1 ? `${productionLabel(step, domainId)} ${i + 1}` : productionLabel(step, domainId));
   const next = () => (step.criteria.length === 0 ? finish() : setJudging(true));
   useStepKeys({ onNumber: judging ? (n) => step.criteria[n - 1] && toggle(step.criteria[n - 1]!.key) : undefined, onEnter: judging ? finish : undefined });
   return (
@@ -306,12 +313,12 @@ export function UseStep({ step, domainId, onAnswer }: StepProps) {
             <textarea
               key={i}
               autoFocus={i === 0 && !minute}
-              aria-label={texts.length > 1 ? `Remate ${i + 1}` : minute ? 'Tu idea principal (opcional)' : 'Tu texto'}
+              aria-label={label(i)}
               rows={texts.length > 1 ? 2 : 3}
               maxLength={2000}
               value={t}
               onChange={(e) => setTexts(texts.map((x, k) => (k === i ? e.target.value : x)))}
-              placeholder={texts.length > 1 ? `Remate ${i + 1}` : minute ? 'Tu idea principal (opcional)' : 'Escribe aquí'}
+              placeholder={label(i)}
               className="w-full resize-none rounded-2xl border-2 bg-background px-5 py-4 text-lg outline-none placeholder:text-muted-foreground focus:border-domain"
             />
           ))}

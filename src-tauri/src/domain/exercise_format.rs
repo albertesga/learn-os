@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 
 use serde::Serialize;
 
+use super::answer_check::{canonical, meanings, wordings};
 use super::exercise::{find_ci, CardData, Rng};
 use super::historical_date::{DateCertainty, DatePrecision, HistoricalDate};
 use super::knowledge::normalize;
@@ -40,9 +41,11 @@ pub enum Format {
     Choice,
     /// Fill the gap of an example sentence.
     Gap,
+    /// Write the right form of a common mistake.
+    Fix,
     /// Free recall with self-assessment.
     Recall,
-    /// One own sentence or example.
+    /// Two own sentences or examples.
     Sentence,
 }
 
@@ -258,6 +261,7 @@ pub struct Step {
     pub id: String,
     pub phase: Phase,
     pub format: Format,
+    /// Cards of the step. When only one of them is being asked, it goes first.
     pub item_ids: Vec<i64>,
     pub question: String,
     /// Secondary line of the question (translation, definition, support card).
@@ -337,8 +341,22 @@ pub fn gloss(c: &CardData) -> Option<String> {
         .find_map(|r| c.field(r))
 }
 
+/// "I am agree → I agree" keeps the right form; any other text stays as it is.
+fn right_form(text: &str) -> &str {
+    text.rsplit('→').next().unwrap_or(text).trim()
+}
+
 fn term(c: &CardData) -> String {
-    c.field("t.english_text").unwrap_or_else(|| c.title.clone())
+    let text = c.field("t.english_text").unwrap_or_else(|| c.title.clone());
+    right_form(&text).to_string()
+}
+
+/// What two cards cannot share if only one of them is the right answer.
+fn meaning_keys(c: &CardData) -> BTreeSet<String> {
+    match c.field("t.spanish_meaning") {
+        Some(m) => meanings(&m).iter().map(|x| canonical(x)).collect(),
+        None => gloss(c).iter().map(|g| canonical(g)).collect(),
+    }
 }
 
 /// Cards about how English works: their title is a label ("Past simple: verbos regulares"), not
@@ -352,8 +370,7 @@ pub fn utterance(c: &CardData) -> Option<String> {
         return None;
     }
     let text = c.field("t.english_text")?;
-    let right = text.rsplit('→').next().unwrap_or(&text);
-    Some(right.trim().replace(" / ", ", "))
+    Some(right_form(&text).replace(" / ", ", "))
 }
 
 const GAP: &str = "____";
@@ -403,7 +420,7 @@ fn distractors<'a>(
 ) -> Vec<&'a Material> {
     let mut seen: BTreeSet<String> = key(&t.card).iter().map(|k| normalize(k)).collect();
     // The same meaning under two titles would make two right answers.
-    let own_gloss = gloss(&t.card).map(|g| normalize(&g));
+    let own = meaning_keys(&t.card);
     let mut same = same_type(t, pool);
     let mut rest: Vec<&Material> = pool
         .iter()
@@ -413,7 +430,7 @@ fn distractors<'a>(
     rng.shuffle(&mut rest);
     same.into_iter()
         .chain(rest)
-        .filter(|m| gloss(&m.card).map(|g| normalize(&g)) != own_gloss)
+        .filter(|m| meaning_keys(&m.card).is_disjoint(&own))
         .filter(|m| key(&m.card).is_some_and(|k| seen.insert(normalize(&k))))
         .take(n)
         .collect()
@@ -445,22 +462,23 @@ pub fn match_board(
     rng: &mut Rng,
 ) -> Option<Step> {
     let mut chosen: Vec<&Material> = vec![];
-    let (mut terms, mut glosses) = (BTreeSet::new(), BTreeSet::new());
+    let (mut terms, mut taken) = (BTreeSet::new(), BTreeSet::new());
     let mut others: Vec<&Material> = pool.iter().collect();
     rng.shuffle(&mut others);
     for m in targets.iter().copied().chain(others) {
         if chosen.len() == PAIRS {
             break;
         }
-        let Some(g) = gloss(&m.card) else { continue };
-        if chosen.iter().any(|c| c.card.id == m.card.id)
+        let keys = meaning_keys(&m.card);
+        if keys.is_empty()
+            || chosen.iter().any(|c| c.card.id == m.card.id)
             || terms.contains(&normalize(&m.card.title))
-            || glosses.contains(&normalize(&g))
+            || !keys.is_disjoint(&taken)
         {
             continue;
         }
         terms.insert(normalize(&m.card.title));
-        glosses.insert(normalize(&g));
+        taken.extend(keys);
         chosen.push(m);
     }
     if chosen.len() < PAIRS {
@@ -692,16 +710,32 @@ pub fn translate(t: &Material, target: Target, phase: Phase) -> Option<Step> {
     match target {
         Target::Meaning => {
             s.question = term(&t.card);
-            s.accepted = vec![g.clone()];
+            s.accepted = meanings(&g);
             s.answer = g;
             s.speak = utterance(&t.card);
         }
         Target::Term => {
-            s.question = mask(&clip(&g, 200), &t.card.title);
-            s.accepted = vec![t.card.title.clone(), term(&t.card)];
-            s.answer = t.card.title.clone();
+            s.question = mask(&clip(&g, 200), &term(&t.card));
+            s.accepted = wordings(right_form(&t.card.title));
+            s.accepted.extend(wordings(&term(&t.card)));
+            s.answer = term(&t.card);
         }
     }
+    s.explanation = full_explanation(&t.card);
+    Some(s)
+}
+
+/// "I am agree → I agree": shows the mistake and asks for the right form.
+pub fn fix(t: &Material, phase: Phase) -> Option<Step> {
+    let (wrong, _) = t.card.title.split_once('→')?;
+    let right = right_form(&t.card.title);
+    if wrong.trim().is_empty() || right.is_empty() {
+        return None;
+    }
+    let mut s = Step::new(phase, Format::Fix, &[t]);
+    s.question = wrong.trim().to_string();
+    s.accepted = wordings(right);
+    s.answer = right.to_string();
     s.explanation = full_explanation(&t.card);
     Some(s)
 }
@@ -784,18 +818,32 @@ fn display(d: &HistoricalDate) -> String {
     d.display.clone().unwrap_or_else(|| d.default_display())
 }
 
-/// The single century of a certain or approximate date.
+/// The century of a card whose whole possible span falls in one.
 fn single_century(c: &CardData) -> Option<i32> {
-    let d = date_of(c)?;
-    if d.certainty == DateCertainty::Disputed {
-        return None;
-    }
-    let from = century_of(d.start.year);
-    let to = d.end.as_ref().map_or(from, |e| century_of(e.year));
-    (from == to && from.abs() <= 40).then_some(from)
+    let (from, to) = span(&date_of(c)?)?;
+    let n = century_of(from);
+    (n == century_of(to) && n.abs() <= 40).then_some(n)
+}
+
+/// "Revoluciones de 1848" or "Renacimiento del siglo XII" say their own date.
+fn tells_date(text: &str) -> bool {
+    let t = normalize(text);
+    let words: Vec<&str> = t
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .collect();
+    let year = |w: &&str| w.len() >= 3 && w.chars().all(|c| c.is_ascii_digit());
+    let roman = |w: &str| w.chars().all(|c| "ivxlcdm".contains(c));
+    words.iter().any(year)
+        || words
+            .windows(2)
+            .any(|w| w[0].starts_with("siglo") && roman(w[1]))
 }
 
 pub fn century(t: &Material, phase: Phase, rng: &mut Rng) -> Option<Step> {
+    if tells_date(&t.card.title) {
+        return None;
+    }
     let c = single_century(&t.card)?;
     let step = |c: i32, by: i32| {
         // There is no century 0.
@@ -815,7 +863,10 @@ pub fn century(t: &Material, phase: Phase, rng: &mut Rng) -> Option<Step> {
     }
     let mut s = Step::new(phase, Format::Century, &[t]);
     s.question = t.card.title.clone();
-    s.detail = clip(&gloss(&t.card).unwrap_or_default(), 160);
+    s.detail = gloss(&t.card)
+        .map(|g| clip(&g, 160))
+        .filter(|g| !tells_date(g))
+        .unwrap_or_default();
     s.options = all
         .iter()
         .map(|x| StepOption {
@@ -889,7 +940,8 @@ pub fn timeline(
     rng: &mut Rng,
 ) -> Option<Step> {
     let row = separated(t, pool, PAIRS, rng);
-    if row.len() < 3 {
+    // A card without a clear date cannot be the one that is asked.
+    if row.len() < 3 || t.is_some_and(|t| row.iter().all(|m| m.card.id != t.card.id)) {
         return None;
     }
     let mut s = Step::new(phase, Format::Timeline, &row);
@@ -990,7 +1042,8 @@ pub fn punchlines(t: &Material, phase: Phase, rng: &mut Rng) -> Step {
     s
 }
 
-pub fn own_sentence(t: &Material, phase: Phase) -> Step {
+/// Two sentences or examples of the user's own: the rubric asks for different contexts.
+pub fn own_sentences(t: &Material, phase: Phase) -> Step {
     let mut s = Step::new(phase, Format::Sentence, &[t]);
     s.question = t.card.title.clone();
     s.detail = clip(&gloss(&t.card).unwrap_or_default(), 160);
@@ -999,6 +1052,7 @@ pub fn own_sentence(t: &Material, phase: Phase) -> Step {
         .first()
         .map(|(e, _)| e.clone())
         .unwrap_or_default();
+    s.min_responses = 2;
     s
 }
 
@@ -1062,7 +1116,7 @@ pub fn build(f: Format, t: &Material, pool: &[Material], rng: &mut Rng) -> Optio
         Format::Minute => Some(minute(None, p, rng)),
         Format::Punchlines => (t.card.type_key == "technique").then(|| punchlines(t, p, rng)),
         Format::Choice => choose_meaning(t, pool, p, rng),
-        Format::Card | Format::Gap | Format::Recall | Format::Sentence => None,
+        Format::Card | Format::Gap | Format::Fix | Format::Recall | Format::Sentence => None,
     }
 }
 

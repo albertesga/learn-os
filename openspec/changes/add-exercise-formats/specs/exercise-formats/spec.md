@@ -8,7 +8,7 @@ La app SHALL ofrecer los catorce formatos de `design.md`, cada uno con su domini
 - **THEN** ve cuatro términos y cuatro significados desordenados de sus tarjetas
 
 #### Scenario: Misma semilla
-- **WHEN** se genera dos veces "¿Quién soy?" con las mismas tarjetas y semilla
+- **WHEN** se genera dos veces "Pistas" con las mismas tarjetas y semilla
 - **THEN** las pistas y opciones coinciden
 
 ### Requirement: Missing data is explained
@@ -19,7 +19,7 @@ Si no hay tarjetas suficientes para un formato, la galería SHALL decir qué fal
 - **THEN** ve que hacen falta al menos dos tarjetas con fecha y un botón al siguiente tema de Historia
 
 ### Requirement: Unambiguous options
-Las opciones incorrectas SHALL proceder de otras tarjetas del mismo dominio y SHALL NOT tener la misma respuesta que la correcta. Las preguntas de fechas SHALL excluir las tarjetas con fecha disputada, y las comparaciones SHALL excluir pares cuyas fechas se solapan. Las pistas y descripciones SHALL ocultar el nombre de la respuesta.
+Las opciones incorrectas SHALL proceder de otras tarjetas del mismo dominio y SHALL NOT tener la misma respuesta que la correcta ni compartir uno de sus significados. Las preguntas de fechas SHALL excluir las tarjetas con fecha disputada o cuyo margen abarque más de una respuesta, y las comparaciones SHALL excluir pares cuyas fechas se solapan. Las pistas y descripciones SHALL ocultar el nombre de la respuesta.
 
 #### Scenario: Fechas solapadas
 - **WHEN** dos acontecimientos tienen periodos que se solapan
@@ -30,11 +30,15 @@ Las opciones incorrectas SHALL proceder de otras tarjetas del mismo dominio y SH
 - **THEN** la pista muestra ese nombre tapado
 
 ### Requirement: Evidence matches the format
-Cada respuesta SHALL registrarse solo como evidencia del estado que entrena su formato. Si la tarjeta tiene una pregunta de ese estado disponible hoy, SHALL registrarse como repaso; si no, SHALL registrarse como intento del método equivalente de `design.md`; los formatos sin equivalente SHALL tratarse como calentamiento y SHALL NOT crear evidencia.
+Cada respuesta SHALL registrarse solo como evidencia del estado que entrena su formato. Si la tarjeta tiene una pregunta de ese estado disponible hoy, SHALL registrarse como repaso; si no, SHALL registrarse como intento del método equivalente de `design.md`; los formatos sin equivalente SHALL tratarse como calentamiento y SHALL NOT crear evidencia. Una tarjeta que el usuario aún no ha conocido en una sesión SHALL NOT gastar aquí su primera pregunta.
 
 #### Scenario: Emparejar no es recordar
 - **WHEN** el usuario empareja bien "give up" con su significado
 - **THEN** la tarjeta gana como mucho evidencia de reconocimiento, nunca de recuerdo o producción
+
+#### Scenario: Tarjeta sin estudiar
+- **WHEN** el usuario juega a "Emparejar" con tarjetas de un tema recién añadido
+- **THEN** las ve como calentamiento y sus repasos no empiezan todavía
 
 #### Scenario: Calentamiento
 - **WHEN** el usuario acierta "Verdadero o falso"

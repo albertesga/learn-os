@@ -34,3 +34,10 @@ Una meta limitada a un tema SHALL contar las tarjetas de ese tema y de todos sus
 #### Scenario: Época completa
 - **WHEN** el usuario añade "Recordar toda la época «Roma»" y sus tres etapas suman 12 tarjetas en la biblioteca, 5 de ellas recuperadas
 - **THEN** la meta muestra 5 de 12
+
+### Requirement: Goals about using count real uses
+Una meta de tarjetas con estado mínimo "Aplicado" SHALL contar las tarjetas con al menos un uso real registrado y no anulado, sea cual sea su estado, y su explicación SHALL decir dónde se registra.
+
+#### Scenario: Recordada pero sin usar
+- **WHEN** la meta es "Usar 6 modismos" y un modismo está en Consolidando sin ningún uso registrado
+- **THEN** la meta no lo cuenta hasta que el usuario registra una aplicación en su ficha

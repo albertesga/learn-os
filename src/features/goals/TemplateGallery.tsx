@@ -54,6 +54,9 @@ export function TemplateGallery({ domains, onCustomise }: { domains: LearningDom
               <li key={t.key} className="flex items-center justify-between gap-3 rounded-2xl bg-domain-soft py-3 pr-3 pl-5">
                 <div className="min-w-0">
                   <p className="leading-tight font-semibold">{t.title}</p>
+                  <p className="mt-1 text-sm">
+                    Objetivo: {t.targetValue} {t.unit}
+                  </p>
                   {active ? (
                     <p className="mt-1 text-sm text-domain-text">Añadido</p>
                   ) : (

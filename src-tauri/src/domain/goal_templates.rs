@@ -74,8 +74,8 @@ const TEMPLATES: &[Row] = &[
     (
         "en_10_mistakes",
         "english",
-        "Superar 10 errores comunes",
-        "errores superados",
+        "Recordar 10 errores comunes",
+        "errores",
         10,
         By::Status(Some("common_mistake"), "retrieved"),
     ),
@@ -93,7 +93,7 @@ const TEMPLATES: &[Row] = &[
         "Contar 3 historias en inglés",
         "historias",
         3,
-        By::Skill("storytelling"),
+        By::Method("en_task_repetition"),
     ),
     (
         "en_100_expressions",
@@ -144,9 +144,9 @@ const TEMPLATES: &[Row] = &[
         By::Skill("source_analysis"),
     ),
     (
-        "hi_roman_republic",
+        "hi_20_concepts",
         "history",
-        "Entender la República romana",
+        "Consolidar 20 conceptos históricos",
         "conceptos consolidados",
         20,
         By::Status(Some("concept"), "consolidated"),

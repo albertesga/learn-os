@@ -159,7 +159,7 @@ function Stop({ module: m, title, next, onOpen }: { module: ModuleStatus; title:
       </span>
       <span className="grid gap-0.5">
         <span className="line-clamp-2 leading-tight font-semibold">{title}</span>
-        <span className="text-sm text-muted-foreground">{state === 'todo' ? (m.level ? `Nivel ${m.level}` : `${m.cardCount} tarjetas`) : `${m.remembered} de ${m.cardCount}`}</span>
+        <span className="text-sm text-muted-foreground">{state === 'todo' ? (m.level ? `Nivel orientativo ${m.level}` : `${m.cardCount} tarjetas`) : `${m.remembered} de ${m.cardCount}`}</span>
       </span>
     </button>
   );

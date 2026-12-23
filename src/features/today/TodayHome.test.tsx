@@ -12,6 +12,8 @@ import { TodayHome } from './TodayHome';
 
 afterEach(() => clearMocks());
 
+const NOTHING = [5, 12, 20].map((minutes) => ({ minutes, newCards: 0, reviews: 0 }));
+
 function setup(today: Today = fakeToday(), handlers: Record<string, () => unknown> = {}) {
   const calls: { cmd: string; args: Record<string, unknown> }[] = [];
   installFakeBackend({}, (cmd, args) => {
@@ -59,17 +61,25 @@ describe('Hoy', () => {
     expect(await screen.findByRole('heading', { name: 'Hoy descansas' })).toBeInTheDocument();
     expect(screen.getByText('Hoy es domingo.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Hacer una sesión corta' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: '5 min' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByText(/racha|retraso/i)).not.toBeInTheDocument();
   });
 
   it('con lo de hoy hecho avisa de que seguir es práctica', async () => {
-    setup(fakeToday({ domains: [fakeDomainToday({ sizes: [{ minutes: 12, newCards: 0, reviews: 0 }] })] }));
+    setup(fakeToday({ domains: [fakeDomainToday({ sizes: NOTHING })] }));
     expect(await screen.findByText(/Lo de hoy ya está hecho/)).toBeInTheDocument();
     expect(screen.queryByText('Es tu primera prioridad.')).not.toBeInTheDocument();
   });
 
+  it('sin nada que practicar no deja empezar y dice por qué', async () => {
+    const limit = fakeToday({ domains: [fakeDomainToday({ sizes: NOTHING, cards: 0, known: 0 })] });
+    setup(limit);
+    expect(await screen.findByText(/máximo de preguntas nuevas de hoy: este tema te espera mañana/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Empezar sesión' })).toBeDisabled();
+  });
+
   it('avisa de las tarjetas que se añadirán y de un dominio propio vacío', async () => {
-    setup(fakeToday({ suggestedDomainId: 'cocina', reason: '', domains: [fakeDomainToday({ addsCards: 10 }), fakeDomainToday({ domainId: 'cocina', name: 'Cocina', cards: 0, moduleKey: null, moduleTitle: null })] }));
+    setup(fakeToday({ suggestedDomainId: 'cocina', reason: '', domains: [fakeDomainToday({ addsCards: 10 }), fakeDomainToday({ domainId: 'cocina', name: 'Cocina', cards: 0, known: 0, sizes: NOTHING, moduleKey: null, moduleTitle: null })] }));
     expect(await screen.findByText(/aún no tiene tarjetas/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Empezar sesión' })).toBeDisabled();
     await userEvent.click(screen.getByRole('button', { name: 'Cambiar a Inglés' }));

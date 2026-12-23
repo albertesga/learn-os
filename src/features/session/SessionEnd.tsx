@@ -21,7 +21,7 @@ interface EndProps {
   onLeave: () => void;
 }
 
-function EndFrame({ domainId, heading, lead, children, againLabel, leaveLabel, onAgain, againBusy, againError, onLeave }: EndProps & { heading: string; lead: string; children?: ReactNode; againLabel: string; leaveLabel: string }) {
+function EndFrame({ domainId, heading, lead, note, children, againLabel, leaveLabel, onAgain, againBusy, againError, onLeave }: EndProps & { heading: string; lead: string; note?: string; children?: ReactNode; againLabel: string; leaveLabel: string }) {
   return (
     <>
       <div className="grid min-h-0 flex-1 items-center overflow-y-auto px-6 py-6">
@@ -33,6 +33,7 @@ function EndFrame({ domainId, heading, lead, children, againLabel, leaveLabel, o
               <p role="status" className="text-xl leading-snug">
                 {lead}
               </p>
+              {note && <p>{note}</p>}
             </div>
           </div>
           {children}
@@ -64,6 +65,13 @@ function Figure({ value, children }: { value: string; children: ReactNode }) {
   );
 }
 
+/** Recalling a card seen minutes ago says little: it is told apart from the ones of other days. */
+function newNote(s: LessonSummary): string | undefined {
+  if (s.newAsked === 0) return undefined;
+  if (s.newAsked === s.asked) return 'Son tarjetas de hoy: el próximo repaso dirá cuáles se quedan.';
+  return `De otros días, ${s.recalled - s.newRecalled} de ${s.asked - s.newAsked}. De las nuevas de hoy, ${s.newRecalled} de ${s.newAsked}.`;
+}
+
 /** What this session left: recalled without looking, new cards, next review and one goal. No scores. */
 export function LessonEnd({ summary: s, error, onRetry, ...p }: EndProps & { summary: LessonSummary | null; error: string | null; onRetry: () => void }) {
   if (error) {
@@ -77,7 +85,7 @@ export function LessonEnd({ summary: s, error, onRetry, ...p }: EndProps & { sum
   if (!s) return <p className="m-auto text-muted-foreground">Guardando la sesión…</p>;
   const lead = s.asked === 0 ? 'Todo lo de hoy ha sido práctica.' : `Has recordado ${s.recalled} de ${s.asked} sin mirar.`;
   return (
-    <EndFrame {...p} heading="Sesión terminada" lead={lead} againLabel="Otra sesión corta" leaveLabel="Terminar por hoy">
+    <EndFrame {...p} heading="Sesión terminada" lead={lead} note={newNote(s)} againLabel="Otra sesión corta" leaveLabel="Terminar por hoy">
       <div className="grid gap-3 sm:grid-cols-3">
         {s.newCards.length > 0 && <Figure value={String(s.newCards.length)}>{s.newCards.length === 1 ? 'tarjeta nueva en marcha' : 'tarjetas nuevas en marcha'}</Figure>}
         {s.nextReview && <Figure value={whenLabel(s.nextReview.dueAt)}>vuelve «{s.nextReview.title}»</Figure>}
@@ -92,6 +100,6 @@ export function LessonEnd({ summary: s, error, onRetry, ...p }: EndProps & { sum
 }
 
 export function RoundEnd({ title, score, ...p }: EndProps & { title: string; score: { right: number; total: number } }) {
-  const lead = score.total === 0 ? 'Guardado en tu portafolio.' : `${score.right} de ${score.total} a la primera.`;
+  const lead = score.total === 0 ? 'Práctica guardada.' : `${score.right} de ${score.total} a la primera.`;
   return <EndFrame {...p} heading={title} lead={lead} againLabel="Otra ronda" leaveLabel="Volver a Practicar" />;
 }

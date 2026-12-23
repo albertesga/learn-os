@@ -205,13 +205,15 @@ pub fn explain(kind: MeasureKind, m: &Measure, started_on: &str, linked: usize) 
     };
     match kind {
         MeasureKind::CardsCreated => format!("Tarjetas creadas desde {started_on} ({scope})."),
-        MeasureKind::CardsStatus => format!(
-            "Tarjetas con estado «{}» o superior ({scope}).",
-            m.min_status
-                .as_deref()
-                .and_then(KnowledgeStatus::parse)
-                .map_or("?", KnowledgeStatus::as_str)
-        ),
+        MeasureKind::CardsStatus => match m.min_status.as_deref().and_then(KnowledgeStatus::parse) {
+            Some(KnowledgeStatus::Applied) => format!(
+                "Tarjetas con al menos un uso real anotado en su ficha, en «Registrar aplicación» ({scope})."
+            ),
+            s => format!(
+                "Tarjetas con estado «{}» o superior ({scope}).",
+                s.map_or("?", KnowledgeStatus::label)
+            ),
+        },
         MeasureKind::PracticeSuccesses => format!(
             "Intentos de práctica con resultado correcto desde {started_on} (método o habilidad vinculada: {}).",
             m.method_key.as_deref().unwrap_or("habilidades vinculadas")
@@ -379,7 +381,12 @@ mod tests {
     fn explanation_states_method_scope_and_start() {
         let i = input();
         let e = explain(i.measure_kind, &i.measure, "2026-12-01", 0);
-        assert!(e.contains("consolidated") && e.contains("expression"));
+        assert!(e.contains(KnowledgeStatus::Consolidated.label()) && e.contains("expression"));
+        let used = Measure {
+            min_status: Some("applied".into()),
+            ..i.measure
+        };
+        assert!(explain(i.measure_kind, &used, "2026-12-01", 0).contains("Registrar aplicación"));
         let e = explain(
             MeasureKind::CardsCreated,
             &Measure::default(),

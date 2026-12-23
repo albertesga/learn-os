@@ -23,7 +23,6 @@ fn fresh(n: i64) -> Vec<Fresh> {
 fn room(new_room: usize) -> Available {
     Available {
         new_room,
-        review_room: 100,
         ..Default::default()
     }
 }
@@ -113,13 +112,15 @@ fn at_most_two_different_questions_per_card() {
 }
 
 #[test]
-fn review_limit_is_respected() {
-    let a = Available {
-        due: (0..40).map(|i| ask(i, i, MeaningRecall)).collect(),
-        review_room: 3,
-        ..room(10)
-    };
-    assert_eq!(select(20, &a).reviews, 3);
+fn free_practice_asks_known_cards_once_and_fits() {
+    let known: Vec<Ask> = (0..40).map(|i| ask(i, i / 2, MeaningRecall)).collect();
+    let s = free_practice(5, &known, 3);
+    assert!(s.unscored && s.fresh.is_empty() && s.reviews == 0);
+    assert_eq!(s.asks.len(), ((5 * 60 - USE_SECS) / 20) as usize);
+    let items: BTreeSet<i64> = s.asks.iter().map(|a| a.item_id).collect();
+    assert_eq!(items.len(), s.asks.len());
+    assert_eq!(s, free_practice(5, &known, 3));
+    assert!(free_practice(5, &[], 3).asks.is_empty());
 }
 
 #[test]
@@ -129,4 +130,93 @@ fn spread_avoids_repeating_a_card() {
     let out = spread(vec![2, 3, 1, 1], |x| *x);
     assert!(out.windows(2).all(|w| w[0] != w[1]), "{out:?}");
     assert_eq!(spread(vec![7, 7], |x| *x), vec![7, 7]);
+}
+
+fn material(id: i64, ty: &str, title: &str, fields: Value) -> Material {
+    Material {
+        card: crate::domain::exercise::CardData {
+            id,
+            title: title.into(),
+            type_key: ty.into(),
+            type_label: ty.into(),
+            general: [(
+                "short_definition".to_string(),
+                format!("Definición de {title}"),
+            )]
+            .into(),
+            type_fields: fields.as_object().cloned().unwrap_or_default(),
+            type_field_labels: Default::default(),
+            examples: vec![],
+            created_at: String::new(),
+        },
+        examples: vec![],
+    }
+}
+
+fn prompt(id: i64, state: KnowledgeState, question_type: QuestionType) -> PromptInfo {
+    PromptInfo {
+        id,
+        item_id: id,
+        state,
+        question_type,
+        from_template: true,
+        user_edited: false,
+        prompt: "¿A qué se refiere «Definición de Falacia»?".into(),
+        answer: "Falacia".into(),
+        options: vec![],
+        context: serde_json::json!({}),
+    }
+}
+
+#[test]
+fn only_english_is_asked_to_be_typed_in_english() {
+    let pool = vec![
+        material(1, "fallacy", "Falacia", serde_json::json!({})),
+        material(
+            2,
+            "expression",
+            "in fact",
+            serde_json::json!({"english_text": "in fact", "spanish_meaning": "de hecho"}),
+        ),
+    ];
+    let s = ask_step(
+        &prompt(1, FormRecall, QuestionType::ReverseRecall),
+        &pool,
+        &mut Rng::new(1),
+    )
+    .unwrap();
+    assert_eq!((s.format, s.answer.as_str()), (Format::Recall, "Falacia"));
+    assert!(!s.question.contains("Falacia"), "{}", s.question);
+    let s = ask_step(
+        &prompt(2, FormRecall, QuestionType::ReverseRecall),
+        &pool,
+        &mut Rng::new(1),
+    )
+    .unwrap();
+    assert_eq!(
+        (s.format, s.target),
+        (Format::Translate, Some(Target::Term))
+    );
+}
+
+#[test]
+fn a_timeline_question_names_its_facts_or_places_its_own() {
+    let year = |y: i32, certainty: &str| serde_json::json!({"date": {"start": {"year": y}, "precision": "year", "certainty": certainty}});
+    let pool = vec![
+        material(1, "event", "Uno", year(1200, "certain")),
+        material(2, "event", "Dos", year(1400, "certain")),
+        material(3, "event", "Tres", year(1600, "certain")),
+        material(4, "event", "Cuatro", year(1500, "disputed")),
+    ];
+    let mut p = prompt(2, ContextualUse, QuestionType::TimelineReconstruction);
+    let s = ask_step(&p, &pool, &mut Rng::new(1)).unwrap();
+    assert_eq!((s.format, s.item_ids[0]), (Format::Timeline, 2));
+    p.id = 4;
+    p.item_id = 4;
+    p.context = serde_json::json!({"items": [{"title": "Uno"}, {"title": "Cuatro"}]});
+    let s = ask_step(&p, &pool, &mut Rng::new(1)).unwrap();
+    assert_eq!(
+        (s.format, s.detail.as_str()),
+        (Format::Recall, "Cuatro · Uno")
+    );
 }

@@ -254,3 +254,79 @@ fn catalogue_keys_are_unique() {
         assert_eq!(Format::parse(d.key), Some(d.format));
     }
 }
+
+fn english(id: i64, title: &str, meaning: &str) -> Material {
+    mat(
+        id,
+        "common_mistake",
+        title,
+        "",
+        json!({"english_text": title, "spanish_meaning": meaning}),
+    )
+}
+
+#[test]
+fn cards_that_share_a_meaning_never_compete() {
+    let pool = vec![
+        english(1, "find out", "enterarse, averiguar"),
+        english(2, "discover", "descubrir, averiguar"),
+        english(3, "run into", "encontrarse con"),
+        english(4, "give up", "rendirse"),
+        english(5, "go on", "continuar"),
+    ];
+    for seed in 0..20 {
+        let s = choose_meaning(&pool[0], &pool, Phase::Recall, &mut Rng::new(seed)).unwrap();
+        assert!(s.options.iter().all(|o| o.id != "2"), "{s:?}");
+        let b = match_board(&[&pool[0]], &pool, Phase::Recognise, &mut Rng::new(seed)).unwrap();
+        assert!(b.pairs.iter().all(|p| p.item_id != 2), "{b:?}");
+    }
+}
+
+#[test]
+fn a_correction_asks_for_the_right_form_only() {
+    let m = english(1, "I am agree → I agree", "Estoy de acuerdo");
+    let s = fix(&m, Phase::Recall).unwrap();
+    assert_eq!(
+        (s.question.as_str(), s.answer.as_str()),
+        ("I am agree", "I agree")
+    );
+    assert_eq!(s.accepted, ["I agree"]);
+    let s = translate(&m, Target::Meaning, Phase::Recall).unwrap();
+    assert_eq!(s.question, "I agree");
+    let s = translate(&m, Target::Term, Phase::Recall).unwrap();
+    assert!(s.accepted.iter().all(|a| a == "I agree"), "{s:?}");
+    assert!(fix(&english(2, "actually", "en realidad"), Phase::Recall).is_none());
+}
+
+#[test]
+fn a_century_is_only_asked_when_the_card_leaves_no_doubt() {
+    let ask = |title: &str, def: &str, date: Value| {
+        century(
+            &mat(1, "event", title, def, date),
+            Phase::Recognise,
+            &mut Rng::new(1),
+        )
+    };
+    let about = |y: i32| json!({"date": {"start": {"year": y}, "precision": "year", "certainty": "approximate"}});
+    assert!(ask("Fundación", "Def", about(1450)).is_some());
+    assert!(
+        ask("Fundación", "Def", about(1495)).is_none(),
+        "1485 or 1505"
+    );
+    assert!(ask("Revoluciones de 1848", "Def", year(1848)).is_none());
+    assert!(ask("Renacimiento del siglo XII", "Def", year(1150)).is_none());
+    assert!(ask("Siglo de Oro", "Def", year(1610)).is_some());
+    let s = ask("Paz de Westfalia", "Tratados de 1648.", year(1648)).unwrap();
+    assert_eq!(s.detail, "", "the description would say it");
+}
+
+#[test]
+fn a_timeline_is_not_asked_about_a_card_without_a_clear_date() {
+    let mut pool = events();
+    let mut doubtful = year(1500);
+    doubtful["date"]["certainty"] = json!("disputed");
+    pool.push(mat(5, "event", "Fecha discutida", "Otra", doubtful));
+    assert!(timeline(Some(&pool[4]), &pool, Phase::Recall, &mut Rng::new(1)).is_none());
+    let s = timeline(Some(&pool[1]), &pool, Phase::Recall, &mut Rng::new(1)).unwrap();
+    assert!(s.item_ids.contains(&2));
+}

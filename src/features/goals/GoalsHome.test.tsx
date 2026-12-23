@@ -83,6 +83,11 @@ describe('objetivos', () => {
     expect(await screen.findByRole('button', { name: 'Añadir «Crear 30 observaciones originales»' })).toBeInTheDocument();
   });
 
+  it('cada plantilla enseña la cantidad que va a crear', async () => {
+    setup();
+    expect(await screen.findByText('Objetivo: 30 observaciones')).toBeInTheDocument();
+  });
+
   it('una plantilla ya activa se marca como añadida y no se duplica', async () => {
     setup([fakeGoal()], 1);
     expect(await screen.findByText('Añadido')).toBeInTheDocument();

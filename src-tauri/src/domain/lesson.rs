@@ -54,7 +54,7 @@ pub struct Fresh {
 
 #[derive(Debug, Clone, Default)]
 pub struct Available {
-    /// Due reviews in queue order.
+    /// Due reviews in queue order, already within today's limits.
     pub due: Vec<Ask>,
     /// New questions of cards started on a previous day.
     pub deeper: Vec<Ask>,
@@ -62,8 +62,8 @@ pub struct Available {
     pub fresh: Vec<Fresh>,
     /// New questions still allowed today.
     pub new_room: usize,
-    /// Reviews still allowed today.
-    pub review_room: usize,
+    /// One question of each card already studied, for practice.
+    pub known: Vec<Ask>,
     /// There is a backlog: no new questions today.
     pub new_paused: bool,
 }
@@ -74,6 +74,8 @@ pub struct Selection {
     pub asks: Vec<Ask>,
     /// How many of `asks` are due reviews.
     pub reviews: usize,
+    /// Practice with cards already known: nothing changes their reviews.
+    pub unscored: bool,
 }
 
 /// Chooses the content of a session. Cards started on other days get at most half of today's new
@@ -125,9 +127,6 @@ pub fn select(minutes: u32, a: &Available) -> Selection {
         true
     };
     for ask in a.due.iter() {
-        if out.reviews >= a.review_room {
-            break;
-        }
         if take(ask, &mut left) {
             out.asks.push(ask.clone());
             out.reviews += 1;
@@ -145,6 +144,26 @@ pub fn select(minutes: u32, a: &Available) -> Selection {
         }
     }
     out
+}
+
+/// Practice when nothing else can be asked today: one question of each known card, as many as fit.
+pub fn free_practice(minutes: u32, known: &[Ask], seed: u32) -> Selection {
+    let mut asks = known.to_vec();
+    Rng::new(seed).shuffle(&mut asks);
+    let mut left = (minutes * 60).saturating_sub(USE_SECS);
+    let mut seen = BTreeSet::new();
+    asks.retain(|a| {
+        let fits = a.est_seconds <= left && seen.insert(a.item_id);
+        if fits {
+            left -= a.est_seconds;
+        }
+        fits
+    });
+    Selection {
+        asks,
+        unscored: true,
+        ..Default::default()
+    }
 }
 
 /// A stored question, as the composer needs it.
@@ -167,9 +186,9 @@ pub fn ask_step(p: &PromptInfo, pool: &[Material], rng: &mut Rng) -> Option<Step
     let m = pool.iter().find(|m| m.card.id == p.item_id)?;
     // The user's own wording is always respected: free recall with self-assessment.
     let own_words = !p.from_template || p.user_edited;
-    // Nobody can type "Past simple: verbos regulares" from memory: rules are recalled and compared.
-    let about_english =
-        m.card.field("t.english_text").is_some() && ef::utterance(&m.card).is_none();
+    // Only real English is typed. "Past simple: verbos regulares" or the name of a battle are
+    // recalled and compared by the user.
+    let typed = ef::utterance(&m.card).is_some();
     let built = if own_words {
         None
     } else {
@@ -178,23 +197,27 @@ pub fn ask_step(p: &PromptInfo, pool: &[Material], rng: &mut Rng) -> Option<Step
                 ef::choose_by_description(m, pool, Phase::Recall, rng)
             }
             (KnowledgeState::Recognition, _) => ef::choose_meaning(m, pool, Phase::Recall, rng),
-            (KnowledgeState::MeaningRecall | KnowledgeState::FormRecall, _) if about_english => {
-                None
-            }
+            (KnowledgeState::MeaningRecall | KnowledgeState::FormRecall, _) if !typed => None,
             (KnowledgeState::MeaningRecall, _) if m.card.field("t.spanish_meaning").is_some() => {
                 ef::translate(m, Target::Meaning, Phase::Recall)
             }
             (KnowledgeState::FormRecall, _) => ef::translate(m, Target::Term, Phase::Recall),
             (_, QuestionType::Cloze) => gap_step(p, m),
-            (_, QuestionType::TimelineReconstruction) => {
-                ef::timeline(Some(m), pool, Phase::Recall, rng)
+            (_, QuestionType::TimelineReconstruction) => timeline_step(m, pool, rng),
+            (KnowledgeState::ContextualUse, _) if m.card.type_key == "common_mistake" => {
+                ef::fix(m, Phase::Recall)
             }
             _ => None,
         }
     };
     let mut s = built.unwrap_or_else(|| {
         let mut s = Step::new(Phase::Recall, Format::Recall, &[m]);
-        s.question = p.prompt.clone();
+        s.question = if p.state == KnowledgeState::FormRecall {
+            ef::mask(&p.prompt, &m.card.title)
+        } else {
+            p.prompt.clone()
+        };
+        s.detail = listed(p);
         s.answer = if p.answer.trim().is_empty() {
             ef::gloss(&m.card).unwrap_or_default()
         } else {
@@ -208,6 +231,28 @@ pub fn ask_step(p: &PromptInfo, pool: &[Material], rng: &mut Rng) -> Option<Step
     });
     s.record = Record::Review { prompt_id: p.id };
     Some(s)
+}
+
+/// Orders the asked card (first in `item_ids`) among others of the library.
+pub fn timeline_step(m: &Material, pool: &[Material], rng: &mut Rng) -> Option<Step> {
+    let mut s = ef::timeline(Some(m), pool, Phase::Recall, rng)?;
+    s.item_ids.retain(|id| *id != m.card.id);
+    s.item_ids.insert(0, m.card.id);
+    Some(s)
+}
+
+/// Facts a stored question talks about ("Ordena estos hechos"), in an order that tells nothing.
+fn listed(p: &PromptInfo) -> String {
+    let mut titles: Vec<&str> = p
+        .context
+        .get("items")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|i| i.get("title")?.as_str())
+        .collect();
+    titles.sort_unstable();
+    titles.join(" · ")
 }
 
 fn normalized_eq(a: &str, b: &str) -> bool {
@@ -397,7 +442,7 @@ fn use_step(sel: &Selection, pool: &[Material], ctx: &UseContext, rng: &mut Rng)
                 .copied()
                 .find(|m| (ctx.accepts)("en_productive_vocab", &m.card.type_key));
             if let Some(m) = vocab {
-                let mut s = ef::own_sentence(m, Phase::Use);
+                let mut s = ef::own_sentences(m, Phase::Use);
                 s.record = practice(
                     "en_productive_vocab",
                     vec![m.card.id],
@@ -408,7 +453,7 @@ fn use_step(sel: &Selection, pool: &[Material], ctx: &UseContext, rng: &mut Rng)
         }
         _ => {}
     }
-    let mut s = ef::own_sentence(first, Phase::Use);
+    let mut s = ef::own_sentences(first, Phase::Use);
     s.record = practice(
         EXAMPLES,
         vec![first.card.id],
@@ -492,6 +537,13 @@ pub fn compose(
     }
     for (i, s) in steps.iter_mut().enumerate() {
         s.id = format!("s{i}");
+        if sel.unscored {
+            match &mut s.record {
+                Record::Review { .. } => s.record = Record::None,
+                Record::Practice { prompt_id, .. } => *prompt_id = None,
+                Record::None => {}
+            }
+        }
     }
     steps
 }

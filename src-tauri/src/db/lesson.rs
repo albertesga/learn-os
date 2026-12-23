@@ -29,6 +29,7 @@ use crate::error::{AppError, AppResult, Issue};
 const GUIDED: &str = "Sesión guiada";
 const MINUTES_MAX: u32 = 60;
 const ROUND_MAX: usize = 20;
+const ACCEPTED_MAX: usize = 60;
 
 fn invalid(path: &str, msg: impl Into<String>) -> AppError {
     AppError::issues(vec![Issue::new(path, msg)])
@@ -143,6 +144,21 @@ fn best<'a>(
         .min_by_key(|c| (!prompts[&c.prompt_id].from_template, c.prompt_id))
 }
 
+/// One question from memory of each card already studied, for practice that records nothing.
+fn known_asks(cands: &[Candidate], prompts: &HashMap<i64, PromptInfo>) -> Vec<Ask> {
+    let mut by_item: BTreeMap<i64, Vec<&Candidate>> = BTreeMap::new();
+    for c in cands
+        .iter()
+        .filter(|c| c.state != KnowledgeState::Recognition)
+    {
+        by_item.entry(c.item_id).or_default().push(c);
+    }
+    by_item
+        .into_values()
+        .filter_map(|g| best(g.into_iter(), prompts).map(ask_of))
+        .collect()
+}
+
 /// What can be asked today, with new cards in path order.
 fn available(
     conn: &Connection,
@@ -190,11 +206,11 @@ fn available(
     let order = |s: KnowledgeState| KnowledgeState::ALL.iter().position(|x| *x == s);
     deeper.sort_by_key(|a| (order(a.state), a.item_id));
     Ok(Available {
+        known: known_asks(&c.known, prompts),
         due: c.due.iter().map(ask_of).collect(),
         deeper,
         fresh,
         new_room: c.new_room as usize,
-        review_room: c.review_room as usize,
         new_paused: c.new_paused,
     })
 }
@@ -221,6 +237,8 @@ pub struct DomainToday {
     pub sizes: Vec<SizePreview>,
     /// Active cards of the domain.
     pub cards: usize,
+    /// Cards already studied, to practise when nothing else can be asked today.
+    pub known: usize,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -331,6 +349,7 @@ pub fn today(conn: &Connection, utc_offset: Option<i32>) -> AppResult<Today> {
             adds_cards,
             sizes,
             cards: pool.len(),
+            known: a.known.len(),
             domain_id: id,
             name,
         });
@@ -451,10 +470,18 @@ fn accepts_fn(reg: &Registry) -> impl Fn(&str, &str) -> bool + '_ {
     }
 }
 
+/// `ge_example_rubric` for three endings of one premise.
+const PUNCHLINE_LABELS: [(&str, &str); 3] = [
+    ("original", "Los remates son míos, no copiados"),
+    ("correct", "Al menos uno usa la técnica"),
+    ("varied", "Son distintos entre sí"),
+];
+
 /// Fills in the rubric of the steps saved with a method that uses one.
 fn add_criteria(reg: &Registry, steps: &mut [Step]) {
     for s in steps {
         if let Record::Practice { method_key, .. } = &s.record {
+            let three_endings = s.format == Format::Punchlines;
             s.criteria = reg
                 .methods
                 .iter()
@@ -462,6 +489,14 @@ fn add_criteria(reg: &Registry, steps: &mut [Step]) {
                 .and_then(|m| reg.assessments.iter().find(|a| a.key == m.assessment_key))
                 .map(|a| a.criteria.clone())
                 .unwrap_or_default();
+            if three_endings {
+                // Same rubric, in the words of this exercise.
+                for c in &mut s.criteria {
+                    if let Some((_, label)) = PUNCHLINE_LABELS.iter().find(|x| x.0 == c.key) {
+                        c.label = (*label).to_string();
+                    }
+                }
+            }
         }
     }
 }
@@ -477,24 +512,6 @@ fn written_prompts(prompts: &HashMap<i64, PromptInfo>) -> HashMap<i64, i64> {
             .or_insert(p.id);
     }
     out
-}
-
-/// Session with cards already known when nothing else can be asked today: nothing is scored.
-fn free_practice(minutes: u32, pool: &[Material], module: Option<&HashSet<i64>>) -> Selection {
-    Selection {
-        fresh: pool
-            .iter()
-            .filter(|m| module.is_none_or(|s| s.contains(&m.card.id)))
-            .rev()
-            .take(lesson::new_cards_for(minutes))
-            .map(|m| Fresh {
-                item_id: m.card.id,
-                recognition: None,
-                meaning: None,
-            })
-            .collect(),
-        ..Default::default()
-    }
 }
 
 pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun> {
@@ -548,7 +565,7 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
         a.due.sort_by_key(|x| !m.contains(&x.item_id));
         a.deeper.sort_by_key(|x| !m.contains(&x.item_id));
     }
-    let mut sel = lesson::select(input.minutes, &a);
+    let mut sel: Selection = lesson::select(input.minutes, &a);
     let note = if a.new_paused {
         Some("Hoy sin tarjetas nuevas: primero, los repasos atrasados.".to_string())
     } else if sel.fresh.is_empty() && !a.fresh.is_empty() {
@@ -557,7 +574,15 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
         None
     };
     if sel.fresh.is_empty() && sel.asks.is_empty() {
-        sel = free_practice(input.minutes, &pool, module.as_ref());
+        // A chosen topic is practised on its own, unless none of its cards has been studied.
+        let mut known = a.known.clone();
+        if let Some(m) = &module {
+            known.retain(|x| m.contains(&x.item_id));
+        }
+        if known.is_empty() {
+            known = a.known.clone();
+        }
+        sel = lesson::free_practice(input.minutes, &known, input.seed);
     }
     let reg = load_valid_registry(conn)?;
     let written = written_prompts(&prompts);
@@ -576,8 +601,15 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
         input.seed,
     );
     if steps.is_empty() {
+        // Studying nothing is better than showing cards that today's limits leave for tomorrow.
         return Err(AppError::validation(
-            "Todavía no hay tarjetas en este dominio: captura algo o elige otro",
+            if pool.is_empty() && title.is_none() {
+                "Todavía no hay tarjetas en este dominio: captura algo o elige otro"
+            } else if a.new_paused {
+                "No hay repasos de este dominio para hoy. Ponte al día con los atrasados y volverán las tarjetas nuevas"
+            } else {
+                "Ya has llegado al máximo de preguntas nuevas de hoy. Este tema te espera mañana"
+            },
         ));
     }
     add_criteria(&reg, &mut steps);
@@ -637,6 +669,7 @@ pub fn close_abandoned(conn: &mut Connection) -> AppResult<bool> {
     if !is_guided(conn, id)? {
         return Ok(false);
     }
+    focus::pause_at_last_activity(conn, id)?;
     complete(conn, id)?;
     Ok(true)
 }
@@ -677,6 +710,9 @@ pub struct LessonSummary {
     /// Questions answered without seeing the answer, and how many were right.
     pub asked: i64,
     pub recalled: i64,
+    /// Of them, the ones about cards met in this same session.
+    pub new_asked: i64,
+    pub new_recalled: i64,
     pub new_cards: Vec<String>,
     pub next_review: Option<NextReview>,
     pub goal: Option<GoalProgress>,
@@ -693,17 +729,25 @@ pub fn finish(
     if focus::open_session_id(conn)? == Some(session_id) {
         complete(conn, session_id)?;
     }
-    let (domain, seconds): (String, i64) = conn.query_row(
-        "SELECT domain_id, ifnull(active_seconds, 0) FROM focus_session WHERE id = ?1",
+    let (domain, seconds, started): (String, i64, String) = conn.query_row(
+        "SELECT domain_id, ifnull(active_seconds, 0), started_at FROM focus_session WHERE id = ?1",
         [session_id],
-        |r| Ok((r.get(0)?, r.get(1)?)),
+        |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
     )?;
-    let (asked, recalled) = conn.query_row(
-        "SELECT count(*), ifnull(sum(l.outcome = 'success'), 0) FROM review_log l
-         WHERE l.focus_session_id = ?1 AND l.knowledge_state <> 'recognition'
-           AND NOT EXISTS (SELECT 1 FROM review_log v WHERE v.voids_id = l.id)",
+    // Ordering facts that are on screen is not recalling them. A right answer that the user marked
+    // as hard afterwards was still right.
+    let (asked, recalled, new_asked, new_recalled) = conn.query_row(
+        "SELECT count(*), ifnull(sum(ok), 0), ifnull(sum(new), 0), ifnull(sum(ok AND new), 0) FROM (
+           SELECT l.outcome = 'success' OR (l.outcome = 'partial' AND EXISTS (
+                    SELECT 1 FROM review_log o WHERE o.id = l.voids_id AND o.outcome = 'success')) AS ok,
+                  NOT EXISTS (SELECT 1 FROM review_log p WHERE p.item_id = l.item_id
+                    AND ifnull(p.focus_session_id, 0) <> ?1 AND p.reviewed_at < l.reviewed_at) AS new
+           FROM review_log l
+           WHERE l.focus_session_id = ?1 AND l.knowledge_state <> 'recognition'
+             AND l.question_type <> 'timeline_reconstruction'
+             AND NOT EXISTS (SELECT 1 FROM review_log v WHERE v.voids_id = l.id))",
         [session_id],
-        |r| Ok((r.get(0)?, r.get(1)?)),
+        |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
     )?;
     let new_cards = conn
         .prepare(
@@ -730,21 +774,27 @@ pub fn finish(
             },
         )
         .optional()?;
-    let goal = super::goals::list_goals(conn, Some(&domain), Some("active"), utc_offset)?
-        .into_iter()
-        .find(|g| {
-            g.measure_kind != MeasureKind::ManualChecks && g.progress.current < g.progress.target
-        })
-        .map(|g| GoalProgress {
-            title: g.title,
-            current: g.progress.current,
-            target: g.progress.target,
-            unit: g.unit,
-        });
+    // Only a goal this session moved, also when it has just been reached.
+    let mut goal = None;
+    for g in super::goals::list_goals(conn, Some(&domain), Some("active"), utc_offset)? {
+        if g.measure_kind != MeasureKind::ManualChecks
+            && super::goals::gained_since(conn, &g, &started)?
+        {
+            goal = Some(GoalProgress {
+                title: g.title,
+                current: g.progress.current,
+                target: g.progress.target,
+                unit: g.unit,
+            });
+            break;
+        }
+    }
     Ok(LessonSummary {
         minutes: (seconds + 30) / 60,
         asked,
         recalled,
+        new_asked,
+        new_recalled,
         new_cards,
         next_review,
         goal,
@@ -762,19 +812,28 @@ pub fn check_answer(
     if given.chars().count() > answer_check::GIVEN_MAX {
         return Err(invalid("given", "La respuesta es demasiado larga"));
     }
-    if accepted.is_empty() || accepted.len() > 10 || accepted.iter().any(|a| a.len() > 5_000) {
+    if accepted.is_empty()
+        || accepted.len() > ACCEPTED_MAX
+        || accepted.iter().any(|a| a.len() > 5_000)
+    {
         return Err(invalid("accepted", "Respuesta esperada no válida"));
     }
-    let others: Vec<String> = conn
+    let rows: Vec<(String, Option<String>)> = conn
         .prepare(
-            "SELECT o.title FROM knowledge_item i JOIN knowledge_item o ON o.domain_id = i.domain_id AND o.id <> i.id
-             WHERE i.id = ?1 AND o.archived_at IS NULL
-             UNION SELECT json_extract(o.type_fields_json, '$.spanish_meaning')
+            "SELECT o.title, json_extract(o.type_fields_json, '$.spanish_meaning')
              FROM knowledge_item i JOIN knowledge_item o ON o.domain_id = i.domain_id AND o.id <> i.id
-             WHERE i.id = ?1 AND o.archived_at IS NULL AND json_extract(o.type_fields_json, '$.spanish_meaning') IS NOT NULL",
+             WHERE i.id = ?1 AND o.archived_at IS NULL",
         )?
-        .query_map([item_id], |r| r.get(0))?
+        .query_map([item_id], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?;
+    let others: Vec<String> = rows
+        .iter()
+        .flat_map(|(title, meaning)| {
+            let mut v = answer_check::wordings(title);
+            v.extend(meaning.iter().flat_map(|m| answer_check::meanings(m)));
+            v
+        })
+        .collect();
     Ok(answer_check::check(accepted, given, &others))
 }
 
@@ -866,6 +925,15 @@ struct Recordable {
 }
 
 impl Recordable {
+    /// Whether `take` would give a question that passes `wanted`.
+    fn has(&self, item_id: i64, state: KnowledgeState, wanted: impl Fn(i64) -> bool) -> bool {
+        let new = self.new.get(&(item_id, state)).filter(|_| self.room > 0);
+        self.due
+            .get(&(item_id, state))
+            .or(new)
+            .is_some_and(|id| wanted(*id))
+    }
+
     fn take(&mut self, item_id: i64, state: KnowledgeState) -> Option<i64> {
         if let Some(id) = self.due.remove(&(item_id, state)) {
             return Some(id);
@@ -899,14 +967,11 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
             .iter()
             .map(|x| ((x.item_id, x.state), x.prompt_id))
             .collect(),
+        // A card never met in a session is only a warm-up here: its first question comes after
+        // reading it.
         new: a
             .deeper
             .iter()
-            .chain(
-                a.fresh
-                    .iter()
-                    .flat_map(|f| f.recognition.iter().chain(f.meaning.iter())),
-            )
             .map(|x| ((x.item_id, x.state), x.prompt_id))
             .collect(),
         room: if a.new_paused { 0 } else { a.new_room },
@@ -973,7 +1038,7 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
         } else {
             used.insert(m.card.id);
         }
-        record_round_step(def, m, &mut s, &mut rec, &accepts);
+        record_round_step(def, m, &mut s, &mut rec, &prompts, &accepts);
         steps.push(s);
     }
     if steps.is_empty() {
@@ -997,6 +1062,7 @@ fn record_round_step(
     m: &Material,
     s: &mut Step,
     rec: &mut Recordable,
+    prompts: &HashMap<i64, PromptInfo>,
     accepts: &dyn Fn(&str, &str) -> bool,
 ) {
     match def.format {
@@ -1026,6 +1092,22 @@ fn record_round_step(
             }
         }
         Format::Timeline => {
+            // The question of one of its cards, if any is waiting today; it goes first.
+            let asked = s.item_ids.iter().copied().find(|id| {
+                rec.has(*id, KnowledgeState::ContextualUse, |p| {
+                    prompts
+                        .get(&p)
+                        .is_some_and(|p| p.question_type == QuestionType::TimelineReconstruction)
+                })
+            });
+            if let Some((id, prompt_id)) =
+                asked.and_then(|id| Some((id, rec.take(id, KnowledgeState::ContextualUse)?)))
+            {
+                s.item_ids.retain(|x| *x != id);
+                s.item_ids.insert(0, id);
+                s.record = Record::Review { prompt_id };
+                return;
+            }
             s.record = Record::Practice {
                 method_key: "hi_timeline".into(),
                 item_ids: s.item_ids.clone(),

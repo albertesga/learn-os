@@ -258,7 +258,11 @@ export function TimelineStep({ step, domainId, answered, onAnswer }: StepProps) 
   const check = () => {
     if (answered) return;
     const ok = order.every((id, i) => id === step.correct[i]);
-    onAnswer({ ok, rating: ok ? 3 : 1, attempt: { order: order.map(Number) }, headline: ok ? 'Orden correcto' : 'Este es el orden correcto' });
+    // As a review it only scores the card that is asked: what goes before it and what goes after.
+    const asked = String(step.itemIds[0]);
+    const earlier = (ids: string[]) => ids.slice(0, ids.indexOf(asked)).sort().join();
+    const placed = step.record.kind === 'review' ? earlier(order) === earlier(step.correct) : ok;
+    onAnswer({ ok, rating: placed ? 3 : 1, attempt: { order: order.map(Number) }, headline: ok ? 'Orden correcto' : 'Este es el orden correcto' });
   };
   useStepKeys({ onEnter: answered ? undefined : check });
   return (

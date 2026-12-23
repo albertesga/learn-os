@@ -82,8 +82,8 @@ fn today(conn: &Connection, offset: Option<i32>) -> AppResult<(i64, String)> {
 
 // ---------- measurement ----------
 
-fn status_set(min: &str) -> Vec<&'static str> {
-    let Some(m) = KnowledgeStatus::parse(min) else {
+fn status_set(min: Option<KnowledgeStatus>) -> Vec<&'static str> {
+    let Some(m) = min else {
         return vec![];
     };
     KnowledgeStatus::ALL
@@ -112,12 +112,13 @@ fn skill_methods(conn: &Connection, keys: &[String]) -> AppResult<Vec<String>> {
     Ok(out)
 }
 
-fn measure_current(
+/// Progress of a goal. With `since`, only what it gained from that instant on.
+fn gained(
     conn: &Connection,
     id: i64,
     goal: &GoalRow,
-    cards: &[i64],
     skills: &[String],
+    since: Option<&str>,
 ) -> AppResult<i64> {
     let m = &goal.measure;
     match goal.kind {
@@ -133,6 +134,10 @@ fn measure_current(
                     args.len() + 1
                 ));
                 args.push(goal.started_on.clone().into());
+                if let Some(s) = since {
+                    sql.push_str(&format!(" AND i.created_at >= ?{}", args.len() + 1));
+                    args.push(s.to_string().into());
+                }
             }
             if m.linked_cards {
                 sql.push_str(&format!(
@@ -156,18 +161,33 @@ fn measure_current(
                 args.push(t.into());
             }
             if goal.kind == MeasureKind::CardsStatus {
-                let set = status_set(m.min_status.as_deref().unwrap_or(""));
-                if set.is_empty() {
-                    return Ok(0);
+                let min = m.min_status.as_deref().and_then(KnowledgeStatus::parse);
+                let from = args.len() + 1;
+                args.push(since.unwrap_or("").to_string().into());
+                if min == Some(KnowledgeStatus::Applied) {
+                    // Using a card is a fact of its own: a card remembered on several days has a
+                    // higher status without having been used.
+                    sql.push_str(&format!(
+                        " AND EXISTS (SELECT 1 FROM knowledge_application a WHERE a.item_id = i.id AND a.created_at >= ?{from}
+                           AND NOT EXISTS (SELECT 1 FROM knowledge_application c WHERE c.corrects_id = a.id))"
+                    ));
+                } else {
+                    let set = status_set(min);
+                    if set.is_empty() {
+                        return Ok(0);
+                    }
+                    let ph = (0..set.len())
+                        .map(|n| format!("?{}", from + n + 1))
+                        .collect::<Vec<_>>()
+                        .join(",");
+                    sql.push_str(&format!(
+                        " AND i.status IN ({ph}) AND (?{from} = '' OR EXISTS (
+                           SELECT 1 FROM knowledge_status_history h WHERE h.item_id = i.id AND h.created_at >= ?{from}
+                             AND h.to_status IN ({ph}) AND ifnull(h.from_status, '') NOT IN ({ph})))"
+                    ));
+                    args.extend(set.into_iter().map(|s| s.to_string().into()));
                 }
-                let ph = (0..set.len())
-                    .map(|n| format!("?{}", args.len() + n + 1))
-                    .collect::<Vec<_>>()
-                    .join(",");
-                sql.push_str(&format!(" AND i.status IN ({ph})"));
-                args.extend(set.into_iter().map(|s| s.to_string().into()));
             }
-            let _ = cards;
             Ok(conn.query_row(&sql, params_from_iter(args), |r| r.get(0))?)
         }
         MeasureKind::PracticeSuccesses => {
@@ -179,28 +199,40 @@ fn measure_current(
                 return Ok(0);
             }
             let ph = (0..methods.len())
-                .map(|n| format!("?{}", n + 3))
+                .map(|n| format!("?{}", n + 4))
                 .collect::<Vec<_>>()
                 .join(",");
             let sql = format!(
                 "SELECT count(*) FROM practice_attempt WHERE domain_id = ?1 AND outcome = 'success'
-                   AND substr(occurred_at, 1, 10) >= ?2 AND method_key IN ({ph})"
+                   AND substr(occurred_at, 1, 10) >= ?2 AND occurred_at >= ?3 AND method_key IN ({ph})"
             );
             let mut args: Vec<rusqlite::types::Value> = vec![
                 goal.domain_id.clone().into(),
                 goal.started_on.clone().into(),
+                since.unwrap_or("").to_string().into(),
             ];
             args.extend(methods.into_iter().map(Into::into));
             Ok(conn.query_row(&sql, params_from_iter(args), |r| r.get(0))?)
         }
         MeasureKind::ManualChecks => Ok(conn.query_row(
             "SELECT count(*) FROM study_goal_check c WHERE c.goal_id = ?1 AND c.voids_id IS NULL
-               AND c.occurred_on >= ?2
+               AND c.occurred_on >= ?2 AND c.created_at >= ?3
                AND c.id NOT IN (SELECT voids_id FROM study_goal_check WHERE voids_id IS NOT NULL)",
-            params![id, goal.started_on],
+            params![id, goal.started_on, since.unwrap_or("")],
             |r| r.get(0),
         )?),
     }
+}
+
+/// Whether a goal gained something from that instant on (e.g. during a session).
+pub(crate) fn gained_since(conn: &Connection, goal: &Goal, since: &str) -> AppResult<bool> {
+    let row = GoalRow {
+        domain_id: goal.domain_id.clone(),
+        kind: goal.measure_kind,
+        measure: goal.measure.clone(),
+        started_on: goal.started_on.clone(),
+    };
+    Ok(gained(conn, goal.id, &row, &goal.skill_keys, Some(since))? > 0)
 }
 
 // ---------- loading ----------
@@ -253,7 +285,7 @@ fn load_goal(conn: &Connection, id: i64, today_day: i64) -> AppResult<Goal> {
         measure: measure.clone(),
         started_on: row.11.clone(),
     };
-    let current = measure_current(conn, id, &grow, &card_ids, &skill_keys)?;
+    let current = gained(conn, id, &grow, &skill_keys, None)?;
     let milestones = {
         let mut st = conn.prepare("SELECT id, title, target_value, done_at FROM study_goal_milestone WHERE goal_id = ?1 ORDER BY sort_order, id")?;
         let v = st

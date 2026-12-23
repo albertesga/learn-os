@@ -4,7 +4,7 @@ Tito pide "más ejercicios" y una app más visual. Hoy casi todo es escribir de 
 Tercer cambio del rediseño. Depende de `add-guided-session`.
 
 ## What Changes
-- **Once formatos nuevos**: Emparejar, Escucha y elige, Dictado, Ordena la frase, Escribe la traducción, ¿En qué siglo?, ¿Quién soy?, ¿Qué fue antes?, Caza el recurso, Verdadero o falso y ¿Qué técnica es?
+- **Once formatos nuevos**: Emparejar, Escucha y elige, Dictado, Ordena la frase, Escribe la traducción, ¿En qué siglo?, Pistas, ¿Qué fue antes?, Caza el recurso, Verdadero o falso y ¿Qué técnica es?
 - **Tres existentes rediseñados** con la misma interfaz: Línea del tiempo, Argumento de un minuto y Tres remates.
 - **Practicar como galería visual**: eliges un ejercicio y empieza, con tus tarjetas.
 - La sesión guiada alterna estos formatos.

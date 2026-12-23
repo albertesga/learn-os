@@ -21,6 +21,7 @@ const VIEWS: Partial<Record<Step['format'], (p: StepProps) => React.JSX.Element>
   timeline: TimelineStep,
   translate: WriteStep,
   gap: WriteStep,
+  fix: WriteStep,
   dictation: WriteStep,
   recall: RecallStep,
   minute: UseStep,
@@ -82,8 +83,9 @@ export function SessionPlayer(p: PlayerProps) {
     recorder.save(step, a, shownAt.current);
     if (!repeated && step.phase !== 'use') {
       setScore((s) => ({ right: s.right + (a.ok ? 1 : 0), total: s.total + 1 }));
-      // A single timeline or board repeats nothing: the whole exercise can be done again.
-      if (!a.ok && step.format !== 'match' && step.format !== 'timeline') setSteps((s) => withRepeat(s, at));
+      // On a board the missed pair is tried again right there. A round of timelines can be repeated whole.
+      const again = step.format === 'timeline' ? p.sessionId !== undefined : step.format !== 'match';
+      if (!a.ok && again) setSteps((s) => withRepeat(s, at));
     }
     if (SELF_JUDGED.includes(step.format)) go(at + 1);
     else setVerdict(a);
@@ -96,6 +98,17 @@ export function SessionPlayer(p: PlayerProps) {
     setSteps((s) => s.filter((x) => x.id !== `${step.id}-again`));
     if (!repeated) setScore((s) => ({ ...s, right: s.right + 1 }));
     setVerdict({ ok: true, rating: 3, headline: 'Anotada como válida' });
+  };
+
+  /** The check forgave a typo, but the user had written something else. */
+  const reject = () => {
+    if (!step) return;
+    recorder.correct(step.id, 1);
+    if (!repeated) {
+      setSteps((s) => withRepeat(s, at));
+      setScore((s) => ({ ...s, right: s.right - 1 }));
+    }
+    setVerdict({ ok: false, rating: 1, headline: 'Anotada como fallo' });
   };
 
   const close = async () => {
@@ -182,7 +195,7 @@ export function SessionPlayer(p: PlayerProps) {
       {recorder.error && (
         <div role="alert" className="mx-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-destructive-soft px-5 py-3 text-destructive">
           <p className="font-medium">No se ha guardado una respuesta: {recorder.error}</p>
-          <Button variant="outline" size="sm" onClick={recorder.retry}>
+          <Button variant="outline" onClick={recorder.retry}>
             Reintentar
           </Button>
         </div>
@@ -197,7 +210,8 @@ export function SessionPlayer(p: PlayerProps) {
                 answer={verdict}
                 willRepeat={steps.some((s, i) => i > at && s.id === `${step.id}-again`)}
                 onNext={() => go(at + 1)}
-                onAccept={!verdict.ok && step.accepted.length > 0 && !!verdict.text ? accept : undefined}
+                onAccept={!repeated && !verdict.ok && step.accepted.length > 0 && !!verdict.text ? accept : undefined}
+                onReject={verdict.typo ? reject : undefined}
                 onHard={
                   verdict.ok && verdict.rating === 3 && step.phase === 'recall' && step.record.kind === 'review'
                     ? () => {
@@ -225,9 +239,9 @@ export function SessionPlayer(p: PlayerProps) {
   );
 }
 
-function Verdict({ step, answer: a, willRepeat, onNext, onAccept, onHard }: { step: Step; answer: Answer; willRepeat: boolean; onNext: () => void; onAccept?: () => void; onHard?: () => void }) {
+function Verdict({ step, answer: a, willRepeat, onNext, onAccept, onReject, onHard }: { step: Step; answer: Answer; willRepeat: boolean; onNext: () => void; onAccept?: () => void; onReject?: () => void; onHard?: () => void }) {
   const Icon = a.ok ? Check : RotateCcw;
-  const showAnswer = step.format !== 'match' && step.answer !== '' && (!a.ok || a.headline !== undefined || step.format !== 'translate');
+  const showAnswer = step.format !== 'match' && step.answer !== '';
   return (
     <footer className={cn('flex min-h-28 flex-wrap items-center justify-between gap-4 px-8 py-5', a.ok ? 'bg-success-soft text-success-foreground' : 'bg-destructive-soft text-destructive')}>
       <div className="flex min-w-0 flex-1 items-start gap-4">
@@ -243,6 +257,11 @@ function Verdict({ step, answer: a, willRepeat, onNext, onAccept, onHard }: { st
         {onAccept && (
           <Button variant="ghost" onClick={onAccept}>
             Mi respuesta era válida
+          </Button>
+        )}
+        {onReject && (
+          <Button variant="ghost" onClick={onReject}>
+            No era eso
           </Button>
         )}
         {onHard && (

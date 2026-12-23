@@ -678,6 +678,9 @@ pub fn correct_review(
     let new_id = tx.last_insert_rowid();
     let summary = rebuild_schedule(&tx, prompt_id, &settings)?
         .ok_or_else(|| AppError::Internal("historial vacío tras corregir".into()))?;
+    if rating.outcome() == RetrievalOutcome::Success {
+        kn::advance_status_tx(&tx, head.item_id)?;
+    }
     tx.commit()?;
     let row = load_schedule(conn, prompt_id)?;
     Ok(ReviewResult {
@@ -927,16 +930,31 @@ pub(crate) fn lesson_candidates(
         .collect();
     let queue = build_queue(&own, &settings, done, now);
     let by_id: HashMap<i64, &Candidate> = own.iter().map(|c| (c.prompt_id, c)).collect();
-    let due = queue
+    let due: Vec<Candidate> = queue
         .entries
         .iter()
         .filter(|e| !e.is_new)
         .filter_map(|e| by_id.get(&e.prompt_id).map(|c| (*c).clone()))
         .collect();
+    // New questions are reviews too: they only get what the due ones leave of today's limits.
+    let reviews_left = settings
+        .max_reviews_per_day
+        .saturating_sub(done.reviews + due.len() as u32);
+    let seconds_left = (settings.max_minutes_per_day * 60)
+        .saturating_sub(done.seconds + due.iter().map(|c| c.est_seconds).sum::<u32>());
+    let new_room = settings
+        .new_per_day
+        .saturating_sub(done.new_introduced)
+        .min(reviews_left)
+        .min(seconds_left / settings.default_seconds_per_review.max(1));
     let today = local_day(now, settings.utc_offset_minutes);
-    let (mut fresh, mut deeper) = (vec![], vec![]);
+    let (mut fresh, mut deeper, mut known) = (vec![], vec![], vec![]);
     for c in &own {
-        if c.reviewed_before || c.due_secs > now {
+        if c.reviewed_before {
+            known.push(c.clone());
+            continue;
+        }
+        if c.due_secs > now {
             continue;
         }
         match c.card_first_review_secs {
@@ -949,20 +967,23 @@ pub(crate) fn lesson_candidates(
         due,
         fresh,
         deeper,
-        new_room: settings.new_per_day.saturating_sub(done.new_introduced),
-        review_room: queue.remaining_reviews,
+        known,
+        new_room,
         new_paused: build_queue(&all, &settings, done, now).new_paused,
     })
 }
 
 pub(crate) struct LessonCandidates {
+    /// Due reviews that fit in today's limits, in queue order.
     pub due: Vec<Candidate>,
     /// Questions of cards never reviewed.
     pub fresh: Vec<Candidate>,
     /// New questions of cards whose first review was on a previous day.
     pub deeper: Vec<Candidate>,
+    /// Questions already reviewed at least once, due or not.
+    pub known: Vec<Candidate>,
+    /// New questions still allowed today.
     pub new_room: u32,
-    pub review_room: u32,
     pub new_paused: bool,
 }
 

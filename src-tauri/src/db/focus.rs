@@ -916,7 +916,18 @@ fn recover_if_idle(conn: &mut Connection, id: i64) -> AppResult<bool> {
     }
     let n = stage_count(conn, id)?;
     let events = load_events(conn, id)?;
-    let last_attempt: Option<String> = conn.query_row(
+    let last_activity = last_activity(conn, id)?;
+    let now_s = secs(&now(conn)?)?;
+    let Some(at) = recovery_pause_at(&events, n, s.planned_minutes, last_activity, now_s) else {
+        return Ok(false);
+    };
+    pause_at(conn, id, at)?;
+    Ok(true)
+}
+
+/// Last answer or card of a session, if there is any.
+fn last_activity(conn: &Connection, id: i64) -> AppResult<Option<i64>> {
+    let at: Option<String> = conn.query_row(
         "SELECT max(at) FROM (
            SELECT a.occurred_at AS at FROM practice_attempt a JOIN focus_session_attempt fa ON fa.attempt_id = a.id WHERE fa.session_id = ?1
            UNION ALL SELECT reviewed_at FROM review_log WHERE focus_session_id = ?1
@@ -924,11 +935,10 @@ fn recover_if_idle(conn: &mut Connection, id: i64) -> AppResult<bool> {
         [id],
         |r| r.get(0),
     )?;
-    let last_activity = last_attempt.as_deref().and_then(iso_seconds);
-    let now_s = secs(&now(conn)?)?;
-    let Some(at) = recovery_pause_at(&events, n, s.planned_minutes, last_activity, now_s) else {
-        return Ok(false);
-    };
+    Ok(at.as_deref().and_then(iso_seconds))
+}
+
+fn pause_at(conn: &mut Connection, id: i64, at: i64) -> AppResult<()> {
     let tx = conn.transaction()?;
     let at = iso_from_secs(&tx, at)?;
     insert_event(&tx, id, EventKind::AutoPause, None, &at)?;
@@ -937,7 +947,21 @@ fn recover_if_idle(conn: &mut Connection, id: i64) -> AppResult<bool> {
         [id],
     )?;
     tx.commit()?;
-    Ok(true)
+    Ok(())
+}
+
+/// Stops the clock of a session nobody is in any more at its last answer.
+pub(crate) fn pause_at_last_activity(conn: &mut Connection, id: i64) -> AppResult<()> {
+    let s = load_row(conn, id)?;
+    if s.status != "active" {
+        return Ok(());
+    }
+    let last_event = load_events(conn, id)?.iter().map(|e| e.at).max();
+    let at = last_event.max(last_activity(conn, id)?);
+    match at {
+        Some(at) => pause_at(conn, id, at),
+        None => Ok(()),
+    }
 }
 
 /// The open session, if any. An interrupted session is paused first.

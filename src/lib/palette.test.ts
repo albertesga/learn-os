@@ -21,6 +21,9 @@ const contrast = (a: string, b: string) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
+const mix = (top: string, under: string, alpha: number) =>
+  `#${[1, 3, 5].map((i) => Math.round(parseInt(top.slice(i, i + 2), 16) * alpha + parseInt(under.slice(i, i + 2), 16) * (1 - alpha)).toString(16).padStart(2, '0')).join('')}`;
+
 const base = colours(light);
 const themes = {
   claro: { c: base, d: domains(light) },
@@ -45,6 +48,8 @@ describe.each(Object.entries(themes))('contraste en modo %s (mínimo 4,5:1)', (_
 
   it.each(Object.entries(d))('dominio %s', (_name, v) => {
     expect(contrast(v['d-on']!, v.d!)).toBeGreaterThanOrEqual(4.5);
+    // Example box of a new card: `bg-domain-on/8` over the colour of the domain.
+    expect(contrast(v['d-on']!, mix(v['d-on']!, v.d!, 0.08))).toBeGreaterThanOrEqual(4.5);
     expect(contrast(v['d-text']!, v['d-soft']!)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(v['d-text']!, c.background!)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(c.foreground!, v['d-soft']!)).toBeGreaterThanOrEqual(4.5);

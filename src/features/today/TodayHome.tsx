@@ -26,17 +26,21 @@ interface Props {
 }
 
 const RECOGNISE: Record<string, string> = { english: 'Empareja y escucha', history: 'Siglos y pistas', rhetoric: 'Caza el recurso', humor: '¿Qué técnica es?', custom: 'Empareja y elige' };
-const USE: Record<string, string> = { english: 'Una frase tuya', history: 'Una línea del tiempo', rhetoric: 'Un minuto hablando', humor: 'Tres remates tuyos', custom: 'Un ejemplo tuyo' };
+const USE: Record<string, string> = { english: 'Dos frases tuyas', history: 'Una línea del tiempo', rhetoric: 'Un minuto hablando', humor: 'Tres remates tuyos', custom: 'Dos ejemplos tuyos' };
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-function contents(d: DomainToday, minutes: number): string {
+function contents(d: DomainToday, minutes: number, newPaused: boolean): string {
   const size = d.sizes.find((s) => s.minutes === minutes);
   if (!size) return '';
   const parts = [
     size.newCards > 0 && plural(size.newCards, 'tarjeta nueva', 'tarjetas nuevas'),
     size.reviews > 0 && plural(size.reviews, 'repaso', 'repasos'),
   ].filter(Boolean);
+  if (parts.length === 0 && d.known === 0) {
+    if (d.cards === 0 && d.moduleTitle === null) return 'Este dominio aún no tiene tarjetas. Captura algo o crea la primera en Biblioteca.';
+    return newPaused ? 'Hoy no hay repasos de este dominio.' : 'Ya has llegado al máximo de preguntas nuevas de hoy: este tema te espera mañana.';
+  }
   if (parts.length === 0) return 'Lo de hoy ya está hecho. Si sigues, será práctica y no cambiará tus repasos.';
   return `${parts.join(' y ')}.`;
 }
@@ -76,16 +80,17 @@ export function TodayHome({ onStart, onOpenGoals, onOpenPath, onOpenFocus, onOpe
 
 function Suggested({ today, suggested, onStart, onOpenPath, onOpenFocus }: { today: Today; suggested: DomainToday } & Pick<Props, 'onStart' | 'onOpenPath' | 'onOpenFocus'>) {
   const [domainId, setDomainId] = useState(suggested.domainId);
-  const [minutes, setMinutes] = useState(today.defaultMinutes);
+  const [minutes, setMinutes] = useState(today.status === 'rest' ? Math.min(...suggested.sizes.map((s) => s.minutes)) : today.defaultMinutes);
   const canSpeak = useCanSpeak();
   const start = useStartLesson();
   const d = today.domains.find((x) => x.domainId === domainId) ?? suggested;
   const rest = today.status === 'rest';
   const isSuggested = d.domainId === suggested.domainId;
-  const empty = d.cards === 0 && d.addsCards === 0;
   const name = d.name.toLowerCase();
   const size = d.sizes.find((s) => s.minutes === minutes);
   const done = size?.newCards === 0 && size.reviews === 0;
+  // Nothing due, nothing new allowed and nothing studied yet to practise with.
+  const nothing = done && d.known === 0;
   const scene = sceneOf(d.domainId);
   const begin = () => start.mutate({ domainId: d.domainId, minutes, audio: canSpeak }, { onSuccess: onStart });
   const steps = [
@@ -104,7 +109,7 @@ function Suggested({ today, suggested, onStart, onOpenPath, onOpenFocus }: { tod
           <div className="grid gap-1 text-lg leading-snug">
             {d.moduleTitle && <p className="font-semibold">{d.moduleTitle}</p>}
             <p>
-              {empty ? 'Este dominio aún no tiene tarjetas. Captura algo o crea la primera en Biblioteca.' : contents(d, minutes)}
+              {contents(d, minutes, today.newPaused)}
               {d.addsCards > 0 && ` Al empezar se añaden sus ${d.addsCards} tarjetas a tu biblioteca.`}
             </p>
             {rest ? <p>{today.reason || 'Es tu día libre.'}</p> : isSuggested && !done && today.reason && <p className="text-base opacity-90">{today.reason}</p>}
@@ -129,7 +134,7 @@ function Suggested({ today, suggested, onStart, onOpenPath, onOpenFocus }: { tod
           <Button
             size={rest ? 'default' : 'lg'}
             onClick={begin}
-            disabled={start.isPending || empty}
+            disabled={start.isPending || nothing}
             className={cn('bg-domain-on hover:bg-domain-on/90', scene === 'humor' ? 'text-white' : 'text-[#171c33]')}
           >
             <Play className="fill-current" /> {start.isPending ? 'Preparando…' : rest ? 'Hacer una sesión corta' : 'Empezar sesión'}

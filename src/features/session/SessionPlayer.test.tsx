@@ -1,6 +1,6 @@
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Step } from '@/lib/ipc/lesson';
@@ -35,7 +35,7 @@ function play(steps: Step[], { handlers = {}, single = false }: { handlers?: Rec
       case 'finish_lesson':
         return fakeSummary();
       case 'check_answer':
-        return String(a.given) === 'rendirse' ? 'correct' : 'wrong';
+        return String(a.given) === 'rendirse' ? 'correct' : String(a.given) === 'rendirze' ? 'typo' : 'wrong';
       default:
         return null;
     }
@@ -132,6 +132,33 @@ describe('sesión guiada', () => {
     expect(await screen.findByRole('heading', { name: 'Sesión terminada' })).toBeInTheDocument();
   });
 
+  it('en la repetición ya no se ofrece corregir: no queda registrada', async () => {
+    play([fakeStep({ id: 'a', phase: 'recall', format: 'translate', options: [], correct: [], accepted: ['rendirse'], record: review(5) })]);
+    await userEvent.type(screen.getByLabelText('Tu respuesta'), 'otra{Enter}');
+    await next();
+    await userEvent.type(screen.getByLabelText('Tu respuesta'), 'otra más{Enter}');
+    expect(await screen.findByText('Todavía no')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Mi respuesta era válida' })).not.toBeInTheDocument();
+  });
+
+  it('una errata aceptada que no lo era se anota como fallo y vuelve a salir', async () => {
+    const { calls } = play([fakeStep({ id: 'a', phase: 'recall', format: 'translate', options: [], correct: [], accepted: ['rendirse'], record: review(5) })]);
+    await userEvent.type(screen.getByLabelText('Tu respuesta'), 'rendirze{Enter}');
+    expect(await screen.findByText('Correcto, con una errata')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('rendirse');
+    await userEvent.click(screen.getByRole('button', { name: 'No era eso' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Anotada como fallo');
+    expect(screen.getByRole('status')).toHaveTextContent('Volverá a salir');
+    await waitFor(() => expect(calls.find((c) => c.cmd === 'correct_review')?.args).toMatchObject({ reviewId: 101, rating: 1 }));
+  });
+
+  it('el resumen separa las tarjetas de otros días de las nuevas de hoy', async () => {
+    play([fakeStep()], { handlers: { finish_lesson: () => fakeSummary({ asked: 6, recalled: 4, newAsked: 2, newRecalled: 1 }) } });
+    await userEvent.keyboard('1{Enter}{Enter}');
+    expect(await screen.findByText('Has recordado 4 de 6 sin mirar.')).toBeInTheDocument();
+    expect(screen.getByText('De otros días, 3 de 4. De las nuevas de hoy, 1 de 2.')).toBeInTheDocument();
+  });
+
   it('si guardar falla lo dice y permite reintentar sin perder la respuesta', async () => {
     let broken = true;
     const { sent } = play([fakeStep({ id: 'a', record: review(5) }), fakeStep({ id: 'b' })], {
@@ -155,13 +182,123 @@ describe('sesión guiada', () => {
     expect(screen.queryByText('Ciudad-estado')).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Ver respuesta' }));
     expect(screen.getByText('Ciudad-estado')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /Con esfuerzo/ }));
+    await userEvent.click(screen.getByRole('button', { name: /A medias/ }));
     expect(await screen.findByRole('heading', { name: 'Sesión terminada' })).toBeInTheDocument();
     expect(sent('record_review')[0]).toMatchObject({ promptId: 9, rating: 2 });
   });
 });
 
 describe('formatos', () => {
+  it('emparejar funciona solo con el teclado y anuncia el resultado', async () => {
+    const pairs = [
+      { itemId: 1, left: 'give up', right: 'rendirse', promptId: null },
+      { itemId: 2, left: 'look for', right: 'buscar', promptId: null },
+    ];
+    play([fakeStep({ format: 'match', itemIds: [1, 2], pairs, options: [{ id: '2', text: 'buscar' }, { id: '1', text: 'rendirse' }] })]);
+    const press = async (name: string) => {
+      const target = screen.getByRole('button', { name });
+      for (let i = 0; i < 12 && document.activeElement !== target; i++) await userEvent.tab();
+      expect(target).toHaveFocus();
+      await userEvent.keyboard('{Enter}');
+    };
+    await press('give up');
+    await press('buscar');
+    expect(screen.getByRole('status')).toHaveTextContent('Esa pareja no es correcta');
+    await press('give up');
+    await press('rendirse');
+    expect(screen.getByRole('status')).toHaveTextContent('1 de 2 parejas');
+  });
+
+  it('verdadero o falso, siglo y antes se contestan con una opción y explican la respuesta', async () => {
+    play([
+      fakeStep({ id: 'a', format: 'true_false', question: 'Falacia', detail: 'Error de razonamiento.', options: [{ id: 'true', text: 'Verdadero' }, { id: 'false', text: 'Falso' }], correct: ['false'], answer: 'La definición real', explanation: 'Eso describe «Sesgo».' }),
+      fakeStep({ id: 'b', format: 'century', options: [{ id: '5', text: 'Siglo V' }, { id: '6', text: 'Siglo VI' }], correct: ['5'], answer: 'Siglo V (476)' }),
+      fakeStep({ id: 'c', format: 'before', question: '', options: [{ id: '8', text: 'Roma' }, { id: '9', text: 'Cartago' }], correct: ['9'], answer: 'Cartago, antes que Roma' }),
+    ]);
+    expect(screen.getByRole('heading', { name: '¿Verdadero o falso?' })).toBeInTheDocument();
+    await userEvent.keyboard('2{Enter}');
+    expect(screen.getByRole('status')).toHaveTextContent('La definición real');
+    expect(screen.getByRole('status')).toHaveTextContent('Eso describe «Sesgo».');
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('heading', { name: '¿En qué siglo?' })).toBeInTheDocument();
+    await userEvent.keyboard('1{Enter}');
+    expect(screen.getByRole('status')).toHaveTextContent('Siglo V (476)');
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('heading', { name: '¿Qué fue antes?' })).toBeInTheDocument();
+    await userEvent.keyboard('2{Enter}');
+    expect(screen.getByRole('status')).toHaveTextContent('Cartago, antes que Roma');
+  });
+
+  it('dictado y corrección se escriben en inglés', async () => {
+    const said = installVoice();
+    play([
+      fakeStep({ id: 'a', format: 'dictation', question: '', options: [], correct: [], speak: 'I give up.', hints: ['3 palabras'], accepted: ['rendirse'], answer: 'I give up.' }),
+      fakeStep({ id: 'b', phase: 'recall', format: 'fix', question: 'I am agree', options: [], correct: [], accepted: ['rendirse'], answer: 'I agree' }),
+    ]);
+    expect(said).toEqual(['I give up.']);
+    expect(screen.getByText('3 palabras')).toBeInTheDocument();
+    expect(screen.getByLabelText('Tu respuesta')).toHaveAttribute('lang', 'en');
+    await userEvent.type(screen.getByLabelText('Tu respuesta'), 'rendirse{Enter}');
+    await next();
+    expect(screen.getByRole('heading', { name: 'Escríbelo bien' })).toBeInTheDocument();
+    expect(screen.getByText('I am agree')).toBeInTheDocument();
+    expect(screen.getByLabelText('Tu respuesta')).toHaveAttribute('lang', 'en');
+  });
+
+  it('una tarjeta nueva se puede oír normal y más despacio', async () => {
+    const said = installVoice();
+    play([fakeStep({ phase: 'meet', format: 'card', answer: 'rendirse', speak: 'give up', hints: ['Never give up.', 'No te rindas.'] })]);
+    await userEvent.click(screen.getByRole('button', { name: 'Escuchar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Más despacio' }));
+    expect(said).toEqual(['give up. Never give up.', 'give up. Never give up. (despacio)']);
+  });
+
+  it('usar: dos frases propias y sus criterios, sin nota', async () => {
+    const criteria = [{ key: 'form', label: 'La forma es correcta' }, { key: 'original', label: 'Las frases son mías' }];
+    const step = fakeStep({ phase: 'use', format: 'sentence', options: [], correct: [], minResponses: 2, criteria, record: { kind: 'practice', methodKey: 'en_productive_vocab', itemIds: [1], promptId: 33 } });
+    const { sent, calls } = play([step]);
+    expect(screen.getByRole('button', { name: 'He terminado' })).toBeDisabled();
+    await userEvent.type(screen.getByLabelText('Frase 1'), 'I never give up.');
+    await userEvent.type(screen.getByLabelText('Frase 2'), 'She gave up smoking.');
+    await userEvent.click(screen.getByRole('button', { name: 'He terminado' }));
+    await userEvent.click(screen.getByRole('button', { name: /La forma es correcta/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar' }));
+    expect(await screen.findByRole('heading', { name: 'Sesión terminada' })).toBeInTheDocument();
+    expect(sent('submit_practice_attempt')[0]).toMatchObject({
+      answer: { fields: { sentence_1: 'I never give up.', sentence_2: 'She gave up smoking.' }, rubric: { form: true, original: false } },
+    });
+    expect(calls.some((c) => c.cmd === 'log_prompt_practice')).toBe(true);
+  });
+
+  it('un minuto: el cronómetro corre, se puede pausar y no obliga a escribir', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      play([fakeStep({ phase: 'use', format: 'minute', question: 'Los museos deberían abrir de noche.', options: [], correct: [], seconds: 60, minResponses: 1, record: { kind: 'practice', methodKey: 'rh_one_minute', itemIds: [], promptId: null } })]);
+      expect(screen.getByRole('timer')).toHaveTextContent('1:00');
+      act(() => screen.getByRole('button', { name: 'Empezar a hablar' }).click());
+      act(() => void vi.advanceTimersByTime(20_000));
+      expect(screen.getByRole('timer')).toHaveTextContent('0:40');
+      act(() => screen.getByRole('button', { name: 'Pausar' }).click());
+      act(() => void vi.advanceTimersByTime(20_000));
+      expect(screen.getByRole('timer')).toHaveTextContent('0:40');
+      expect(screen.getByRole('button', { name: 'He terminado' })).toBeEnabled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('en un repaso, la línea del tiempo solo puntúa el lugar de la tarjeta que se pregunta', async () => {
+    const options = [{ id: '3', text: 'Tercero' }, { id: '2', text: 'Segundo' }, { id: '1', text: 'Primero' }];
+    // The user leaves 2, 1, 3: the asked card (3) is in its place and the other two are swapped.
+    const { sent } = play([fakeStep({ id: 't', phase: 'recall', format: 'timeline', itemIds: [3, 1, 2], options, correct: ['1', '2', '3'], record: review(8) })]);
+    await userEvent.click(screen.getByRole('button', { name: 'Bajar Tercero' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Bajar Tercero' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Comprobar' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Este es el orden correcto');
+    expect(screen.getByRole('status')).toHaveTextContent('Volverá a salir');
+    await waitFor(() => expect(sent('record_review')[0]).toMatchObject({ promptId: 8, rating: 3 }));
+  });
+
   it('emparejar: cada pareja se registra y la que se confunde cuenta como fallada', async () => {
     const pairs = [
       { itemId: 1, left: 'give up', right: 'rendirse', promptId: 11 },

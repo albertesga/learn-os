@@ -279,13 +279,10 @@ pub fn check_transition(
     }
 }
 
-/// Highest status the evidence supports. `recalled` = at least one success without seeing the
-/// answer: recognising a card is not enough to call it retrieved.
-pub fn highest_supported(
-    f: &EvidenceFacts,
-    recalled: bool,
-    rules: &StatusRules,
-) -> KnowledgeStatus {
+/// Highest status the evidence supports. The caller leaves out the retrievals that had the answer
+/// in view, so without any success left the card is not above "practised".
+pub fn highest_supported(f: &EvidenceFacts, rules: &StatusRules) -> KnowledgeStatus {
+    let recalled = f.summary().successful_retrievals > 0;
     KnowledgeStatus::ALL
         .into_iter()
         .filter(|s| {
@@ -410,16 +407,21 @@ mod tests {
     }
 
     #[test]
-    fn highest_supported_needs_recall_not_recognition() {
-        let f = EvidenceFacts {
+    fn highest_supported_needs_a_success_from_memory() {
+        let practised = EvidenceFacts {
             practices: 1,
-            retrievals: vec![r("2026-01-01", RetrievalOutcome::Success)],
+            applications: 1,
             ..Default::default()
         };
-        assert_eq!(highest_supported(&f, false, &rules()), S::Practiced);
-        assert_eq!(highest_supported(&f, true, &rules()), S::Retrieved);
+        assert_eq!(highest_supported(&practised, &rules()), S::Practiced);
+        let recalled = EvidenceFacts {
+            retrievals: vec![r("2026-01-01", RetrievalOutcome::Success)],
+            applications: 0,
+            ..practised
+        };
+        assert_eq!(highest_supported(&recalled, &rules()), S::Retrieved);
         assert_eq!(
-            highest_supported(&EvidenceFacts::default(), false, &rules()),
+            highest_supported(&EvidenceFacts::default(), &rules()),
             S::Captured
         );
     }

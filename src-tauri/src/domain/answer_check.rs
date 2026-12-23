@@ -52,16 +52,68 @@ pub fn canonical(s: &str) -> String {
     words.join(" ")
 }
 
-/// Every valid wording inside an expected answer: the whole text and each alternative separated by
-/// commas, semicolons or slashes.
-pub fn variants(expected: &str) -> Vec<String> {
-    let clean = without_notes(expected);
-    let mut out = vec![canonical(&clean)];
-    out.extend(clean.split([',', ';', '/', '·']).map(canonical));
-    out.retain(|v| !v.is_empty());
+/// Marks of a whole sentence: its commas do not separate meanings.
+const SENTENCE_MARKS: [char; 7] = ['.', '…', '?', '¿', '!', '¡', ':'];
+/// Slashes expanded inside one text; beyond that it is taken as it is.
+const SLASHES_MAX: usize = 3;
+
+/// "a / b" gives both; a slash inside a word ("es/está") gives the text with each of them.
+fn alternatives(text: &str) -> Vec<String> {
+    fn inside(text: &str, left: usize) -> Vec<String> {
+        let words: Vec<&str> = text.split_whitespace().collect();
+        let at = words
+            .iter()
+            .position(|w| w.contains('/') && w.split('/').all(|x| !x.is_empty()));
+        match at.filter(|_| left > 0) {
+            None => vec![words.join(" ")],
+            Some(i) => words[i]
+                .split('/')
+                .flat_map(|alt| {
+                    let mut one = words.clone();
+                    one[i] = alt;
+                    inside(&one.join(" "), left - 1)
+                })
+                .collect(),
+        }
+    }
+    if text.matches('/').count() > SLASHES_MAX {
+        return vec![text.trim().to_string()];
+    }
+    text.split(" / ")
+        .flat_map(|t| inside(t, SLASHES_MAX))
+        .collect()
+}
+
+fn distinct(texts: Vec<String>) -> Vec<String> {
     let mut seen = std::collections::BTreeSet::new();
-    out.retain(|v| seen.insert(v.clone()));
-    out
+    texts
+        .into_iter()
+        .filter(|t| {
+            let c = canonical(t);
+            !c.is_empty() && seen.insert(c)
+        })
+        .collect()
+}
+
+/// Every wording of a term: the whole text and each one separated by " / ".
+pub fn wordings(term: &str) -> Vec<String> {
+    let mut out = vec![term.trim().to_string()];
+    out.extend(alternatives(term));
+    distinct(out)
+}
+
+/// Every meaning listed in a translation. Commas separate meanings only outside whole sentences:
+/// "conseguir, recibir" has two, "¿Puedes repetirlo, por favor?" has one.
+pub fn meanings(text: &str) -> Vec<String> {
+    let clean = without_notes(text);
+    let mut out = vec![clean.trim().to_string()];
+    for alt in alternatives(&clean) {
+        if !alt.contains(SENTENCE_MARKS) {
+            out.extend(alt.split([',', ';', '·']).map(|x| x.trim().to_string()));
+        }
+        out.push(alt);
+    }
+    distinct(out)
 }
 
 /// Edits (insert, delete, replace, swap of neighbours) between two texts.
@@ -89,29 +141,66 @@ fn distance(a: &str, b: &str) -> usize {
     d[a.len()][b.len()]
 }
 
-/// Edits forgiven for an answer of this length (convention).
-fn tolerance(v: &str) -> usize {
-    match v.chars().filter(|c| !c.is_whitespace()).count() {
+/// Edits forgiven in one word (convention). Short words, figures and Roman numerals must be exact:
+/// "off" is not a slip for "of", nor "1493" for "1492".
+fn tolerance(word: &str) -> usize {
+    let exact =
+        word.contains(|c: char| c.is_ascii_digit()) || word.chars().all(|c| "ivxlcdm".contains(c));
+    match word.chars().count() {
+        _ if exact => 0,
         0..=4 => 0,
         5..=8 => 1,
         _ => 2,
     }
 }
 
-/// `others` are answers of the user's other cards: matching one of them is never "a typo".
+/// Edits forgiven in the whole answer (convention).
+const EDITS_MAX: usize = 2;
+
+fn is_typo(valid: &str, given: &str) -> bool {
+    if valid.replace(' ', "") == given.replace(' ', "") {
+        return true;
+    }
+    let (v, g): (Vec<&str>, Vec<&str>) = (valid.split(' ').collect(), given.split(' ').collect());
+    if v.len() != g.len() {
+        return false;
+    }
+    let mut total = 0;
+    v.iter().zip(&g).all(|(v, g)| {
+        let d = distance(v, g);
+        total += d;
+        d <= tolerance(v) && total <= EDITS_MAX
+    })
+}
+
+/// `accepted` holds every valid wording. `others` are answers of the user's other cards: matching
+/// one of them is never "a typo".
 pub fn check(accepted: &[String], given: &str, others: &[String]) -> Verdict {
     let g = canonical(given);
     if g.is_empty() {
         return Verdict::Wrong;
     }
-    let valid: Vec<String> = accepted.iter().flat_map(|a| variants(a)).collect();
+    let valid: Vec<String> = accepted
+        .iter()
+        .map(|a| canonical(a))
+        .filter(|v| !v.is_empty())
+        .collect();
     if valid.contains(&g) {
+        return Verdict::Correct;
+    }
+    // Several of the accepted meanings at once.
+    let parts: Vec<String> = given
+        .split([',', ';', '/'])
+        .map(canonical)
+        .filter(|p| !p.is_empty())
+        .collect();
+    if parts.len() > 1 && parts.iter().all(|p| valid.contains(p)) {
         return Verdict::Correct;
     }
     if others.iter().any(|o| canonical(o) == g) {
         return Verdict::Wrong;
     }
-    if valid.iter().any(|v| distance(v, &g) <= tolerance(v)) {
+    if valid.iter().any(|v| is_typo(v, &g)) {
         Verdict::Typo
     } else {
         Verdict::Wrong
@@ -122,8 +211,13 @@ pub fn check(accepted: &[String], given: &str, others: &[String]) -> Verdict {
 mod tests {
     use super::*;
 
-    fn ok(accepted: &str, given: &str) -> Verdict {
-        check(&[accepted.to_string()], given, &[])
+    /// Answer of a card with this translation.
+    fn ok(meaning: &str, given: &str) -> Verdict {
+        check(&meanings(meaning), given, &[])
+    }
+
+    fn exact(text: &str, given: &str) -> Verdict {
+        check(&[text.to_string()], given, &[])
     }
 
     #[test]
@@ -137,26 +231,59 @@ mod tests {
 
     #[test]
     fn any_listed_meaning_is_valid() {
-        for m in ["enterarse", "averiguar", "enterarse, averiguar"] {
+        for m in [
+            "enterarse",
+            "averiguar",
+            "enterarse, averiguar",
+            "averiguar, enterarse",
+        ] {
             assert_eq!(ok("enterarse, averiguar", m), Verdict::Correct, "{m}");
         }
+        assert_eq!(
+            ok("enterarse, averiguar", "enterarse, comer"),
+            Verdict::Wrong
+        );
+        assert_eq!(ok("encender / apagar", "apagar"), Verdict::Correct);
+        assert_eq!(ok("La gente es/está", "la gente está"), Verdict::Correct);
+        assert_eq!(ok("hacer (crear, producir)", "hacer"), Verdict::Correct);
+        assert_eq!(ok("hacer (crear, producir)", "producir"), Verdict::Wrong);
+    }
+
+    #[test]
+    fn half_a_sentence_is_not_an_answer() {
+        let s = "¿Puedes repetirlo, por favor?";
+        assert_eq!(ok(s, "por favor"), Verdict::Wrong);
+        assert_eq!(ok(s, "puedes repetirlo por favor"), Verdict::Correct);
+        assert_eq!(ok("Me gustaría … / Quería …", "quería"), Verdict::Correct);
+        // A dictation or a term with commas has one wording only.
+        assert_eq!(exact("Yes, I do.", "yes"), Verdict::Wrong);
+        assert_eq!(wordings("Sorry to interrupt, but…").len(), 1);
+        assert_eq!(wordings("say / tell"), ["say / tell", "say", "tell"]);
     }
 
     #[test]
     fn slight_typos_are_accepted_and_reported() {
-        assert_eq!(ok("to run out of", "run out off"), Verdict::Typo);
+        assert_eq!(exact("to get along with", "get alnog with"), Verdict::Typo);
+        assert_eq!(exact("make ends meet", "makeends meet"), Verdict::Typo);
         assert_eq!(ok("averiguar", "averigaur"), Verdict::Typo);
         assert_eq!(ok("dejar", "dehar"), Verdict::Typo);
         assert_eq!(ok("dejar", "bajar"), Verdict::Wrong);
-        // Short answers have no margin.
-        assert_eq!(ok("then", "than"), Verdict::Wrong);
+    }
+
+    #[test]
+    fn another_particle_figure_or_century_is_not_a_typo() {
+        assert_eq!(exact("run out of", "run out off"), Verdict::Wrong);
+        assert_eq!(exact("look after", "look at"), Verdict::Wrong);
+        assert_eq!(exact("then", "than"), Verdict::Wrong);
+        assert_eq!(exact("Paz de 1648", "paz de 1649"), Verdict::Wrong);
+        assert_eq!(exact("Luis XVIII", "Luis XVII"), Verdict::Wrong);
     }
 
     #[test]
     fn another_card_is_never_a_typo() {
         let others = vec!["look after".to_string()];
         assert_eq!(
-            check(&["look alter".into()], "look after", &others),
+            check(&["look afterr".into()], "look after", &others),
             Verdict::Wrong
         );
     }
@@ -165,5 +292,10 @@ mod tests {
     fn empty_is_wrong() {
         assert_eq!(ok("algo", "  "), Verdict::Wrong);
         assert_eq!(ok("", "algo"), Verdict::Wrong);
+    }
+
+    #[test]
+    fn many_slashes_do_not_multiply() {
+        assert!(wordings(&"a/b ".repeat(200)).len() <= 2);
     }
 }

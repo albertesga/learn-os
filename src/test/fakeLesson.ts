@@ -40,6 +40,7 @@ export const fakeDomainToday = (d: Partial<DomainToday> = {}): DomainToday => ({
     { minutes: 20, newCards: 6, reviews: 14 },
   ],
   cards: 10,
+  known: 6,
   ...d,
 });
 
@@ -70,6 +71,8 @@ export const fakeSummary = (s: Partial<LessonSummary> = {}): LessonSummary => ({
   minutes: 11,
   asked: 4,
   recalled: 3,
+  newAsked: 0,
+  newRecalled: 0,
   newCards: ['give up'],
   nextReview: null,
   goal: null,

@@ -26,6 +26,14 @@ La sesión SHALL componerse en el backend, sin IA y de forma determinista para l
 - **WHEN** el usuario ya introdujo hoy el máximo de preguntas nuevas
 - **THEN** la siguiente sesión contiene solo repasos y práctica
 
+#### Scenario: Nada pendiente hoy
+- **WHEN** no quedan repasos ni preguntas nuevas para hoy y el usuario empieza otra sesión
+- **THEN** practica tarjetas que ya ha estudiado, sin que cambien sus repasos, y no ve tarjetas reservadas para otro día
+
+#### Scenario: Nada que practicar
+- **WHEN** el límite de hoy está agotado y el dominio elegido no tiene ninguna tarjeta estudiada
+- **THEN** Hoy lo explica y no deja empezar una sesión vacía
+
 ### Requirement: Four-step flow
 Una sesión con material nuevo SHALL seguir los pasos Conoce (ver la tarjeta con su ejemplo), Reconoce (elegir o emparejar), Recuerda (responder sin ver la respuesta) y Usa (una producción propia breve). Un paso sin material SHALL omitirse. El primer día de una tarjeta SHALL preguntarse solo por reconocimiento y significado, como exige el motor de repaso.
 
@@ -38,18 +46,33 @@ Una sesión con material nuevo SHALL seguir los pasos Conoce (ver la tarjeta con
 - **THEN** la sesión empieza en Recuerda y termina en Usa
 
 ### Requirement: No repetitive questioning
-Una sesión SHALL hacer como máximo dos preguntas puntuadas por tarjeta, de estados de conocimiento distintos y nunca consecutivas. Un fallo SHALL volver a aparecer una vez al final como práctica, y ese segundo intento SHALL NOT registrarse como repaso.
+Una sesión SHALL hacer como máximo dos preguntas puntuadas por tarjeta, de estados de conocimiento distintos y nunca consecutivas. Un fallo SHALL volver a aparecer una vez al final como práctica, y ese segundo intento SHALL NOT registrarse como repaso. En Emparejar, la pareja fallada SHALL reintentarse en el propio tablero y contar como fallo.
 
 #### Scenario: Fallo
 - **WHEN** el usuario falla "run out of"
 - **THEN** ve la respuesta correcta, se registra "Otra vez" y la pregunta reaparece una vez antes de terminar
 
 ### Requirement: Answer checking
-La respuesta SHALL permanecer oculta hasta el intento o "No lo sé" [ROEDIGER-KARPICKE-2006]. La corrección de respuestas escritas SHALL hacerse en el backend ignorando mayúsculas, tildes, artículos iniciales y aclaraciones entre paréntesis, SHALL aceptar cualquiera de los significados separados de la tarjeta y una errata leve, y SHALL permitir al usuario corregir el veredicto. Las respuestas de recuerdo libre SHALL autoevaluarse en tres opciones, y las producciones propias (frase, minuto hablado, remates) SHALL revisarse con los criterios del método, sin nota.
+La respuesta SHALL permanecer oculta hasta el intento o "No lo sé" [ROEDIGER-KARPICKE-2006]. Las respuestas de recuerdo libre SHALL autoevaluarse en tres opciones, y las producciones propias (frases, minuto hablado, remates) SHALL revisarse con los criterios del método, sin nota. Solo SHALL pedirse escribir en inglés lo que es inglés: el resto se recuerda y se compara.
+
+#### Scenario: Recuerdo libre
+- **WHEN** la sesión pregunta a qué hecho de Historia corresponde una descripción
+- **THEN** el usuario responde de memoria, ve la respuesta y elige "No me salió", "A medias" o "Me salió"
+
+### Requirement: Written answers
+La corrección de respuestas escritas SHALL hacerse en el backend ignorando mayúsculas, tildes, artículos iniciales y aclaraciones entre paréntesis. SHALL aceptar cualquiera de los significados separados de la tarjeta y una errata leve, pero no un trozo de una frase ni otra partícula, cifra o número romano. El usuario SHALL poder corregir el veredicto en los dos sentidos.
 
 #### Scenario: Errata leve
-- **WHEN** la respuesta esperada es "to run out of" y el usuario escribe "run out off"
-- **THEN** cuenta como acierto y se muestra la forma correcta
+- **WHEN** la respuesta esperada es "to get along with" y el usuario escribe "get alnog with"
+- **THEN** cuenta como acierto, se muestra la forma correcta y puede responder "No era eso"
+
+#### Scenario: Otra partícula
+- **WHEN** la respuesta esperada es "run out of" y el usuario escribe "run out off"
+- **THEN** cuenta como fallo y se muestra la forma correcta
+
+#### Scenario: Parte de una frase
+- **WHEN** la respuesta esperada es "¿Puedes repetirlo, por favor?" y el usuario escribe "por favor"
+- **THEN** cuenta como fallo
 
 #### Scenario: Sinónimo válido
 - **WHEN** el usuario escribe un significado correcto que la tarjeta no recoge y pulsa "Mi respuesta era válida"
@@ -64,14 +87,22 @@ Cada respuesta SHALL guardarse al darla con el historial inmutable existente. La
 
 #### Scenario: Sesión abierta
 - **WHEN** la app se cerró con una sesión en marcha
-- **THEN** al abrirla se cierra con su tiempo registrado y no bloquea una nueva
+- **THEN** al abrirla se cierra con el tiempo hasta la última respuesta y no bloquea una nueva
 
 ### Requirement: Honest summary
-Al terminar SHALL mostrarse qué se recordó sin mirar, qué tarjetas nuevas empezaron, cuándo vuelve la más próxima y el avance de un objetivo activo afectado, si lo hay. SHALL NOT mostrar rachas, puntos, niveles ni una nota global.
+Al terminar SHALL mostrarse qué se recordó sin mirar (separando las tarjetas de otros días de las conocidas en esa sesión), qué tarjetas nuevas empezaron, cuándo vuelve la más próxima y el avance de un objetivo activo que la sesión haya movido, si lo hay. SHALL NOT mostrar rachas, puntos, niveles ni una nota global.
 
 #### Scenario: Fin de sesión
 - **WHEN** el usuario termina con 4 aciertos de 6
 - **THEN** ve "Has recordado 4 de 6 sin mirar", el próximo repaso y las opciones "Otra sesión corta" y "Terminar por hoy"
+
+#### Scenario: Nuevas y de otros días
+- **WHEN** 2 de esas 6 preguntas eran de tarjetas conocidas en la misma sesión y acertó una de ellas
+- **THEN** ve "De otros días, 3 de 4. De las nuevas de hoy, 1 de 2"
+
+#### Scenario: Objetivo sin cambios
+- **WHEN** la sesión no ha hecho avanzar ningún objetivo activo
+- **THEN** el resumen no muestra ninguno
 
 ### Requirement: Keyboard and focus
 La sesión SHALL poder completarse solo con teclado, con números para elegir opciones, Intro para comprobar y seguir, y Escape para salir.

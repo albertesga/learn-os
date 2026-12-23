@@ -378,3 +378,39 @@ fn topic_templates_count_the_whole_period_once() {
         Some(g.id)
     );
 }
+
+#[test]
+fn goals_about_using_count_real_uses_not_a_higher_status() {
+    let mut conn = fresh();
+    let a = card(&mut conn, "english", "idiom", "break the ice");
+    let b = card(&mut conn, "english", "idiom", "piece of cake");
+    let mut g = base(MeasureKind::CardsStatus);
+    g.measure = Measure {
+        card_type_key: Some("idiom".into()),
+        min_status: Some("applied".into()),
+        ..Measure::default()
+    };
+    let goal = save_goal(&mut conn, None, &g, None).unwrap();
+    // Remembered on several days, never used.
+    set_status_sql(&conn, a, "consolidating");
+    assert_eq!(get_goal(&conn, goal.id, None).unwrap().progress.current, 0);
+    let use_it = |conn: &mut Connection, corrects_id: Option<i64>| {
+        kn::record_application(
+            conn,
+            &kn::ApplicationInput {
+                item_id: b,
+                kind: "speaking".into(),
+                description: "En una reunión".into(),
+                occurred_on: "2026-12-20".into(),
+                corrects_id,
+            },
+        )
+        .unwrap()
+    };
+    use_it(&mut conn, None);
+    use_it(&mut conn, None);
+    let goal = get_goal(&conn, goal.id, None).unwrap();
+    assert_eq!(goal.progress.current, 1, "each card counts once");
+    assert!(gained_since(&conn, &goal, "2026-01-01T00:00:00.000Z").unwrap());
+    assert!(!gained_since(&conn, &goal, "9999-01-01T00:00:00.000Z").unwrap());
+}

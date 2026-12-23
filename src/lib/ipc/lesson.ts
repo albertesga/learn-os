@@ -4,7 +4,7 @@ import { localOffsetMinutes } from './review';
 
 export const formatSchema = z.enum([
   'card', 'match', 'listen', 'dictation', 'order_words', 'translate', 'century', 'who', 'before', 'timeline',
-  'device', 'true_false', 'minute', 'technique', 'punchlines', 'choice', 'gap', 'recall', 'sentence',
+  'device', 'true_false', 'minute', 'technique', 'punchlines', 'choice', 'gap', 'fix', 'recall', 'sentence',
 ]);
 export type Format = z.infer<typeof formatSchema>;
 
@@ -21,6 +21,7 @@ export const stepSchema = z.object({
   id: z.string(),
   phase: z.enum(['meet', 'recognise', 'recall', 'use']),
   format: formatSchema,
+  /** When only one card is being asked, it goes first. */
   itemIds: z.array(z.number().int()),
   question: z.string(),
   detail: z.string(),
@@ -51,6 +52,8 @@ export const domainTodaySchema = z.object({
   addsCards: z.number().int(),
   sizes: z.array(sizeSchema),
   cards: z.number().int(),
+  /** Cards already studied, to practise when nothing else can be asked today. */
+  known: z.number().int(),
 });
 export type DomainToday = z.infer<typeof domainTodaySchema>;
 
@@ -81,6 +84,9 @@ export const lessonSummarySchema = z.object({
   minutes: z.number().int(),
   asked: z.number().int(),
   recalled: z.number().int(),
+  /** Of them, the ones about cards met in this same session. */
+  newAsked: z.number().int(),
+  newRecalled: z.number().int(),
   newCards: z.array(z.string()),
   nextReview: z.object({ title: z.string(), dueAt: z.string() }).nullable(),
   goal: z.object({ title: z.string(), current: z.number().int(), target: z.number().int(), unit: z.string() }).nullable(),

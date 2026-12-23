@@ -17,7 +17,8 @@ export function stepTitle(step: Step, domainId: string): string {
     case 'order_words':
       return 'Ordena la frase en inglés';
     case 'translate':
-      return step.target === 'meaning' ? '¿Qué significa en español?' : '¿Cómo se dice en inglés?';
+      if (step.target === 'meaning') return '¿Qué significa en español?';
+      return english ? '¿Cómo se dice en inglés?' : '¿Qué término es?';
     case 'century':
       return '¿En qué siglo?';
     case 'who':
@@ -37,6 +38,8 @@ export function stepTitle(step: Step, domainId: string): string {
       return english ? '¿Qué significa?' : '¿Cuál es su definición?';
     case 'gap':
       return 'Completa la frase';
+    case 'fix':
+      return 'Escríbelo bien';
     case 'recall':
       return 'Responde de memoria';
     case 'minute':
@@ -44,6 +47,12 @@ export function stepTitle(step: Step, domainId: string): string {
     case 'punchlines':
       return 'Escribe tres remates';
     case 'sentence':
-      return english ? 'Escribe una frase tuya' : 'Pon un ejemplo tuyo';
+      return english ? 'Escribe dos frases tuyas' : 'Pon dos ejemplos tuyos';
   }
+}
+
+/** Name of each own text of a production. */
+export function productionLabel(step: Step, domainId: string): string {
+  if (step.format === 'punchlines') return 'Remate';
+  return domainId === 'english' ? 'Frase' : 'Ejemplo';
 }

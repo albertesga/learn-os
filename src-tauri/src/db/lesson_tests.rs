@@ -213,14 +213,61 @@ fn daily_limit_and_backlog_leave_out_new_cards() {
 }
 
 #[test]
-fn with_nothing_left_today_it_practises_without_recording() {
+fn with_nothing_left_today_it_practises_only_what_was_studied() {
+    let mut c = fresh_db();
+    let run = start(&mut c, &input("humor", 5)).unwrap();
+    let now = db_now(&c).unwrap();
+    answer_all(&mut c, &run, now);
+    finish(&mut c, run.session_id, Some(0)).unwrap();
+    c.execute("UPDATE review_settings SET new_per_day = 0", [])
+        .unwrap();
+    let studied: HashSet<i64> = run
+        .steps
+        .iter()
+        .filter(|s| s.phase == Phase::Meet)
+        .flat_map(|s| s.item_ids.clone())
+        .collect();
+    let humor = today(&c, Some(0))
+        .unwrap()
+        .domains
+        .into_iter()
+        .find(|d| d.domain_id == "humor")
+        .unwrap();
+    assert_eq!(humor.known, studied.len());
+    let again = start(&mut c, &input("humor", 5)).unwrap();
+    assert!(again
+        .steps
+        .iter()
+        .all(|s| s.phase == Phase::Recall || s.phase == Phase::Use));
+    let asked: HashSet<i64> = again
+        .steps
+        .iter()
+        .filter(|s| s.phase == Phase::Recall)
+        .flat_map(|s| s.item_ids.clone())
+        .collect();
+    assert_eq!(asked, studied);
+    assert!(
+        review_prompts(&again.steps).is_empty(),
+        "their reviews do not change"
+    );
+    assert!(again.steps.iter().all(|s| !matches!(
+        s.record,
+        Record::Practice {
+            prompt_id: Some(_),
+            ..
+        }
+    )));
+}
+
+#[test]
+fn cards_left_for_tomorrow_are_not_shown_today() {
     let mut c = fresh_db();
     add_module(&mut c, "humor", "hu-01-anatomy").unwrap();
     c.execute("UPDATE review_settings SET new_per_day = 0", [])
         .unwrap();
-    let run = start(&mut c, &input("humor", 5)).unwrap();
-    assert!(!run.steps.is_empty() && review_prompts(&run.steps).is_empty());
-    assert!(run.note.is_some());
+    let e = start(&mut c, &input("humor", 5)).unwrap_err();
+    assert!(e.to_string().contains("mañana"), "{e}");
+    assert_eq!(count(&c, "SELECT count(*) FROM focus_session"), 0);
 }
 
 #[test]
@@ -406,6 +453,33 @@ fn consistent(s: &Step) {
 fn rounds_only_record_what_is_due_or_allowed() {
     let mut c = fresh_db();
     add_module(&mut c, "english", "en-02-core-verbs").unwrap();
+    let never_met = compose_round(
+        &c,
+        &RoundInput {
+            format: "match".into(),
+            domain_id: "english".into(),
+            count: Some(2),
+            seed: 1,
+        },
+    )
+    .unwrap();
+    assert!(
+        review_prompts(&never_met.steps).is_empty(),
+        "a card is read before it is asked for the first time"
+    );
+    // Their meaning was asked two days ago; recognising them is still new.
+    let first: Vec<i64> = c
+        .prepare("SELECT min(id) FROM retrieval_prompt WHERE knowledge_state = 'meaning_recall' GROUP BY item_id")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .collect::<Result<_, _>>()
+        .unwrap();
+    let now = db_now(&c).unwrap();
+    for p in first {
+        let i: ReviewInput = serde_json::from_value(json!({"promptId": p, "rating": 3})).unwrap();
+        record_review_at(&mut c, &i, now - 2 * DAY).unwrap();
+    }
     let round = |c: &Connection| {
         compose_round(
             c,
@@ -422,7 +496,6 @@ fn rounds_only_record_what_is_due_or_allowed() {
         .unwrap();
     let prompts = review_prompts(&round(&c).steps);
     assert_eq!(prompts.len(), 5);
-    let now = db_now(&c).unwrap();
     for p in prompts {
         let i: ReviewInput = serde_json::from_value(json!({"promptId": p, "rating": 3})).unwrap();
         record_review_at(&mut c, &i, now).unwrap();
@@ -475,4 +548,346 @@ fn a_card_lowered_by_the_user_is_not_raised_again() {
         kn::get_item(&c, item).unwrap().status,
         KnowledgeStatus::Captured
     );
+}
+
+fn topics(c: &mut Connection, domain: &str) {
+    let path = sp::get_path(c).unwrap();
+    let d = path.domains.iter().find(|d| d.domain_id == domain).unwrap();
+    for m in &d.modules {
+        add_module(c, domain, &m.key).unwrap();
+    }
+}
+
+/// Reviews the generated question of this state of every card of the library at `at`.
+fn review_every_card(c: &mut Connection, state: &str, rating: i64, at: i64) -> usize {
+    let ids: Vec<i64> = c
+        .prepare("SELECT min(id) FROM retrieval_prompt WHERE knowledge_state = ?1 AND archived_at IS NULL GROUP BY item_id")
+        .unwrap()
+        .query_map([state], |r| r.get(0))
+        .unwrap()
+        .collect::<Result<_, _>>()
+        .unwrap();
+    for p in &ids {
+        let i: ReviewInput =
+            serde_json::from_value(json!({"promptId": p, "rating": rating})).unwrap();
+        record_review_at(c, &i, at).unwrap();
+    }
+    ids.len()
+}
+
+#[test]
+fn a_backlog_is_asked_up_to_the_daily_limit_and_nothing_new_is_added() {
+    let mut c = fresh_db();
+    topics(&mut c, "english");
+    let now = db_now(&c).unwrap();
+    let due = review_every_card(&mut c, "meaning_recall", 1, now - 30 * DAY);
+    assert!(due > 100, "more than a day of reviews: {due}");
+    let run = start(&mut c, &input("english", 20)).unwrap();
+    let asked = review_prompts(&run.steps);
+    assert!(
+        asked.len() >= 40,
+        "the session is full of reviews: {}",
+        asked.len()
+    );
+    assert!(run.steps.iter().all(|s| s.phase != Phase::Meet));
+    assert!(run.note.unwrap().contains("atrasados"));
+    // With most of today's reviews done, only the rest is left.
+    c.execute("UPDATE review_settings SET max_reviews_per_day = 45", [])
+        .unwrap();
+    for p in asked.iter().take(40) {
+        answer(&mut c, *p, 3, run.session_id, now);
+    }
+    finish(&mut c, run.session_id, Some(0)).unwrap();
+    let run = start(&mut c, &input("english", 20)).unwrap();
+    assert_eq!(review_prompts(&run.steps).len(), 5);
+}
+
+#[test]
+fn new_questions_fit_in_what_the_reviews_leave_of_the_day() {
+    let mut c = fresh_db();
+    add_module(&mut c, "english", "en-02-core-verbs").unwrap();
+    c.execute("UPDATE review_settings SET max_reviews_per_day = 3", [])
+        .unwrap();
+    let run = start(&mut c, &input("english", 20)).unwrap();
+    assert_eq!(review_prompts(&run.steps).len(), 3);
+}
+
+#[test]
+fn the_same_data_and_seed_give_the_same_session() {
+    let runs: Vec<Vec<Step>> = (0..2)
+        .map(|_| {
+            let mut c = fresh_db();
+            start(&mut c, &input("history", 20)).unwrap().steps
+        })
+        .collect();
+    assert_eq!(runs[0], runs[1]);
+}
+
+#[test]
+fn without_new_cards_it_starts_by_recalling() {
+    let mut c = fresh_db();
+    add_module(&mut c, "rhetoric", "rh-01-foundations").unwrap();
+    let now = db_now(&c).unwrap();
+    review_every_card(&mut c, "meaning_recall", 3, now - 20 * DAY);
+    c.execute("UPDATE review_settings SET new_per_day = 0", [])
+        .unwrap();
+    let run = start(&mut c, &input("rhetoric", 12)).unwrap();
+    assert_eq!(run.steps.first().map(|s| s.phase), Some(Phase::Recall));
+    assert_eq!(run.steps.last().map(|s| s.phase), Some(Phase::Use));
+    assert_eq!(review_prompts(&run.steps).len(), 8);
+}
+
+#[test]
+fn without_a_local_voice_nothing_has_to_be_heard() {
+    for seed in 0..12 {
+        let mut c = fresh_db();
+        let run = start(
+            &mut c,
+            &LessonInput {
+                audio: false,
+                seed,
+                ..input("english", 20)
+            },
+        )
+        .unwrap();
+        assert!(run
+            .steps
+            .iter()
+            .all(|s| !matches!(s.format, Format::Listen | Format::Dictation)));
+    }
+}
+
+#[test]
+fn warm_ups_leave_no_trace() {
+    let mut c = fresh_db();
+    topics(&mut c, "history");
+    for format in ["who", "before", "century", "true_false"] {
+        let r = compose_round(
+            &c,
+            &RoundInput {
+                format: format.into(),
+                domain_id: "history".into(),
+                count: None,
+                seed: 4,
+            },
+        )
+        .unwrap();
+        assert!(r.steps.iter().all(|s| s.record == Record::None), "{format}");
+    }
+}
+
+#[test]
+fn an_abandoned_session_keeps_the_time_until_the_last_answer() {
+    let mut c = fresh_db();
+    let run = start(&mut c, &input("english", 20)).unwrap();
+    let now = db_now(&c).unwrap();
+    c.execute_batch(&format!(
+        "DROP TRIGGER focus_session_event_no_update;
+         UPDATE focus_session SET started_at = strftime('%Y-%m-%dT%H:%M:%fZ', {0}, 'unixepoch');
+         UPDATE focus_session_event SET at = strftime('%Y-%m-%dT%H:%M:%fZ', {0}, 'unixepoch');",
+        now - 5 * 3600
+    ))
+    .unwrap();
+    let prompts = review_prompts(&run.steps);
+    answer(&mut c, prompts[0], 3, run.session_id, now - 5 * 3600 + 60);
+    answer(&mut c, prompts[1], 3, run.session_id, now - 5 * 3600 + 180);
+    assert!(close_abandoned(&mut c).unwrap());
+    let seconds = count(&c, "SELECT active_seconds FROM focus_session");
+    assert!((179..=181).contains(&seconds), "{seconds}");
+    // What was answered is kept and a new session can start.
+    let s = finish(&mut c, run.session_id, Some(0)).unwrap();
+    assert_eq!((s.minutes, s.new_cards.len()), (3, 2));
+    start(&mut c, &input("english", 5)).unwrap();
+}
+
+#[test]
+fn the_summary_tells_new_cards_from_the_ones_of_other_days() {
+    let mut c = fresh_db();
+    let run = start(&mut c, &input("english", 12)).unwrap();
+    let now = db_now(&c).unwrap();
+    answer_all(&mut c, &run, now - 3 * DAY);
+    finish(&mut c, run.session_id, Some(0)).unwrap();
+    // Everything is due again.
+    c.execute(
+        "UPDATE review_schedule SET due_at = '2020-01-01T00:00:00.000Z'",
+        [],
+    )
+    .unwrap();
+    let run = start(&mut c, &input("english", 20)).unwrap();
+    let recall: Vec<(i64, bool)> = run
+        .steps
+        .iter()
+        .filter(|s| s.phase == Phase::Recall && s.format != Format::Choice)
+        .filter_map(|s| match s.record {
+            Record::Review { prompt_id } => Some((
+                prompt_id,
+                run.steps
+                    .iter()
+                    .any(|m| m.phase == Phase::Meet && m.item_ids[0] == s.item_ids[0]),
+            )),
+            _ => None,
+        })
+        .collect();
+    let new = recall.iter().filter(|x| x.1).count() as i64;
+    assert!(new > 0 && new < recall.len() as i64, "{recall:?}");
+    // The new ones are missed and the others are right, one of them with effort.
+    let mut reviews = vec![];
+    for (p, is_new) in &recall {
+        let i: ReviewInput = serde_json::from_value(json!({
+            "promptId": p, "rating": if *is_new { 1 } else { 3 }, "origin": "focus", "focusSessionId": run.session_id,
+        }))
+        .unwrap();
+        reviews.push((
+            record_review_at(&mut c, &i, now).unwrap().review_id,
+            *is_new,
+        ));
+    }
+    let hard = reviews.iter().find(|x| !x.1).unwrap().0;
+    review::correct_review(&mut c, hard, 2).unwrap();
+    let s = finish(&mut c, run.session_id, Some(0)).unwrap();
+    let total = recall.len() as i64;
+    assert_eq!((s.asked, s.recalled), (total, total - new));
+    assert_eq!((s.new_asked, s.new_recalled), (new, 0));
+}
+
+#[test]
+fn the_summary_shows_only_a_goal_this_session_moved() {
+    use crate::db::goals::{save_goal, templates};
+    use crate::domain::goals::GoalInput;
+    let mut c = fresh_db();
+    let add = |c: &mut Connection, key: &str, target: i64| {
+        let t = templates(c, None)
+            .unwrap()
+            .into_iter()
+            .find(|t| t.key == key)
+            .unwrap();
+        let g: GoalInput = serde_json::from_value(json!({
+            "domainId": t.domain_id, "title": t.title, "targetValue": target, "unit": t.unit, "priority": 2,
+            "measureKind": t.measure_kind, "measure": {"cardTypeKey": t.card_type_key, "minStatus": t.min_status},
+            "startLevel": "", "deadlineOn": null, "milestones": [], "cardIds": [], "skillKeys": [],
+        }))
+        .unwrap();
+        save_goal(c, None, &g, Some(0)).unwrap();
+    };
+    add(&mut c, "en_6_idioms", 6);
+    let run = start(&mut c, &input("english", 5)).unwrap();
+    let now = db_now(&c).unwrap() + 1;
+    answer_all(&mut c, &run, now);
+    assert_eq!(finish(&mut c, run.session_id, Some(0)).unwrap().goal, None);
+    add(&mut c, "en_50_cards", 4);
+    let run = start(&mut c, &input("english", 5)).unwrap();
+    answer_all(&mut c, &run, now);
+    let g = finish(&mut c, run.session_id, Some(0))
+        .unwrap()
+        .goal
+        .unwrap();
+    assert_eq!(
+        (g.current, g.target),
+        (4, 4),
+        "also when it has just been reached"
+    );
+}
+
+#[test]
+fn a_corrected_rating_counts_as_evidence_too() {
+    let mut c = fresh_db();
+    add_module(&mut c, "english", "en-02-core-verbs").unwrap();
+    let (p, item): (i64, i64) = c
+        .query_row("SELECT id, item_id FROM retrieval_prompt WHERE knowledge_state = 'meaning_recall' LIMIT 1", [], |r| Ok((r.get(0)?, r.get(1)?)))
+        .unwrap();
+    let now = db_now(&c).unwrap();
+    let i: ReviewInput = serde_json::from_value(json!({"promptId": p, "rating": 1})).unwrap();
+    let first = record_review_at(&mut c, &i, now).unwrap().review_id;
+    assert!(kn::get_item(&c, item).unwrap().status < KnowledgeStatus::Retrieved);
+    review::correct_review(&mut c, first, 3).unwrap();
+    assert_eq!(
+        kn::get_item(&c, item).unwrap().status,
+        KnowledgeStatus::Retrieved
+    );
+}
+
+#[test]
+fn recognising_on_several_days_does_not_consolidate() {
+    let mut c = fresh_db();
+    add_module(&mut c, "english", "en-02-core-verbs").unwrap();
+    let now = db_now(&c).unwrap();
+    let ids = |c: &Connection, state: &str| -> i64 {
+        c.query_row("SELECT min(id) FROM retrieval_prompt WHERE knowledge_state = ?1 AND item_id = (SELECT min(item_id) FROM retrieval_prompt WHERE knowledge_state = 'recognition')", [state], |r| r.get(0)).unwrap()
+    };
+    let (seen, recalled) = (ids(&c, "recognition"), ids(&c, "meaning_recall"));
+    let mut ok = |p: i64, at: i64| {
+        let i: ReviewInput = serde_json::from_value(json!({"promptId": p, "rating": 3})).unwrap();
+        record_review_at(&mut c, &i, at).unwrap();
+    };
+    ok(recalled, now - 9 * DAY);
+    ok(seen, now - 6 * DAY);
+    ok(seen, now - 3 * DAY);
+    let item: i64 = count(
+        &c,
+        "SELECT min(item_id) FROM retrieval_prompt WHERE knowledge_state = 'recognition'",
+    );
+    assert_eq!(
+        kn::get_item(&c, item).unwrap().status,
+        KnowledgeStatus::Retrieved
+    );
+}
+
+#[test]
+fn a_topic_that_cannot_be_added_leaves_nothing_behind() {
+    let mut c = fresh_db();
+    c.execute_batch(
+        "CREATE TRIGGER fail_late BEFORE INSERT ON starter_pack_item WHEN NEW.card_order >= 3
+         BEGIN SELECT RAISE(ABORT, 'disk'); END;",
+    )
+    .unwrap();
+    assert!(start(&mut c, &input("humor", 5)).is_err());
+    for t in [
+        "knowledge_item",
+        "starter_pack_item",
+        "starter_pack_import",
+        "focus_session",
+    ] {
+        assert_eq!(count(&c, &format!("SELECT count(*) FROM {t}")), 0, "{t}");
+    }
+}
+
+#[test]
+fn answers_of_the_starter_cards_are_checked_fairly() {
+    let mut c = fresh_db();
+    topics(&mut c, "english");
+    let pool = load_pool(&c, "english").unwrap();
+    let find = |title: &str| pool.iter().find(|m| m.card.title == title).unwrap();
+    let verdict = |title: &str, target: Target, given: &str| {
+        let m = find(title);
+        let s = ef::translate(m, target, Phase::Recall).unwrap();
+        check_answer(&c, m.card.id, &s.accepted, given).unwrap()
+    };
+    use Target::*;
+    use Verdict::*;
+    for (title, target, given, expected) in [
+        ("find out", Meaning, "averiguar", Correct),
+        ("find out", Meaning, "averigaur", Typo),
+        ("give up", Meaning, "dejar", Correct),
+        ("give up", Meaning, "un hábito", Wrong),
+        (
+            "Could you repeat that, please?",
+            Meaning,
+            "por favor",
+            Wrong,
+        ),
+        ("Could you repeat that, please?", Term, "please", Wrong),
+        (
+            "Could you repeat that, please?",
+            Term,
+            "could you repeat that please",
+            Correct,
+        ),
+        ("say / tell", Term, "tell", Correct),
+        ("I am agree → I agree", Term, "I agree", Correct),
+        ("I am agree → I agree", Term, "I am agree", Wrong),
+        ("find out", Term, "figure out", Wrong),
+        ("get", Meaning, "conseguir, recibir", Correct),
+    ] {
+        assert_eq!(verdict(title, target, given), expected, "{title}: {given}");
+    }
 }

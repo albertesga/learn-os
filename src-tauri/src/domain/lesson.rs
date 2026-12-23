@@ -167,6 +167,9 @@ pub fn ask_step(p: &PromptInfo, pool: &[Material], rng: &mut Rng) -> Option<Step
     let m = pool.iter().find(|m| m.card.id == p.item_id)?;
     // The user's own wording is always respected: free recall with self-assessment.
     let own_words = !p.from_template || p.user_edited;
+    // Nobody can type "Past simple: verbos regulares" from memory: rules are recalled and compared.
+    let about_english =
+        m.card.field("t.english_text").is_some() && ef::utterance(&m.card).is_none();
     let built = if own_words {
         None
     } else {
@@ -175,6 +178,9 @@ pub fn ask_step(p: &PromptInfo, pool: &[Material], rng: &mut Rng) -> Option<Step
                 ef::choose_by_description(m, pool, Phase::Recall, rng)
             }
             (KnowledgeState::Recognition, _) => ef::choose_meaning(m, pool, Phase::Recall, rng),
+            (KnowledgeState::MeaningRecall | KnowledgeState::FormRecall, _) if about_english => {
+                None
+            }
             (KnowledgeState::MeaningRecall, _) if m.card.field("t.spanish_meaning").is_some() => {
                 ef::translate(m, Target::Meaning, Phase::Recall)
             }

@@ -267,13 +267,13 @@ pub fn domain_analytics_in(
 
     let activity = vec![
         count_indicator(
-            conn, &w, d, "focus_sessions", "Sesiones Focus completadas", Activity, "sesiones",
+            conn, &w, d, "focus_sessions", "Sesiones de estudio completadas", Activity, "sesiones",
             "Sesiones de estudio completadas.",
             &format!("SELECT COUNT(*) FROM focus_session WHERE status = 'completed' AND (?3 IS NULL OR domain_id = ?3) AND {}", within("ended_at")),
         )?,
         count_indicator(
-            conn, &w, d, "focus_minutes", "Tiempo de estudio Focus", Activity, "min",
-            "Minutos activos de sesiones Focus completadas.",
+            conn, &w, d, "focus_minutes", "Tiempo en sesiones de estudio", Activity, "min",
+            "Minutos activos de sesiones de estudio completadas.",
             &format!("SELECT COALESCE(SUM(active_seconds), 0) / 60 FROM focus_session WHERE status = 'completed' AND (?3 IS NULL OR domain_id = ?3) AND {}", within("ended_at")),
         )?,
         count_indicator(
@@ -582,7 +582,7 @@ pub fn dashboard(conn: &Connection, offset_minutes: Option<i32>) -> AppResult<Da
     let (today, _, _) = today_string(conn, offset_minutes)?;
     let plan = conn
         .prepare(
-            "SELECT e.id, e.title, k.label, e.domain_id, e.planned_minutes, e.status
+            "SELECT e.id, e.title, k.label, e.domain_id, e.planned_minutes, e.status, e.kind_key
              FROM calendar_entry e JOIN calendar_entry_kind k ON k.key = e.kind_key
              WHERE e.planned_on = ?1 AND e.status <> 'discarded'
              ORDER BY COALESCE(e.start_time, '99:99'), e.id",
@@ -591,7 +591,7 @@ pub fn dashboard(conn: &Connection, offset_minutes: Option<i32>) -> AppResult<Da
             Ok(TodayEntry {
                 id: r.get(0)?,
                 title: r.get(1)?,
-                kind_label: r.get(2)?,
+                kind_label: super::calendar::kind_label(&r.get::<_, String>(6)?, r.get(2)?),
                 domain_id: r.get(3)?,
                 minutes: r.get(4)?,
                 status: r.get(5)?,
@@ -631,7 +631,7 @@ pub fn dashboard(conn: &Connection, offset_minutes: Option<i32>) -> AppResult<Da
     let recent_activity = conn
         .prepare(
             "SELECT kind, domain_id, label, at FROM (
-               SELECT 'focus' AS kind, domain_id, 'Sesión Focus completada' AS label, ended_at AS at
+               SELECT 'focus' AS kind, domain_id, 'Sesión de estudio completada' AS label, ended_at AS at
                  FROM focus_session WHERE status = 'completed'
                UNION ALL
                SELECT 'video', domain_id, 'Sesión de vídeo completada', ended_at

@@ -229,7 +229,7 @@ fn load_goal(conn: &Connection, id: i64, today_day: i64) -> AppResult<Goal> {
             },
         )
         .optional()?
-        .ok_or_else(|| AppError::NotFound("La meta no existe".into()))?;
+        .ok_or_else(|| AppError::NotFound("El objetivo no existe".into()))?;
     let kind = MeasureKind::parse(&row.9)
         .ok_or_else(|| AppError::Internal("método de medición desconocido".into()))?;
     let measure: Measure = json(row.10)?;
@@ -442,7 +442,7 @@ pub fn save_goal(
                         i.measure_kind.as_str(), measure, started],
             )?;
             if n == 0 {
-                return Err(AppError::NotFound("La meta no existe".into()));
+                return Err(AppError::NotFound("El objetivo no existe".into()));
             }
             id
         }
@@ -500,7 +500,7 @@ pub fn set_status(
     let tx = conn.transaction()?;
     let n = tx.execute("UPDATE study_goal SET status = ?2, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?1", params![id, status])?;
     if n == 0 {
-        return Err(AppError::NotFound("La meta no existe".into()));
+        return Err(AppError::NotFound("El objetivo no existe".into()));
     }
     snapshot(&tx, id, day)?;
     let goal = load_goal(&tx, id, day)?;
@@ -561,11 +561,11 @@ pub fn add_check(
             |r| r.get(0),
         )
         .optional()?
-        .ok_or_else(|| AppError::NotFound("La meta no existe".into()))?;
+        .ok_or_else(|| AppError::NotFound("El objetivo no existe".into()))?;
     if kind != "manual_checks" {
         return Err(invalid(
             "goalId",
-            "Esta meta no se mide con comprobaciones manuales",
+            "Este objetivo no se mide con comprobaciones manuales",
         ));
     }
     tx.execute("INSERT INTO study_goal_check (goal_id, occurred_on, note, rubric_ratio) VALUES (?1,?2,?3,?4)", params![goal_id, on, note.trim(), rubric_ratio])?;

@@ -57,7 +57,7 @@ pub fn validate(
             "Completa todos los pasos antes de terminar el onboarding",
         );
     }
-    validate_profile(&mut v, &data.profile, completed_step);
+    validate_profile(&mut v, &data.profile);
     validate_domains(&mut v, data, completed_step, catalog);
     validate_sessions(&mut v, &data.sessions, completed_step);
     validate_availability(&mut v, &data.availability);
@@ -65,11 +65,8 @@ pub fn validate(
     v
 }
 
-fn validate_profile(v: &mut Validation, p: &PersonalProfile, step: u8) {
+fn validate_profile(v: &mut Validation, p: &PersonalProfile) {
     let len = p.nickname.trim().chars().count();
-    if step >= STEP_PROFILE && len == 0 {
-        v.err("profile.nickname", "El nombre o apodo es obligatorio");
-    }
     if len > NICKNAME_MAX {
         v.err(
             "profile.nickname",
@@ -454,10 +451,11 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn empty_nickname_blocks_profile_step() {
+    fn nickname_is_optional_but_limited() {
         let mut d = valid();
         d.profile.nickname = "  ".into();
-        assert!(validate(&d, 0, false, &catalog()).is_ok());
+        assert!(validate(&d, STEP_PROFILE, false, &catalog()).is_ok());
+        d.profile.nickname = "a".repeat(NICKNAME_MAX + 1);
         assert!(has_error(
             &validate(&d, STEP_PROFILE, false, &catalog()),
             "profile.nickname"

@@ -313,12 +313,12 @@ pub fn recommend(s: &Snapshot, t: &Thresholds, show_all: bool) -> Recommendation
         push(
             "connect_concepts",
             "Conectar conceptos",
-            "Dos tarjetas comparten un tema (o la relación simple de la Fase 2) y no tienen relación tipada en el grafo.",
+            "Dos tarjetas comparten un tema (o la relación simple de la Fase 2) y no tienen relación con tipo en el mapa de conexiones.",
             "card_pair",
             format!("{}-{}", p.a.id.min(p.b.id), p.a.id.max(p.b.id)),
             format!("Conecta «{}» con «{}»", p.a.title, p.b.title),
             vec![why("connect_concepts", format!("{} y no hay relación tipada entre ellas. Solo se crea si la guardas tú.", if p.topic.is_empty() { "Están unidas por la relación simple de las tarjetas".to_string() } else { format!("Comparten el tema «{}»", p.topic) }))],
-            Action { screen: "graph".into(), label: "Abrir en el grafo".into(), target_id: Some(p.a.id), target_ids: vec![p.a.id, p.b.id] },
+            Action { screen: "graph".into(), label: "Abrir en el mapa".into(), target_id: Some(p.a.id), target_ids: vec![p.a.id, p.b.id] },
             String::new(),
         );
     }
@@ -344,11 +344,11 @@ pub fn recommend(s: &Snapshot, t: &Thresholds, show_all: bool) -> Recommendation
         if g.days_since_start >= 7 && g.observed_per_week < g.needed_per_week {
             push(
                 "goal_pace",
-                "Ritmo de una meta",
-                "Una meta con fecha va por debajo del ritmo semanal necesario (ritmo desde su inicio).",
+                "Ritmo de un objetivo",
+                "Un objetivo con fecha va por debajo del ritmo semanal necesario (ritmo desde su inicio).",
                 "goal",
                 g.id.to_string(),
-                format!("Meta «{}»: ritmo semanal", g.title),
+                format!("Objetivo «{}»: ritmo semanal", g.title),
                 vec![why(
                     "goal_pace",
                     format!(
@@ -356,7 +356,7 @@ pub fn recommend(s: &Snapshot, t: &Thresholds, show_all: bool) -> Recommendation
                         g.current, g.target, g.unit, g.days_left, g.deadline_on, g.needed_per_week, g.observed_per_week
                     ),
                 )],
-                Action { screen: "goals".into(), label: "Ver meta".into(), target_id: Some(g.id), target_ids: vec![] },
+                Action { screen: "goals".into(), label: "Ver objetivo".into(), target_id: Some(g.id), target_ids: vec![] },
                 format!("{}|{}", g.target, g.deadline_on),
             );
         }

@@ -242,7 +242,7 @@ pub enum Phase {
     Use,
 }
 
-/// Direction of a written translation.
+/// What the answer is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Target {
@@ -339,6 +339,21 @@ pub fn gloss(c: &CardData) -> Option<String> {
 
 fn term(c: &CardData) -> String {
     c.field("t.english_text").unwrap_or_else(|| c.title.clone())
+}
+
+/// Cards about how English works: their title is a label ("Past simple: verbos regulares"), not
+/// something anybody says.
+const ABOUT_ENGLISH: [&str; 2] = ["grammar_rule", "pronunciation_pattern"];
+
+/// The English a card teaches, ready to be said aloud, heard or typed. `None` if its title only
+/// names a rule. A correction ("I am agree → I agree") keeps just the right form.
+pub fn utterance(c: &CardData) -> Option<String> {
+    if ABOUT_ENGLISH.contains(&c.type_key.as_str()) {
+        return None;
+    }
+    let text = c.field("t.english_text")?;
+    let right = text.rsplit('→').next().unwrap_or(&text);
+    Some(right.trim().replace(" / ", ", "))
 }
 
 const GAP: &str = "____";
@@ -505,6 +520,7 @@ pub fn choose_meaning(
         return None;
     }
     let mut s = Step::new(phase, Format::Choice, &[t]);
+    s.target = Some(Target::Meaning);
     s.question = t.card.title.clone();
     s.options = options_from(
         std::iter::once(t)
@@ -536,6 +552,7 @@ fn choose_term(
         return None;
     }
     let mut s = Step::new(phase, format, &[t]);
+    s.target = Some(Target::Term);
     s.question = question;
     s.options = options_from(
         std::iter::once(t)
@@ -575,9 +592,10 @@ pub fn choose_by_example(
 
 /// Heard term → choose its meaning. The text stays hidden until the attempt.
 pub fn listen(t: &Material, pool: &[Material], phase: Phase, rng: &mut Rng) -> Option<Step> {
+    let heard = utterance(&t.card)?;
     let mut s = choose_meaning(t, pool, phase, rng)?;
     s.format = Format::Listen;
-    s.speak = Some(term(&t.card));
+    s.speak = Some(heard);
     s.answer = format!("{}: {}", term(&t.card), s.answer);
     s.question = String::new();
     Some(s)
@@ -676,7 +694,7 @@ pub fn translate(t: &Material, target: Target, phase: Phase) -> Option<Step> {
             s.question = term(&t.card);
             s.accepted = vec![g.clone()];
             s.answer = g;
-            s.speak = t.card.field("t.english_text").map(|_| term(&t.card));
+            s.speak = utterance(&t.card);
         }
         Target::Term => {
             s.question = mask(&clip(&g, 200), &t.card.title);
@@ -896,7 +914,7 @@ pub fn who(t: &Material, pool: &[Material], phase: Phase, rng: &mut Rng) -> Opti
     let c = &t.card;
     let definition = gloss(c)?;
     let mut hints = vec![match single_century(c) {
-        Some(n) => format!("{} · {}", c.type_label, century_label(n).to_lowercase()),
+        Some(n) => format!("{} · s{}", c.type_label, &century_label(n)[1..]),
         None => c.type_label.clone(),
     }];
     hints.extend(c.field("t.location").map(|l| format!("Lugar: {l}")));
@@ -996,7 +1014,11 @@ pub fn card_step(t: &Material) -> Step {
             s.hints.push(tr.clone());
         }
     }
-    s.speak = t.card.field("t.english_text").map(|_| term(&t.card));
+    s.speak = utterance(&t.card).or_else(|| {
+        // A rule is heard in its example.
+        t.card.field("t.english_text")?;
+        sentence(t).map(|(e, _)| e.clone())
+    });
     s
 }
 
@@ -1009,10 +1031,7 @@ pub fn build(f: Format, t: &Material, pool: &[Material], rng: &mut Rng) -> Optio
     };
     match f {
         Format::Match => match_board(&[t], pool, p, rng),
-        Format::Listen => {
-            t.card.field("t.english_text")?;
-            listen(t, pool, p, rng)
-        }
+        Format::Listen => listen(t, pool, p, rng),
         Format::Dictation => {
             t.card.field("t.english_text")?;
             dictation(t, p)
@@ -1023,6 +1042,7 @@ pub fn build(f: Format, t: &Material, pool: &[Material], rng: &mut Rng) -> Optio
         }
         Format::Translate => {
             t.card.field("t.spanish_meaning")?;
+            utterance(&t.card)?;
             let target = if rng.below(2) == 0 {
                 Target::Meaning
             } else {

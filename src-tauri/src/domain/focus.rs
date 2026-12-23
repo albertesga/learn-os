@@ -604,12 +604,12 @@ pub fn daily_plan(input: &PlanInput) -> DailyPlan {
             ));
             avail as u32
         } else {
-            reasons.push(format!("{pref} min: tu duración Focus por defecto."));
+            reasons.push(format!("{pref} min: tu duración por defecto."));
             pref
         }
     } else {
         reasons.push(format!(
-            "Hoy no es día de estudio en tu perfil; se usa tu duración Focus por defecto ({pref} min)."
+            "Hoy no es día de estudio en tu perfil; se usa tu duración por defecto ({pref} min)."
         ));
         pref
     };

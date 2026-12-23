@@ -341,9 +341,23 @@ pub fn today(conn: &Connection, utc_offset: Option<i32>) -> AppResult<Today> {
         .map(|b| b.domain_id.clone())
         .filter(|id| has(id))
         .or_else(|| domains.first().map(|d| d.domain_id.clone()));
+    // The topic is already on screen: its reason only says what is left of it.
+    let left = suggested.as_ref().and_then(|id| {
+        let d = path.domains.iter().find(|p| p.domain_id == *id)?;
+        let key = &d.next.as_ref()?.key;
+        d.modules.iter().find(|m| m.key == *key)
+    });
     let reason = first
         .and_then(|b| b.reasons.first())
-        .map(|r| r.text.clone())
+        .map(|r| match (r.rule.as_str(), left) {
+            ("starter_path", Some(m)) => {
+                format!(
+                    "Te quedan {} tarjetas de este tema por empezar.",
+                    m.pending_new
+                )
+            }
+            _ => r.text.clone(),
+        })
         .or_else(|| plan.notes.first().cloned())
         .unwrap_or_default();
     Ok(Today {

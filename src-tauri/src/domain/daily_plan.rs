@@ -238,7 +238,7 @@ fn format_for(
             Some(Reason {
                 rule: "format".into(),
                 text:
-                    "Prefieres vídeo pero no hay vídeos disponibles para este bloque; se usa Focus."
+                    "Prefieres vídeo pero no hay vídeos disponibles para este bloque; será una sesión de estudio."
                         .into(),
             }),
         ),
@@ -253,7 +253,7 @@ fn format_for(
             "focus".into(),
             Some(Reason {
                 rule: "format".into(),
-                text: "Prefieres Walk & Talk, que no está disponible todavía; se usa Focus.".into(),
+                text: "Prefieres Walk & Talk, que no está disponible todavía; será una sesión de estudio.".into(),
             }),
         ),
         _ => ("focus".into(), None),
@@ -364,7 +364,7 @@ pub fn build_plan(i: &PlanInput) -> Plan {
                 format_for(d, kind, &i.launchable)
             };
             reasons.extend(fmt_reason);
-            reasons.push(Reason { rule: "domain_weight".into(), text: format!("{} recibe {mins} min por sus minutos semanales pendientes, su prioridad y sus metas.", d.name) });
+            reasons.push(Reason { rule: "domain_weight".into(), text: format!("{} recibe {mins} min por sus minutos semanales pendientes, su prioridad y sus objetivos.", d.name) });
             let parts = split_minutes(mins, i.session_max).unwrap_or_else(|| vec![mins]);
             let many = parts.len() > 1;
             for (n, m) in parts.iter().enumerate() {
@@ -446,7 +446,7 @@ pub fn build_plan(i: &PlanInput) -> Plan {
                 reasons.push(Reason {
                     rule: "goal".into(),
                     text: format!(
-                        "Meta activa: «{}»{}.",
+                        "Objetivo activo: «{}»{}.",
                         g.title,
                         g.days_left
                             .map_or(String::new(), |n| format!(" (quedan {n} días)"))
@@ -461,7 +461,7 @@ pub fn build_plan(i: &PlanInput) -> Plan {
                         Reason {
                             rule: "starter_path".into(),
                             text: format!(
-                                "Ruta de inicio: {} tarjetas pendientes del módulo {} de la ruta («{}»); la sesión Focus empieza por ellas.",
+                                "Ruta de inicio: {} tarjetas pendientes del módulo {} de la ruta («{}»); la sesión empieza por ellas.",
                                 st.pending, st.order, st.title
                             ),
                         },
@@ -523,7 +523,7 @@ pub fn build_plan(i: &PlanInput) -> Plan {
     for (n, d) in doms.iter().enumerate() {
         if let (0, Some((title, order))) = (new_cards[n], &d.starter_unimported) {
             notes.push(format!(
-                "Te queda el módulo {order} de la ruta de {} («{title}»): impórtalo desde Ruta de inicio.",
+                "Te queda el módulo {order} de la ruta de {} («{title}»): añádelo desde Aprender.",
                 d.name
             ));
         }

@@ -478,7 +478,7 @@ pub fn start_session(
 ) -> AppResult<FocusSessionDetail> {
     if open_session_id(conn)?.is_some() {
         return Err(AppError::Conflict(
-            "Ya tienes una sesión Focus abierta: reanúdala o termínala antes de empezar otra"
+            "Ya tienes una sesión de estudio abierta: reanúdala o termínala antes de empezar otra"
                 .into(),
         ));
     }

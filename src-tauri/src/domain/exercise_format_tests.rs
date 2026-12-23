@@ -192,6 +192,54 @@ fn translation_goes_both_ways() {
 }
 
 #[test]
+fn only_real_english_is_heard_or_typed() {
+    let card = |ty: &str, text: &str| {
+        let mut m = mat(
+            9,
+            ty,
+            text,
+            "",
+            json!({"english_text": text, "spanish_meaning": "significado"}),
+        );
+        m.examples = vec![(
+            "I work from home on Fridays.".into(),
+            "Los viernes trabajo desde casa.".into(),
+        )];
+        m
+    };
+    let rule = card("grammar_rule", "Present simple: hábitos");
+    assert_eq!(utterance(&rule.card), None);
+    assert!(build(Format::Listen, &rule, &events(), &mut Rng::new(1)).is_none());
+    assert!(build(Format::Translate, &rule, &events(), &mut Rng::new(1)).is_none());
+    assert_eq!(
+        card_step(&rule).speak.as_deref(),
+        Some("I work from home on Fridays."),
+        "a rule is heard in its example"
+    );
+    let said = |ty, text| utterance(&card(ty, text).card).unwrap();
+    assert_eq!(said("common_mistake", "I am agree → I agree"), "I agree");
+    assert_eq!(
+        said("phrasal_verb", "turn on / turn off"),
+        "turn on, turn off"
+    );
+    let heard = build(
+        Format::Listen,
+        &card("expression", "in fact"),
+        &events(),
+        &mut Rng::new(1),
+    )
+    .unwrap();
+    assert_eq!(heard.speak.as_deref(), Some("in fact"));
+}
+
+#[test]
+fn first_hint_keeps_roman_numerals() {
+    let e = events();
+    let s = who(&e[2], &e, Phase::Recognise, &mut Rng::new(1)).unwrap();
+    assert_eq!(s.hints[0], "event · siglo V a. C.");
+}
+
+#[test]
 fn clip_keeps_whole_sentences_or_words() {
     assert_eq!(clip("Uno. Dos tres cuatro", 10), "Uno.");
     assert_eq!(clip("palabra larga, otra", 16), "palabra larga…");

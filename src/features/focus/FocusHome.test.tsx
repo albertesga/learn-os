@@ -9,6 +9,7 @@ import { installKnowledgeBackend } from '@/test/fakeKnowledge';
 import { focusSession, focusSetup, installFocusFake } from '@/test/fakeFocus';
 import { attemptRecord, recallExercise, recallFeedback } from '@/test/fakePractice';
 import { englishRegistry } from '@/test/fakeRegistry';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => clearMocks());
 
@@ -40,8 +41,8 @@ function install(opts: { plan?: DailyPlan; open?: FocusSession | null; scope?: S
 
 async function openFocus() {
   render(<App />);
-  await userEvent.click(await screen.findByRole('button', { name: 'Focus' }));
-  await screen.findByRole('heading', { name: 'Sesión Focus' });
+  await openScreen('Practicar', 'Sesión a medida');
+  await screen.findByRole('heading', { name: 'Sesión a medida' });
 }
 
 async function startQuickRetrieval() {
@@ -176,13 +177,14 @@ describe('Focus desde una tarjeta', () => {
     const focus = installFocusFake();
     installKnowledgeBackend((cmd, args) => focus.handler(cmd, args));
     render(<App />);
-    await screen.findByRole('heading', { name: 'Biblioteca' });
+    await openScreen('Biblioteca');
+    await screen.findByRole('heading', { name: 'Tus tarjetas' });
     await userEvent.click(screen.getByRole('button', { name: /Nueva tarjeta/ }));
     await userEvent.type(await screen.findByLabelText('Título'), 'Break the ice');
     await userEvent.selectOptions(await screen.findByLabelText('Tipo de tarjeta'), await screen.findByRole('option', { name: 'Idiom' }));
     await userEvent.click(screen.getByRole('button', { name: 'Crear tarjeta' }));
     await screen.findByRole('heading', { level: 1, name: 'Break the ice' });
-    await userEvent.click(screen.getByRole('button', { name: /Sesión Focus/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Estudiar en una sesión' }));
     const form = await screen.findByRole('form', { name: 'Nueva sesión' });
     expect(within(form).getByRole('radio', { name: 'Tarjeta' })).toBeChecked();
     expect(within(form).getByText('Tarjeta: Break the ice')).toBeInTheDocument();

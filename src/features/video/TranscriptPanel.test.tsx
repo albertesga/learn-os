@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { NOT_HANDLED } from '@/test/fakeBackend';
 import { installSourcesBackend } from '@/test/fakeSources';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => clearMocks());
 beforeEach(() => mockConvertFileSrc('macos'));
@@ -14,8 +15,7 @@ const extra = (cmd: string) => (cmd === 'pick_transcript_file' ? picked : NOT_HA
 
 async function openPlayer() {
   render(<App />);
-  await screen.findByRole('heading', { name: 'Biblioteca' });
-  await userEvent.click(screen.getByRole('button', { name: 'Fuentes' }));
+  await openScreen('Biblioteca', 'Fuentes');
   await screen.findByRole('heading', { name: 'Fuentes' });
   await userEvent.click(screen.getByRole('button', { name: /Nueva fuente/ }));
   await userEvent.selectOptions(screen.getByLabelText('Tipo de fuente'), 'video');

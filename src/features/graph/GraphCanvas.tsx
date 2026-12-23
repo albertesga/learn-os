@@ -71,5 +71,5 @@ export function GraphCanvas({ graph, domains, selected, onSelect }: Props) {
     if (selected) core.getElementById(selected).select();
   }, [selected, graph]);
 
-  return <div ref={host} data-testid="graph-canvas" className="h-[520px] w-full rounded-md border bg-card" role="img" aria-label="Grafo de conocimiento. La vista de lista tiene el mismo contenido." />;
+  return <div ref={host} data-testid="graph-canvas" className="h-[520px] w-full rounded-md border bg-card" role="img" aria-label="Mapa de conexiones. La vista de lista tiene el mismo contenido." />;
 }

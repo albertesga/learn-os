@@ -99,7 +99,7 @@ function SourceList({ onOpen, onNew }: { onOpen: (id: number) => void; onNew: ()
                 <span className="block text-xs text-muted-foreground">
                   {SOURCE_KIND_LABELS[s.kind]}
                   {s.mediaKind ? ` · ${MEDIA_KIND_LABELS[s.mediaKind]}` : ''}
-                  {s.author ? ` · ${s.author}` : ''} · {s.cardCount} tarjetas · {s.excerptCount} citas
+                  {s.author ? ` · ${s.author}` : ''} · {s.cardCount} {s.cardCount === 1 ? 'tarjeta' : 'tarjetas'} · {s.excerptCount} {s.excerptCount === 1 ? 'cita' : 'citas'}
                   {s.kind === 'video' ? ` · ${s.timestampCount} marcas` : ''}
                   {s.archivedAt ? ' · Archivada' : ''}
                 </span>

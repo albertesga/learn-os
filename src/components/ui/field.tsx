@@ -3,7 +3,7 @@ import { useId } from 'react';
 import { cn } from '@/lib/utils';
 
 const control =
-  'w-full rounded-md border bg-card px-3 py-2 text-sm placeholder:text-muted-foreground disabled:opacity-50';
+  'w-full rounded-xl border-2 bg-background px-3.5 py-2 text-[15px] placeholder:text-muted-foreground disabled:opacity-50';
 
 interface FieldProps {
   label: string;
@@ -38,7 +38,7 @@ export function Field({ label, hint, error, children }: FieldProps) {
 }
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input className={cn(control, 'h-9', className)} {...props} />;
+  return <input className={cn(control, 'h-11', className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -46,5 +46,5 @@ export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTex
 }
 
 export function Select({ className, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select className={cn(control, 'h-9', className)} {...props} />;
+  return <select className={cn(control, 'h-11', className)} {...props} />;
 }

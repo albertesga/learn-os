@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '@/app/App';
 import { NOT_HANDLED } from '@/test/fakeBackend';
 import { installSourcesBackend } from '@/test/fakeSources';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => {
   clearMocks();
@@ -17,8 +18,7 @@ const extra = (cmd: string) => (cmd === 'pick_local_video' ? picked.path : NOT_H
 
 async function openSources() {
   render(<App />);
-  await screen.findByRole('heading', { name: 'Biblioteca' });
-  await userEvent.click(screen.getByRole('button', { name: 'Fuentes' }));
+  await openScreen('Biblioteca', 'Fuentes');
   await screen.findByRole('heading', { name: 'Fuentes' });
 }
 

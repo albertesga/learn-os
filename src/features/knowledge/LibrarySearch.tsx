@@ -1,10 +1,11 @@
-import { ArrowDownUp, FolderTree, Plus, Search, Settings2, Star } from 'lucide-react';
+import { ArrowDownUp, FolderTree, Plus, Search, Settings2, Shapes, SlidersHorizontal, Star } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select } from '@/components/ui/field';
 import { SOURCE_KIND_LABELS, STATUS_LABELS, STATUSES, type ItemSummary, type KnowledgeStatus, type SourceKind } from '@/lib/ipc/knowledge';
 import { snippetParts, type SearchQuery, type SortBy } from '@/lib/ipc/organization';
 import type { LearningDomain } from '@/lib/ipc/profile';
+import { domainClass } from '@/lib/domainTheme';
 import { cn } from '@/lib/utils';
 import { formatDate, todayIso } from './format';
 import { flattenTree } from './tree';
@@ -97,6 +98,8 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
   const [text, setText] = useState('');
   const [filters, setFilters] = useState<Filters>(EMPTY);
   const [page, setPage] = useState(0);
+  const [showFilters, setShowFilters] = useState(false);
+  const [showTools, setShowTools] = useState(false);
   const debounced = useDebounced(text, 200);
   const set = (patch: Partial<Filters>) => {
     setFilters((f) => ({ ...f, ...patch }));
@@ -120,30 +123,11 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
 
   return (
     <section className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="page-title">Biblioteca</h1>
-          <p className="text-sm text-muted-foreground">Busca, filtra y organiza tus tarjetas de conocimiento.</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {onImportExport && (
-            <Button
-              variant="outline"
-              onClick={() => onImportExport(tab === 'all' && (debounced.trim() || activeFilters > 0) ? { ...query, limit: undefined, offset: undefined } : null)}
-            >
-              <ArrowDownUp /> Importar / Exportar
-            </Button>
-          )}
-          <Button variant="outline" onClick={onOrganize}>
-            <FolderTree /> Organizar
-          </Button>
-          <Button variant="outline" onClick={onTypes}>
-            <Settings2 /> Tipos de tarjeta
-          </Button>
-          <Button onClick={onNew}>
-            <Plus /> Nueva tarjeta
-          </Button>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="page-title">Tus tarjetas</h1>
+        <Button onClick={onNew}>
+          <Plus /> Nueva tarjeta
+        </Button>
       </div>
 
       <div className="relative">
@@ -162,34 +146,64 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
         />
       </div>
 
-      <div role="tablist" aria-label="Vistas" className="flex gap-1 border-b">
-        {(
-          [
-            ['all', 'Todas'],
-            ['recent', 'Recientes'],
-            ['favorites', 'Favoritas'],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={tab === id}
-            onClick={() => {
-              setTab(id);
-              setPage(0);
-            }}
-            className={cn('-mb-px border-b-2 px-3 py-2 text-sm', tab === id ? 'border-primary font-medium' : 'border-transparent text-muted-foreground')}
-          >
-            {label}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div role="tablist" aria-label="Vistas" className="flex gap-1">
+          {(
+            [
+              ['all', 'Todas'],
+              ['recent', 'Recientes'],
+              ['favorites', 'Favoritas'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => {
+                setTab(id);
+                setPage(0);
+              }}
+              className={cn('min-h-10 rounded-xl px-4 text-[15px]', tab === id ? 'bg-muted font-semibold' : 'text-muted-foreground hover:bg-muted')}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {tab !== 'recent' && (
+            <Button variant="outline" size="sm" aria-expanded={showFilters} onClick={() => setShowFilters((v) => !v)}>
+              <SlidersHorizontal /> Filtrar{activeFilters ? ` (${activeFilters})` : ''}
+            </Button>
+          )}
+          <Button variant="outline" size="sm" aria-expanded={showTools} onClick={() => setShowTools((v) => !v)}>
+            <Settings2 /> Gestionar
+          </Button>
+        </div>
       </div>
 
-      {tab !== 'recent' && (
-        <details className="rounded-lg border bg-card p-4">
-          <summary className="cursor-pointer text-sm font-medium">Filtros{activeFilters ? ` (${activeFilters})` : ''}</summary>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {showTools && (
+        <div className="flex flex-wrap gap-2 rounded-2xl bg-muted p-4">
+          <Button variant="outline" size="sm" onClick={onOrganize}>
+            <FolderTree /> Temas y colecciones
+          </Button>
+          <Button variant="outline" size="sm" onClick={onTypes}>
+            <Shapes /> Tipos de tarjeta
+          </Button>
+          {onImportExport && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => onImportExport(tab === 'all' && (debounced.trim() || activeFilters > 0) ? { ...query, limit: undefined, offset: undefined } : null)}
+            >
+              <ArrowDownUp /> Importar y exportar
+            </Button>
+          )}
+        </div>
+      )}
+
+      {tab !== 'recent' && showFilters && (
+          <div className="grid gap-3 rounded-2xl bg-muted p-5 sm:grid-cols-2 lg:grid-cols-4">
             <Field label="Dominio">
               {(id) => (
                 <Select id={id} value={filters.domainId} onChange={(e) => set({ domainId: e.target.value, cardTypeId: '' })}>
@@ -304,7 +318,6 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
               </Button>
             </div>
           </div>
-        </details>
       )}
 
       {error && (
@@ -320,23 +333,20 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
           {tab === 'all' && !debounced && activeFilters === 0 ? 'Aún no hay tarjetas. Crea la primera con «Nueva tarjeta».' : 'No hay resultados.'}
         </p>
       )}
-      <ul className="divide-y rounded-lg border bg-card" aria-label="Tarjetas">
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3" aria-label="Tarjetas">
         {items.map((it) => (
-          <li key={it.id}>
-            <button type="button" onClick={() => onOpen(it.id)} className="flex w-full items-start justify-between gap-4 px-4 py-3 text-left hover:bg-muted">
-              <span className="min-w-0">
-                <span className="font-medium">{it.title}</span>
-                {it.isFavorite && <Star aria-label="Favorita" className="ml-1 inline size-3.5 fill-accent text-accent" />}
-                {it.archivedAt && <span className="ml-2 text-xs text-muted-foreground">(archivada)</span>}
-                <span className="block text-xs text-muted-foreground">
-                  {domainName(it.domainId)} · {it.cardTypeLabel}
-                  {it.shortDefinition && ` · ${it.shortDefinition}`}
-                </span>
+          <li key={it.id} className={domainClass(it.domainId)}>
+            <button type="button" onClick={() => onOpen(it.id)} className="flex h-full min-h-36 w-full flex-col justify-between gap-4 rounded-2xl bg-domain-soft p-5 text-left transition-shadow hover:ring-2 hover:ring-domain">
+              <span className="block min-w-0">
+                <span className="font-display text-lg leading-tight font-semibold">{it.title}</span>
+                {it.isFavorite && <Star aria-label="Favorita" className="ml-1.5 inline size-4 fill-domain text-domain" />}
+                {it.archivedAt && <span className="ml-2 text-sm text-muted-foreground">(archivada)</span>}
+                {it.shortDefinition && !it.snippet && <span className="mt-1 line-clamp-2 text-[15px]">{it.shortDefinition}</span>}
                 {it.snippet && (
-                  <span className="mt-1 block text-sm text-muted-foreground" data-testid="snippet">
+                  <span className="mt-1 line-clamp-3 text-[15px]" data-testid="snippet">
                     {snippetParts(it.snippet).map((p, i) =>
                       p.match ? (
-                        <mark key={i} className="rounded bg-accent/40 px-0.5 text-foreground">
+                        <mark key={i} className="rounded bg-accent px-0.5 text-accent-foreground">
                           {p.text}
                         </mark>
                       ) : (
@@ -346,10 +356,12 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
                   </span>
                 )}
               </span>
-              <span className="shrink-0 text-right text-xs text-muted-foreground">
-                <span className="block font-medium text-foreground">{STATUS_LABELS[it.status]}</span>
-                {formatDate(it.updatedAt)}
-                {it.nextReviewAt && <span className="block">repaso {formatDate(it.nextReviewAt)}</span>}
+              <span className="block text-sm">
+                <Memory status={it.status} />
+                <span className="mt-1.5 block text-muted-foreground">
+                  {domainName(it.domainId)}, {it.cardTypeLabel.toLowerCase()}
+                  {it.nextReviewAt && `. Repaso ${formatDate(it.nextReviewAt)}`}
+                </span>
               </span>
             </button>
           </li>
@@ -369,5 +381,20 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
         </div>
       )}
     </section>
+  );
+}
+
+/** Knowledge status as a bar with one part per state, plus its name. */
+function Memory({ status }: { status: KnowledgeStatus }) {
+  const at = STATUSES.indexOf(status);
+  return (
+    <span className="flex items-center gap-2 font-medium text-domain-text">
+      <span aria-hidden className="flex gap-1">
+        {STATUSES.map((s, i) => (
+          <span key={s} className={cn('h-2 w-3 rounded-full', i <= at ? 'bg-domain' : 'bg-domain/20')} />
+        ))}
+      </span>
+      {STATUS_LABELS[status]}
+    </span>
   );
 }

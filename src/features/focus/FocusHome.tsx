@@ -69,7 +69,7 @@ function Home({ entry, onOpen, onSummary }: { entry?: FocusEntry; onOpen: (id: n
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="page-title">Sesión Focus</h1>
+        <h1 className="page-title">Sesión a medida</h1>
         <p className="text-sm text-muted-foreground">Estudio profundo en un lugar tranquilo. Las etapas son opcionales.</p>
       </div>
 
@@ -195,7 +195,7 @@ function StartForm({ entry, plan, onStarted }: { entry?: FocusEntry; plan: Extra
   if (profile.isPending) return <p className="text-muted-foreground">Cargando…</p>;
 
   const originDisabled = (o: FocusOrigin): string | null => {
-    if (o === 'card' && !entry?.itemId) return 'Abre una tarjeta en la Biblioteca y pulsa «Sesión Focus».';
+    if (o === 'card' && !entry?.itemId) return 'Abre una tarjeta en la Biblioteca y pulsa «Estudiar en una sesión».';
     if (o === 'card' && entry?.itemId && entry.domainId !== current) return 'La tarjeta es de otro dominio.';
     if (o === 'review_queue' && setup.data?.dueCount === 0) return 'No hay repasos vencidos en este dominio.';
     if (o === 'daily_plan' && !plan) return 'Pulsa «Usar este plan» en el plan diario.';

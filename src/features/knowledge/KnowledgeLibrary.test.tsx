@@ -4,12 +4,14 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { installKnowledgeBackend } from '@/test/fakeKnowledge';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => clearMocks());
 
 const openLibrary = async () => {
   render(<App />);
-  return screen.findByRole('heading', { name: 'Biblioteca' });
+  await openScreen('Biblioteca');
+  return screen.findByRole('heading', { name: 'Tus tarjetas' });
 };
 
 async function createIdiom() {
@@ -110,6 +112,7 @@ describe('biblioteca de conocimiento', () => {
   it('crea un tipo de tarjeta propio', async () => {
     const backend = installKnowledgeBackend();
     await openLibrary();
+    await userEvent.click(screen.getByRole('button', { name: 'Gestionar' }));
     await userEvent.click(screen.getByRole('button', { name: /Tipos de tarjeta/ }));
     await userEvent.click(await screen.findByRole('button', { name: /Nuevo tipo/ }));
     await userEvent.type(screen.getByLabelText('Nombre del tipo'), 'Argumento filosófico');

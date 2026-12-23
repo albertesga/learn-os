@@ -70,9 +70,9 @@ describe('presupuesto', () => {
 });
 
 describe('validación por paso', () => {
-  it('exige nombre, al menos un dominio y una sesión activa', () => {
+  it('exige al menos un dominio y una sesión activa; el nombre es opcional', () => {
     const d = defaultData();
-    expect(checkStep(STEP.profile, d).errors['profile.nickname']).toBeDefined();
+    expect(checkStep(STEP.profile, d).errors).toEqual({});
     expect(checkStep(STEP.domains, d).errors.domainConfigs).toBeDefined();
     const off = { ...d, sessions: d.sessions.map((s) => ({ ...s, enabled: false })) };
     expect(checkStep(STEP.formats, off).errors.sessions).toBeDefined();

@@ -58,7 +58,7 @@ export function DataHome() {
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="page-title">Datos y privacidad</h1>
+        <h1 className="page-title">Datos y copias</h1>
         <p className="text-sm text-muted-foreground">
           Tus registros y grabaciones viven solo en este ordenador. Nada se comparte ni se envía automáticamente; esta pantalla funciona sin conexión.
         </p>
@@ -67,7 +67,7 @@ export function DataHome() {
 
       <Card>
         <CardTitle>Exportar</CardTitle>
-        <CardDescription>Todos tus datos con su historial completo (tarjetas, fuentes, relaciones, repasos, sesiones, metas y evaluaciones).</CardDescription>
+        <CardDescription>Todos tus datos con su historial completo (tarjetas, fuentes, relaciones, repasos, sesiones, objetivos y evaluaciones).</CardDescription>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button variant="outline" disabled={busy} onClick={() => exp.mutate('json')}>JSON</Button>
           <Button variant="outline" disabled={busy} onClick={() => exp.mutate('csv')}>CSV (ZIP)</Button>
@@ -105,7 +105,7 @@ export function DataHome() {
 
       <Card>
         <CardTitle>Borrar todos mis datos</CardTitle>
-        <CardDescription>Elimina tarjetas, repasos, sesiones, metas, informes y audio de este equipo. No se puede deshacer.</CardDescription>
+        <CardDescription>Elimina tarjetas, repasos, sesiones, objetivos, informes y audio de este equipo. No se puede deshacer.</CardDescription>
         <label className="mt-2 flex items-center gap-2 text-sm">
           <input type="checkbox" checked={keepCopy} onChange={(e) => setKeepCopy(e.target.checked)} />
           Guardar antes una copia de seguridad en la carpeta de la app

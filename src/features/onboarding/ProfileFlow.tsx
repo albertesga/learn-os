@@ -104,6 +104,7 @@ function Flow({ profile }: { profile: LearningProfile }) {
 
   const StepComponent = STEP_COMPONENTS[step];
   const title = STEPS.find((s) => s.id === step)?.title;
+  const nickname = profile.data.profile.nickname;
 
   return (
     <div className="space-y-6">
@@ -125,7 +126,7 @@ function Flow({ profile }: { profile: LearningProfile }) {
       ) : null}
 
       <h1 className="page-title">
-        {completed && step === STEP.summary ? `Tu perfil de aprendizaje, ${profile.data.profile.nickname}` : title}
+        {completed && step === STEP.summary ? `Tu perfil de aprendizaje${nickname ? `, ${nickname}` : ''}` : title}
       </h1>
 
       {serverIssues.length > 0 && (

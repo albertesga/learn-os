@@ -1,120 +1,306 @@
-import { useCallback, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { AnalyticsHome } from '@/features/analytics/AnalyticsHome';
+import { InboxHome } from '@/features/capture/InboxHome';
+import { useInboxCounts } from '@/features/capture/useCapture';
+import { DataHome } from '@/features/data/DataHome';
+import { ExerciseGallery } from '@/features/exercises/ExerciseGallery';
 import { FocusHome, type FocusEntry } from '@/features/focus/FocusHome';
+import { GoalsHome } from '@/features/goals/GoalsHome';
 import { KnowledgeLibrary } from '@/features/knowledge/KnowledgeLibrary';
 import { MethodsExplorer } from '@/features/methods/MethodsExplorer';
-import { PracticeHome } from '@/features/practice/PracticeHome';
 import { ProfileFlow } from '@/features/onboarding/ProfileFlow';
-import { ReviewHome } from '@/features/review/ReviewHome';
-import { SourcesHome } from '@/features/sources/SourcesHome';
-import { VideoSessionsHome } from '@/features/video/VideoSessionsHome';
-import { AnalyticsHome } from '@/features/analytics/AnalyticsHome';
-import { DataHome } from '@/features/data/DataHome';
-import { ReportsHome } from '@/features/reports/ReportsHome';
-import { GoalsHome } from '@/features/goals/GoalsHome';
-import { GraphHome } from '@/features/graph/GraphHome';
-import { PlannerHome } from '@/features/planner/PlannerHome';
-import { StarterPathHome } from '@/features/starter/StarterPathHome';
-import type { CalItem } from '@/lib/ipc/calendar';
-import type { Recommendation } from '@/lib/ipc/planning';
-import { InboxHome } from '@/features/capture/InboxHome';
-import { ExtractionPanel } from '@/features/sources/ExtractionPanel';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
-import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { AppShell, SECTION_LABELS, type Section } from './AppShell';
+import { Welcome } from '@/features/onboarding/Welcome';
+import { PathHome } from '@/features/path/PathHome';
+import { CalendarHome } from '@/features/planner/CalendarHome';
+import { TimeSettings } from '@/features/planner/TimeSettings';
+import { toDateString } from '@/features/planner/dates';
+import { PracticeHome } from '@/features/practice/PracticeHome';
+import { ReportsHome } from '@/features/reports/ReportsHome';
+import { ReviewHome } from '@/features/review/ReviewHome';
+import { ReviewSettingsPanel } from '@/features/review/ReviewSettingsPanel';
+import { SessionPlayer } from '@/features/session/SessionPlayer';
+import { useComposeRound, useStartLesson } from '@/features/session/useLesson';
+import { ExtractionPanel } from '@/features/sources/ExtractionPanel';
+import { SourcesHome } from '@/features/sources/SourcesHome';
+import { TodayHome } from '@/features/today/TodayHome';
+import { VideoSessionsHome } from '@/features/video/VideoSessionsHome';
+import type { CalItem } from '@/lib/ipc/calendar';
+import { closeAbandonedLesson, type LessonRun, type Round } from '@/lib/ipc/lesson';
+import type { Recommendation } from '@/lib/ipc/planning';
+import type { LearningProfile } from '@/lib/ipc/profile';
+import { useCanSpeak } from '@/lib/speech';
+import { AppShell, SECTION_LABELS, useAppInfo, type Section } from './AppShell';
 import { Providers } from './providers';
+import { TabbedSection } from './TabbedSection';
 
-function Sections() {
-  const profile = useLearningProfile();
-  const [chosen, setChosen] = useState<Section | null>(null);
-  // Cross-section navigation (e.g. from a source to one of its cards) remounts the target section.
-  const [jump, setJump] = useState<{ itemId?: number; sourceId?: number; focus?: FocusEntry; n: number }>({ n: 0 });
-  // Distraction-free mode: while a Focus session runs, the shell (navigation, quick capture) is hidden.
+// The graph library is the heaviest dependency: it loads only when its tab opens.
+const GraphHome = lazy(() => import('@/features/graph/GraphHome').then((m) => ({ default: m.GraphHome })));
+
+const TABS = {
+  practice: [
+    { id: 'exercises', name: 'Ejercicios' },
+    { id: 'review', name: 'Repasar' },
+    { id: 'custom', name: 'Sesión a medida' },
+    { id: 'methods', name: 'Por metodología' },
+  ],
+  library: [
+    { id: 'cards', name: 'Tarjetas' },
+    { id: 'inbox', name: 'Por ordenar' },
+    { id: 'sources', name: 'Fuentes' },
+    { id: 'videos', name: 'Vídeos' },
+    { id: 'graph', name: 'Mapa de conexiones' },
+  ],
+  progress: [
+    { id: 'goals', name: 'Objetivos' },
+    { id: 'evolution', name: 'Evolución' },
+    { id: 'reports', name: 'Informes' },
+    { id: 'calendar', name: 'Calendario' },
+  ],
+  settings: [
+    { id: 'profile', name: 'Perfil' },
+    { id: 'time', name: 'Tiempo y repaso' },
+    { id: 'methods', name: 'Métodos' },
+    { id: 'data', name: 'Datos y copias' },
+  ],
+} as const;
+type Tabbed = keyof typeof TABS;
+type TabOf<S extends Tabbed> = (typeof TABS)[S][number]['id'];
+type Place = { section: 'today' | 'learn' } | { [S in Tabbed]: { section: S; tab: TabOf<S> } }[Tabbed];
+
+/** What the target screen opens with (a card, a source, a prefilled session or a domain). */
+interface Jump {
+  itemId?: number;
+  sourceId?: number;
+  focus?: FocusEntry;
+  domainId?: string;
+}
+
+/** Where the old screen names of the calendar and the recommendations live now. */
+const SCREENS: Record<string, Place> = {
+  inbox: { section: 'library', tab: 'inbox' },
+  graph: { section: 'library', tab: 'graph' },
+  video: { section: 'library', tab: 'videos' },
+  review: { section: 'practice', tab: 'review' },
+  focus: { section: 'practice', tab: 'custom' },
+  practice: { section: 'practice', tab: 'exercises' },
+  goals: { section: 'progress', tab: 'goals' },
+};
+
+type Playing = { kind: 'lesson'; run: LessonRun } | { kind: 'round'; round: Round; name: string; n: number };
+
+function Main({ profile }: { profile: LearningProfile }) {
+  const [place, setPlace] = useState<Place>({ section: 'today' });
+  // `n` changes on every navigation: the target screen starts afresh with its jump.
+  const [jump, setJump] = useState<Jump & { n: number }>({ n: 0 });
+  const [playing, setPlaying] = useState<Playing | null>(null);
   const [immersive, setImmersive] = useState(false);
   const onImmersiveChange = useCallback((on: boolean) => setImmersive(on), []);
-  const startFocus = (focus: FocusEntry) => {
-    setJump((j) => ({ focus, n: j.n + 1 }));
-    setChosen('focus');
+  const go = (p: Place, j: Jump = {}) => {
+    setJump((x) => ({ ...j, n: x.n + 1 }));
+    setPlace(p);
   };
-  const openItem = (itemId: number) => {
-    setJump((j) => ({ itemId, n: j.n + 1 }));
-    setChosen('library');
+  const navigate = (section: Section) => {
+    if (section === 'today' || section === 'learn') go({ section });
+    else go({ section, tab: TABS[section][0].id } as Place);
   };
-  const openSource = (sourceId: number) => {
-    setJump((j) => ({ sourceId, n: j.n + 1 }));
-    setChosen('sources');
-  };
-  /** Opens the screen of a calendar item; Focus entries arrive with domain, minutes and card/title prefilled. */
+  const openItem = (itemId: number) => go({ section: 'library', tab: 'cards' }, { itemId });
+  const openSource = (sourceId: number) => go({ section: 'library', tab: 'sources' }, { sourceId });
+  const startFocus = (focus: FocusEntry) => go({ section: 'practice', tab: 'custom' }, { focus });
+  const openPath = (domainId: string) => go({ section: 'learn' }, { domainId });
+  const startLesson = (run: LessonRun) => setPlaying({ kind: 'lesson', run });
+
+  /** Opens the screen of a calendar item; custom sessions arrive with domain, minutes and card/title prefilled. */
   const launch = (i: CalItem) => {
     if (i.launchScreen === 'focus' && i.domainId) {
-      startFocus({
+      return startFocus({
         domainId: i.domainId,
         minutes: i.minutes ?? undefined,
         objective: i.source === 'planned' ? i.title : undefined,
         itemId: i.linkedKind === 'card' ? (i.linkedId ?? undefined) : undefined,
         itemTitle: i.linkedKind === 'card' ? i.title : undefined,
       });
-      return;
     }
-    const target = ['inbox', 'review', 'video', 'practice', 'goals'].find((s) => s === i.launchScreen);
-    if (target) navigate(target as Section);
+    const target = SCREENS[i.launchScreen ?? ''];
+    if (target) go(target);
   };
   /** Opens what a recommendation points at. Nothing is created: connecting cards only opens the graph. */
   const openRecommendation = (r: Recommendation) => {
     const { screen, targetId } = r.action;
     if (screen === 'card' && targetId !== null) return openItem(targetId);
     if (screen === 'source' && targetId !== null) return openSource(targetId);
-    if (['review', 'practice', 'goals', 'graph'].includes(screen)) navigate(screen as Section);
+    const target = SCREENS[screen];
+    if (target) go(target);
   };
-  const navigate = (s: Section) => {
-    setJump((j) => ({ n: j.n + 1 }));
-    setChosen(s);
-  };
-  // Until onboarding is finished the profile is the natural starting point.
-  const section: Section = chosen ?? (profile.data?.onboardingCompletedAt ? 'library' : 'profile');
-  const focus = section === 'focus' && <FocusHome key={jump.n} entry={jump.focus} onImmersiveChange={onImmersiveChange} />;
-  // A crash in one screen stays inside it: the sidebar keeps working and the user can leave or retry.
-  const fallback: Section = section === 'plan' ? 'library' : 'plan';
+
+  if (playing) return <Player playing={playing} onChange={setPlaying} />;
+
+  const { section } = place;
+  const fallback: Section = section === 'today' ? 'library' : 'today';
   return (
-    <AppShell section={section} onNavigate={navigate} bare={immersive && section === 'focus'}>
-      <ErrorBoundary
-        key={`${section}:${jump.n}`}
-        label={SECTION_LABELS[section]}
-        onLeave={() => navigate(fallback)}
-        leaveLabel={`Ir a ${SECTION_LABELS[fallback]}`}
-      >
-        {section === 'plan' && <PlannerHome key={jump.n} onLaunch={launch} onOpenRecommendation={openRecommendation} onOpenProfile={() => navigate('profile')} onOpenStarter={() => navigate('starter')} />}
-        {section === 'starter' && <StarterPathHome key={jump.n} />}
-        {section === 'inbox' && <InboxHome key={jump.n} onOpenItem={openItem} onOpenSource={openSource} />}
-        {section === 'library' && <KnowledgeLibrary key={jump.n} initialItemId={jump.itemId} onStartFocus={startFocus} />}
-        {section === 'sources' && (
-          <SourcesHome
-            key={jump.n}
-            onOpenItem={openItem}
-            initialSourceId={jump.sourceId}
-            renderExtraction={(d) => <ExtractionPanel detail={d} domains={profile.data?.catalog ?? []} onOpenItem={openItem} />}
+    <AppShell section={section} onNavigate={navigate} bare={immersive}>
+      {/* A crash in one screen stays inside it: the rail keeps working and the user can leave or retry. */}
+      {/* Tabs survive their own changes, or the keyboard focus would be lost with every arrow press. */}
+      <ErrorBoundary key={section in TABS ? section : `${section}:${jump.n}`} label={SECTION_LABELS[section]} onLeave={() => navigate(fallback)} leaveLabel={`Ir a ${SECTION_LABELS[fallback]}`}>
+        {section === 'today' && (
+          <TodayHome
+            onStart={startLesson}
+            onOpenGoals={() => go(SCREENS.goals!)}
+            onOpenPath={openPath}
+            onOpenFocus={() => go(SCREENS.focus!)}
+            onOpenProfile={() => navigate('settings')}
+            onOpenRecommendation={openRecommendation}
           />
         )}
-        {focus}
-        {section === 'review' && <ReviewHome key={jump.n} />}
-        {section === 'video' && <VideoSessionsHome key={jump.n} initialSourceId={jump.sourceId} onOpenItem={openItem} onStartFocus={startFocus} />}
-        {section === 'practice' && <PracticeHome />}
-        {section === 'goals' && <GoalsHome />}
-        {section === 'analytics' && <AnalyticsHome key={jump.n} />}
-        {section === 'reports' && <ReportsHome key={jump.n} />}
-        {section === 'data' && <DataHome key={jump.n} />}
-        {section === 'graph' && <GraphHome key={jump.n} onOpenItem={openItem} />}
-        {section === 'methods' && <MethodsExplorer />}
-        {section === 'profile' && <ProfileFlow />}
+        {section === 'learn' && <PathHome initialDomainId={jump.domainId} onStart={startLesson} />}
+        {place.section === 'practice' && (
+          <TabbedSection label="Practicar" tabs={TABS.practice} value={place.tab} onChange={(tab) => go({ section: 'practice', tab })} bare={immersive} resetKey={jump.n}>
+            {place.tab === 'exercises' && (
+              <ExerciseGallery onOpenPath={openPath} onStart={(round, name) => setPlaying({ kind: 'round', round, name, n: 0 })} />
+            )}
+            {place.tab === 'review' && <ReviewHome onOpenSettings={() => go({ section: 'settings', tab: 'time' })} />}
+            {place.tab === 'custom' && <FocusHome entry={jump.focus} onImmersiveChange={onImmersiveChange} />}
+            {place.tab === 'methods' && <PracticeHome />}
+          </TabbedSection>
+        )}
+        {place.section === 'library' && (
+          <Library tab={place.tab} onTab={(tab) => go({ section: 'library', tab })} resetKey={jump.n}>
+            {place.tab === 'cards' && <KnowledgeLibrary initialItemId={jump.itemId} onStartFocus={startFocus} />}
+            {place.tab === 'inbox' && <InboxHome onOpenItem={openItem} onOpenSource={openSource} />}
+            {place.tab === 'sources' && (
+              <SourcesHome
+                onOpenItem={openItem}
+                initialSourceId={jump.sourceId}
+                renderExtraction={(d) => <ExtractionPanel detail={d} domains={profile.catalog} onOpenItem={openItem} />}
+              />
+            )}
+            {place.tab === 'videos' && <VideoSessionsHome initialSourceId={jump.sourceId} onOpenItem={openItem} onStartFocus={startFocus} />}
+            {place.tab === 'graph' && (
+              <Suspense fallback={<p className="text-muted-foreground">Cargando el mapa…</p>}>
+                <GraphHome onOpenItem={openItem} />
+              </Suspense>
+            )}
+          </Library>
+        )}
+        {place.section === 'progress' && (
+          <TabbedSection label="Progreso" tabs={TABS.progress} value={place.tab} onChange={(tab) => go({ section: 'progress', tab })} resetKey={jump.n}>
+            {place.tab === 'goals' && <GoalsHome />}
+            {place.tab === 'evolution' && <AnalyticsHome />}
+            {place.tab === 'reports' && <ReportsHome />}
+            {place.tab === 'calendar' && <CalendarHome onLaunch={launch} />}
+          </TabbedSection>
+        )}
+        {place.section === 'settings' && (
+          <TabbedSection label="Ajustes" tabs={TABS.settings} value={place.tab} onChange={(tab) => go({ section: 'settings', tab })} resetKey={jump.n}>
+            {place.tab === 'profile' && <ProfileFlow />}
+            {place.tab === 'time' && (
+              <div className="space-y-6">
+                <h1 className="page-title">Tiempo y repaso</h1>
+                <TimeSettings today={toDateString(new Date())} onOpenProfile={() => go({ section: 'settings', tab: 'profile' })} />
+                <ReviewSettingsPanel />
+              </div>
+            )}
+            {place.tab === 'methods' && <MethodsExplorer />}
+            {place.tab === 'data' && <DataHome />}
+            <Version />
+          </TabbedSection>
+        )}
       </ErrorBoundary>
     </AppShell>
   );
+}
+
+function Library({ tab, onTab, resetKey, children }: { tab: TabOf<'library'>; onTab: (t: TabOf<'library'>) => void; resetKey: number; children: React.ReactNode }) {
+  const pending = useInboxCounts().data?.pending;
+  return (
+    <TabbedSection label="Biblioteca" tabs={TABS.library.map((t) => (t.id === 'inbox' ? { ...t, count: pending } : t))} value={tab} onChange={onTab} resetKey={resetKey}>
+      {children}
+    </TabbedSection>
+  );
+}
+
+function Version() {
+  const info = useAppInfo();
+  return (
+    <p className="mt-12 text-sm text-muted-foreground" data-testid="app-version">
+      {info.data ? `LEARN OS v${info.data.appVersion} · esquema ${info.data.schemaVersion}` : null}
+    </p>
+  );
+}
+
+/** Full screen session or round. "Again" composes a new one with other questions. */
+function Player({ playing, onChange }: { playing: Playing; onChange: (p: Playing | null) => void }) {
+  const canSpeak = useCanSpeak();
+  const lesson = useStartLesson();
+  const round = useComposeRound();
+  const exit = () => onChange(null);
+  if (playing.kind === 'lesson') {
+    const { run } = playing;
+    return (
+      <SessionPlayer
+        key={run.sessionId}
+        domainId={run.domainId}
+        title={run.title}
+        steps={run.steps}
+        sessionId={run.sessionId}
+        note={run.note}
+        onExit={exit}
+        onAgain={() => lesson.mutate({ domainId: run.domainId, minutes: 5, audio: canSpeak }, { onSuccess: (r) => onChange({ kind: 'lesson', run: r }) })}
+        againBusy={lesson.isPending}
+        againError={lesson.error?.message}
+      />
+    );
+  }
+  const { round: r, name, n } = playing;
+  return (
+    <SessionPlayer
+      key={`round:${n}`}
+      domainId={r.domainId}
+      title={name}
+      steps={r.steps}
+      onExit={exit}
+      onAgain={() => round.mutate({ format: r.format, domainId: r.domainId }, { onSuccess: (next) => onChange({ kind: 'round', round: next, name, n: n + 1 }) })}
+      againBusy={round.isPending}
+      againError={round.error?.message}
+    />
+  );
+}
+
+function Start() {
+  const profile = useLearningProfile();
+  const qc = useQueryClient();
+  const closed = useRef(false);
+  useEffect(() => {
+    if (closed.current) return;
+    closed.current = true;
+    // A guided session cut short by an unexpected exit is closed with its time, once per launch.
+    closeAbandonedLesson().then(
+      (was) => was && void qc.invalidateQueries(),
+      (e: unknown) => console.error('No se pudo cerrar la sesión anterior', e),
+    );
+  }, [qc]);
+  if (profile.isPending) return <p className="p-10 text-muted-foreground">Cargando…</p>;
+  if (profile.isError) {
+    return (
+      <div role="alert" className="grid justify-items-start gap-4 p-10">
+        <p className="text-destructive">No se pudo abrir tu perfil: {profile.error.message}</p>
+        <button type="button" className="font-semibold underline" onClick={() => void profile.refetch()}>
+          Reintentar
+        </button>
+      </div>
+    );
+  }
+  if (!profile.data.onboardingCompletedAt) return <Welcome profile={profile.data} onDone={() => void qc.invalidateQueries()} />;
+  return <Main profile={profile.data} />;
 }
 
 export function App() {
   return (
     <Providers>
       <ErrorBoundary label="LEARN OS" onLeave={() => window.location.reload()} leaveLabel="Recargar">
-        <Sections />
+        <Start />
       </ErrorBoundary>
     </Providers>
   );

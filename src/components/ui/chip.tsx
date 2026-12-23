@@ -15,7 +15,7 @@ export function Chip({ selected, onToggle, children }: ChipProps) {
       aria-pressed={selected}
       onClick={onToggle}
       className={cn(
-        'rounded-full border px-3 py-1 text-sm transition-colors',
+        'min-h-10 rounded-xl border-2 px-4 text-[15px] font-medium transition-colors',
         selected ? 'border-primary bg-primary text-primary-foreground' : 'bg-card hover:bg-muted',
       )}
     >

@@ -4,7 +4,7 @@ export const fakeItem = (over: Partial<CalItem> = {}): CalItem => ({
   id: 'e1',
   source: 'planned',
   kind: 'focus',
-  kindLabel: 'Sesión Focus',
+  kindLabel: 'Sesión de estudio',
   domainId: 'english',
   date: '2026-12-10',
   minutes: 30,

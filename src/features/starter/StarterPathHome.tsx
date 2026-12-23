@@ -51,7 +51,7 @@ export function StarterPathHome({ initialDomainId }: Props) {
     <section className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="page-title">Ruta de inicio</h1>
+          <h1 className="page-title">Importar con detalle</h1>
           <p className="max-w-2xl text-sm text-muted-foreground">
             Temas ordenados por dominio para saber por dónde empezar. Las tarjetas entran sin evidencia: no cuentan como aprendidas hasta que las
             recuperes o practiques. Los niveles son orientativos, no un diagnóstico.

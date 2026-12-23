@@ -4,13 +4,13 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { installSourcesBackend } from '@/test/fakeSources';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => clearMocks());
 
 async function openSources() {
   render(<App />);
-  await screen.findByRole('heading', { name: 'Biblioteca' });
-  await userEvent.click(screen.getByRole('button', { name: 'Fuentes' }));
+  await openScreen('Biblioteca', 'Fuentes');
   return screen.findByRole('heading', { name: 'Fuentes' });
 }
 
@@ -113,7 +113,7 @@ describe('fuentes de aprendizaje', () => {
     await userEvent.click(screen.getByRole('button', { name: /Añadir marca/ }));
     await screen.findByText('Actium');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Biblioteca' }));
+    await openScreen('Biblioteca');
     await userEvent.click(await screen.findByRole('button', { name: /Nueva tarjeta/ }));
     await userEvent.type(screen.getByLabelText('Título'), 'Batalla de Actium');
     await userEvent.selectOptions(await screen.findByLabelText('Tipo de tarjeta'), await screen.findByRole('option', { name: 'Idiom' }));

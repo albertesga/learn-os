@@ -4,7 +4,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeCalendar, fakeItem } from '@/test/fakeCalendar';
-import { PlannerHome } from './PlannerHome';
+import { CalendarHome } from './CalendarHome';
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
@@ -17,7 +17,7 @@ afterEach(() => {
 
 const catalog = [{ id: 'english', name: 'Inglés', isBuiltin: true, options: [] }];
 const kinds = [
-  { key: 'focus', label: 'Sesión Focus', launchScreen: 'focus', launchable: true },
+  { key: 'focus', label: 'Sesión de estudio', launchScreen: 'focus', launchable: true },
   { key: 'walk_talk', label: 'Walk & Talk', launchScreen: 'walk_talk', launchable: false },
 ];
 
@@ -44,7 +44,7 @@ function setup(items = [fakeItem()], onLaunch = vi.fn()) {
   });
   render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-      <PlannerHome initialTab="calendar" onLaunch={onLaunch} />
+      <CalendarHome onLaunch={onLaunch} />
     </QueryClientProvider>,
   );
   return { calls, onLaunch };
@@ -55,7 +55,7 @@ describe('calendario', () => {
     const { calls } = setup();
     expect(await screen.findByText('Repaso de expresiones')).toBeInTheDocument();
     expect(calls.find((c) => c.cmd === 'get_calendar')?.args).toMatchObject({ from: '2026-12-07', to: '2026-12-13' });
-    expect(screen.getByText(/Sesión Focus · 30 min/)).toBeInTheDocument();
+    expect(screen.getByText(/Sesión de estudio · 30 min/)).toBeInTheDocument();
   });
 
   it('cambia a la vista de mes y pide semanas completas', async () => {
@@ -68,9 +68,9 @@ describe('calendario', () => {
   it('la vista de día muestra todos los tipos con su estado y las derivadas se abren, no se editan', async () => {
     const items = [
       fakeItem(),
-      fakeItem({ id: 'f1', source: 'done', status: 'done', entryId: null, title: 'Sesión Focus', launchScreen: 'focus' }),
+      fakeItem({ id: 'f1', source: 'done', status: 'done', entryId: null, title: 'Sesión de estudio', launchScreen: 'focus' }),
       fakeItem({ id: 'r1', source: 'derived', kind: 'review', kindLabel: 'Repasos', title: '14 repasos programados', count: 14, status: 'due', entryId: null, minutes: null, launchScreen: 'review' }),
-      fakeItem({ id: 'g1', source: 'derived', kind: 'goal_deadline', kindLabel: 'Fecha de meta', title: 'Explicar 20 acontecimientos', status: 'due', entryId: null, minutes: null, launchScreen: 'goals' }),
+      fakeItem({ id: 'g1', source: 'derived', kind: 'goal_deadline', kindLabel: 'Fecha de objetivo', title: 'Explicar 20 acontecimientos', status: 'due', entryId: null, minutes: null, launchScreen: 'goals' }),
     ];
     const { onLaunch } = setup(items);
     const user = userEvent.setup();
@@ -121,7 +121,7 @@ describe('calendario', () => {
     });
     render(
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-        <PlannerHome initialTab="calendar" />
+        <CalendarHome />
       </QueryClientProvider>,
     );
     const user = userEvent.setup();
@@ -146,7 +146,7 @@ describe('calendario', () => {
     });
     render(
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-        <PlannerHome initialTab="calendar" />
+        <CalendarHome />
       </QueryClientProvider>,
     );
     await userEvent.setup().click(await screen.findByRole('button', { name: 'Día' }));

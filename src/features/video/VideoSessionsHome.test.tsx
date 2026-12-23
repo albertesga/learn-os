@@ -5,12 +5,13 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { installSourcesBackend } from '@/test/fakeSources';
 import { videoSessionsHandler } from '@/test/fakeVideoSessions';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => clearMocks());
 beforeEach(() => mockConvertFileSrc('macos'));
 
 async function createVideo() {
-  await userEvent.click(screen.getByRole('button', { name: 'Fuentes' }));
+  await openScreen('Biblioteca', 'Fuentes');
   await screen.findByRole('heading', { name: 'Fuentes' });
   await userEvent.click(screen.getByRole('button', { name: /Nueva fuente/ }));
   await userEvent.selectOptions(screen.getByLabelText('Tipo de fuente'), 'video');
@@ -25,10 +26,9 @@ async function startSession(opts: { dueNow?: boolean; continuous?: boolean; foll
   const backend = installSourcesBackend((cmd, args) => vs.handler(cmd, args));
   vs.bind(backend.src.candidates);
   render(<App />);
-  await screen.findByRole('heading', { name: 'Biblioteca' });
   await createVideo();
-  await userEvent.click(screen.getByRole('button', { name: 'Vídeo' }));
-  await screen.findByRole('heading', { name: 'Vídeo' });
+  await openScreen('Biblioteca', 'Vídeos');
+  await screen.findByRole('heading', { name: 'Vídeos' });
   await userEvent.selectOptions(await screen.findByLabelText('Vídeo'), 'Roma');
   if (opts.continuous) await userEvent.click(screen.getByRole('radio', { name: /Visionado continuo/ }));
   await userEvent.click(screen.getByRole('button', { name: 'Empezar sesión' }));

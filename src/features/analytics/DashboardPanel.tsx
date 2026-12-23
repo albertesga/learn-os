@@ -56,9 +56,9 @@ export function DashboardPanel({ data, domainName }: { data: Dashboard; domainNa
       </Card>
 
       <Card>
-        <CardTitle>Metas activas</CardTitle>
+        <CardTitle>Objetivos activos</CardTitle>
         {data.activeGoals.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">No hay metas activas.</p>
+          <p className="mt-2 text-sm text-muted-foreground">No hay objetivos activos.</p>
         ) : (
           byDomain(data.activeGoals).map(([id, goals]) => (
             <div key={id} className="mt-2">

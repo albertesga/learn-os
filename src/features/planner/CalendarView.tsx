@@ -52,7 +52,7 @@ export function CalendarView({ view, calendar, anchor, domainName, onSelectDay, 
           <ul className="space-y-1">
             {items.map((i) => (
               <li key={i.id} className={cn('rounded bg-muted px-1 py-0.5', i.notDone && 'text-muted-foreground')}>
-                {i.count ? `${i.count} ` : ''}{i.title}
+                {i.title}
                 <span className="block text-muted-foreground">{i.kindLabel}{i.minutes ? ` · ${i.minutes} min` : ''}{i.notDone ? ' · no realizada' : ''}</span>
               </li>
             ))}

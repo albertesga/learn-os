@@ -330,3 +330,56 @@ fn a_timeline_is_not_asked_about_a_card_without_a_clear_date() {
     let s = timeline(Some(&pool[1]), &pool, Phase::Recall, &mut Rng::new(1)).unwrap();
     assert!(s.item_ids.contains(&2));
 }
+
+#[test]
+fn a_joke_asks_for_its_technique_and_a_debate_topic_has_no_example_to_guess() {
+    let joke = |id: i64, title: &str, technique: &str| {
+        let mut m = mat(
+            id,
+            "joke",
+            title,
+            &format!("Chiste {id}"),
+            json!({"technique": technique}),
+        );
+        m.examples = vec![(format!("El remate de {title}."), String::new())];
+        m
+    };
+    let pool = vec![
+        joke(1, "La dieta", "Regla de tres"),
+        joke(2, "El piso", "Exageración"),
+        joke(3, "El coche", "Exageración"),
+        joke(4, "El GPS", "Personificación"),
+        joke(5, "La cita", "Doble sentido"),
+    ];
+    for seed in 1..10 {
+        let s = build(Format::Technique, &pool[1], &pool, &mut Rng::new(seed)).unwrap();
+        assert_eq!(s.question, "El remate de El piso.");
+        assert_eq!(s.answer, "Exageración");
+        let mut texts: Vec<&str> = s.options.iter().map(|o| o.text.as_str()).collect();
+        texts.sort_unstable();
+        assert_eq!(
+            texts,
+            [
+                "Doble sentido",
+                "Exageración",
+                "Personificación",
+                "Regla de tres"
+            ]
+        );
+        let right = s.options.iter().find(|o| o.id == s.correct[0]).unwrap();
+        assert_eq!(right.text, "Exageración");
+    }
+    let mut topics: Vec<Material> = (1..6)
+        .map(|i| {
+            mat(
+                i,
+                "debate_topic",
+                &format!("Tema {i}"),
+                &format!("Def {i}"),
+                json!({}),
+            )
+        })
+        .collect();
+    topics[0].examples = vec![("Caso útil.".into(), String::new())];
+    assert!(build(Format::Device, &topics[0], &topics, &mut Rng::new(1)).is_none());
+}

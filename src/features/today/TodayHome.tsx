@@ -178,7 +178,7 @@ function Suggested({ today, suggested, onStart, onOpenPath, onOpenFocus }: { tod
             .filter((x) => x.domainId !== d.domainId)
             .map((x) => (
               <li key={x.domainId}>
-                <DomainTile domainId={x.domainId} name={x.name} detail={x.moduleTitle ?? plural(x.cards, 'tarjeta', 'tarjetas')} label={`Cambiar a ${x.name}`} onClick={() => setDomainId(x.domainId)} />
+                <DomainTile domainId={x.domainId} name={x.name} detail={x.moduleTitle?.split(' · ').at(-1) ?? plural(x.cards, 'tarjeta', 'tarjetas')} label={`Cambiar a ${x.name}`} onClick={() => setDomainId(x.domainId)} />
               </li>
             ))}
         </ul>

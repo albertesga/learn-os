@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
 use super::exercise::{cloze_of, CardData, Rng};
+use super::knowledge::normalize;
 
 /// Minimum distractors for a multiple-choice prompt (product convention).
 pub const MIN_DISTRACTORS: usize = 3;
@@ -430,8 +431,16 @@ fn draft_for(
     if let Some(s) = prompt_suffix {
         prompt = format!("{prompt}: {s}");
     }
+    // When the question already names the card, a field that only repeats its title is no answer.
+    let asks_title = t.pattern.contains("{title}");
+    let title = normalize(&card.title);
     let answer = answer_override
-        .or_else(|| card.first(&t.answer_refs))
+        .or_else(|| {
+            t.answer_refs
+                .iter()
+                .filter_map(|r| card.field(r))
+                .find(|v| !asks_title || normalize(v) != title)
+        })
         .unwrap_or_default();
     Some(PromptDraft {
         state: t.state,

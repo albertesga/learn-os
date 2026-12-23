@@ -5,6 +5,7 @@ import { Field, Input, Select } from '@/components/ui/field';
 import { SOURCE_KIND_LABELS, STATUS_LABELS, STATUSES, type ItemSummary, type KnowledgeStatus, type SourceKind } from '@/lib/ipc/knowledge';
 import { snippetParts, type SearchQuery, type SortBy } from '@/lib/ipc/organization';
 import type { LearningDomain } from '@/lib/ipc/profile';
+import { FillLibrary } from '@/features/starter/FillLibrary';
 import { domainClass } from '@/lib/domainTheme';
 import { cn } from '@/lib/utils';
 import { formatDate, todayIso } from './format';
@@ -129,6 +130,8 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
           <Plus /> Nueva tarjeta
         </Button>
       </div>
+
+      {tab === 'all' && !debounced && activeFilters === 0 && <FillLibrary />}
 
       <div className="relative">
         <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />

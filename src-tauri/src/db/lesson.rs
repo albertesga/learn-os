@@ -42,7 +42,7 @@ fn load_pool(conn: &Connection, domain_id: &str) -> AppResult<Vec<Material>> {
     let mut pool: Vec<Material> = conn
         .prepare(&format!(
             "{CARD_SELECT} {} WHERE i.domain_id = ?1 AND i.archived_at IS NULL ORDER BY {}",
-            focus::PATH_JOIN,
+            sp::order_join(conn, domain_id)?,
             focus::PATH_ORDER
         ))?
         .query_map([domain_id], card_from_row)?
@@ -117,10 +117,10 @@ fn load_prompts(conn: &Connection, domain_id: &str) -> AppResult<HashMap<i64, Pr
         .collect())
 }
 
-/// Card → position in the path of its module (cards outside the path are absent).
+/// Card → module of the path (cards outside the path are absent).
 fn module_items(conn: &Connection, domain_id: &str) -> AppResult<Vec<(i64, String)>> {
     Ok(conn
-        .prepare("SELECT item_id, module_key FROM starter_pack_item WHERE domain_id = ?1 ORDER BY module_order, card_order")?
+        .prepare("SELECT item_id, module_key FROM starter_pack_item WHERE domain_id = ?1 ORDER BY card_order")?
         .query_map([domain_id], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?)
 }
@@ -436,12 +436,12 @@ pub fn add_module(
     module_key: &str,
 ) -> AppResult<ModuleAdded> {
     sp::module_cards(domain_id, module_key)?;
-    let done: bool = conn.query_row(
+    let already: bool = conn.query_row(
         "SELECT EXISTS (SELECT 1 FROM starter_pack_import WHERE domain_id = ?1 AND module_key = ?2)",
         params![domain_id, module_key],
         |r| r.get(0),
     )?;
-    if done {
+    if already {
         return Ok(ModuleAdded {
             created: 0,
             linked: 0,
@@ -454,6 +454,23 @@ pub fn add_module(
             module_keys: vec![module_key.into()],
         },
     )?;
+    let s = sp::commit(conn, &pending, &[])?;
+    Ok(ModuleAdded {
+        created: s.created,
+        linked: s.skipped_duplicate,
+    })
+}
+
+/// Adds every module of the user's domains that is not in the library yet, in one transaction.
+/// Same rules as adding one: nothing counts as learned and the user's own cards are not touched.
+pub fn add_all_modules(conn: &mut Connection) -> AppResult<ModuleAdded> {
+    let selection = sp::missing(conn)?;
+    let Some(pending) = sp::prepare_many(conn, &selection)? else {
+        return Ok(ModuleAdded {
+            created: 0,
+            linked: 0,
+        });
+    };
     let s = sp::commit(conn, &pending, &[])?;
     Ok(ModuleAdded {
         created: s.created,

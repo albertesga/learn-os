@@ -55,7 +55,7 @@ export function TemplateGallery({ domains, onCustomise }: { domains: LearningDom
                 <div className="min-w-0">
                   <p className="leading-tight font-semibold">{t.title}</p>
                   <p className="mt-1 text-sm">
-                    Objetivo: {t.targetValue} {t.unit}
+                    {t.targetValue === 1 ? 'Basta con hacerlo una vez' : `Objetivo: ${t.targetValue} ${t.unit}`}
                   </p>
                   {active ? (
                     <p className="mt-1 text-sm text-domain-text">Añadido</p>

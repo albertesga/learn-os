@@ -357,3 +357,36 @@ fn domain_templates_replace_generic_ones() {
     assert_eq!(k("english"), vec!["en_a"]);
     assert_eq!(k("filosofia"), vec!["gen"]);
 }
+
+#[test]
+fn an_answer_never_repeats_the_title_that_the_question_already_says() {
+    let mut explain = tpl(
+        "hu_explain",
+        Some("humor"),
+        KnowledgeState::MeaningRecall,
+        QuestionType::Explanation,
+    );
+    explain.pattern = "Explica por qué funciona «{title}»".into();
+    explain.answer_refs = vec!["t.technique".into(), "short_definition".into()];
+    let answer = |technique: &str| {
+        let c = with_type_field(
+            with_general(
+                card(1, "technique", "Regla de tres"),
+                "short_definition",
+                "Dos normales y una sorpresa.",
+            ),
+            "technique",
+            json!(technique),
+        );
+        let g = generate(
+            &c,
+            "humor",
+            std::slice::from_ref(&c),
+            &[],
+            std::slice::from_ref(&explain),
+        );
+        g[0].draft.as_ref().unwrap().answer.clone()
+    };
+    assert_eq!(answer("regla de tres"), "Dos normales y una sorpresa.");
+    assert_eq!(answer("Misdirection"), "Misdirection");
+}

@@ -116,6 +116,7 @@ pub fn run() {
             commands::lesson::finish_lesson,
             commands::lesson::close_abandoned_lesson,
             commands::lesson::add_path_module,
+            commands::lesson::add_all_path_modules,
             commands::lesson::check_answer,
             commands::lesson::list_exercise_formats,
             commands::lesson::compose_round,

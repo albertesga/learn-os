@@ -126,8 +126,10 @@ export const startLesson = (i: LessonInput) =>
 export const finishLesson = (sessionId: number) => call('finish_lesson', { sessionId, ...off() }, lessonSummarySchema);
 /** Closes a guided session left open by an unexpected exit. */
 export const closeAbandonedLesson = () => call('close_abandoned_lesson', {}, z.boolean());
-export const addPathModule = (domainId: string, moduleKey: string) =>
-  call('add_path_module', { domainId, moduleKey }, z.object({ created: z.number().int(), linked: z.number().int() }));
+const moduleAddedSchema = z.object({ created: z.number().int(), linked: z.number().int() });
+export const addPathModule = (domainId: string, moduleKey: string) => call('add_path_module', { domainId, moduleKey }, moduleAddedSchema);
+/** Adds every topic of the user's domains that is still missing, all or nothing. */
+export const addAllPathModules = () => call('add_all_path_modules', {}, moduleAddedSchema);
 export const checkAnswer = (itemId: number, accepted: string[], given: string) =>
   call('check_answer', { itemId, accepted, given }, verdictSchema);
 export const listExerciseFormats = () => call('list_exercise_formats', {}, z.array(formatStatusSchema));

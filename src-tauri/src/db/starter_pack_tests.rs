@@ -19,6 +19,31 @@ fn import(conn: &mut Connection, sel: &StarterSelection) -> ImportSummary {
     commit(conn, &p, &[]).unwrap()
 }
 
+fn study(conn: &mut Connection, ids: &[i64]) {
+    for id in ids {
+        kn::record_evidence(
+            conn,
+            &kn::EvidenceInput {
+                item_id: *id,
+                kind: "practice".into(),
+                outcome: None,
+                notes: String::new(),
+                occurred_at: "2026-12-01T10:00:00Z".into(),
+                corrects_id: None,
+            },
+        )
+        .unwrap();
+    }
+}
+
+fn total_cards() -> usize {
+    packs()
+        .iter()
+        .flat_map(|p| &p.modules)
+        .map(|m| m.cards.len())
+        .sum()
+}
+
 fn domain<'a>(path: &'a StarterPath, id: &str) -> &'a DomainPath {
     path.domains.iter().find(|d| d.domain_id == id).unwrap()
 }
@@ -65,10 +90,10 @@ fn core_pack_covers_the_module_map() {
     assert_eq!(
         shape,
         [
-            ("english".to_string(), 12, 120),
+            ("english".to_string(), 45, 450),
             ("history".into(), 33, 132),
-            ("rhetoric".into(), 8, 64),
-            ("humor".into(), 7, 49)
+            ("rhetoric".into(), 19, 152),
+            ("humor".into(), 18, 137)
         ]
     );
     let history = packs().iter().find(|p| p.domain_id == "history").unwrap();
@@ -78,18 +103,57 @@ fn core_pack_covers_the_module_map() {
         .filter_map(|m| m.era.as_deref())
         .collect();
     assert_eq!(eras.len(), 11);
+    // A block is one consecutive run of modules: the path shows each name once.
+    for p in packs() {
+        let mut blocks: Vec<&str> = p
+            .modules
+            .iter()
+            .map(|m| m.era.as_deref().unwrap())
+            .collect();
+        blocks.dedup();
+        let unique: BTreeSet<&str> = blocks.iter().copied().collect();
+        assert_eq!(blocks.len(), unique.len(), "{}", p.domain_id);
+    }
+    // English goes up by blocks. Pronunciation is transversal (no level).
     let english = packs().iter().find(|p| p.domain_id == "english").unwrap();
-    let bands: Vec<(u8, u8)> = english
-        .modules
-        .iter()
-        // Pronunciation is transversal (no level): the rest goes up.
-        .filter_map(|m| m.level.as_deref().map(|l| sp::level_band(l).unwrap()))
-        .collect();
-    assert_eq!(bands.len(), 11);
+    let mut floors: Vec<(&str, u8)> = vec![];
+    for m in &english.modules {
+        let Some(level) = m.level.as_deref() else {
+            continue;
+        };
+        let floor = sp::level_band(level).unwrap().0;
+        let block = m.era.as_deref().unwrap();
+        match floors.last_mut() {
+            Some((b, f)) if *b == block => *f = (*f).min(floor),
+            _ => floors.push((block, floor)),
+        }
+    }
     assert!(
-        bands.windows(2).all(|w| w[0].0 <= w[1].0),
-        "English goes from lower to higher level"
+        floors.windows(2).all(|w| w[0].1 <= w[1].1),
+        "English goes from lower to higher level: {floors:?}"
     );
+}
+
+#[test]
+fn published_modules_and_cards_keep_their_identity() {
+    let published = include_str!("../../starter-pack/published/2026.12.1.txt");
+    let mut checked = 0;
+    for line in published.lines() {
+        let mut parts = line.split(' ');
+        let (domain, key) = (parts.next().unwrap(), parts.next().unwrap());
+        let pack = packs().iter().find(|p| p.domain_id == domain).unwrap();
+        let module = pack.modules.iter().find(|m| m.key == key);
+        let uids: Vec<&str> = module
+            .unwrap_or_else(|| panic!("module {key} is gone"))
+            .cards
+            .iter()
+            .map(|c| c.uid.as_str())
+            .collect();
+        let before: Vec<&str> = parts.collect();
+        checked += before.len();
+        assert_eq!(uids, before, "{key}");
+    }
+    assert_eq!(checked, 365);
 }
 
 #[test]
@@ -137,9 +201,22 @@ fn importing_a_module_creates_cards_topics_and_path_order_without_evidence() {
     assert!(m.imported && m.topic_id.is_some());
     assert_eq!(m.pending_new, 4);
     assert_eq!(m.status_counts.get("captured"), Some(&4));
-    // A module in progress is recommended even if module 1 is not imported.
-    assert_eq!(h.next.as_ref().unwrap().key, key);
-    assert_eq!(h.next.as_ref().unwrap().rule, "in_progress");
+    // An added module is recommended before the ones that are not in the library, and it is not
+    // "in progress" until one of its cards is studied.
+    let next = h.next.as_ref().unwrap();
+    assert_eq!((next.key.as_str(), next.rule.as_str()), (key, "order"));
+    let first: i64 = conn
+        .query_row("SELECT min(item_id) FROM starter_pack_item", [], |r| {
+            r.get(0)
+        })
+        .unwrap();
+    study(&mut conn, &[first]);
+    let path = get_path(&conn).unwrap();
+    let next = domain(&path, "history").next.as_ref().unwrap();
+    assert_eq!(
+        (next.key.as_str(), next.rule.as_str()),
+        (key, "in_progress")
+    );
     // The import is kept like any other one.
     let imports = imp::list_imports(&conn).unwrap();
     assert!(imports[0].file_name.starts_with("starter-pack/core@"));
@@ -194,7 +271,7 @@ fn reimporting_the_same_module_creates_nothing() {
 fn whole_pack_import_and_starter_tables_are_append_only() {
     let mut conn = fresh();
     let s = import(&mut conn, &StarterSelection::default());
-    assert_eq!(s.created, 365);
+    assert_eq!(s.created, total_cards());
     assert!(conn.execute("DELETE FROM starter_pack_item", []).is_err());
     assert!(conn
         .execute("UPDATE starter_pack_import SET module_key = 'x'", [])
@@ -239,20 +316,7 @@ fn profile_affinity_picks_rome_after_the_base_module() {
         .unwrap()
         .collect::<Result<_, _>>()
         .unwrap();
-    for id in ids {
-        kn::record_evidence(
-            &mut conn,
-            &kn::EvidenceInput {
-                item_id: id,
-                kind: "practice".into(),
-                outcome: None,
-                notes: String::new(),
-                occurred_at: "2026-12-01T10:00:00Z".into(),
-                corrects_id: None,
-            },
-        )
-        .unwrap();
-    }
+    study(&mut conn, &ids);
     let path = get_path(&conn).unwrap();
     let next = domain(&path, "history").next.clone().unwrap();
     assert_eq!(next.rule, "affinity");
@@ -284,7 +348,7 @@ fn english_level_marks_lower_modules_as_optional() {
     // Module 1 is base, but below the level: among the modules whose band contains B1,
     // the one closest to the most important option wins.
     let next = en.next.as_ref().unwrap();
-    assert_eq!(next.key, "en-05-phrasal-1", "no affinity: path order");
+    assert_eq!(next.key, "en-20-prepositions", "no affinity: path order");
     conn.execute(
         "INSERT INTO user_domain_option (domain_id, option_id, importance)
          SELECT 'english', id, 5 FROM domain_option WHERE domain_id = 'english' AND key = 'social_english'",
@@ -379,13 +443,79 @@ fn focus_scope_puts_path_cards_first_in_path_order() {
     import(&mut conn, &module_sel("humor", &["hu-02-structures"]));
     import(&mut conn, &module_sel("humor", &["hu-01-anatomy"]));
     let ids = crate::db::focus::domain_item_ids(&conn, "humor").unwrap();
-    let uid = |id: i64| -> String {
+    let uid = |conn: &Connection, id: i64| -> String {
         conn.query_row("SELECT uid FROM knowledge_item WHERE id = ?1", [id], |r| {
             r.get(0)
         })
         .unwrap()
     };
-    assert_eq!(uid(ids[0]), "starter-core-hu-01-01");
-    assert_eq!(uid(ids[7]), "starter-core-hu-02-01");
+    assert_eq!(uid(&conn, ids[0]), "starter-core-hu-01-01");
+    assert_eq!(uid(&conn, ids[7]), "starter-core-hu-02-01");
     assert_eq!(*ids.last().unwrap(), own);
+    // Once a card of the second module is studied, its cards go first.
+    study(&mut conn, &[ids[7]]);
+    let ids = crate::db::focus::domain_item_ids(&conn, "humor").unwrap();
+    assert_eq!(uid(&conn, ids[0]), "starter-core-hu-02-01");
+    assert_eq!(uid(&conn, ids[7]), "starter-core-hu-01-01");
+}
+
+#[test]
+fn new_cards_follow_the_order_of_the_current_pack_and_leave_lower_levels_for_last() {
+    let mut conn = fresh();
+    import(&mut conn, &module_sel("english", &["en-05-phrasal-1"]));
+    import(&mut conn, &module_sel("english", &["en-03-present-past"]));
+    import(&mut conn, &module_sel("english", &["en-02-core-verbs"]));
+    // The order stored by an older version of the pack no longer counts.
+    conn.execute_batch(
+        "DROP TRIGGER starter_pack_item_no_update;
+         UPDATE starter_pack_item SET module_order = 99 WHERE module_key = 'en-02-core-verbs';",
+    )
+    .unwrap();
+    let modules = |conn: &Connection| -> Vec<String> {
+        let mut keys: Vec<String> = crate::db::focus::domain_item_ids(conn, "english")
+            .unwrap()
+            .iter()
+            .map(|id| {
+                conn.query_row(
+                    "SELECT module_key FROM starter_pack_item WHERE item_id = ?1",
+                    [id],
+                    |r| r.get(0),
+                )
+                .unwrap()
+            })
+            .collect();
+        keys.dedup();
+        keys
+    };
+    assert_eq!(
+        modules(&conn),
+        ["en-02-core-verbs", "en-03-present-past", "en-05-phrasal-1"]
+    );
+    conn.execute(
+        "INSERT INTO learning_goal (domain_id, skill_key, framework, current_level, target_level) VALUES ('english', NULL, 'cefr', 'B1', 'B2')",
+        [],
+    )
+    .unwrap();
+    assert_eq!(
+        modules(&conn),
+        ["en-05-phrasal-1", "en-02-core-verbs", "en-03-present-past"]
+    );
+}
+
+#[test]
+fn the_same_page_cited_by_several_cards_is_one_source() {
+    let mut conn = fresh();
+    import(&mut conn, &module_sel("rhetoric", &["rh-04-fallacies"]));
+    import(&mut conn, &module_sel("rhetoric", &["rh-09-fallacies-2"]));
+    let (sources, citations): (i64, i64) = conn
+        .query_row(
+            "SELECT (SELECT count(*) FROM knowledge_source WHERE title = 'Wikipedia (es): Falacia'),
+                    (SELECT count(*) FROM knowledge_item_source c JOIN knowledge_source s ON s.id = c.source_id
+                     WHERE s.title = 'Wikipedia (es): Falacia')",
+            [],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )
+        .unwrap();
+    assert_eq!(sources, 1);
+    assert!(citations >= 14, "{citations}");
 }

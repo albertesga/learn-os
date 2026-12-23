@@ -8,7 +8,8 @@ use serde_json::{Map, Value};
 
 use super::historical_date::HistoricalDate;
 use super::knowledge::{
-    ExampleInput, ExampleKind, ItemInput, QuestionInput, QuestionKind, SourceInput, SourceKind,
+    normalize, ExampleInput, ExampleKind, ItemInput, QuestionInput, QuestionKind, SourceInput,
+    SourceKind,
 };
 use super::knowledge_import::{
     ExportCitation, ExportFile, ExportItem, EXPORT_FORMAT, EXPORT_VERSION,
@@ -53,7 +54,7 @@ pub struct Module {
     /// Orientative level (English), never a diagnosis.
     #[serde(default)]
     pub level: Option<String>,
-    /// Era the module belongs to (History).
+    /// Block of the path the module belongs to: an era in History, a stage elsewhere.
     #[serde(default)]
     pub era: Option<String>,
     #[serde(default)]
@@ -159,9 +160,11 @@ fn is_key(s: &str) -> bool {
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
+/// Card types that belong to no domain: for facts and ideas that fit none of the domain's own.
+pub const GENERIC_TYPES: [&str; 2] = ["note", "idea"];
+
 /// Structural problems of a pack file. `card_types` lists the type keys of the pack's domain
-/// (packs use domain types only) and `option_keys` the domain's profile options.
-/// Empty result = valid.
+/// and `option_keys` the domain's profile options. Empty result = valid.
 pub fn validate(
     pack: &PackFile,
     card_types: &BTreeSet<String>,
@@ -221,7 +224,8 @@ pub fn validate(
             if c.title.trim().is_empty() {
                 out.push(format!("{at}: sin título"));
             }
-            if !card_types.contains(&c.card_type) {
+            if !card_types.contains(&c.card_type) && !GENERIC_TYPES.contains(&c.card_type.as_str())
+            {
                 out.push(format!(
                     "{at}: tipo «{}» no existe en el dominio",
                     c.card_type
@@ -258,14 +262,29 @@ pub fn validate(
     out
 }
 
-/// Content quality rules of the `core` pack (add-starter-pack-content).
+/// Content quality rules of the `core` pack.
 pub fn quality_problems(pack: &PackFile, raw_text: &str) -> Vec<String> {
     let mut out = vec![];
     if raw_text.contains("TODO(verify)") {
         out.push("el paquete contiene TODO(verify)".into());
     }
+    let mut titles: HashMap<(String, &str), &str> = HashMap::new();
+    let mut expressions: HashMap<(String, String), &str> = HashMap::new();
     for c in pack.modules.iter().flat_map(|m| &m.cards) {
         let at = format!("tarjeta «{}»", c.uid);
+        if let Some(other) = titles.insert((normalize(&c.title), &c.card_type), &c.uid) {
+            out.push(format!("{at}: mismo título y tipo que «{other}»"));
+        }
+        let field = |k: &str| c.fields.get(k).and_then(Value::as_str).map(normalize);
+        if let (Some(text), Some(meaning)) = (field("english_text"), field("spanish_meaning")) {
+            if let Some(other) = expressions.insert((text, meaning), &c.uid) {
+                out.push(format!("{at}: enseña la misma expresión que «{other}»"));
+            }
+        }
+        let asked: HashSet<String> = c.questions.iter().map(|q| normalize(&q.q)).collect();
+        if asked.len() < c.questions.len() {
+            out.push(format!("{at}: pregunta repetida"));
+        }
         if c.definition.trim().is_empty() || c.explanation.trim().is_empty() {
             out.push(format!("{at}: falta definición o explicación"));
         }
@@ -285,7 +304,15 @@ pub fn quality_problems(pack: &PackFile, raw_text: &str) -> Vec<String> {
         if pack.domain_id == "history" && (c.date.is_none() || c.sources.is_empty()) {
             out.push(format!("{at}: Historia requiere fecha y fuente"));
         }
-        if pack.domain_id == "humor" && !c.tags.iter().any(|t| t == "heurística práctica") {
+        // A fact needs a source; a piece of craft advice says that it is one.
+        let generic = GENERIC_TYPES.contains(&c.card_type.as_str());
+        if generic && c.sources.is_empty() {
+            out.push(format!("{at}: un dato requiere fuente"));
+        }
+        if pack.domain_id == "humor"
+            && !generic
+            && !c.tags.iter().any(|t| t == "heurística práctica")
+        {
             out.push(format!(
                 "{at}: Humor debe llevar la etiqueta «heurística práctica»"
             ));
@@ -337,7 +364,8 @@ fn card_item(pack: &PackFile, module: &Module, c: &StarterCard) -> ExportItem {
         uid: full_uid(&pack.pack_id, &c.uid),
         domain_id: pack.domain_id.clone(),
         card_type_key: c.card_type.clone(),
-        card_type_domain_id: Some(pack.domain_id.clone()),
+        card_type_domain_id: (!GENERIC_TYPES.contains(&c.card_type.as_str()))
+            .then(|| pack.domain_id.clone()),
         subcategory: None,
         status: "captured".into(),
         created_at: String::new(),
@@ -418,9 +446,11 @@ pub fn path_positions(pack: &PackFile) -> HashMap<String, (String, u32, u32)> {
 }
 
 /// What the path knows about one module in the user's library.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct ModuleProgress {
     pub imported: bool,
+    /// Some card added from the path has been studied.
+    pub started: bool,
     /// Linked cards with no evidence yet.
     pub pending_new: u32,
 }
@@ -483,8 +513,9 @@ pub fn matched_options(module: &Module, profile: &ProfileAffinity) -> Vec<(Strin
 }
 
 /// Deterministic choice of the next module, by fixed steps (no aggregated score):
-/// 1. the first module (path order) imported with cards still without evidence;
-/// 2. otherwise, among modules not imported and not below the English level: base modules in order;
+/// 1. the first module (path order) already started with cards still without evidence;
+/// 2. otherwise, among the modules added but not started (or, if none, those not added) that are
+///    not below the English level: base modules in order;
 /// 3. then (English) the modules whose band contains the declared level, or else the lowest band left;
 /// 4. then the highest importance among the module's matched profile options;
 /// 5. then path order.
@@ -494,24 +525,31 @@ pub fn next_module(
     profile: &ProfileAffinity,
 ) -> Option<Recommendation> {
     let at = |i: usize| progress.get(i).cloned().unwrap_or_default();
-    if let Some(i) = (0..modules.len()).find(|i| at(*i).imported && at(*i).pending_new > 0) {
+    let pending = |i: &usize| at(*i).imported && at(*i).pending_new > 0;
+    if let Some(i) = (0..modules.len()).find(|i| at(*i).started && pending(i)) {
         return Some(Recommendation {
             index: i,
             rule: "in_progress".into(),
             reason: format!(
-                "Módulo en curso: {} tarjetas pendientes de empezar",
+                "Tema en curso: {} tarjetas pendientes de empezar",
                 at(i).pending_new
             ),
         });
     }
-    let open: Vec<usize> = (0..modules.len())
-        .filter(|i| !at(*i).imported && !below_level(&modules[*i], profile))
-        .collect();
+    let fits = |keep: &dyn Fn(&usize) -> bool| -> Vec<usize> {
+        (0..modules.len())
+            .filter(|i| keep(i) && !below_level(&modules[*i], profile))
+            .collect()
+    };
+    let mut open = fits(&pending);
+    if open.is_empty() {
+        open = fits(&|i| !at(*i).imported);
+    }
     if let Some(i) = open.iter().copied().find(|i| modules[*i].base) {
         return Some(Recommendation {
             index: i,
             rule: "base".into(),
-            reason: "Módulo base de la ruta: conviene empezar por aquí".into(),
+            reason: "Tema base del camino: conviene empezar por aquí.".into(),
         });
     }
     // Level step (English): with a declared level, the modules whose band contains it;
@@ -535,9 +573,10 @@ pub fn next_module(
             let top = matched_options(&modules[i], profile)
                 .first()
                 .map_or(0, |o| o.1);
-            (i, top)
+            // With the same affinity, a topic of the declared level goes before one without level.
+            (i, top, at_level(&i))
         })
-        .max_by(|a, b| a.1.cmp(&b.1).then_with(|| b.0.cmp(&a.0)))?;
+        .max_by(|a, b| (a.1, a.2).cmp(&(b.1, b.2)).then_with(|| b.0.cmp(&a.0)))?;
     let i = best.0;
     let matched = matched_options(&modules[i], profile);
     let level_note = match (&profile.current_level, &modules[i].level) {
@@ -553,7 +592,7 @@ pub fn next_module(
         _ => Recommendation {
             index: i,
             rule: "order".into(),
-            reason: format!("Siguiente módulo en el orden de la ruta.{level_note}"),
+            reason: format!("Siguiente tema del camino.{level_note}"),
         },
     })
 }

@@ -286,6 +286,51 @@ fn adding_a_topic_twice_does_nothing() {
 }
 
 #[test]
+fn adding_every_topic_fills_the_library_of_the_chosen_domains_only() {
+    let mut c = fresh_db();
+    c.execute(
+        "UPDATE user_domain_config SET is_selected = 0 WHERE domain_id = 'humor'",
+        [],
+    )
+    .unwrap();
+    add_module(&mut c, "history", "hi-01-01").unwrap();
+    let a = add_all_modules(&mut c).unwrap();
+    let path = sp::get_path(&c).unwrap();
+    let expected: usize = path
+        .domains
+        .iter()
+        .flat_map(|d| &d.modules)
+        .map(|m| m.card_count)
+        .sum();
+    assert!(path
+        .domains
+        .iter()
+        .all(|d| d.domain_id != "humor" && d.modules.iter().all(|m| m.imported)));
+    assert_eq!(a.created, expected - 4, "the module already there is kept");
+    assert_eq!(count(&c, "SELECT count(*) FROM knowledge_evidence"), 0);
+    // Added is not learned, and the day keeps its size.
+    let run = start(&mut c, &input("rhetoric", 10)).unwrap();
+    assert_eq!(run.added_cards, 0);
+    assert!(run.steps.len() < 40, "{}", run.steps.len());
+    let again = add_all_modules(&mut c).unwrap();
+    assert_eq!((again.created, again.linked), (0, 0));
+}
+
+#[test]
+fn if_adding_every_topic_fails_the_library_stays_as_it_was() {
+    let mut c = fresh_db();
+    c.execute_batch(
+        "CREATE TRIGGER fail_late BEFORE INSERT ON starter_pack_item WHEN NEW.domain_id = 'humor'
+         BEGIN SELECT RAISE(ABORT, 'disk'); END;",
+    )
+    .unwrap();
+    assert!(add_all_modules(&mut c).is_err());
+    for t in ["knowledge_item", "starter_pack_import", "knowledge_source"] {
+        assert_eq!(count(&c, &format!("SELECT count(*) FROM {t}")), 0, "{t}");
+    }
+}
+
+#[test]
 fn a_chosen_topic_brings_its_own_cards() {
     let mut c = fresh_db();
     let mut i = input("history", 12);
@@ -379,11 +424,7 @@ fn every_format_of_the_gallery_works_with_the_starter_cards() {
         empty.iter().all(|f| f.available == (f.key == "minute")),
         "{empty:?}"
     );
-    for d in &sp::get_path(&c).unwrap().domains {
-        for m in &d.modules {
-            add_module(&mut c, &d.domain_id, &m.key).unwrap();
-        }
-    }
+    add_all_modules(&mut c).unwrap();
     let all = list_formats(&c).unwrap();
     assert!(all.iter().all(|f| f.available), "{all:?}");
     for f in &all {
@@ -551,11 +592,12 @@ fn a_card_lowered_by_the_user_is_not_raised_again() {
 }
 
 fn topics(c: &mut Connection, domain: &str) {
-    let path = sp::get_path(c).unwrap();
-    let d = path.domains.iter().find(|d| d.domain_id == domain).unwrap();
-    for m in &d.modules {
-        add_module(c, domain, &m.key).unwrap();
-    }
+    let all = sp::StarterSelection {
+        domain_id: Some(domain.into()),
+        module_keys: vec![],
+    };
+    let pending = sp::prepare(c, &all).unwrap();
+    sp::commit(c, &pending, &[]).unwrap();
 }
 
 /// Reviews the generated question of this state of every card of the library at `at`.

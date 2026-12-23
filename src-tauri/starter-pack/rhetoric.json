@@ -2,7 +2,7 @@
  "format": "learn-os.starter-pack",
  "version": 1,
  "packId": "core",
- "packVersion": "2026.12.1",
+ "packVersion": "2026.12.2",
  "domainId": "rhetoric",
  "title": "Retórica: de los fundamentos al debate",
  "notes": "Definiciones con fuente de referencia; las técnicas marcadas «convención práctica» son heurísticas sin evidencia de eficacia.",
@@ -11,6 +11,7 @@
    "key": "rh-01-foundations",
    "order": 1,
    "title": "Fundamentos",
+   "era": "Bases",
    "description": "Los tres modos de persuasión, la audiencia y el propósito.",
    "affinity": [
     "persuasion",
@@ -373,6 +374,7 @@
    "key": "rh-02-structure",
    "order": 2,
    "title": "Estructura del discurso",
+   "era": "Bases",
    "description": "Cómo ordenar una intervención: de los cánones clásicos a PREP.",
    "affinity": [
     "public_speaking",
@@ -714,9 +716,639 @@
    ]
   },
   {
-   "key": "rh-03-arguing",
+   "key": "rh-15-voice-stage",
    "order": 3,
+   "title": "Voz, cuerpo y escenario",
+   "era": "Bases",
+   "description": "Lo que se oye y se ve antes de entender el mensaje.",
+   "affinity": [
+    "public_speaking",
+    "presentation",
+    "communication"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Voz, cuerpo y escenario"
+   ],
+   "cards": [
+    {
+     "uid": "rh-15-01",
+     "type": "technique",
+     "title": "Pausa",
+     "definition": "Callar un momento antes o después de lo importante.",
+     "explanation": "Antes crea expectación; después deja que la idea cale. También sustituye al «eh…».",
+     "fields": {
+      "purpose": "Dar peso a una idea y tiempo para entenderla.",
+      "when_useful": "Tras una cifra, una pregunta o el cierre.",
+      "when_inappropriate": "Si dura tanto que parece un olvido."
+     },
+     "examples": [
+      {
+       "text": "«Perdimos el sesenta por ciento de los clientes. (Silencio.) En un mes.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pausa»?",
+       "a": "Callar un momento antes o después de lo importante."
+      },
+      {
+       "q": "¿Con qué sustituyes las muletillas?",
+       "a": "Con silencio."
+      },
+      {
+       "q": "¿Qué diferencia hay entre callar antes y callar después?",
+       "a": "Antes crea expectación; después da tiempo a asimilar."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-15-02",
+     "type": "technique",
+     "title": "Cambio de velocidad",
+     "definition": "Acelerar en lo ligero y frenar en lo importante.",
+     "explanation": "Un ritmo constante adormece, aunque el contenido sea bueno.",
+     "fields": {
+      "purpose": "Señalar con la voz qué merece atención.",
+      "when_useful": "Al llegar a la idea clave o a una cifra.",
+      "when_inappropriate": "Correr por nervios: parece que quieres acabar."
+     },
+     "examples": [
+      {
+       "text": "Cuentas el viaje deprisa y dices muy despacio: «y entonces… nadie… contestó»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Cambio de velocidad»?",
+       "a": "Acelerar en lo ligero y frenar en lo importante."
+      },
+      {
+       "q": "¿Dónde frenas en tu próxima presentación?",
+       "a": "En la idea que quieres que recuerden."
+      },
+      {
+       "q": "¿Qué suele provocar que corramos?",
+       "a": "Los nervios."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-15-03",
+     "type": "technique",
+     "title": "Volumen con intención",
+     "definition": "Variar la fuerza de la voz para marcar contrastes.",
+     "explanation": "Bajar el volumen en el momento justo puede atraer más que subirlo.",
+     "fields": {
+      "purpose": "Evitar la monotonía y dirigir la atención.",
+      "when_useful": "En salas grandes y en los cambios de tono.",
+      "when_inappropriate": "Gritar para tapar la falta de argumentos."
+     },
+     "examples": [
+      {
+       "text": "Todos hablan alto y tú dices casi en un susurro: «lo sabíamos desde enero»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Volumen con intención»?",
+       "a": "Variar la fuerza de la voz para marcar contrastes."
+      },
+      {
+       "q": "¿Qué consigue bajar la voz de pronto?",
+       "a": "Que la gente se acerque y escuche."
+      },
+      {
+       "q": "¿Qué compruebas antes en una sala grande?",
+       "a": "Que te oyen desde la última fila."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-15-04",
+     "type": "technique",
+     "title": "Acentuar la palabra clave",
+     "definition": "Dar el golpe de voz a la palabra que lleva la idea.",
+     "explanation": "La misma frase dice cosas distintas según qué palabra se pise.",
+     "fields": {
+      "purpose": "Que se entienda qué es lo nuevo.",
+      "when_useful": "En contrastes y en la frase central.",
+      "when_inappropriate": "Acentuar todo es como subrayar la página entera."
+     },
+     "examples": [
+      {
+       "text": "«No necesitamos MÁS clientes, necesitamos MEJORES clientes.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Acentuar la palabra clave»?",
+       "a": "Dar el golpe de voz a la palabra que lleva la idea."
+      },
+      {
+       "q": "¿Cuántas palabras acentúas por frase?",
+       "a": "Una, quizá dos en un contraste."
+      },
+      {
+       "q": "«Yo no dije eso.» ¿Qué cambia si pisas «yo»?",
+       "a": "Que lo dijo otra persona."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-15-05",
+     "type": "technique",
+     "title": "Mirada por bloques",
+     "definition": "Mirar a una persona durante una idea completa y pasar a otra.",
+     "explanation": "Da sensación de conversación. Barrer la sala sin parar transmite nervios.",
+     "fields": {
+      "purpose": "Conectar con cada zona del público.",
+      "when_useful": "En salas pequeñas y medianas. En vídeo, mira a la cámara.",
+      "when_inappropriate": "Fijarse en una sola persona hasta incomodarla."
+     },
+     "examples": [
+      {
+       "text": "Dices una frase entera a la persona de la izquierda y la siguiente a la del fondo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Mirada por bloques»?",
+       "a": "Mirar a una persona durante una idea completa y pasar a otra."
+      },
+      {
+       "q": "¿Cuánto dura la mirada a cada persona?",
+       "a": "Lo que dura una frase o una idea."
+      },
+      {
+       "q": "¿A dónde miras en una videollamada?",
+       "a": "A la cámara, sobre todo en las frases clave."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-15-06",
+     "type": "technique",
+     "title": "Manos visibles",
+     "definition": "Gestos abiertos, por encima de la cintura y ligados a lo que dices.",
+     "explanation": "Las manos en los bolsillos o cruzadas no hunden una charla, pero le quitan expresión.",
+     "fields": {
+      "purpose": "Ilustrar cantidades, contrastes y orden.",
+      "when_useful": "Al enumerar o comparar.",
+      "when_inappropriate": "Gestos repetidos que distraen, como jugar con el bolígrafo."
+     },
+     "examples": [
+      {
+       "text": "Dices «tres partes» y las marcas en el aire, de izquierda a derecha."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Manos visibles»?",
+       "a": "Gestos abiertos, por encima de la cintura y ligados a lo que dices."
+      },
+      {
+       "q": "¿Qué gesto acompaña a «por un lado… por otro»?",
+       "a": "Colocar cada idea en un lado distinto."
+      },
+      {
+       "q": "¿Qué objeto conviene dejar en la mesa?",
+       "a": "El bolígrafo, el móvil o cualquier cosa con la que juegues."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-15-07",
+     "type": "technique",
+     "title": "Moverse con motivo",
+     "definition": "Cambiar de sitio solo al cambiar de idea.",
+     "explanation": "El movimiento marca una nueva parte. Pasear sin rumbo distrae.",
+     "fields": {
+      "purpose": "Que el espacio refuerce la estructura.",
+      "when_useful": "En escenarios y salas con sitio.",
+      "when_inappropriate": "En videollamada o ante un atril."
+     },
+     "examples": [
+      {
+       "text": "Cuentas el problema a la izquierda y das tres pasos al centro para la solución."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Moverse con motivo»?",
+       "a": "Cambiar de sitio solo al cambiar de idea."
+      },
+      {
+       "q": "¿Cuándo das un paso?",
+       "a": "Al pasar de una idea a otra."
+      },
+      {
+       "q": "¿Qué haces mientras dices la frase clave?",
+       "a": "Quedarte quieto."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-15-08",
+     "type": "technique",
+     "title": "Los primeros diez segundos",
+     "definition": "Colocarse, respirar, mirar y empezar sin disculpas.",
+     "explanation": "El público decide pronto si te sigue. Un inicio preparado calma los nervios.",
+     "fields": {
+      "purpose": "Empezar con seguridad.",
+      "when_useful": "En cualquier intervención.",
+      "when_inappropriate": "Empezar con «bueno, no me ha dado tiempo a preparar mucho»."
+     },
+     "examples": [
+      {
+       "text": "Llegas al centro, respiras, miras a la sala y dices: «Hace un año cerramos la tienda»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Los primeros diez segundos»?",
+       "a": "Colocarse, respirar, mirar y empezar sin disculpas."
+      },
+      {
+       "q": "¿Qué parte conviene saberse de memoria?",
+       "a": "La primera frase y la última."
+      },
+      {
+       "q": "¿Qué evitas al empezar?",
+       "a": "Pedir perdón y hablar del micrófono."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "key": "rh-18-listening",
+   "order": 4,
+   "title": "Escuchar y conversaciones difíciles",
+   "era": "Bases",
+   "description": "Entender primero y hablar de lo que duele sin romper nada.",
+   "affinity": [
+    "communication",
+    "negotiation"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Escuchar y conversaciones difíciles"
+   ],
+   "cards": [
+    {
+     "uid": "rh-18-01",
+     "type": "technique",
+     "title": "Parafrasear",
+     "definition": "Repetir con tus palabras lo que has entendido y pedir confirmación.",
+     "explanation": "Demuestra atención y corrige malentendidos antes de que crezcan.",
+     "fields": {
+      "purpose": "Comprobar que has entendido.",
+      "when_useful": "En conflictos, encargos y quejas.",
+      "when_inappropriate": "Repetir palabra por palabra: suena a burla."
+     },
+     "examples": [
+      {
+       "text": "«A ver si te sigo: no te molesta el cambio, sino enterarte el último. ¿Es así?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Parafrasear»?",
+       "a": "Repetir con tus palabras lo que has entendido y pedir confirmación."
+      },
+      {
+       "q": "¿Con qué pregunta termina una buena paráfrasis?",
+       "a": "«¿Es así?» o «¿lo he entendido bien?»."
+      },
+      {
+       "q": "Parafrasea «siempre me toca a mí».",
+       "a": "«Sientes que el reparto no es justo, ¿es eso?»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-18-02",
+     "type": "technique",
+     "title": "Nombrar la emoción",
+     "definition": "Decir en voz alta y con prudencia lo que el otro parece sentir.",
+     "explanation": "Quien se siente entendido suele bajar la intensidad.",
+     "fields": {
+      "purpose": "Rebajar la tensión y abrir la conversación.",
+      "when_useful": "Ante enfado, silencio o lágrimas.",
+      "when_inappropriate": "Afirmarlo como un diagnóstico: «tú lo que tienes es envidia»."
+     },
+     "examples": [
+      {
+       "text": "«Parece que esto te ha decepcionado bastante.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Nombrar la emoción»?",
+       "a": "Decir en voz alta y con prudencia lo que el otro parece sentir."
+      },
+      {
+       "q": "¿Qué palabra te protege de sonar a diagnóstico?",
+       "a": "«Parece» o «imagino»."
+      },
+      {
+       "q": "Tu compañero contesta con monosílabos. ¿Qué dirías?",
+       "a": "«Te noto apagado, ¿ha pasado algo?»"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-18-03",
+     "type": "technique",
+     "title": "Preguntas abiertas",
+     "definition": "Preguntar con qué, cómo o cuál en lugar de buscar un sí o un no.",
+     "explanation": "Dan espacio y traen información que no esperabas.",
+     "fields": {
+      "purpose": "Que la otra persona cuente lo que le importa.",
+      "when_useful": "Al empezar una conversación o una entrevista.",
+      "when_inappropriate": "Si necesitas un dato exacto y rápido."
+     },
+     "examples": [
+      {
+       "text": "«¿Cómo viviste tú aquella reunión?», en vez de «¿te molestó la reunión?»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Preguntas abiertas»?",
+       "a": "Preguntar con qué, cómo o cuál en lugar de buscar un sí o un no."
+      },
+      {
+       "q": "Abre la pregunta «¿estás contento aquí?».",
+       "a": "«¿Cómo te va aquí?»"
+      },
+      {
+       "q": "¿Por qué cuidar el «por qué»?",
+       "a": "Porque puede sonar a reproche y poner a la defensiva."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-18-04",
+     "type": "technique",
+     "title": "Silencio que invita",
+     "definition": "Esperar unos segundos después de la respuesta.",
+     "explanation": "Muchas veces lo importante llega en la segunda frase.",
+     "fields": {
+      "purpose": "Dar espacio para que el otro siga.",
+      "when_useful": "En entrevistas, tutorías y conversaciones personales.",
+      "when_inappropriate": "Por teléfono puede parecer un corte: avisa de que escuchas."
+     },
+     "examples": [
+      {
+       "text": "Te dice «bien, todo bien», esperas, y añade: «bueno, casi todo»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Silencio que invita»?",
+       "a": "Esperar unos segundos después de la respuesta."
+      },
+      {
+       "q": "¿Qué solemos hacer mal al oír una respuesta corta?",
+       "a": "Llenar el hueco con otra pregunta."
+      },
+      {
+       "q": "¿Cómo mantienes el contacto mientras callas?",
+       "a": "Con la mirada y un gesto de atención."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-18-05",
+     "type": "technique",
+     "title": "Mensaje en primera persona",
+     "definition": "Hablar de lo que tú ves, sientes y necesitas, no de cómo es el otro.",
+     "explanation": "«Tú nunca» provoca defensa. «Yo necesito» permite responder.",
+     "fields": {
+      "purpose": "Pedir un cambio sin atacar.",
+      "when_useful": "En pareja, familia y equipo.",
+      "when_inappropriate": "Disfrazar un insulto: «yo siento que eres un vago»."
+     },
+     "examples": [
+      {
+       "text": "«Cuando llegas tarde me toca empezar solo, y necesito que me avises.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Mensaje en primera persona»?",
+       "a": "Hablar de lo que tú ves, sientes y necesitas, no de cómo es el otro."
+      },
+      {
+       "q": "Transforma «nunca me escuchas».",
+       "a": "«Cuando miras el móvil mientras hablo, siento que no me escuchas»."
+      },
+      {
+       "q": "¿Qué tres piezas lleva?",
+       "a": "El hecho, cómo te afecta y lo que pides."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-18-06",
+     "type": "technique",
+     "title": "Hecho antes que juicio",
+     "definition": "Describir lo que una cámara habría grabado antes de interpretarlo.",
+     "explanation": "Los hechos se comparten; los juicios se discuten.",
+     "fields": {
+      "purpose": "Empezar desde algo que los dos aceptan.",
+      "when_useful": "Al dar una crítica o evaluar.",
+      "when_inappropriate": "Usar datos sueltos como si fueran una costumbre."
+     },
+     "examples": [
+      {
+       "text": "«Has entregado tres informes con retraso este mes», y no «eres un desorganizado»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Hecho antes que juicio»?",
+       "a": "Describir lo que una cámara habría grabado antes de interpretarlo."
+      },
+      {
+       "q": "Convierte «fuiste maleducado» en un hecho.",
+       "a": "«Te levantaste mientras ella hablaba»."
+      },
+      {
+       "q": "¿Qué prueba te dice si es un hecho?",
+       "a": "Que una cámara podría haberlo grabado."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-18-07",
+     "type": "technique",
+     "title": "Pedir permiso para opinar",
+     "definition": "Preguntar si el otro quiere un consejo antes de darlo.",
+     "explanation": "A veces solo se quiere ser escuchado. Preguntar evita el choque.",
+     "fields": {
+      "purpose": "Que tu opinión llegue cuando puede servir.",
+      "when_useful": "Con amigos, hijos y compañeros.",
+      "when_inappropriate": "Si hay un riesgo claro: ahí avisa sin rodeos."
+     },
+     "examples": [
+      {
+       "text": "«¿Quieres que te diga cómo lo veo o prefieres que te escuche?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pedir permiso para opinar»?",
+       "a": "Preguntar si el otro quiere un consejo antes de darlo."
+      },
+      {
+       "q": "¿Qué dos cosas puede querer quien te cuenta un problema?",
+       "a": "Que le escuches o que le ayudes a resolverlo."
+      },
+      {
+       "q": "¿Qué haces si contesta que no quiere consejo?",
+       "a": "Escuchar y no colarlo igualmente."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-18-08",
+     "type": "technique",
+     "title": "Disculpa completa",
+     "definition": "Reconocer lo que hiciste, su efecto y cómo lo vas a reparar.",
+     "explanation": "«Siento si te has molestado» no es una disculpa: pasa la culpa al otro.",
+     "fields": {
+      "purpose": "Recuperar la confianza.",
+      "when_useful": "Cuando te has equivocado, y cuanto antes.",
+      "when_inappropriate": "Pedir perdón por algo que no hiciste para zanjar el tema."
+     },
+     "examples": [
+      {
+       "text": "«Dije tu nota delante de todos. Te puse en un apuro y no volverá a pasar.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Disculpa completa»?",
+       "a": "Reconocer lo que hiciste, su efecto y cómo lo vas a reparar."
+      },
+      {
+       "q": "¿Qué palabra estropea una disculpa?",
+       "a": "«Pero» o «si», como en «siento si te molestó»."
+      },
+      {
+       "q": "¿Qué tres partes tiene?",
+       "a": "Hecho, efecto y reparación."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "key": "rh-03-arguing",
+   "order": 5,
    "title": "Argumentar",
+   "era": "Argumentar y pensar",
    "description": "Cómo se construye un argumento sólido.",
    "affinity": [
     "argumentation",
@@ -1070,9 +1702,325 @@
    ]
   },
   {
+   "key": "rh-19-questions",
+   "order": 6,
+   "title": "El arte de preguntar",
+   "era": "Argumentar y pensar",
+   "description": "Preguntas que aclaran, prueban y abren ideas.",
+   "affinity": [
+    "critical_thinking",
+    "argumentation",
+    "debate"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "El arte de preguntar"
+   ],
+   "cards": [
+    {
+     "uid": "rh-19-01",
+     "type": "technique",
+     "title": "Pregunta de aclaración",
+     "definition": "Pedir que se defina o concrete lo que se acaba de decir.",
+     "explanation": "Muchas discusiones se acaban al descubrir que se hablaba de cosas distintas.",
+     "fields": {
+      "purpose": "Fijar de qué se está hablando.",
+      "when_useful": "Al principio de cualquier debate.",
+      "when_inappropriate": "Como interrogatorio para ridiculizar una palabra."
+     },
+     "examples": [
+      {
+       "text": "«Cuando dices que el servicio es malo, ¿a qué te refieres exactamente?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pregunta de aclaración»?",
+       "a": "Pedir que se defina o concrete lo que se acaba de decir."
+      },
+      {
+       "q": "¿Qué preguntas ante «hay que ser más flexibles»?",
+       "a": "«¿Flexibles en qué y hasta dónde?»"
+      },
+      {
+       "q": "¿Por qué va antes que las demás?",
+       "a": "Porque no se puede discutir lo que no está definido."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-19-02",
+     "type": "technique",
+     "title": "Pregunta por el supuesto",
+     "definition": "Sacar a la luz lo que se da por hecho.",
+     "explanation": "Todo argumento se apoya en algo que no dice. Ahí suele estar el desacuerdo.",
+     "fields": {
+      "purpose": "Discutir la base y no la fachada.",
+      "when_useful": "Cuando la conclusión parece lógica pero algo no encaja.",
+      "when_inappropriate": "Poner en duda absolutamente todo para no avanzar."
+     },
+     "examples": [
+      {
+       "text": "«Eso supone que la gente trabaja menos en casa. ¿Lo sabemos?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pregunta por el supuesto»?",
+       "a": "Sacar a la luz lo que se da por hecho."
+      },
+      {
+       "q": "«Hay que subir precios para parecer mejores.» ¿Qué se supone?",
+       "a": "Que el cliente asocia precio con calidad."
+      },
+      {
+       "q": "¿Qué fórmula te ayuda a formularla?",
+       "a": "«Eso supone que…, ¿es así?»"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-19-03",
+     "type": "technique",
+     "title": "Pregunta por las pruebas",
+     "definition": "Pedir en qué se apoya una afirmación.",
+     "explanation": "Bien hecha suena a interés; mal hecha, a acusación.",
+     "fields": {
+      "purpose": "Separar lo comprobado de lo supuesto.",
+      "when_useful": "Ante cifras, citas y afirmaciones rotundas.",
+      "when_inappropriate": "Exigir un estudio para cada opinión personal."
+     },
+     "examples": [
+      {
+       "text": "«Me interesa, ¿de dónde sale ese dato?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pregunta por las pruebas»?",
+       "a": "Pedir en qué se apoya una afirmación."
+      },
+      {
+       "q": "¿Cómo la suavizas?",
+       "a": "Mostrando interés: «no lo conocía, ¿dónde lo viste?»."
+      },
+      {
+       "q": "¿Qué preguntas además del origen?",
+       "a": "Si hay datos que digan lo contrario."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-19-04",
+     "type": "technique",
+     "title": "Pregunta por otra perspectiva",
+     "definition": "Invitar a mirar el asunto desde otra persona o postura.",
+     "explanation": "Descubre objeciones y suaviza las posturas cerradas.",
+     "fields": {
+      "purpose": "Ampliar el cuadro antes de decidir.",
+      "when_useful": "En decisiones que afectan a terceros.",
+      "when_inappropriate": "Usarla para equiparar un hecho con una ocurrencia."
+     },
+     "examples": [
+      {
+       "text": "«¿Cómo lo contaría quien vive justo encima del bar?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pregunta por otra perspectiva»?",
+       "a": "Invitar a mirar el asunto desde otra persona o postura."
+      },
+      {
+       "q": "Un equipo quiere cambiar el horario. ¿A quién haces hablar?",
+       "a": "A clientes y a quien tiene hijos o turnos distintos."
+      },
+      {
+       "q": "¿Qué técnica de debate se le parece?",
+       "a": "Defender la mejor versión de la postura contraria."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-19-05",
+     "type": "technique",
+     "title": "Pregunta por las consecuencias",
+     "definition": "Llevar una idea hasta sus efectos.",
+     "explanation": "Si las consecuencias no gustan, quizá haya que matizar la idea.",
+     "fields": {
+      "purpose": "Probar una propuesta antes de aplicarla.",
+      "when_useful": "Con reglas generales y soluciones rápidas.",
+      "when_inappropriate": "Inventar una cadena de desastres poco probables."
+     },
+     "examples": [
+      {
+       "text": "«Si aplicamos esa norma a todos, ¿qué pasa con quien trabaja de noche?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pregunta por las consecuencias»?",
+       "a": "Llevar una idea hasta sus efectos."
+      },
+      {
+       "q": "¿Qué falacia hay que evitar al usarla?",
+       "a": "La pendiente resbaladiza."
+      },
+      {
+       "q": "¿Qué preguntas ante «prohibamos los correos»?",
+       "a": "«¿Cómo avisaríamos entonces de una urgencia?»"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-19-06",
+     "type": "technique",
+     "title": "Cinco porqués",
+     "definition": "Preguntar por qué varias veces seguidas hasta llegar a la causa de fondo.",
+     "explanation": "La primera respuesta suele ser un síntoma. Cinco es orientativo.",
+     "fields": {
+      "purpose": "Resolver el origen y no la señal.",
+      "when_useful": "En averías, errores que se repiten y procesos.",
+      "when_inappropriate": "Con personas: cinco porqués seguidos suenan a acusación."
+     },
+     "examples": [
+      {
+       "text": "Se paró la máquina. ¿Por qué? Saltó el fusible. ¿Por qué? Iba sin engrasar…"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Cinco porqués»?",
+       "a": "Preguntar por qué varias veces seguidas hasta llegar a la causa de fondo."
+      },
+      {
+       "q": "¿Cuándo paras de preguntar?",
+       "a": "Cuando llegas a algo que puedes cambiar."
+      },
+      {
+       "q": "¿Por qué se queda corto en problemas complejos?",
+       "a": "Porque puede haber varias causas a la vez."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-19-07",
+     "type": "technique",
+     "title": "¿Qué te haría cambiar de opinión?",
+     "definition": "Preguntar qué prueba bastaría para revisar una postura.",
+     "explanation": "Si la respuesta es «nada», ya no se discute con argumentos.",
+     "fields": {
+      "purpose": "Saber si el debate puede avanzar.",
+      "when_useful": "En discusiones estancadas y decisiones importantes.",
+      "when_inappropriate": "Como trampa retórica si tú no te la aplicas."
+     },
+     "examples": [
+      {
+       "text": "«Vale, crees que no funcionará. ¿Qué tendría que pasar para que pensaras lo contrario?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «¿Qué te haría cambiar de opinión?»?",
+       "a": "Preguntar qué prueba bastaría para revisar una postura."
+      },
+      {
+       "q": "¿A quién se la haces primero?",
+       "a": "A ti."
+      },
+      {
+       "q": "¿Qué significa que la respuesta sea «nada»?",
+       "a": "Que la postura no depende de pruebas."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-19-08",
+     "type": "technique",
+     "title": "Contraejemplo",
+     "definition": "Buscar un caso que rompa una afirmación general.",
+     "explanation": "A una regla con «todos» o «nunca» le basta una excepción para caer.",
+     "fields": {
+      "purpose": "Obligar a matizar.",
+      "when_useful": "Ante palabras absolutas.",
+      "when_inappropriate": "Contra una tendencia: una excepción no refuta un «la mayoría»."
+     },
+     "examples": [
+      {
+       "text": "— Nadie lee ya en papel. — En mi autobús, esta mañana, tres personas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Contraejemplo»?",
+       "a": "Buscar un caso que rompa una afirmación general."
+      },
+      {
+       "q": "¿Qué palabras invitan a buscarlo?",
+       "a": "Todos, nadie, siempre y nunca."
+      },
+      {
+       "q": "«Los jóvenes leen menos.» ¿Basta con un joven lector?",
+       "a": "No, porque habla de una tendencia."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
    "key": "rh-04-fallacies",
-   "order": 4,
+   "order": 7,
    "title": "Falacias frecuentes",
+   "era": "Argumentar y pensar",
    "description": "Los errores de razonamiento más comunes en debates y medios.",
    "affinity": [
     "logical_fallacies",
@@ -1432,9 +2380,373 @@
    ]
   },
   {
+   "key": "rh-09-fallacies-2",
+   "order": 8,
+   "title": "Falacias II: desviar y apelar",
+   "era": "Argumentar y pensar",
+   "description": "Las que cambian de tema, apelan a la mayoría o juegan con las palabras.",
+   "affinity": [
+    "logical_fallacies",
+    "critical_thinking",
+    "debate"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Falacias II: desviar y apelar"
+   ],
+   "cards": [
+    {
+     "uid": "rh-09-01",
+     "type": "fallacy",
+     "title": "Tu quoque",
+     "definition": "Rechazar una crítica señalando que quien la hace también falla.",
+     "explanation": "Que el otro sea incoherente no demuestra que se equivoque: ataca su conducta, no su argumento.",
+     "fields": {
+      "purpose": "Detectar cuándo una crítica se esquiva con un «y tú más».",
+      "when_useful": "Cuando alguien contesta a una crítica con el historial del otro.",
+      "when_inappropriate": "No toda mención a la incoherencia es falacia: vale si se discute la credibilidad o el ejemplo."
+     },
+     "examples": [
+      {
+       "text": "«¿Me dices que deje de fumar tú, que fumas dos paquetes al día?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Tu quoque»?",
+       "a": "Rechazar una crítica señalando que quien la hace también falla."
+      },
+      {
+       "q": "Un político responde «ustedes hicieron lo mismo». ¿Qué falta para que sea un argumento?",
+       "a": "Defender que la medida es correcta: que otros la hicieran no la justifica."
+      },
+      {
+       "q": "¿Cómo respondes a un «y tú más» sin entrar al trapo?",
+       "a": "Aceptas tu parte si es cierta y vuelves a la pregunta original."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-09-02",
+     "type": "fallacy",
+     "title": "Ad populum",
+     "definition": "Dar algo por cierto o bueno porque mucha gente lo cree o lo hace.",
+     "explanation": "La popularidad mide cuánta gente lo piensa, no si tiene razón.",
+     "fields": {
+      "purpose": "Separar «muchos lo creen» de «es verdad».",
+      "when_useful": "En publicidad, encuestas y presión de grupo.",
+      "when_inappropriate": "En decisiones por votación o de gusto, lo que quiere la mayoría sí es relevante."
+     },
+     "examples": [
+      {
+       "text": "«Millones de personas toman este suplemento: no pueden estar todas equivocadas.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Ad populum»?",
+       "a": "Dar algo por cierto o bueno porque mucha gente lo cree o lo hace."
+      },
+      {
+       "q": "¿Qué pregunta desmonta una apelación a la mayoría?",
+       "a": "«¿Qué pruebas tenían ellos para creerlo?»"
+      },
+      {
+       "q": "¿Cuándo es legítimo apelar a lo que hace la mayoría?",
+       "a": "Cuando se decide algo colectivo o se describe una costumbre, no una verdad."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-09-03",
+     "type": "fallacy",
+     "title": "Ad ignorantiam",
+     "definition": "Dar algo por cierto porque nadie ha demostrado lo contrario.",
+     "explanation": "La falta de pruebas en contra no es una prueba a favor. Confunde «no se sabe» con «es así».",
+     "fields": {
+      "purpose": "Devolver la carga de la prueba a quien afirma.",
+      "when_useful": "Ante teorías que se blindan con «demuéstrame que no».",
+      "when_inappropriate": "Si se ha buscado a fondo y no aparece nada, esa ausencia sí cuenta como indicio."
+     },
+     "examples": [
+      {
+       "text": "«Nadie ha demostrado que esa casa no esté encantada, así que algo habrá.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Ad ignorantiam»?",
+       "a": "Dar algo por cierto porque nadie ha demostrado lo contrario."
+      },
+      {
+       "q": "¿Quién debe aportar pruebas de una afirmación?",
+       "a": "Quien la hace."
+      },
+      {
+       "q": "¿Cuándo la ausencia de pruebas sí dice algo?",
+       "a": "Cuando se han buscado bien y deberían haber aparecido."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-09-04",
+     "type": "fallacy",
+     "title": "Ad antiquitatem",
+     "definition": "Defender algo solo porque siempre se ha hecho así.",
+     "explanation": "La antigüedad explica cómo llegó una costumbre, no si sigue siendo buena idea.",
+     "fields": {
+      "purpose": "Pedir la razón que hay detrás de la costumbre.",
+      "when_useful": "En empresas, familias e instituciones con inercia.",
+      "when_inappropriate": "Una práctica que dura puede tener motivos: averígualos antes de quitarla."
+     },
+     "examples": [
+      {
+       "text": "«Las reuniones de los lunes se hacen desde 1995; por algo será.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Ad antiquitatem»?",
+       "a": "Defender algo solo porque siempre se ha hecho así."
+      },
+      {
+       "q": "¿Qué diferencia hay entre respetar una tradición y apelar a ella como prueba?",
+       "a": "Respetarla incluye conocer su motivo; apelar a ella lo sustituye."
+      },
+      {
+       "q": "¿Qué falacia es la contraria, preferir algo por ser nuevo?",
+       "a": "La apelación a la novedad (ad novitatem)."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-09-05",
+     "type": "fallacy",
+     "title": "Pista falsa",
+     "definition": "Introducir un tema llamativo que aparta la conversación de la cuestión.",
+     "explanation": "El tema nuevo puede ser cierto e importante, pero no responde a lo que se preguntaba.",
+     "fields": {
+      "purpose": "Notar que la pregunta se ha quedado sin respuesta.",
+      "when_useful": "En entrevistas, debates y discusiones de pareja.",
+      "when_inappropriate": "Cambiar de tema con aviso («eso lo vemos luego») no es falacia."
+     },
+     "examples": [
+      {
+       "text": "— ¿Por qué ha subido la tarifa? — Lo que de verdad preocupa a la gente es la seguridad."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pista falsa»?",
+       "a": "Introducir un tema llamativo que aparta la conversación de la cuestión."
+      },
+      {
+       "q": "¿Cómo devuelves la conversación a su sitio?",
+       "a": "«Eso es importante, y ahora lo vemos. La pregunta era…»."
+      },
+      {
+       "q": "¿Qué hace eficaz a una pista falsa?",
+       "a": "Que el tema nuevo emociona más que el original."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-09-06",
+     "type": "fallacy",
+     "title": "Composición",
+     "definition": "Atribuir al conjunto lo que solo es cierto de sus partes.",
+     "explanation": "Un equipo de estrellas puede jugar mal: el todo tiene propiedades que no se suman.",
+     "fields": {
+      "purpose": "Revisar el salto de las partes al todo.",
+      "when_useful": "Al evaluar equipos, presupuestos o economías.",
+      "when_inappropriate": "A veces sí se transmite: si cada pieza es de metal, el conjunto es de metal."
+     },
+     "examples": [
+      {
+       "text": "«Cada jugador es el mejor en su puesto, así que será el mejor equipo.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Composición»?",
+       "a": "Atribuir al conjunto lo que solo es cierto de sus partes."
+      },
+      {
+       "q": "¿Cuál es el error inverso?",
+       "a": "La división: atribuir a cada parte lo que es cierto del conjunto."
+      },
+      {
+       "q": "Pon un ejemplo con dinero.",
+       "a": "«Cada gasto es pequeño, así que el total será pequeño»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-09-07",
+     "type": "fallacy",
+     "title": "Equívoco",
+     "definition": "Usar una misma palabra con dos sentidos distintos dentro del argumento.",
+     "explanation": "Parece que se demuestra algo porque la palabra se repite, pero ha cambiado de significado por el camino.",
+     "fields": {
+      "purpose": "Fijar el significado de las palabras clave.",
+      "when_useful": "Con términos como «libre», «natural», «ley» o «teoría».",
+      "when_inappropriate": "En el humor, el doble sentido es un recurso y no un engaño."
+     },
+     "examples": [
+      {
+       "text": "«Las leyes las hace el parlamento; la gravedad es una ley; luego el parlamento podría cambiarla.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Equívoco»?",
+       "a": "Usar una misma palabra con dos sentidos distintos dentro del argumento."
+      },
+      {
+       "q": "¿Qué pregunta aclara un argumento así?",
+       "a": "«¿Qué quieres decir exactamente con esa palabra en cada frase?»"
+      },
+      {
+       "q": "«Es solo una teoría» sobre la evolución. ¿Qué dos sentidos se mezclan?",
+       "a": "Teoría como conjetura y teoría como explicación científica contrastada."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-09-08",
+     "type": "fallacy",
+     "title": "Ningún escocés verdadero",
+     "definition": "Salvar una afirmación general expulsando los contraejemplos de la definición.",
+     "explanation": "En vez de admitir la excepción se añade un «de verdad» que no estaba al principio.",
+     "fields": {
+      "purpose": "Notar cuándo se cambia la definición para no perder.",
+      "when_useful": "En debates sobre identidad: «un buen fan», «un artista auténtico».",
+      "when_inappropriate": "Precisar una definición antes de discutir es legítimo; hacerlo después, no."
+     },
+     "examples": [
+      {
+       "text": "— Ningún cocinero usa microondas. — Mi tío es cocinero y lo usa. — Ningún cocinero de verdad."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Ningún escocés verdadero»?",
+       "a": "Salvar una afirmación general expulsando los contraejemplos de la definición."
+      },
+      {
+       "q": "¿Qué palabra suele delatar esta falacia?",
+       "a": "«Verdadero», «auténtico» o «de verdad»."
+      },
+      {
+       "q": "¿Qué habría que hacer ante el contraejemplo?",
+       "a": "Aceptarlo y matizar la afirmación."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia",
+       "url": "https://es.wikipedia.org/wiki/Falacia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "key": "rh-05-rhythm",
-   "order": 5,
+   "order": 9,
    "title": "Repetición y ritmo",
+   "era": "Estilo",
    "description": "Figuras que hacen un mensaje memorable.",
    "affinity": [
     "public_speaking",
@@ -1794,8 +3106,9 @@
   },
   {
    "key": "rh-06-figures",
-   "order": 6,
+   "order": 10,
    "title": "Figuras de pensamiento",
+   "era": "Estilo",
    "description": "Metáfora, ironía, preguntas retóricas y cómo anticipar objeciones.",
    "affinity": [
     "persuasion",
@@ -2155,9 +3468,1680 @@
    ]
   },
   {
+   "key": "rh-12-figures-2",
+   "order": 11,
+   "title": "Figuras II: decir una cosa con otra",
+   "era": "Estilo",
+   "description": "Recursos que cambian el sentido para que una idea se vea.",
+   "affinity": [
+    "persuasion",
+    "storytelling",
+    "public_speaking"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Figuras II: decir una cosa con otra"
+   ],
+   "cards": [
+    {
+     "uid": "rh-12-01",
+     "type": "persuasive_device",
+     "title": "Metonimia",
+     "definition": "Nombrar una cosa con el nombre de otra con la que tiene relación.",
+     "explanation": "No compara, sustituye: la causa por el efecto, el lugar por la institución o el autor por la obra.",
+     "fields": {
+      "purpose": "Ser breve y dar concreción a algo abstracto.",
+      "when_useful": "En titulares, relatos y discursos ágiles.",
+      "when_inappropriate": "Si el público no conoce la relación, no se entiende."
+     },
+     "examples": [
+      {
+       "text": "«La Moncloa no ha respondido.» «Me he leído a Galdós entero.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Metonimia»?",
+       "a": "Nombrar una cosa con el nombre de otra con la que tiene relación."
+      },
+      {
+       "q": "«Se bebió dos copas.» ¿Qué sustituye a qué?",
+       "a": "El recipiente al contenido."
+      },
+      {
+       "q": "¿En qué se diferencia de la metáfora?",
+       "a": "La metáfora une por parecido; esta, por relación o cercanía."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-12-02",
+     "type": "persuasive_device",
+     "title": "Sinécdoque",
+     "definition": "Nombrar el todo por una parte o la parte por el todo.",
+     "explanation": "Escoge el trozo que mejor representa el conjunto.",
+     "fields": {
+      "purpose": "Hacer visible un conjunto con un detalle.",
+      "when_useful": "Para humanizar cifras y describir grupos.",
+      "when_inappropriate": "Reducir a una persona a una parte puede sonar despectivo."
+     },
+     "examples": [
+      {
+       "text": "«Hacen falta más manos en la cocina.» «Quinientas cabezas de ganado.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Sinécdoque»?",
+       "a": "Nombrar el todo por una parte o la parte por el todo."
+      },
+      {
+       "q": "«No tiene un techo donde dormir.» ¿Qué parte y qué todo?",
+       "a": "El techo por la casa entera."
+      },
+      {
+       "q": "Di «jugadores» con esta figura.",
+       "a": "«Necesitamos piernas frescas»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-12-03",
+     "type": "persuasive_device",
+     "title": "Oxímoron",
+     "definition": "Unir dos palabras que se contradicen en una sola expresión.",
+     "explanation": "El choque obliga a buscar un tercer sentido que las reconcilie.",
+     "fields": {
+      "purpose": "Expresar algo ambiguo con mucha economía.",
+      "when_useful": "En títulos y en la frase central de una idea.",
+      "when_inappropriate": "Muchos ya son tópicos: «secreto a voces» apenas sorprende."
+     },
+     "examples": [
+      {
+       "text": "«Un silencio ensordecedor.» «Una tragedia feliz.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Oxímoron»?",
+       "a": "Unir dos palabras que se contradicen en una sola expresión."
+      },
+      {
+       "q": "Inventa uno sobre las prisas.",
+       "a": "Por ejemplo, «una urgencia lentísima»."
+      },
+      {
+       "q": "¿En qué se diferencia de la antítesis?",
+       "a": "La antítesis enfrenta dos ideas; aquí los opuestos se funden en una expresión."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-12-04",
+     "type": "persuasive_device",
+     "title": "Paradoja",
+     "definition": "Afirmar algo que parece contradictorio y encierra una verdad.",
+     "explanation": "Hace pensar porque primero choca y luego encaja.",
+     "fields": {
+      "purpose": "Romper una idea dada por hecha.",
+      "when_useful": "Al empezar una charla o para resumir una lección.",
+      "when_inappropriate": "Si no se resuelve o no tiene fondo, suena a frase de taza."
+     },
+     "examples": [
+      {
+       "text": "«Cuanto más corro, más tarde llego.» «Vivo sin vivir en mí.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Paradoja»?",
+       "a": "Afirmar algo que parece contradictorio y encierra una verdad."
+      },
+      {
+       "q": "¿Qué debe ocurrir después de lanzarla?",
+       "a": "Que la explicación la resuelva y revele algo."
+      },
+      {
+       "q": "Escribe una sobre el ahorro.",
+       "a": "Por ejemplo, «lo barato me sale carísimo»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-12-05",
+     "type": "persuasive_device",
+     "title": "Personificación",
+     "definition": "Atribuir a objetos, animales o ideas rasgos humanos.",
+     "explanation": "Da voluntad y emociones a lo que no las tiene. También se llama prosopopeya.",
+     "fields": {
+      "purpose": "Dar vida a un problema abstracto.",
+      "when_useful": "Al contar historias o explicar conceptos.",
+      "when_inappropriate": "En un informe técnico puede restar seriedad."
+     },
+     "examples": [
+      {
+       "text": "«El despertador me odia.» «La ciudad bosteza a las siete.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Personificación»?",
+       "a": "Atribuir a objetos, animales o ideas rasgos humanos."
+      },
+      {
+       "q": "Aplícala a un presupuesto agotado.",
+       "a": "Por ejemplo, «el presupuesto pide auxilio desde abril»."
+      },
+      {
+       "q": "¿Con qué otro nombre se la conoce?",
+       "a": "Prosopopeya."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-12-06",
+     "type": "persuasive_device",
+     "title": "Alegoría",
+     "definition": "Desarrollar una metáfora a lo largo de todo un relato.",
+     "explanation": "Cada elemento de la historia representa otra cosa, de principio a fin.",
+     "fields": {
+      "purpose": "Explicar una idea compleja con una historia sencilla.",
+      "when_useful": "En discursos con moraleja y textos educativos.",
+      "when_inappropriate": "Si hay que traducir cada detalle, cansa."
+     },
+     "examples": [
+      {
+       "text": "Una fábula en la que la cigarra canta todo el verano y la hormiga guarda grano."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Alegoría»?",
+       "a": "Desarrollar una metáfora a lo largo de todo un relato."
+      },
+      {
+       "q": "¿Qué la distingue de una metáfora suelta?",
+       "a": "Que se mantiene y se desarrolla durante todo el texto."
+      },
+      {
+       "q": "¿Qué representa la hormiga en la fábula?",
+       "a": "La previsión y el trabajo."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-12-07",
+     "type": "persuasive_device",
+     "title": "Eufemismo",
+     "definition": "Sustituir una expresión dura por otra más suave.",
+     "explanation": "Puede ser cortesía o puede esconder responsabilidad.",
+     "fields": {
+      "purpose": "Decir algo delicado sin herir.",
+      "when_useful": "Al dar malas noticias o hablar de temas íntimos.",
+      "when_inappropriate": "Cuando oculta un hecho que el público necesita conocer."
+     },
+     "examples": [
+      {
+       "text": "«Vamos a prescindir de sus servicios.» «Pasó a mejor vida.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Eufemismo»?",
+       "a": "Sustituir una expresión dura por otra más suave."
+      },
+      {
+       "q": "Traduce «reajuste de plantilla».",
+       "a": "Despidos."
+      },
+      {
+       "q": "¿Cómo distingues cortesía de engaño?",
+       "a": "Si el otro sigue entendiendo lo que pasa, es cortesía."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-12-08",
+     "type": "persuasive_device",
+     "title": "Perífrasis",
+     "definition": "Decir con varias palabras lo que cabe en una.",
+     "explanation": "El rodeo destaca un rasgo de lo nombrado. En exceso, es paja.",
+     "fields": {
+      "purpose": "Evitar repeticiones o destacar una cualidad.",
+      "when_useful": "En semblanzas, presentaciones y crónicas.",
+      "when_inappropriate": "En instrucciones y correos: ahí hace falta ser directo."
+     },
+     "examples": [
+      {
+       "text": "«La ciudad de los rascacielos.» «El rey de la selva.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Perífrasis»?",
+       "a": "Decir con varias palabras lo que cabe en una."
+      },
+      {
+       "q": "¿Qué animal es «el mejor amigo del hombre»?",
+       "a": "El perro."
+      },
+      {
+       "q": "¿Cuándo pasa de adorno a relleno?",
+       "a": "Cuando no añade ningún rasgo que importe."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-13-figures-3",
+   "order": 12,
+   "title": "Figuras III: el orden de las palabras",
+   "era": "Estilo",
+   "description": "Recursos que se oyen: quitar, repetir y cortar.",
+   "affinity": [
+    "public_speaking",
+    "persuasion"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Figuras III: el orden de las palabras"
+   ],
+   "cards": [
+    {
+     "uid": "rh-13-01",
+     "type": "persuasive_device",
+     "title": "Asíndeton",
+     "definition": "Quitar las conjunciones entre los elementos de una serie.",
+     "explanation": "Acelera la frase y da sensación de urgencia.",
+     "fields": {
+      "purpose": "Dar velocidad y contundencia.",
+      "when_useful": "En remates y enumeraciones cortas.",
+      "when_inappropriate": "En explicaciones donde importa cómo se relacionan las partes."
+     },
+     "examples": [
+      {
+       "text": "«Llegué, vi, vencí.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Asíndeton»?",
+       "a": "Quitar las conjunciones entre los elementos de una serie."
+      },
+      {
+       "q": "Aplícalo a «abrimos y pintamos y vendimos».",
+       "a": "«Abrimos, pintamos, vendimos»."
+      },
+      {
+       "q": "¿Cuál es la figura contraria?",
+       "a": "El polisíndeton."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-13-02",
+     "type": "persuasive_device",
+     "title": "Polisíndeton",
+     "definition": "Repetir la conjunción más veces de las necesarias.",
+     "explanation": "Frena la frase y hace que cada elemento pese.",
+     "fields": {
+      "purpose": "Transmitir acumulación, cansancio o solemnidad.",
+      "when_useful": "Al relatar un esfuerzo largo.",
+      "when_inappropriate": "Con frases largas resulta infantil."
+     },
+     "examples": [
+      {
+       "text": "«Y llamó, y esperó, y volvió a llamar, y nadie abrió.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Polisíndeton»?",
+       "a": "Repetir la conjunción más veces de las necesarias."
+      },
+      {
+       "q": "¿Qué efecto produce frente a quitar las conjunciones?",
+       "a": "Frena y da peso; quitarlas acelera."
+      },
+      {
+       "q": "Describe un lunes con esta figura.",
+       "a": "Por ejemplo, «y suena el despertador, y llueve, y no hay café»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-13-03",
+     "type": "persuasive_device",
+     "title": "Elipsis",
+     "definition": "Omitir palabras que el público completa sin esfuerzo.",
+     "explanation": "Lo que falta se entiende por el contexto y la frase gana fuerza.",
+     "fields": {
+      "purpose": "Ganar rapidez y complicidad.",
+      "when_useful": "En lemas, titulares y cierres.",
+      "when_inappropriate": "Si el hueco admite dos lecturas."
+     },
+     "examples": [
+      {
+       "text": "«Lo bueno, si breve, dos veces bueno.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Elipsis»?",
+       "a": "Omitir palabras que el público completa sin esfuerzo."
+      },
+      {
+       "q": "¿Qué verbo falta en «Año nuevo, vida nueva»?",
+       "a": "Uno como «trae» o «empieza»."
+      },
+      {
+       "q": "¿Qué riesgo tiene?",
+       "a": "Que se complete de otra forma."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-13-04",
+     "type": "persuasive_device",
+     "title": "Hipérbaton",
+     "definition": "Alterar el orden habitual de las palabras.",
+     "explanation": "Lo que se mueve al principio o al final queda destacado.",
+     "fields": {
+      "purpose": "Resaltar una palabra o dar tono solemne.",
+      "when_useful": "En una frase clave, no en todo el texto.",
+      "when_inappropriate": "Hablando: forzado, dificulta entender."
+     },
+     "examples": [
+      {
+       "text": "«Volverán las oscuras golondrinas en tu balcón sus nidos a colgar.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Hipérbaton»?",
+       "a": "Alterar el orden habitual de las palabras."
+      },
+      {
+       "q": "Ordena de forma habitual el verso de las golondrinas.",
+       "a": "Las oscuras golondrinas volverán a colgar sus nidos en tu balcón."
+      },
+      {
+       "q": "¿Dónde colocas la palabra que quieres destacar?",
+       "a": "Al principio o al final de la frase."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-13-05",
+     "type": "persuasive_device",
+     "title": "Anadiplosis",
+     "definition": "Empezar una frase con la última palabra de la anterior.",
+     "explanation": "Encadena ideas como eslabones y sugiere que una lleva a la otra.",
+     "fields": {
+      "purpose": "Mostrar una cadena de causas.",
+      "when_useful": "Para explicar consecuencias paso a paso.",
+      "when_inappropriate": "Una cadena bonita puede ser una pendiente resbaladiza: comprueba cada paso."
+     },
+     "examples": [
+      {
+       "text": "«El miedo lleva a la prisa; la prisa lleva al error; el error lleva al miedo.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Anadiplosis»?",
+       "a": "Empezar una frase con la última palabra de la anterior."
+      },
+      {
+       "q": "Continúa: «Leer da ideas…».",
+       "a": "Por ejemplo, «las ideas dan preguntas; las preguntas dan ganas de leer»."
+      },
+      {
+       "q": "¿Qué falacia puede esconder?",
+       "a": "La pendiente resbaladiza."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-13-06",
+     "type": "persuasive_device",
+     "title": "Apóstrofe",
+     "definition": "Interrumpir el discurso para dirigirse a alguien o algo, presente o no.",
+     "explanation": "El público escucha como testigo y sube la emoción.",
+     "fields": {
+      "purpose": "Dar un pico de emoción o de humor.",
+      "when_useful": "En un momento muy elegido de un discurso.",
+      "when_inappropriate": "En contextos técnicos suena teatral."
+     },
+     "examples": [
+      {
+       "text": "«¡Oh, lunes, qué te he hecho yo!»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Apóstrofe»?",
+       "a": "Interrumpir el discurso para dirigirse a alguien o algo, presente o no."
+      },
+      {
+       "q": "¿A quién puede dirigirse?",
+       "a": "A una persona ausente, a una idea o a un objeto."
+      },
+      {
+       "q": "Dirígete a tu impresora.",
+       "a": "Por ejemplo, «impresora, ¿por qué hueles el miedo?»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-13-07",
+     "type": "persuasive_device",
+     "title": "Epifonema",
+     "definition": "Cerrar con una exclamación o sentencia que resume lo dicho.",
+     "explanation": "Condensa la lección en una frase que se puede repetir.",
+     "fields": {
+      "purpose": "Dejar una frase para el recuerdo.",
+      "when_useful": "Al final de una historia o de una parte.",
+      "when_inappropriate": "Si la historia ya lo dejaba claro, sobra."
+     },
+     "examples": [
+      {
+       "text": "Tras contar tres mudanzas en un año: «¡Cuánto pesa lo que no se usa!»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Epifonema»?",
+       "a": "Cerrar con una exclamación o sentencia que resume lo dicho."
+      },
+      {
+       "q": "¿Dónde se coloca?",
+       "a": "Al final, como cierre de lo anterior."
+      },
+      {
+       "q": "¿Qué debe cumplir para no sonar a sermón?",
+       "a": "Salir de lo contado, ser corto y no repetir lo obvio."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-13-08",
+     "type": "persuasive_device",
+     "title": "Reticencia",
+     "definition": "Dejar la frase sin terminar para que el público la complete.",
+     "explanation": "El silencio insinúa más que las palabras. También se llama aposiopesis.",
+     "fields": {
+      "purpose": "Crear tensión, humor o insinuación.",
+      "when_useful": "En relatos y monólogos.",
+      "when_inappropriate": "Cuando se necesita una respuesta clara."
+     },
+     "examples": [
+      {
+       "text": "«Si vuelve a llegar tarde, le juro que…»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Reticencia»?",
+       "a": "Dejar la frase sin terminar para que el público la complete."
+      },
+      {
+       "q": "¿Con qué otro nombre se conoce?",
+       "a": "Aposiopesis."
+      },
+      {
+       "q": "¿Qué signo la marca por escrito?",
+       "a": "Los puntos suspensivos."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Figura retórica",
+       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-14-storytelling",
+   "order": 13,
+   "title": "Contar historias que convencen",
+   "era": "Presentar y contar",
+   "description": "Personaje, conflicto, giro y sentido.",
+   "affinity": [
+    "storytelling",
+    "public_speaking",
+    "persuasion"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Contar historias que convencen"
+   ],
+   "cards": [
+    {
+     "uid": "rh-14-01",
+     "type": "technique",
+     "title": "Protagonista con un deseo",
+     "definition": "Presentar a una persona concreta que quiere algo.",
+     "explanation": "El público sigue a alguien, no a un tema. El deseo da dirección a la historia.",
+     "fields": {
+      "purpose": "Que importe lo que va a pasar.",
+      "when_useful": "Al explicar un producto, un cambio o una causa.",
+      "when_inappropriate": "Si el caso es inventado, dilo."
+     },
+     "examples": [
+      {
+       "text": "«Carmen, 58 años, quería una sola cosa: mandar un audio a su nieta.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Protagonista con un deseo»?",
+       "a": "Presentar a una persona concreta que quiere algo."
+      },
+      {
+       "q": "¿Qué dos datos necesitas en la primera frase?",
+       "a": "Quién es y qué quiere."
+      },
+      {
+       "q": "Convierte «los usuarios necesitan ayuda» en protagonista.",
+       "a": "«Julián lleva media hora buscando el botón de imprimir»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-14-02",
+     "type": "technique",
+     "title": "Conflicto",
+     "definition": "Mostrar qué se interpone entre la persona y lo que quiere.",
+     "explanation": "Sin obstáculo no hay historia, solo una lista de hechos.",
+     "fields": {
+      "purpose": "Crear tensión y ganas de saber más.",
+      "when_useful": "En anécdotas, casos de éxito y presentaciones.",
+      "when_inappropriate": "Exagerar el drama cuando los hechos son sencillos."
+     },
+     "examples": [
+      {
+       "text": "«Solo había un problema: el último tren había salido hacía diez minutos.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Conflicto»?",
+       "a": "Mostrar qué se interpone entre la persona y lo que quiere."
+      },
+      {
+       "q": "Tu anécdota es «fui, llegué y volví». ¿Qué falta?",
+       "a": "Un obstáculo."
+      },
+      {
+       "q": "¿Qué tipos de obstáculo puedes usar?",
+       "a": "Otra persona, las circunstancias, el tiempo o uno mismo."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-14-03",
+     "type": "technique",
+     "title": "Empezar en mitad de la acción",
+     "definition": "Abrir la historia en un momento intenso y explicar después.",
+     "explanation": "En latín, «in medias res». Evita los preámbulos que duermen.",
+     "fields": {
+      "purpose": "Captar la atención en la primera frase.",
+      "when_useful": "En charlas, entrevistas y presentaciones con poco tiempo.",
+      "when_inappropriate": "Si el público necesita contexto para no perderse."
+     },
+     "examples": [
+      {
+       "text": "«Eran las tres de la mañana y yo estaba dentro de una fuente, vestido de traje.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Empezar en mitad de la acción»?",
+       "a": "Abrir la historia en un momento intenso y explicar después."
+      },
+      {
+       "q": "¿Qué cortas de «Pues era un martes, había desayunado…»?",
+       "a": "Todo hasta el momento en que pasa algo."
+      },
+      {
+       "q": "¿Qué pregunta debe dejar la primera frase?",
+       "a": "«¿Cómo ha llegado hasta ahí?»"
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-14-04",
+     "type": "technique",
+     "title": "Detalle sensorial",
+     "definition": "Incluir algo que se ve, se oye, se toca o se huele.",
+     "explanation": "Un solo detalle exacto hace creíble toda la escena.",
+     "fields": {
+      "purpose": "Que el público imagine la escena.",
+      "when_useful": "En el momento clave de la historia.",
+      "when_inappropriate": "Acumular detalles que no sirven a la idea."
+     },
+     "examples": [
+      {
+       "text": "«Olía a café quemado y sonaba un fax que nadie quería mirar.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Detalle sensorial»?",
+       "a": "Incluir algo que se ve, se oye, se toca o se huele."
+      },
+      {
+       "q": "¿Cuántos detalles bastan por escena?",
+       "a": "Uno o dos bien elegidos."
+      },
+      {
+       "q": "Añade uno a «entré en la oficina».",
+       "a": "Por ejemplo, «entré en la oficina y solo se oía el aire acondicionado»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-14-05",
+     "type": "technique",
+     "title": "Punto de giro",
+     "definition": "El momento en que algo cambia y ya no se puede volver atrás.",
+     "explanation": "Divide la historia en antes y después. Es donde nace el sentido.",
+     "fields": {
+      "purpose": "Señalar qué provocó el cambio.",
+      "when_useful": "Al contar una decisión, un aprendizaje o un caso.",
+      "when_inappropriate": "Fabricar una revelación que no ocurrió."
+     },
+     "examples": [
+      {
+       "text": "«Entonces mi hija me preguntó: papá, ¿tú cuándo juegas?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Punto de giro»?",
+       "a": "El momento en que algo cambia y ya no se puede volver atrás."
+      },
+      {
+       "q": "¿Qué pasa si quitas este momento de tu historia?",
+       "a": "Que no cambia nada y deja de ser una historia."
+      },
+      {
+       "q": "Completa: «Todo iba bien hasta que…».",
+       "a": "Un hecho concreto que obligue a decidir."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-14-06",
+     "type": "technique",
+     "title": "Mostrar en vez de afirmar",
+     "definition": "Contar el hecho que demuestra la cualidad en lugar de nombrarla.",
+     "explanation": "«Era generoso» se olvida; lo que hizo se recuerda.",
+     "fields": {
+      "purpose": "Que el público saque la conclusión.",
+      "when_useful": "Al describir personas, equipos o valores.",
+      "when_inappropriate": "Cuando solo tienes veinte segundos: ahí afirma y sigue."
+     },
+     "examples": [
+      {
+       "text": "«Le dio su abrigo al chico y siguió andando en camisa, en enero.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Mostrar en vez de afirmar»?",
+       "a": "Contar el hecho que demuestra la cualidad en lugar de nombrarla."
+      },
+      {
+       "q": "Cambia «mi jefa es exigente» por un hecho.",
+       "a": "Por ejemplo, «mi jefa devolvió el informe siete veces»."
+      },
+      {
+       "q": "¿Por qué convence más?",
+       "a": "Porque la conclusión la saca quien escucha."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-14-07",
+     "type": "technique",
+     "title": "Diálogo breve",
+     "definition": "Reproducir una o dos frases tal como se dijeron.",
+     "explanation": "Rompe el monólogo y pone a los personajes en escena.",
+     "fields": {
+      "purpose": "Dar vida y ritmo al relato.",
+      "when_useful": "En el conflicto y en el giro.",
+      "when_inappropriate": "Poner en boca de otros frases que no dijeron."
+     },
+     "examples": [
+      {
+       "text": "«Me miró y dijo: ¿esto lo has hecho tú o te lo han hecho?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Diálogo breve»?",
+       "a": "Reproducir una o dos frases tal como se dijeron."
+      },
+      {
+       "q": "¿Cuántas frases conviene que tenga?",
+       "a": "Una o dos: es un relato, no una obra de teatro."
+      },
+      {
+       "q": "Pasa a diálogo «me dijo que no».",
+       "a": "«Me miró y dijo: ni hablar»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-14-08",
+     "type": "technique",
+     "title": "Cerrar con sentido",
+     "definition": "Terminar diciendo por qué has contado la historia.",
+     "explanation": "Une el relato con lo que el público debe pensar o hacer.",
+     "fields": {
+      "purpose": "Que la historia trabaje para tu idea.",
+      "when_useful": "Siempre que uses una historia en una presentación.",
+      "when_inappropriate": "Explicar tres moralejas distintas."
+     },
+     "examples": [
+      {
+       "text": "«Desde aquel día, antes de mandar un correo enfadado, espero a mañana.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Cerrar con sentido»?",
+       "a": "Terminar diciendo por qué has contado la historia."
+      },
+      {
+       "q": "¿Qué frase te ayuda a encontrar el cierre?",
+       "a": "«Cuento esto porque…»."
+      },
+      {
+       "q": "¿Cuántas ideas debe dejar una historia?",
+       "a": "Una."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "key": "rh-16-slides",
+   "order": 14,
+   "title": "Presentaciones y datos",
+   "era": "Presentar y contar",
+   "description": "Diapositivas que ayudan y cifras que se entienden.",
+   "affinity": [
+    "presentation",
+    "public_speaking",
+    "communication"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Presentaciones y datos"
+   ],
+   "cards": [
+    {
+     "uid": "rh-16-01",
+     "type": "technique",
+     "title": "Título que afirma",
+     "definition": "Escribir como título la conclusión y no el tema.",
+     "explanation": "«Ventas 2025» obliga a pensar; «Las ventas cayeron por el envío» ya informa.",
+     "fields": {
+      "purpose": "Que se entienda la diapositiva en tres segundos.",
+      "when_useful": "En informes, propuestas y resultados.",
+      "when_inappropriate": "Si buscas suspense, guarda la conclusión para el final."
+     },
+     "examples": [
+      {
+       "text": "«Los clientes se van en el segundo mes», en lugar de «Análisis de bajas»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Título que afirma»?",
+       "a": "Escribir como título la conclusión y no el tema."
+      },
+      {
+       "q": "Convierte «Encuesta de satisfacción» en un título que afirme.",
+       "a": "Por ejemplo, «Siete de cada diez repetirían»."
+      },
+      {
+       "q": "¿Qué prueba rápida le haces a tu presentación?",
+       "a": "Leer solo los títulos: deben contar la historia completa."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-16-02",
+     "type": "technique",
+     "title": "Una idea por diapositiva",
+     "definition": "Partir el contenido hasta que cada pantalla diga una sola cosa.",
+     "explanation": "Más diapositivas no significa más tiempo: significa menos confusión.",
+     "fields": {
+      "purpose": "Dirigir la atención.",
+      "when_useful": "Siempre que presentes en directo.",
+      "when_inappropriate": "En un documento para leer sin orador se puede condensar más."
+     },
+     "examples": [
+      {
+       "text": "Tres gráficas en una pantalla se convierten en tres pantallas de diez segundos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Una idea por diapositiva»?",
+       "a": "Partir el contenido hasta que cada pantalla diga una sola cosa."
+      },
+      {
+       "q": "¿Cómo sabes que hay dos ideas en una diapositiva?",
+       "a": "Porque necesitas una «y» para titularla."
+      },
+      {
+       "q": "¿Qué haces con el detalle que sobra?",
+       "a": "Pasarlo a un anexo o contarlo de viva voz."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-16-03",
+     "type": "technique",
+     "title": "Comparación que da escala",
+     "definition": "Traducir una cifra a algo que el público ya conoce.",
+     "explanation": "Un número suelto no dice si es mucho o poco.",
+     "fields": {
+      "purpose": "Hacer comprensible una magnitud.",
+      "when_useful": "Con cifras muy grandes, muy pequeñas o técnicas.",
+      "when_inappropriate": "Comparaciones forzadas o que exageran."
+     },
+     "examples": [
+      {
+       "text": "«Son 200 litros al día: una bañera llena por persona.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Comparación que da escala»?",
+       "a": "Traducir una cifra a algo que el público ya conoce."
+      },
+      {
+       "q": "¿Qué necesita una cifra para significar algo?",
+       "a": "Una referencia: antes, después o frente a qué."
+      },
+      {
+       "q": "Da escala a «perdemos 40 horas al mes».",
+       "a": "Una semana entera de trabajo de una persona."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-16-04",
+     "type": "technique",
+     "title": "Gráfica con un solo mensaje",
+     "definition": "Resaltar el dato que importa y apagar los demás.",
+     "explanation": "El color, una flecha o una etiqueta dirigen la vista antes que tu voz.",
+     "fields": {
+      "purpose": "Que se vea la conclusión sin buscarla.",
+      "when_useful": "Al enseñar tendencias o comparaciones.",
+      "when_inappropriate": "Si ocultas el contexto que matiza el dato."
+     },
+     "examples": [
+      {
+       "text": "Diez barras grises y una roja: la del mes en que cambió la tarifa."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Gráfica con un solo mensaje»?",
+       "a": "Resaltar el dato que importa y apagar los demás."
+      },
+      {
+       "q": "¿Qué dices antes de comentar una gráfica?",
+       "a": "Qué mide cada eje."
+      },
+      {
+       "q": "¿Cuántos colores fuertes usas?",
+       "a": "Uno, para lo que quieres que miren."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-16-05",
+     "type": "technique",
+     "title": "Resumen al principio",
+     "definition": "Decir la conclusión y lo que pides en el primer minuto.",
+     "explanation": "Quien decide suele tener poco tiempo. El resto de la charla lo justifica.",
+     "fields": {
+      "purpose": "Que el público escuche sabiendo para qué.",
+      "when_useful": "Con directivos, clientes y reuniones de decisión.",
+      "when_inappropriate": "En una historia o charla donde la sorpresa importa."
+     },
+     "examples": [
+      {
+       "text": "«Vengo a pediros dos personas más; os cuento por qué en cinco minutos.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Resumen al principio»?",
+       "a": "Decir la conclusión y lo que pides en el primer minuto."
+      },
+      {
+       "q": "¿Qué dos cosas van en el primer minuto?",
+       "a": "La conclusión y lo que pides."
+      },
+      {
+       "q": "¿Qué ganas si la reunión se corta a la mitad?",
+       "a": "Que ya han oído lo importante."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-16-06",
+     "type": "technique",
+     "title": "Ensayo en voz alta",
+     "definition": "Practicar de pie, hablando y con cronómetro.",
+     "explanation": "Leer en silencio engaña: en voz alta aparecen los atascos y el tiempo real.",
+     "fields": {
+      "purpose": "Detectar lo que no funciona antes que el público.",
+      "when_useful": "Antes de cualquier intervención importante.",
+      "when_inappropriate": "Memorizar palabra por palabra: un olvido te bloquea."
+     },
+     "examples": [
+      {
+       "text": "Ensayas tres veces y descubres que la introducción dura cuatro minutos de diez."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Ensayo en voz alta»?",
+       "a": "Practicar de pie, hablando y con cronómetro."
+      },
+      {
+       "q": "¿Qué partes ensayas más?",
+       "a": "El inicio, las transiciones y el cierre."
+      },
+      {
+       "q": "¿Qué mides en el ensayo?",
+       "a": "El tiempo y los puntos donde te trabas."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-16-07",
+     "type": "technique",
+     "title": "Preguntas difíciles preparadas",
+     "definition": "Escribir antes las tres preguntas que no quieres que te hagan.",
+     "explanation": "Si tienes respuesta para las peores, las demás no asustan.",
+     "fields": {
+      "purpose": "Responder con calma y con datos.",
+      "when_useful": "En propuestas, defensas y ruedas de prensa.",
+      "when_inappropriate": "Responder a la pregunta que traías preparada y no a la que te hacen."
+     },
+     "examples": [
+      {
+       "text": "«¿Y si sale mal?», «¿cuánto cuesta de verdad?», «¿por qué no se hizo antes?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Preguntas difíciles preparadas»?",
+       "a": "Escribir antes las tres preguntas que no quieres que te hagan."
+      },
+      {
+       "q": "¿A quién le pides que te las haga?",
+       "a": "A alguien que no esté de acuerdo contigo."
+      },
+      {
+       "q": "¿Cuántas líneas debe tener cada respuesta?",
+       "a": "Dos o tres: respuesta, dato y vuelta a tu idea."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-16-08",
+     "type": "technique",
+     "title": "Plan sin pantalla",
+     "definition": "Tener lista una versión que funcione si falla el proyector.",
+     "explanation": "Obliga a saber qué es esencial. También sirve si te recortan el tiempo.",
+     "fields": {
+      "purpose": "No depender de la técnica.",
+      "when_useful": "En sitios que no conoces y en directo.",
+      "when_inappropriate": "Si tu contenido es visual por naturaleza, lleva copia impresa."
+     },
+     "examples": [
+      {
+       "text": "Falla el cable, dejas el mando en la mesa y lo cuentas con tres ideas y una pizarra."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Plan sin pantalla»?",
+       "a": "Tener lista una versión que funcione si falla el proyector."
+      },
+      {
+       "q": "¿Qué tres cosas contarías si te dejan dos minutos?",
+       "a": "El problema, la propuesta y lo que pides."
+      },
+      {
+       "q": "¿Qué llevas siempre por si acaso?",
+       "a": "Una copia del archivo y tus ideas clave en papel."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "key": "rh-21-impromptu",
+   "order": 15,
+   "title": "Improvisar con estructura",
+   "era": "Presentar y contar",
+   "description": "Moldes para hablar bien cuando nadie te ha avisado.",
+   "affinity": [
+    "public_speaking",
+    "communication",
+    "debate"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Improvisar con estructura"
+   ],
+   "cards": [
+    {
+     "uid": "rh-21-01",
+     "type": "technique",
+     "title": "Pasado, presente, futuro",
+     "definition": "Ordenar una respuesta en cómo era, cómo es y cómo será.",
+     "explanation": "Sirve para casi cualquier tema porque el orden ya lo conoce todo el mundo.",
+     "fields": {
+      "purpose": "Tener orden sin preparación.",
+      "when_useful": "Al presentarte, brindar o resumir un proyecto.",
+      "when_inappropriate": "Si te piden una opinión: ahí usa una estructura de argumento."
+     },
+     "examples": [
+      {
+       "text": "«Empezamos tres en un garaje, hoy somos veinte y el año que viene abrimos en Lisboa.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Pasado, presente, futuro»?",
+       "a": "Ordenar una respuesta en cómo era, cómo es y cómo será."
+      },
+      {
+       "q": "Úsalo para presentar tu trabajo en tres frases.",
+       "a": "Qué hacías, qué haces y hacia dónde vas."
+      },
+      {
+       "q": "¿Por qué se sigue con facilidad?",
+       "a": "Porque es el orden natural del tiempo."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-21-02",
+     "type": "technique",
+     "title": "¿Qué? ¿Y qué? ¿Y ahora qué?",
+     "definition": "Contar el hecho, por qué importa y qué hay que hacer.",
+     "explanation": "Obliga a no quedarse en el dato.",
+     "fields": {
+      "purpose": "Informar y mover a la acción.",
+      "when_useful": "En reuniones, avisos y resúmenes.",
+      "when_inappropriate": "Cuando no toca proponer nada, como en un pésame."
+     },
+     "examples": [
+      {
+       "text": "«Han cancelado el tren. Perdemos la firma. Propongo hacerla por vídeo a las once.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «¿Qué? ¿Y qué? ¿Y ahora qué?»?",
+       "a": "Contar el hecho, por qué importa y qué hay que hacer."
+      },
+      {
+       "q": "Aplícalo a «la web está caída».",
+       "a": "«La web está caída; no entran pedidos; avisamos a soporte y publicamos un aviso»."
+      },
+      {
+       "q": "¿Qué parte se suele olvidar?",
+       "a": "La segunda: por qué importa."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-21-03",
+     "type": "technique",
+     "title": "Por un lado, por otro",
+     "definition": "Dar los dos ángulos y terminar con tu postura.",
+     "explanation": "Muestra criterio. Sin la conclusión, parece indecisión.",
+     "fields": {
+      "purpose": "Opinar con matices sobre algo complicado.",
+      "when_useful": "Ante preguntas trampa o temas divisivos.",
+      "when_inappropriate": "Cuando los dos lados no pesan lo mismo: dilo."
+     },
+     "examples": [
+      {
+       "text": "«Es caro y tardará. También es lo único que resuelve el problema. Yo lo haría.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Por un lado, por otro»?",
+       "a": "Dar los dos ángulos y terminar con tu postura."
+      },
+      {
+       "q": "¿Con qué debe terminar siempre?",
+       "a": "Con tu postura."
+      },
+      {
+       "q": "Aplícalo a «¿oficina o casa?».",
+       "a": "Una ventaja de cada una y tu elección con motivo."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-21-04",
+     "type": "technique",
+     "title": "Ganar tiempo con honestidad",
+     "definition": "Usar unos segundos para pensar sin rellenar con palabras vacías.",
+     "explanation": "Repetir la pregunta, pedir un ejemplo o decir «dame un segundo» es legítimo.",
+     "fields": {
+      "purpose": "Contestar mejor en lugar de más rápido.",
+      "when_useful": "Ante preguntas inesperadas.",
+      "when_inappropriate": "Hacerlo en cada pregunta."
+     },
+     "examples": [
+      {
+       "text": "«Déjame pensarlo un momento, que quiero contestarte bien.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Ganar tiempo con honestidad»?",
+       "a": "Usar unos segundos para pensar sin rellenar con palabras vacías."
+      },
+      {
+       "q": "¿Qué haces con el silencio mientras piensas?",
+       "a": "Sostenerlo con calma, sin «eh…»."
+      },
+      {
+       "q": "Da dos formas de ganar unos segundos.",
+       "a": "Repetir la pregunta con tus palabras o pedir un ejemplo."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-21-05",
+     "type": "technique",
+     "title": "Puente",
+     "definition": "Pasar de la pregunta a lo que sí puedes aportar.",
+     "explanation": "Primero respondes lo que sabes y después enlazas. Saltarse la respuesta es esquivar.",
+     "fields": {
+      "purpose": "Mantener útil la conversación.",
+      "when_useful": "En entrevistas y turnos de preguntas.",
+      "when_inappropriate": "Para evitar una pregunta justa."
+     },
+     "examples": [
+      {
+       "text": "«No tengo la cifra exacta. Lo que sí puedo decirte es cómo la calculamos.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Puente»?",
+       "a": "Pasar de la pregunta a lo que sí puedes aportar."
+      },
+      {
+       "q": "¿Qué va antes del enlace?",
+       "a": "Una respuesta breve a lo que te han preguntado."
+      },
+      {
+       "q": "¿Qué falacia parece si no respondes?",
+       "a": "La pista falsa."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-21-06",
+     "type": "technique",
+     "title": "Decir «no lo sé» bien",
+     "definition": "Reconocer que no lo sabes y decir cómo lo averiguarás.",
+     "explanation": "Inventar se paga caro. Un «no lo sé» con plan suma credibilidad.",
+     "fields": {
+      "purpose": "Proteger tu credibilidad.",
+      "when_useful": "Ante datos que no tienes.",
+      "when_inappropriate": "Si es algo que deberías llevar preparado."
+     },
+     "examples": [
+      {
+       "text": "«No lo sé. Lo miro esta tarde y te escribo antes de las seis.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Decir «no lo sé» bien»?",
+       "a": "Reconocer que no lo sabes y decir cómo lo averiguarás."
+      },
+      {
+       "q": "¿Qué dos cosas añades al «no lo sé»?",
+       "a": "Qué vas a hacer y para cuándo."
+      },
+      {
+       "q": "¿Qué pierdes si inventas un dato?",
+       "a": "La confianza en todo lo demás que dijiste."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-21-07",
+     "type": "technique",
+     "title": "Brindis en tres frases",
+     "definition": "Contar un momento, decir qué revela de la persona y alzar la copa.",
+     "explanation": "Uno concreto emociona más que diez elogios.",
+     "fields": {
+      "purpose": "Salir bien de un compromiso con emoción.",
+      "when_useful": "En bodas, despedidas y cumpleaños.",
+      "when_inappropriate": "Bromas privadas que solo entienden dos."
+     },
+     "examples": [
+      {
+       "text": "«Marta me prestó su coche el día que la conocí. Así es ella. ¡Por Marta!»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Brindis en tres frases»?",
+       "a": "Contar un momento, decir qué revela de la persona y alzar la copa."
+      },
+      {
+       "q": "¿Cuál es la frase central?",
+       "a": "Lo que ese momento dice de la persona."
+      },
+      {
+       "q": "¿Cuánto debe durar?",
+       "a": "Menos de un minuto."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-21-08",
+     "type": "technique",
+     "title": "Presentación de ascensor",
+     "definition": "Explicar qué haces, para quién y qué cambia, en treinta segundos.",
+     "explanation": "No busca vender: busca que pregunten.",
+     "fields": {
+      "purpose": "Abrir una conversación.",
+      "when_useful": "En encuentros profesionales.",
+      "when_inappropriate": "Recitarla como un anuncio."
+     },
+     "examples": [
+      {
+       "text": "«Ayudo a panaderías pequeñas a no tirar pan: calculamos cuánto hornear cada día.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Presentación de ascensor»?",
+       "a": "Explicar qué haces, para quién y qué cambia, en treinta segundos."
+      },
+      {
+       "q": "¿Qué tres datos lleva?",
+       "a": "Qué haces, para quién y qué cambia."
+      },
+      {
+       "q": "¿Cómo sabes que ha funcionado?",
+       "a": "Porque te hacen una pregunta."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
    "key": "rh-07-applied",
-   "order": 7,
+   "order": 16,
    "title": "Persuasión aplicada",
+   "era": "Persuadir, negociar y debatir",
    "description": "Recursos prácticos para presentaciones y propuestas.",
    "affinity": [
     "persuasion",
@@ -2470,9 +5454,325 @@
    ]
   },
   {
+   "key": "rh-17-negotiation",
+   "order": 17,
+   "title": "Negociar",
+   "era": "Persuadir, negociar y debatir",
+   "description": "Preparar, proponer y ceder sin perder de vista lo que buscas.",
+   "affinity": [
+    "negotiation",
+    "persuasion",
+    "argumentation"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Negociar"
+   ],
+   "cards": [
+    {
+     "uid": "rh-17-01",
+     "type": "communication_principle",
+     "title": "Posiciones e intereses",
+     "definition": "Distinguir lo que se pide de la razón por la que se pide.",
+     "explanation": "Dos posturas opuestas pueden esconder intereses compatibles.",
+     "fields": {
+      "purpose": "Encontrar soluciones que la postura inicial tapaba.",
+      "when_useful": "Cuando la discusión se estanca en «quiero» y «no puedo».",
+      "when_inappropriate": "Si solo hay un precio que repartir y nada más en juego."
+     },
+     "examples": [
+      {
+       "text": "Dos personas quieren la última naranja: una para zumo y otra para rallar la piel."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Posiciones e intereses»?",
+       "a": "Distinguir lo que se pide de la razón por la que se pide."
+      },
+      {
+       "q": "¿Qué pregunta descubre el interés?",
+       "a": "«¿Para qué lo necesitas?»"
+      },
+      {
+       "q": "En el caso de la naranja, ¿cuál era el interés de cada uno?",
+       "a": "El zumo y la piel."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-17-02",
+     "type": "communication_principle",
+     "title": "Mejor alternativa (BATNA)",
+     "definition": "Lo que harás si no hay acuerdo.",
+     "explanation": "Marca tu poder real: cuanto mejor sea tu plan B, menos necesitas ceder. Las siglas vienen del inglés.",
+     "fields": {
+      "purpose": "Saber cuándo levantarte de la mesa.",
+      "when_useful": "Antes de cualquier negociación importante.",
+      "when_inappropriate": "Presumir de un plan B que no existe."
+     },
+     "examples": [
+      {
+       "text": "Tienes otra oferta de trabajo firmada antes de pedir un aumento."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Mejor alternativa (BATNA)»?",
+       "a": "Lo que harás si no hay acuerdo."
+      },
+      {
+       "q": "¿Qué mejora más tu posición antes de sentarte?",
+       "a": "Mejorar tu alternativa."
+      },
+      {
+       "q": "¿Cuándo rechazas un acuerdo?",
+       "a": "Cuando es peor que tu alternativa."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-17-03",
+     "type": "communication_principle",
+     "title": "Precio de reserva",
+     "definition": "El límite a partir del cual prefieres no cerrar el trato.",
+     "explanation": "Se fija antes y con la cabeza fría, a partir de tu mejor alternativa.",
+     "fields": {
+      "purpose": "No aceptar un mal acuerdo por cansancio.",
+      "when_useful": "En compras, ventas y sueldos.",
+      "when_inappropriate": "Revelarlo pronto: te quedarás justo en él."
+     },
+     "examples": [
+      {
+       "text": "Vendes un coche y decides de antemano que por menos de 4.000 te lo quedas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Precio de reserva»?",
+       "a": "El límite a partir del cual prefieres no cerrar el trato."
+      },
+      {
+       "q": "¿Cuándo se decide?",
+       "a": "Antes de empezar a negociar."
+      },
+      {
+       "q": "¿De qué depende?",
+       "a": "De lo buena que sea tu alternativa."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-17-04",
+     "type": "communication_principle",
+     "title": "Zona de posible acuerdo",
+     "definition": "El espacio entre lo máximo que paga uno y lo mínimo que acepta el otro.",
+     "explanation": "Si los límites no se cruzan, no hay trato posible aunque haya buena voluntad.",
+     "fields": {
+      "purpose": "Saber si merece la pena seguir.",
+      "when_useful": "Al valorar una oferta con cifras.",
+      "when_inappropriate": "Suponer que existe sin haber preguntado nada."
+     },
+     "examples": [
+      {
+       "text": "Quien vende acepta desde 900 y quien compra paga hasta 1.100: hay 200 de margen."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Zona de posible acuerdo»?",
+       "a": "El espacio entre lo máximo que paga uno y lo mínimo que acepta el otro."
+      },
+      {
+       "q": "Uno acepta desde 500 y el otro paga hasta 450. ¿Hay acuerdo?",
+       "a": "No, salvo que entren otros elementos además del precio."
+      },
+      {
+       "q": "¿Cómo se crea espacio cuando no lo hay?",
+       "a": "Añadiendo otros temas: plazos, garantía o servicio."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-17-05",
+     "type": "technique",
+     "title": "Primera oferta con motivo",
+     "definition": "Poner una cifra inicial ambiciosa y explicar de dónde sale.",
+     "explanation": "La primera cifra atrae a las siguientes. El motivo la hace creíble.",
+     "fields": {
+      "purpose": "Situar la conversación en tu terreno.",
+      "when_useful": "Si conoces bien los precios habituales.",
+      "when_inappropriate": "Si no tienes información: escucha primero."
+     },
+     "examples": [
+      {
+       "text": "«Pido 2.400: es lo que cobran dos personas con mi puesto en empresas parecidas.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Primera oferta con motivo»?",
+       "a": "Poner una cifra inicial ambiciosa y explicar de dónde sale."
+      },
+      {
+       "q": "¿Qué acompaña siempre a una cifra ambiciosa?",
+       "a": "Una razón comprobable."
+      },
+      {
+       "q": "¿Qué haces si el otro lanza una cifra absurda?",
+       "a": "No discutirla: volver a tus datos y proponer la tuya."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-17-06",
+     "type": "technique",
+     "title": "Concesión condicionada",
+     "definition": "Ceder solo a cambio de algo.",
+     "explanation": "«Si tú…, entonces yo…» enseña que cada cesión tiene valor.",
+     "fields": {
+      "purpose": "Avanzar sin regalar.",
+      "when_useful": "Cuando te piden un descuento o más plazo.",
+      "when_inappropriate": "Con detalles mínimos: parecerás tacaño."
+     },
+     "examples": [
+      {
+       "text": "«Si firmamos dos años, os bajo un diez por ciento.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Concesión condicionada»?",
+       "a": "Ceder solo a cambio de algo."
+      },
+      {
+       "q": "Te piden rebaja. ¿Cómo respondes sin decir que no?",
+       "a": "«Puedo hacerlo si pagáis por adelantado»."
+      },
+      {
+       "q": "¿Qué palabra va primero en la frase, la condición o la concesión?",
+       "a": "La condición."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-17-07",
+     "type": "technique",
+     "title": "Criterio objetivo",
+     "definition": "Apoyarse en una referencia ajena a las dos partes.",
+     "explanation": "Cambia el pulso de voluntades por una pregunta: qué es lo justo aquí.",
+     "fields": {
+      "purpose": "Desatascar sin que nadie pierda la cara.",
+      "when_useful": "En precios, repartos y normas de convivencia.",
+      "when_inappropriate": "Elegir solo la referencia que te conviene."
+     },
+     "examples": [
+      {
+       "text": "«Miremos a cuánto se han vendido los tres últimos pisos del edificio.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Criterio objetivo»?",
+       "a": "Apoyarse en una referencia ajena a las dos partes."
+      },
+      {
+       "q": "Da dos criterios para fijar un alquiler.",
+       "a": "Precios de la zona y el índice oficial, si lo hay."
+      },
+      {
+       "q": "¿Por qué ayuda a ceder?",
+       "a": "Porque se cede ante una regla y no ante la otra persona."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-17-08",
+     "type": "technique",
+     "title": "Ampliar antes de repartir",
+     "definition": "Buscar varias opciones antes de discutir quién se queda qué.",
+     "explanation": "Lo que para uno es barato puede valer mucho para el otro.",
+     "fields": {
+      "purpose": "Aumentar el valor del acuerdo.",
+      "when_useful": "Cuando hay más de un tema sobre la mesa.",
+      "when_inappropriate": "Con plazos muy cortos y un único tema."
+     },
+     "examples": [
+      {
+       "text": "La empresa no puede subir el sueldo, pero sí dar dos días de teletrabajo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Ampliar antes de repartir»?",
+       "a": "Buscar varias opciones antes de discutir quién se queda qué."
+      },
+      {
+       "q": "¿Qué regla ayuda en la lluvia de opciones?",
+       "a": "Proponer sin comprometerse todavía."
+      },
+      {
+       "q": "Un cliente no puede pagar más. ¿Qué más podría darte?",
+       "a": "Plazo, una recomendación o un contrato más largo."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
    "key": "rh-08-debate",
-   "order": 8,
+   "order": 18,
    "title": "Debate y réplica",
+   "era": "Persuadir, negociar y debatir",
    "description": "Técnicas para responder bien bajo presión.",
    "affinity": [
     "debate",
@@ -2780,6 +6080,281 @@
       "ruta de inicio",
       "convención práctica"
      ]
+    }
+   ]
+  },
+  {
+   "key": "rh-23-debate-topics",
+   "order": 19,
+   "title": "Temas para debatir",
+   "era": "Persuadir, negociar y debatir",
+   "description": "Ocho cuestiones con buenas razones a cada lado. Defiende las dos.",
+   "affinity": [
+    "debate",
+    "argumentation",
+    "critical_thinking"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Temas para debatir"
+   ],
+   "cards": [
+    {
+     "uid": "rh-23-01",
+     "type": "debate_topic",
+     "title": "¿Jornada laboral de cuatro días?",
+     "definition": "Trabajar un día menos por el mismo sueldo.",
+     "explanation": "A favor: descanso, menos bajas y mejor concentración. En contra: coste en servicios con turnos y riesgo de apretar lo mismo en menos días.",
+     "fields": {
+      "purpose": "Practicar la defensa de las dos posturas.",
+      "when_useful": "Con dos personas y dos minutos por turno.",
+      "when_inappropriate": "Si se convierte en hablar de tu jefe."
+     },
+     "examples": [
+      {
+       "text": "Caso útil: compara una agencia de diseño con un hospital."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Da la mejor razón a favor y la mejor en contra.",
+       "a": "A favor, descanso y concentración; en contra, el coste en servicios con turnos."
+      },
+      {
+       "q": "¿Qué dato pedirías antes de decidir?",
+       "a": "Qué pasó con la producción y las bajas donde se probó."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-23-02",
+     "type": "debate_topic",
+     "title": "¿Móviles fuera del colegio?",
+     "definition": "Prohibir el teléfono durante toda la jornada escolar.",
+     "explanation": "A favor: atención y convivencia en el recreo. En contra: se pierde la ocasión de enseñar a usarlo y complica avisos a familias.",
+     "fields": {
+      "purpose": "Aprender a matizar una norma general.",
+      "when_useful": "Para entrenar el «depende de».",
+      "when_inappropriate": "Si se reduce a «en mis tiempos»."
+     },
+     "examples": [
+      {
+       "text": "Caso útil: distingue primaria de bachillerato."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Propón una postura intermedia.",
+       "a": "Guardado en clase y recreo, con uso guiado en actividades concretas."
+      },
+      {
+       "q": "¿Qué supuesto hay en «el móvil los distrae»?",
+       "a": "Que sin móvil atenderían más."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-23-03",
+     "type": "debate_topic",
+     "title": "¿Teletrabajo como derecho?",
+     "definition": "Que quien pueda trabajar desde casa lo decida por sí mismo.",
+     "explanation": "A favor: conciliación, menos desplazamientos. En contra: aprendizaje de los nuevos y vínculo del equipo.",
+     "fields": {
+      "purpose": "Buscar intereses detrás de posturas.",
+      "when_useful": "Para practicar negociación además de debate.",
+      "when_inappropriate": "Generalizar a trabajos que no se pueden hacer en casa."
+     },
+     "examples": [
+      {
+       "text": "Caso útil: piensa en alguien que empieza su primer empleo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué interés comparten empresa y empleado?",
+       "a": "Que el trabajo salga bien y la gente no se vaya."
+      },
+      {
+       "q": "¿Qué concesión condicionada propondrías?",
+       "a": "«Tres días en casa si hay dos fijos juntos»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-23-04",
+     "type": "debate_topic",
+     "title": "¿Votar debería ser obligatorio?",
+     "definition": "Que no acudir a las urnas tenga una sanción.",
+     "explanation": "A favor: resultados más representativos. En contra: abstenerse también es una expresión y se puede votar sin interés.",
+     "fields": {
+      "purpose": "Separar principios de consecuencias.",
+      "when_useful": "Para debatir con respeto un asunto de valores.",
+      "when_inappropriate": "Si deriva en a quién vota cada uno."
+     },
+     "examples": [
+      {
+       "text": "Caso útil: distingue obligar a acudir de obligar a elegir."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuál es el principio en juego en contra?",
+       "a": "La libertad de no participar."
+      },
+      {
+       "q": "¿Qué dato ayudaría a la postura a favor?",
+       "a": "Cómo cambia la participación donde es obligatorio."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-23-05",
+     "type": "debate_topic",
+     "title": "¿Exámenes o trabajos?",
+     "definition": "Qué evalúa mejor lo aprendido.",
+     "explanation": "A favor del examen: condiciones iguales y recordar sin ayuda. A favor del trabajo: profundidad y tiempo para pensar.",
+     "fields": {
+      "purpose": "Distinguir qué mide cada herramienta.",
+      "when_useful": "Para afinar definiciones antes de discutir.",
+      "when_inappropriate": "Si se discute por gusto personal."
+     },
+     "examples": [
+      {
+       "text": "Caso útil: compara evaluar a un cirujano y a un periodista."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué hay que definir primero?",
+       "a": "Qué se quiere medir."
+      },
+      {
+       "q": "Da una solución que combine ambos.",
+       "a": "Trabajo con defensa oral."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-23-06",
+     "type": "debate_topic",
+     "title": "¿Centro de la ciudad sin coches?",
+     "definition": "Cerrar el centro al tráfico privado.",
+     "explanation": "A favor: aire, ruido y espacio para caminar. En contra: acceso de residentes, reparto y personas con movilidad reducida.",
+     "fields": {
+      "purpose": "Defender una medida contando con los afectados.",
+      "when_useful": "Para practicar la pregunta por otra perspectiva.",
+      "when_inappropriate": "Tratarlo como guerra entre conductores y peatones."
+     },
+     "examples": [
+      {
+       "text": "Caso útil: piensa en una fontanera con su furgoneta."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué excepción incluirías?",
+       "a": "Residentes, servicios, reparto y movilidad reducida."
+      },
+      {
+       "q": "¿Qué objeción anticiparías primero?",
+       "a": "La de los comercios que temen perder clientes."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-23-07",
+     "type": "debate_topic",
+     "title": "¿Deberes en casa?",
+     "definition": "Que los niños tengan tarea después de clase.",
+     "explanation": "A favor: práctica y autonomía. En contra: desigualdad según la ayuda en casa y menos tiempo para jugar.",
+     "fields": {
+      "purpose": "Discutir cantidad y tipo, no solo sí o no.",
+      "when_useful": "Para salir de un falso dilema.",
+      "when_inappropriate": "Juzgar a las familias."
+     },
+     "examples": [
+      {
+       "text": "Caso útil: diferencia leer media hora de hacer cincuenta cuentas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué falso dilema hay que evitar?",
+       "a": "Elegir entre muchos deberes o ninguno."
+      },
+      {
+       "q": "¿Qué argumento de igualdad se usa en contra?",
+       "a": "Que no todos tienen ayuda ni espacio en casa."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-23-08",
+     "type": "debate_topic",
+     "title": "¿Zoos sí o zoos no?",
+     "definition": "Mantener animales salvajes en parques zoológicos.",
+     "explanation": "A favor: conservación de especies y educación. En contra: bienestar del animal y dudas sobre cuánto se aprende.",
+     "fields": {
+      "purpose": "Comparar valores que chocan.",
+      "when_useful": "Para practicar definiciones y excepciones.",
+      "when_inappropriate": "Usar una foto triste como única prueba."
+     },
+     "examples": [
+      {
+       "text": "Caso útil: separa un centro de recuperación de un zoo urbano."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué apelación emocional es fácil de usar mal?",
+       "a": "La imagen de un animal solo, sin decir si es un caso típico."
+      },
+      {
+       "q": "¿Qué criterio objetivo propondrías?",
+       "a": "Las condiciones de vida y los resultados en conservación."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": []
     }
    ]
   }

@@ -140,7 +140,7 @@ mod tests {
     fn bundled_tasks_are_valid_and_cover_the_programme() {
         let f = parse(BUNDLED_TASKS).unwrap();
         assert_eq!(problems(&f), Vec::<String>::new());
-        assert_eq!(f.tasks.len(), 48);
+        assert_eq!(f.tasks.len(), 72);
         let pack = parse_pack(BUNDLED[0].1).unwrap();
         let programme: Vec<&str> = pack
             .modules
@@ -148,7 +148,7 @@ mod tests {
             .filter(|m| m.era.as_deref().is_some_and(|e| e.starts_with("B2 ·")))
             .map(|m| m.key.as_str())
             .collect();
-        assert_eq!(programme.len(), 24);
+        assert_eq!(programme.len(), 36);
         for key in programme {
             let n = f.tasks.iter().filter(|t| t.module == key).count();
             assert_eq!(n, 2, "{key}");
@@ -158,7 +158,7 @@ mod tests {
     #[test]
     fn useful_expressions_are_shown_as_they_are_said() {
         let all = tasks("english");
-        assert_eq!(all.len(), 48);
+        assert_eq!(all.len(), 72);
         assert!(all.iter().all(|t| t.useful.len() >= 2));
         assert!(all
             .iter()

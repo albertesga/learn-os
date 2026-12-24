@@ -9890,8 +9890,1058 @@
    ]
   },
   {
-   "key": "en-52-anecdotes",
+   "key": "en-71-favours",
    "order": 30,
+   "title": "Pedir favores y decir que no",
+   "level": "B1–B2",
+   "era": "B2 · Hablar con soltura",
+   "description": "Pedir algo sin imponer y negarte sin quedar mal.",
+   "affinity": [
+    "social_english",
+    "speaking",
+    "natural_expressions"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Pedir favores y decir que no"
+   ],
+   "cards": [
+    {
+     "uid": "en-71-01",
+     "type": "conversation_pattern",
+     "title": "Could you do me a favour?",
+     "definition": "¿Me haces un favor?",
+     "explanation": "«Do a favour», nunca «make a favour». Di después el favor concreto.",
+     "fields": {
+      "english_text": "Could you do me a favour?",
+      "spanish_meaning": "¿Me haces un favor?",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Could you do me a favour and water my plants?",
+       "translation": "¿Me haces un favor y me riegas las plantas?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¿Me haces un favor?»?",
+       "a": "Could you do me a favour?"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Me haces un favor y me riegas las plantas?»",
+       "a": "Could you do me a favour and water my plants?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-71-02",
+     "type": "conversation_pattern",
+     "title": "I was wondering if you could…",
+     "definition": "Quería preguntarte si podrías…",
+     "explanation": "El pasado suaviza la petición, aunque hables de ahora. Le sigue infinitivo sin «to».",
+     "fields": {
+      "english_text": "I was wondering if you could…",
+      "spanish_meaning": "Quería preguntarte si podrías…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I was wondering if you could help me move on Saturday.",
+       "translation": "Quería preguntarte si podrías ayudarme con la mudanza el sábado."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Quería preguntarte si podrías…»?",
+       "a": "I was wondering if you could…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Quería preguntarte si podrías ayudarme con la mudanza el sábado.»",
+       "a": "I was wondering if you could help me move on Saturday."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-71-03",
+     "type": "conversation_pattern",
+     "title": "if it's not too much trouble",
+     "definition": "si no es mucha molestia",
+     "explanation": "Cierra una petición con cortesía. «Trouble» aquí es molestia, no problema.",
+     "fields": {
+      "english_text": "if it's not too much trouble",
+      "spanish_meaning": "si no es mucha molestia",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Could you drop me at the station, if it's not too much trouble?",
+       "translation": "¿Podrías dejarme en la estación, si no es mucha molestia?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «si no es mucha molestia»?",
+       "a": "if it's not too much trouble"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Podrías dejarme en la estación, si no es mucha molestia?»",
+       "a": "Could you drop me at the station, if it's not too much trouble?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-71-04",
+     "type": "conversation_pattern",
+     "title": "Would you mind waiting…?",
+     "definition": "¿Te importaría esperar…?",
+     "explanation": "«Would you mind» va con -ing. Para aceptar se contesta «not at all» o «of course not».",
+     "fields": {
+      "english_text": "Would you mind waiting…?",
+      "spanish_meaning": "¿Te importaría esperar…?",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Would you mind waiting outside for a minute?",
+       "translation": "¿Te importaría esperar fuera un minuto?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¿Te importaría esperar…?»?",
+       "a": "Would you mind waiting…?"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Te importaría esperar fuera un minuto?»",
+       "a": "Would you mind waiting outside for a minute?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-71-05",
+     "type": "conversation_pattern",
+     "title": "I'd love to, but…",
+     "definition": "Me encantaría, pero…",
+     "explanation": "El no más amable: primero el interés, luego el motivo, corto.",
+     "fields": {
+      "english_text": "I'd love to, but…",
+      "spanish_meaning": "Me encantaría, pero…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'd love to, but I've already got plans that evening.",
+       "translation": "Me encantaría, pero ya tengo planes esa noche."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Me encantaría, pero…»?",
+       "a": "I'd love to, but…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Me encantaría, pero ya tengo planes esa noche.»",
+       "a": "I'd love to, but I've already got plans that evening."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-71-06",
+     "type": "conversation_pattern",
+     "title": "I'm afraid I can't make it",
+     "definition": "Me temo que no puedo ir",
+     "explanation": "«Make it» es poder ir o llegar a tiempo. «I'm afraid» no habla de miedo.",
+     "fields": {
+      "english_text": "I'm afraid I can't make it",
+      "spanish_meaning": "Me temo que no puedo ir",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'm afraid I can't make it to dinner on Friday.",
+       "translation": "Me temo que no puedo ir a la cena del viernes."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Me temo que no puedo ir»?",
+       "a": "I'm afraid I can't make it"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Me temo que no puedo ir a la cena del viernes.»",
+       "a": "I'm afraid I can't make it to dinner on Friday."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-71-07",
+     "type": "conversation_pattern",
+     "title": "Can I take a rain check?",
+     "definition": "¿Lo dejamos para otro día?",
+     "explanation": "Rechazas ahora y dejas la puerta abierta. Es sobre todo americano.",
+     "fields": {
+      "english_text": "Can I take a rain check?",
+      "spanish_meaning": "¿Lo dejamos para otro día?",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "I'm exhausted tonight, can I take a rain check?",
+       "translation": "Esta noche estoy agotado, ¿lo dejamos para otro día?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¿Lo dejamos para otro día?»?",
+       "a": "Can I take a rain check?"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Esta noche estoy agotado, ¿lo dejamos para otro día?»",
+       "a": "I'm exhausted tonight, can I take a rain check?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-71-08",
+     "type": "expression",
+     "title": "have a lot on",
+     "definition": "tener mucho lío",
+     "explanation": "«On» aquí es tener cosas en marcha. Se usa mucho para explicar un no. Más británico que americano.",
+     "fields": {
+      "english_text": "have a lot on",
+      "spanish_meaning": "tener mucho lío",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "I have a lot on this week, so maybe next Monday.",
+       "translation": "Esta semana tengo mucho lío, así que quizá el lunes que viene."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «tener mucho lío»?",
+       "a": "have a lot on"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Esta semana tengo mucho lío, así que quizá el lunes que viene.»",
+       "a": "I have a lot on this week, so maybe next Monday."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-71-09",
+     "type": "conversation_pattern",
+     "title": "I owe you one",
+     "definition": "Te debo una",
+     "explanation": "Agradece un favor y promete devolverlo.",
+     "fields": {
+      "english_text": "I owe you one",
+      "spanish_meaning": "Te debo una",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "Thanks for covering for me, I owe you one.",
+       "translation": "Gracias por cubrirme, te debo una."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Te debo una»?",
+       "a": "I owe you one"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Gracias por cubrirme, te debo una.»",
+       "a": "Thanks for covering for me, I owe you one."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-71-10",
+     "type": "conversation_pattern",
+     "title": "It's no trouble at all",
+     "definition": "No es ninguna molestia",
+     "explanation": "Respuesta a quien se disculpa por pedirte algo.",
+     "fields": {
+      "english_text": "It's no trouble at all",
+      "spanish_meaning": "No es ninguna molestia",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Of course I'll pick you up, it's no trouble at all.",
+       "translation": "Claro que te recojo, no es ninguna molestia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «No es ninguna molestia»?",
+       "a": "It's no trouble at all"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Claro que te recojo, no es ninguna molestia.»",
+       "a": "Of course I'll pick you up, it's no trouble at all."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "en-72-misunderstandings",
+   "order": 31,
+   "title": "Aclarar malentendidos",
+   "level": "B1–B2",
+   "era": "B2 · Hablar con soltura",
+   "description": "Arreglar una conversación que se ha torcido: explicar qué querías decir y pedir que te lo expliquen.",
+   "affinity": [
+    "speaking",
+    "social_english",
+    "fluency"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Aclarar malentendidos"
+   ],
+   "cards": [
+    {
+     "uid": "en-72-01",
+     "type": "conversation_pattern",
+     "title": "That's not what I meant",
+     "definition": "No quería decir eso",
+     "explanation": "«Meant» se pronuncia /ment/. Después, vuelve a decirlo de otra forma.",
+     "fields": {
+      "english_text": "That's not what I meant",
+      "spanish_meaning": "No quería decir eso",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Sorry, that's not what I meant, your idea is good.",
+       "translation": "Perdona, no quería decir eso, tu idea es buena."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «No quería decir eso»?",
+       "a": "That's not what I meant"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Perdona, no quería decir eso, tu idea es buena.»",
+       "a": "Sorry, that's not what I meant, your idea is good."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-72-02",
+     "type": "conversation_pattern",
+     "title": "Don't get me wrong,…",
+     "definition": "No me malinterpretes,…",
+     "explanation": "Avisa antes de una crítica. Suele seguir algo positivo y después «but».",
+     "fields": {
+      "english_text": "Don't get me wrong,…",
+      "spanish_meaning": "No me malinterpretes,…",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "Don't get me wrong, I like him, but he talks too much.",
+       "translation": "No me malinterpretes, me cae bien, pero habla demasiado."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «No me malinterpretes,…»?",
+       "a": "Don't get me wrong,…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «No me malinterpretes, me cae bien, pero habla demasiado.»",
+       "a": "Don't get me wrong, I like him, but he talks too much."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-72-03",
+     "type": "conversation_pattern",
+     "title": "What do you mean by that?",
+     "definition": "¿Qué quieres decir con eso?",
+     "explanation": "Pide que se explique. El tono decide si suena a curiosidad o a enfado.",
+     "fields": {
+      "english_text": "What do you mean by that?",
+      "spanish_meaning": "¿Qué quieres decir con eso?",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "You said it was interesting. What do you mean by that?",
+       "translation": "Has dicho que era interesante. ¿Qué quieres decir con eso?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¿Qué quieres decir con eso?»?",
+       "a": "What do you mean by that?"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Has dicho que era interesante. ¿Qué quieres decir con eso?»",
+       "a": "You said it was interesting. What do you mean by that?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-72-04",
+     "type": "conversation_pattern",
+     "title": "If I understood you correctly,…",
+     "definition": "Si te he entendido bien,…",
+     "explanation": "Repite con tus palabras lo que has oído, para que te corrijan.",
+     "fields": {
+      "english_text": "If I understood you correctly,…",
+      "spanish_meaning": "Si te he entendido bien,…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "If I understood you correctly, we have to pay twice.",
+       "translation": "Si te he entendido bien, tenemos que pagar dos veces."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Si te he entendido bien,…»?",
+       "a": "If I understood you correctly,…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Si te he entendido bien, tenemos que pagar dos veces.»",
+       "a": "If I understood you correctly, we have to pay twice."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-72-05",
+     "type": "conversation_pattern",
+     "title": "We're talking at cross purposes",
+     "definition": "Estamos hablando de cosas distintas",
+     "explanation": "Cada uno habla de un asunto sin darse cuenta. Más británico que americano.",
+     "fields": {
+      "english_text": "We're talking at cross purposes",
+      "spanish_meaning": "Estamos hablando de cosas distintas",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I think we're talking at cross purposes, I meant the other flat.",
+       "translation": "Creo que estamos hablando de cosas distintas, yo decía el otro piso."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Estamos hablando de cosas distintas»?",
+       "a": "We're talking at cross purposes"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Creo que estamos hablando de cosas distintas, yo decía el otro piso.»",
+       "a": "I think we're talking at cross purposes, I meant the other flat."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-72-06",
+     "type": "conversation_pattern",
+     "title": "I must have misheard",
+     "definition": "Debo de haber oído mal",
+     "explanation": "Echas la culpa a tu oído y no a la otra persona.",
+     "fields": {
+      "english_text": "I must have misheard",
+      "spanish_meaning": "Debo de haber oído mal",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Did you say fifty? I must have misheard.",
+       "translation": "¿Has dicho cincuenta? Debo de haber oído mal."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Debo de haber oído mal»?",
+       "a": "I must have misheard"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Has dicho cincuenta? Debo de haber oído mal.»",
+       "a": "Did you say fifty? I must have misheard."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-72-07",
+     "type": "phrasal_verb",
+     "title": "mix up",
+     "definition": "confundir (una cosa con otra)",
+     "explanation": "Separable: «I mixed them up». El nombre es «a mix-up».",
+     "fields": {
+      "english_text": "mix up",
+      "spanish_meaning": "confundir (una cosa con otra)",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I always mix up their names.",
+       "translation": "Siempre confundo sus nombres."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «confundir (una cosa con otra)»?",
+       "a": "mix up"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Siempre confundo sus nombres.»",
+       "a": "I always mix up their names."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-72-08",
+     "type": "conversation_pattern",
+     "title": "I didn't mean to upset you",
+     "definition": "No quería molestarte",
+     "explanation": "«Mean to» más infinitivo es tener la intención. Le va bien un «sorry» delante.",
+     "fields": {
+      "english_text": "I didn't mean to upset you",
+      "spanish_meaning": "No quería molestarte",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'm sorry, I didn't mean to upset you.",
+       "translation": "Lo siento, no quería molestarte."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «No quería molestarte»?",
+       "a": "I didn't mean to upset you"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Lo siento, no quería molestarte.»",
+       "a": "I'm sorry, I didn't mean to upset you."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-72-09",
+     "type": "phrasal_verb",
+     "title": "clear up",
+     "definition": "aclarar",
+     "explanation": "Para dudas, confusiones y malentendidos. Del tiempo, es despejarse.",
+     "fields": {
+      "english_text": "clear up",
+      "spanish_meaning": "aclarar",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I called her to clear up the confusion.",
+       "translation": "La llamé para aclarar la confusión."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «aclarar»?",
+       "a": "clear up"
+      },
+      {
+       "q": "Di la frase entera en inglés: «La llamé para aclarar la confusión.»",
+       "a": "I called her to clear up the confusion."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-72-10",
+     "type": "conversation_pattern",
+     "title": "No hard feelings",
+     "definition": "Sin rencores",
+     "explanation": "Cierra una discusión. Como pregunta, busca hacer las paces.",
+     "fields": {
+      "english_text": "No hard feelings",
+      "spanish_meaning": "Sin rencores",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "We disagreed, but no hard feelings.",
+       "translation": "No estuvimos de acuerdo, pero sin rencores."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Sin rencores»?",
+       "a": "No hard feelings"
+      },
+      {
+       "q": "Di la frase entera en inglés: «No estuvimos de acuerdo, pero sin rencores.»",
+       "a": "We disagreed, but no hard feelings."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "en-73-short-replies",
+   "order": 32,
+   "title": "Respuestas cortas que suenan naturales",
+   "level": "B1–B2",
+   "era": "B2 · Hablar con soltura",
+   "description": "Contestar en dos o tres palabras, como se hace al hablar.",
+   "affinity": [
+    "natural_expressions",
+    "social_english",
+    "fluency"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Respuestas cortas que suenan naturales"
+   ],
+   "cards": [
+    {
+     "uid": "en-73-01",
+     "type": "conversation_pattern",
+     "title": "I suppose so",
+     "definition": "Supongo que sí",
+     "explanation": "Un sí con pocas ganas. El negativo es «I suppose not».",
+     "fields": {
+      "english_text": "I suppose so",
+      "spanish_meaning": "Supongo que sí",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Do we have to go? Well, I suppose so.",
+       "translation": "¿Tenemos que ir? Bueno, supongo que sí."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Supongo que sí»?",
+       "a": "I suppose so"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Tenemos que ir? Bueno, supongo que sí.»",
+       "a": "Do we have to go? Well, I suppose so."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-73-02",
+     "type": "conversation_pattern",
+     "title": "Not that I know of",
+     "definition": "Que yo sepa, no",
+     "explanation": "Niegas sin asegurarlo del todo.",
+     "fields": {
+      "english_text": "Not that I know of",
+      "spanish_meaning": "Que yo sepa, no",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Has anyone called? Not that I know of.",
+       "translation": "¿Ha llamado alguien? Que yo sepa, no."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Que yo sepa, no»?",
+       "a": "Not that I know of"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Ha llamado alguien? Que yo sepa, no.»",
+       "a": "Has anyone called? Not that I know of."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-73-03",
+     "type": "conversation_pattern",
+     "title": "I'm afraid not",
+     "definition": "Me temo que no",
+     "explanation": "Un no educado. Nunca «I'm not afraid», que es «no tengo miedo».",
+     "fields": {
+      "english_text": "I'm afraid not",
+      "spanish_meaning": "Me temo que no",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Is there any coffee left? I'm afraid not.",
+       "translation": "¿Queda café? Me temo que no."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Me temo que no»?",
+       "a": "I'm afraid not"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Queda café? Me temo que no.»",
+       "a": "Is there any coffee left? I'm afraid not."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-73-04",
+     "type": "conversation_pattern",
+     "title": "So do I y neither do I",
+     "definition": "Yo también y yo tampoco",
+     "explanation": "Repite el auxiliar del otro: «I can't.» «Neither can I.» Si no hay, usa «do», «does» o «did».",
+     "fields": {
+      "english_text": "So do I y neither do I",
+      "spanish_meaning": "Yo también y yo tampoco",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "You hate queues? So do I.",
+       "translation": "¿Odias las colas? Yo también."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Yo también y yo tampoco»?",
+       "a": "So do I y neither do I"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Odias las colas? Yo también.»",
+       "a": "You hate queues? So do I."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-73-05",
+     "type": "conversation_pattern",
+     "title": "It's up to you",
+     "definition": "Tú decides",
+     "explanation": "Deja la decisión al otro. También: «It's up to him».",
+     "fields": {
+      "english_text": "It's up to you",
+      "spanish_meaning": "Tú decides",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "We can walk or take a taxi, it's up to you.",
+       "translation": "Podemos ir andando o en taxi, tú decides."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Tú decides»?",
+       "a": "It's up to you"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Podemos ir andando o en taxi, tú decides.»",
+       "a": "We can walk or take a taxi, it's up to you."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-73-06",
+     "type": "conversation_pattern",
+     "title": "I couldn't care less",
+     "definition": "Me da exactamente igual",
+     "explanation": "Desinterés total. Puede sonar brusco: cuidado con quién lo usas.",
+     "fields": {
+      "english_text": "I couldn't care less",
+      "spanish_meaning": "Me da exactamente igual",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "What they think? I couldn't care less.",
+       "translation": "¿Lo que piensen? Me da exactamente igual."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Me da exactamente igual»?",
+       "a": "I couldn't care less"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Lo que piensen? Me da exactamente igual.»",
+       "a": "What they think? I couldn't care less."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-73-07",
+     "type": "conversation_pattern",
+     "title": "Fair enough",
+     "definition": "Me parece razonable, vale",
+     "explanation": "Aceptas un argumento aunque no te convenza del todo.",
+     "fields": {
+      "english_text": "Fair enough",
+      "spanish_meaning": "Me parece razonable, vale",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "You're tired? Fair enough, let's go tomorrow.",
+       "translation": "¿Estás cansado? Vale, me parece razonable, vamos mañana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Me parece razonable, vale»?",
+       "a": "Fair enough"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Estás cansado? Vale, me parece razonable, vamos mañana.»",
+       "a": "You're tired? Fair enough, let's go tomorrow."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-73-08",
+     "type": "conversation_pattern",
+     "title": "I'm easy",
+     "definition": "A mí me da igual, me adapto",
+     "explanation": "Cualquier opción te vale. Sobre todo británico. Añade «you choose»: suelto puede tener un doble sentido sexual.",
+     "fields": {
+      "english_text": "I'm easy",
+      "spanish_meaning": "A mí me da igual, me adapto",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "Pizza or sushi? I'm easy, you choose.",
+       "translation": "¿Pizza o sushi? A mí me da igual, elige tú."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «A mí me da igual, me adapto»?",
+       "a": "I'm easy"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Pizza o sushi? A mí me da igual, elige tú.»",
+       "a": "Pizza or sushi? I'm easy, you choose."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-73-09",
+     "type": "conversation_pattern",
+     "title": "Now and then",
+     "definition": "De vez en cuando",
+     "explanation": "Responde a «how often». También se oye «every now and then».",
+     "fields": {
+      "english_text": "Now and then",
+      "spanish_meaning": "De vez en cuando",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Do I still play? Now and then, with old friends.",
+       "translation": "¿Que si sigo jugando? De vez en cuando, con viejos amigos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «De vez en cuando»?",
+       "a": "Now and then"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Que si sigo jugando? De vez en cuando, con viejos amigos.»",
+       "a": "Do I still play? Now and then, with old friends."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-73-10",
+     "type": "conversation_pattern",
+     "title": "You can say that again!",
+     "definition": "¡Y que lo digas!",
+     "explanation": "Acuerdo total con lo que acaba de decir otro. No pide que lo repita.",
+     "fields": {
+      "english_text": "You can say that again!",
+      "spanish_meaning": "¡Y que lo digas!",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "It's freezing in here! You can say that again!",
+       "translation": "¡Aquí hace un frío que pela! ¡Y que lo digas!"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¡Y que lo digas!»?",
+       "a": "You can say that again!"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¡Aquí hace un frío que pela! ¡Y que lo digas!»",
+       "a": "It's freezing in here! You can say that again!"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "en-52-anecdotes",
+   "order": 33,
    "title": "Contar una anécdota con detalle",
    "level": "B1–B2",
    "era": "B2 · Contar y describir",
@@ -10241,7 +11291,7 @@
   },
   {
    "key": "en-53-describing-people",
-   "order": 31,
+   "order": 34,
    "title": "Describir a personas",
    "level": "B1–B2",
    "era": "B2 · Contar y describir",
@@ -10591,7 +11641,7 @@
   },
   {
    "key": "en-54-places",
-   "order": 32,
+   "order": 35,
    "title": "Describir lugares y experiencias",
    "level": "B1–B2",
    "era": "B2 · Contar y describir",
@@ -10941,7 +11991,7 @@
   },
   {
    "key": "en-55-regrets",
-   "order": 33,
+   "order": 36,
    "title": "Pasado, cambios y arrepentimientos",
    "level": "B1–B2",
    "era": "B2 · Contar y describir",
@@ -11291,7 +12341,7 @@
   },
   {
    "key": "en-56-reviews",
-   "order": 34,
+   "order": 37,
    "title": "Recomendar series, libros y películas",
    "level": "B1–B2",
    "era": "B2 · Contar y describir",
@@ -11640,8 +12690,1058 @@
    ]
   },
   {
+   "key": "en-74-telling-news",
+   "order": 38,
+   "title": "Contar noticias y lo que te han dicho",
+   "level": "B1–B2",
+   "era": "B2 · Contar y describir",
+   "description": "Pasar una noticia: de quién viene, cuánto te fías y qué pasó.",
+   "affinity": [
+    "speaking",
+    "grammar",
+    "natural_expressions"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Contar noticias y lo que te han dicho"
+   ],
+   "cards": [
+    {
+     "uid": "en-74-01",
+     "type": "conversation_pattern",
+     "title": "Have you heard about…?",
+     "definition": "¿Te has enterado de lo de…?",
+     "explanation": "Abre una noticia. Con «about» es el asunto; «hear from» es tener noticias de alguien.",
+     "fields": {
+      "english_text": "Have you heard about…?",
+      "spanish_meaning": "¿Te has enterado de lo de…?",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Have you heard about the fire on Main Street?",
+       "translation": "¿Te has enterado de lo del incendio de Main Street?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¿Te has enterado de lo de…?»?",
+       "a": "Have you heard about…?"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Te has enterado de lo del incendio de Main Street?»",
+       "a": "Have you heard about the fire on Main Street?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-74-02",
+     "type": "conversation_pattern",
+     "title": "Guess what!",
+     "definition": "¡A que no sabes qué!",
+     "explanation": "Crea expectación. El otro contesta «What?» y entonces lo cuentas.",
+     "fields": {
+      "english_text": "Guess what!",
+      "spanish_meaning": "¡A que no sabes qué!",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "Guess what! We're having a baby.",
+       "translation": "¡A que no sabes qué! Vamos a tener un bebé."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¡A que no sabes qué!»?",
+       "a": "Guess what!"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¡A que no sabes qué! Vamos a tener un bebé.»",
+       "a": "Guess what! We're having a baby."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-74-03",
+     "type": "conversation_pattern",
+     "title": "Apparently,…",
+     "definition": "Por lo visto,…",
+     "explanation": "Cuentas algo que has oído, sin confirmarlo.",
+     "fields": {
+      "english_text": "Apparently,…",
+      "spanish_meaning": "Por lo visto,…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Apparently, they're closing the cinema.",
+       "translation": "Por lo visto, van a cerrar el cine."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Por lo visto,…»?",
+       "a": "Apparently,…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Por lo visto, van a cerrar el cine.»",
+       "a": "Apparently, they're closing the cinema."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-74-04",
+     "type": "conversation_pattern",
+     "title": "A little bird told me",
+     "definition": "Me lo ha dicho un pajarito",
+     "explanation": "No dices quién te lo contó, con humor.",
+     "fields": {
+      "english_text": "A little bird told me",
+      "spanish_meaning": "Me lo ha dicho un pajarito",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "A little bird told me it's your birthday.",
+       "translation": "Me ha dicho un pajarito que es tu cumpleaños."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Me lo ha dicho un pajarito»?",
+       "a": "A little bird told me"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Me ha dicho un pajarito que es tu cumpleaños.»",
+       "a": "A little bird told me it's your birthday."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-74-05",
+     "type": "grammar_rule",
+     "title": "Say y tell al contar conversaciones",
+     "definition": "Contar lo que dijo alguien",
+     "explanation": "Para contar lo dicho, «tell» lleva persona: «he told me that…». «Say» no: «he said that…» o «he said to me». Sin persona, solo expresiones fijas: «tell the truth», «tell a story».",
+     "fields": {
+      "english_text": "Say y tell al contar conversaciones",
+      "spanish_meaning": "Contar lo que dijo alguien"
+     },
+     "examples": [
+      {
+       "text": "She told me that she was leaving.",
+       "translation": "Me dijo que se iba."
+      }
+     ],
+     "notes": "Patrón: tell + persona + that…; say + that…",
+     "questions": [
+      {
+       "q": "¿Qué falla en «He said me the truth»?",
+       "a": "«Say» no lleva la persona detrás, y «the truth» va con «tell»: «He told me the truth»."
+      },
+      {
+       "q": "Di la frase entera en inglés: «Me dijo que se iba.»",
+       "a": "She told me that she was leaving."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-74-06",
+     "type": "grammar_rule",
+     "title": "He was like,…",
+     "definition": "Contar un diálogo al hablar",
+     "explanation": "En una charla, «be like» presenta lo que alguien dijo o pensó. Muy informal: no lo escribas en un correo.",
+     "fields": {
+      "english_text": "He was like,…",
+      "spanish_meaning": "Contar un diálogo al hablar"
+     },
+     "examples": [
+      {
+       "text": "And he was like, \"Are you serious?\"",
+       "translation": "Y él en plan: «¿Lo dices en serio?»."
+      }
+     ],
+     "notes": "Patrón: sujeto + be like + frase tal cual",
+     "questions": [
+      {
+       "q": "¿Cómo contarías «y yo en plan: no puede ser»?",
+       "a": "And I was like, \"No way!\""
+      },
+      {
+       "q": "Di la frase entera en inglés: «Y él en plan: «¿Lo dices en serio?».»",
+       "a": "And he was like, \"Are you serious?\""
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-74-07",
+     "type": "conversation_pattern",
+     "title": "Word has it that…",
+     "definition": "Se rumorea que…",
+     "explanation": "Un rumor, sin fuente. Le sigue una frase completa.",
+     "fields": {
+      "english_text": "Word has it that…",
+      "spanish_meaning": "Se rumorea que…",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "Word has it that the boss is leaving.",
+       "translation": "Se rumorea que el jefe se va."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Se rumorea que…»?",
+       "a": "Word has it that…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Se rumorea que el jefe se va.»",
+       "a": "Word has it that the boss is leaving."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-74-08",
+     "type": "conversation_pattern",
+     "title": "I heard it from a friend",
+     "definition": "Me enteré por un amigo",
+     "explanation": "Di la fuente. «Hear from» con persona; «hear about» con el asunto.",
+     "fields": {
+      "english_text": "I heard it from a friend",
+      "spanish_meaning": "Me enteré por un amigo",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "It isn't official, I heard it from a friend.",
+       "translation": "No es oficial, me enteré por un amigo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Me enteré por un amigo»?",
+       "a": "I heard it from a friend"
+      },
+      {
+       "q": "Di la frase entera en inglés: «No es oficial, me enteré por un amigo.»",
+       "a": "It isn't official, I heard it from a friend."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-74-09",
+     "type": "conversation_pattern",
+     "title": "You'll never guess who I ran into",
+     "definition": "No te vas a creer a quién me encontré",
+     "explanation": "«Run into» es encontrarse con alguien por casualidad.",
+     "fields": {
+      "english_text": "You'll never guess who I ran into",
+      "spanish_meaning": "No te vas a creer a quién me encontré",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "You'll never guess who I ran into at the airport.",
+       "translation": "No te vas a creer a quién me encontré en el aeropuerto."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «No te vas a creer a quién me encontré»?",
+       "a": "You'll never guess who I ran into"
+      },
+      {
+       "q": "Di la frase entera en inglés: «No te vas a creer a quién me encontré en el aeropuerto.»",
+       "a": "You'll never guess who I ran into at the airport."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-74-10",
+     "type": "conversation_pattern",
+     "title": "Keep it to yourself",
+     "definition": "No se lo cuentes a nadie",
+     "explanation": "Pides discreción. El pronombre cambia: «he kept it to himself».",
+     "fields": {
+      "english_text": "Keep it to yourself",
+      "spanish_meaning": "No se lo cuentes a nadie",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'm changing jobs, but keep it to yourself.",
+       "translation": "Voy a cambiar de trabajo, pero no se lo cuentes a nadie."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «No se lo cuentes a nadie»?",
+       "a": "Keep it to yourself"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Voy a cambiar de trabajo, pero no se lo cuentes a nadie.»",
+       "a": "I'm changing jobs, but keep it to yourself."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "en-75-wellbeing",
+   "order": 39,
+   "title": "Hablar de cómo estás de verdad",
+   "level": "B1–B2",
+   "era": "B2 · Contar y describir",
+   "description": "Ir más allá de «I'm fine»: cansancio, agobio, ánimo y apoyo.",
+   "affinity": [
+    "speaking",
+    "vocabulary",
+    "social_english"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Hablar de cómo estás de verdad"
+   ],
+   "cards": [
+    {
+     "uid": "en-75-01",
+     "type": "expression",
+     "title": "be under a lot of pressure",
+     "definition": "estar muy presionado",
+     "explanation": "También «put someone under pressure». Presión de fuera; «stressed» es cómo te sientes.",
+     "fields": {
+      "english_text": "be under a lot of pressure",
+      "spanish_meaning": "estar muy presionado",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "She's under a lot of pressure at work.",
+       "translation": "Está muy presionada en el trabajo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «estar muy presionado»?",
+       "a": "be under a lot of pressure"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Está muy presionada en el trabajo.»",
+       "a": "She's under a lot of pressure at work."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-75-02",
+     "type": "word",
+     "title": "overwhelmed",
+     "definition": "desbordado, abrumado",
+     "explanation": "Por demasiadas cosas o emociones. La situación es «overwhelming».",
+     "fields": {
+      "english_text": "overwhelmed",
+      "spanish_meaning": "desbordado, abrumado",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I felt overwhelmed during my first week.",
+       "translation": "Me sentí desbordado la primera semana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «desbordado, abrumado»?",
+       "a": "overwhelmed"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Me sentí desbordado la primera semana.»",
+       "a": "I felt overwhelmed during my first week."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-75-03",
+     "type": "expression",
+     "title": "feel down",
+     "definition": "estar de bajón",
+     "explanation": "Tristeza pasajera y cotidiana. No es un diagnóstico.",
+     "fields": {
+      "english_text": "feel down",
+      "spanish_meaning": "estar de bajón",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "I've been feeling down since the summer ended.",
+       "translation": "Estoy de bajón desde que acabó el verano."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «estar de bajón»?",
+       "a": "feel down"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Estoy de bajón desde que acabó el verano.»",
+       "a": "I've been feeling down since the summer ended."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-75-04",
+     "type": "phrasal_verb",
+     "title": "wind down",
+     "definition": "relajarse poco a poco",
+     "explanation": "Bajar el ritmo al final del día. «Wind» rima con «mind».",
+     "fields": {
+      "english_text": "wind down",
+      "spanish_meaning": "relajarse poco a poco",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I read for a while to wind down.",
+       "translation": "Leo un rato para relajarme."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «relajarse poco a poco»?",
+       "a": "wind down"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Leo un rato para relajarme.»",
+       "a": "I read for a while to wind down."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-75-05",
+     "type": "expression",
+     "title": "take my mind off things",
+     "definition": "distraerme, dejar de pensar en los problemas",
+     "explanation": "Cambia el posesivo: «take your mind off it».",
+     "fields": {
+      "english_text": "take my mind off things",
+      "spanish_meaning": "distraerme, dejar de pensar en los problemas",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Running helps me take my mind off things.",
+       "translation": "Correr me ayuda a distraerme."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «distraerme, dejar de pensar en los problemas»?",
+       "a": "take my mind off things"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Correr me ayuda a distraerme.»",
+       "a": "Running helps me take my mind off things."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-75-06",
+     "type": "expression",
+     "title": "have a lot on my plate",
+     "definition": "tener demasiadas cosas entre manos",
+     "explanation": "Imagen de un plato lleno. Se entiende igual en el trabajo y en casa.",
+     "fields": {
+      "english_text": "have a lot on my plate",
+      "spanish_meaning": "tener demasiadas cosas entre manos",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "I can't join the team, I have a lot on my plate.",
+       "translation": "No puedo unirme al equipo, tengo demasiadas cosas entre manos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «tener demasiadas cosas entre manos»?",
+       "a": "have a lot on my plate"
+      },
+      {
+       "q": "Di la frase entera en inglés: «No puedo unirme al equipo, tengo demasiadas cosas entre manos.»",
+       "a": "I can't join the team, I have a lot on my plate."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-75-07",
+     "type": "phrasal_verb",
+     "title": "open up",
+     "definition": "abrirse, contar lo que sientes",
+     "explanation": "«Open up to someone about something».",
+     "fields": {
+      "english_text": "open up",
+      "spanish_meaning": "abrirse, contar lo que sientes",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "It took him years to open up about it.",
+       "translation": "Tardó años en abrirse y hablar de ello."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «abrirse, contar lo que sientes»?",
+       "a": "open up"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Tardó años en abrirse y hablar de ello.»",
+       "a": "It took him years to open up about it."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-75-08",
+     "type": "conversation_pattern",
+     "title": "I'm here if you need to talk",
+     "definition": "Aquí me tienes si necesitas hablar",
+     "explanation": "Ofrece apoyo sin dar consejos.",
+     "fields": {
+      "english_text": "I'm here if you need to talk",
+      "spanish_meaning": "Aquí me tienes si necesitas hablar",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "No pressure, but I'm here if you need to talk.",
+       "translation": "Sin presión, pero aquí me tienes si necesitas hablar."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Aquí me tienes si necesitas hablar»?",
+       "a": "I'm here if you need to talk"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Sin presión, pero aquí me tienes si necesitas hablar.»",
+       "a": "No pressure, but I'm here if you need to talk."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-75-09",
+     "type": "conversation_pattern",
+     "title": "It's been one of those days",
+     "definition": "Hoy ha sido un día de esos",
+     "explanation": "Resume un mal día sin dar detalles.",
+     "fields": {
+      "english_text": "It's been one of those days",
+      "spanish_meaning": "Hoy ha sido un día de esos",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "Sorry I'm so quiet, it's been one of those days.",
+       "translation": "Perdona que esté tan callado, hoy ha sido un día de esos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Hoy ha sido un día de esos»?",
+       "a": "It's been one of those days"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Perdona que esté tan callado, hoy ha sido un día de esos.»",
+       "a": "Sorry I'm so quiet, it's been one of those days."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-75-10",
+     "type": "expression",
+     "title": "a weight off my mind",
+     "definition": "un peso que me quito de encima",
+     "explanation": "Alivio cuando se resuelve algo que preocupaba.",
+     "fields": {
+      "english_text": "a weight off my mind",
+      "spanish_meaning": "un peso que me quito de encima",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I passed the exam, it's a weight off my mind.",
+       "translation": "He aprobado el examen, es un peso que me quito de encima."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «un peso que me quito de encima»?",
+       "a": "a weight off my mind"
+      },
+      {
+       "q": "Di la frase entera en inglés: «He aprobado el examen, es un peso que me quito de encima.»",
+       "a": "I passed the exam, it's a weight off my mind."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "en-76-changing-plans",
+   "order": 40,
+   "title": "Quedar, cambiar y cancelar planes",
+   "level": "B1–B2",
+   "era": "B2 · Contar y describir",
+   "description": "Cuadrar agendas, avisar de un retraso y cancelar con tacto.",
+   "affinity": [
+    "social_english",
+    "speaking",
+    "natural_expressions"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Quedar, cambiar y cancelar planes"
+   ],
+   "cards": [
+    {
+     "uid": "en-76-01",
+     "type": "conversation_pattern",
+     "title": "Are you free on Thursday?",
+     "definition": "¿Tienes libre el jueves?",
+     "explanation": "Pregunta directa y normal. Más informal: «Are you around on Thursday?».",
+     "fields": {
+      "english_text": "Are you free on Thursday?",
+      "spanish_meaning": "¿Tienes libre el jueves?",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Are you free on Thursday after work?",
+       "translation": "¿Tienes libre el jueves después del trabajo?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¿Tienes libre el jueves?»?",
+       "a": "Are you free on Thursday?"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Tienes libre el jueves después del trabajo?»",
+       "a": "Are you free on Thursday after work?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-76-02",
+     "type": "conversation_pattern",
+     "title": "Does seven work for you?",
+     "definition": "¿Te va bien a las siete?",
+     "explanation": "«Work for» sirve para horas, días y lugares.",
+     "fields": {
+      "english_text": "Does seven work for you?",
+      "spanish_meaning": "¿Te va bien a las siete?",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Does seven work for you, or is it too early?",
+       "translation": "¿Te va bien a las siete o es muy pronto?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¿Te va bien a las siete?»?",
+       "a": "Does seven work for you?"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Te va bien a las siete o es muy pronto?»",
+       "a": "Does seven work for you, or is it too early?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-76-03",
+     "type": "phrasal_verb",
+     "title": "move forward",
+     "definition": "adelantar (una cita), pasar a antes",
+     "explanation": "Se entiende mal a menudo: di la hora nueva para evitar dudas. «Bring forward» es más claro en Reino Unido.",
+     "fields": {
+      "english_text": "move forward",
+      "spanish_meaning": "adelantar (una cita), pasar a antes",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Can we move the meeting forward to ten?",
+       "translation": "¿Podemos adelantar la reunión a las diez?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «adelantar (una cita), pasar a antes»?",
+       "a": "move forward"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Podemos adelantar la reunión a las diez?»",
+       "a": "Can we move the meeting forward to ten?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-76-04",
+     "type": "conversation_pattern",
+     "title": "Something's come up",
+     "definition": "Me ha surgido algo",
+     "explanation": "Excusa breve que no pide detalles. «Come up» es surgir.",
+     "fields": {
+      "english_text": "Something's come up",
+      "spanish_meaning": "Me ha surgido algo",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'm so sorry, something's come up at work.",
+       "translation": "Lo siento mucho, me ha surgido algo en el trabajo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Me ha surgido algo»?",
+       "a": "Something's come up"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Lo siento mucho, me ha surgido algo en el trabajo.»",
+       "a": "I'm so sorry, something's come up at work."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-76-05",
+     "type": "conversation_pattern",
+     "title": "I'm running late",
+     "definition": "Voy con retraso",
+     "explanation": "Avisas antes de llegar tarde. Puedes añadir cuánto: «ten minutes late».",
+     "fields": {
+      "english_text": "I'm running late",
+      "spanish_meaning": "Voy con retraso",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'm running late, so start without me.",
+       "translation": "Voy con retraso, así que empezad sin mí."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Voy con retraso»?",
+       "a": "I'm running late"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Voy con retraso, así que empezad sin mí.»",
+       "a": "I'm running late, so start without me."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-76-06",
+     "type": "conversation_pattern",
+     "title": "Can we make it eight instead?",
+     "definition": "¿Lo dejamos mejor a las ocho?",
+     "explanation": "«Make it» fija una hora nueva. «Instead» va al final.",
+     "fields": {
+      "english_text": "Can we make it eight instead?",
+      "spanish_meaning": "¿Lo dejamos mejor a las ocho?",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Seven is a bit tight, can we make it eight instead?",
+       "translation": "A las siete voy justo, ¿lo dejamos mejor a las ocho?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¿Lo dejamos mejor a las ocho?»?",
+       "a": "Can we make it eight instead?"
+      },
+      {
+       "q": "Di la frase entera en inglés: «A las siete voy justo, ¿lo dejamos mejor a las ocho?»",
+       "a": "Seven is a bit tight, can we make it eight instead?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-76-07",
+     "type": "expression",
+     "title": "at short notice",
+     "definition": "con poca antelación",
+     "explanation": "Avisar tarde. «At such short notice» lo refuerza.",
+     "fields": {
+      "english_text": "at short notice",
+      "spanish_meaning": "con poca antelación",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Thanks for coming at short notice.",
+       "translation": "Gracias por venir con tan poca antelación."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «con poca antelación»?",
+       "a": "at short notice"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Gracias por venir con tan poca antelación.»",
+       "a": "Thanks for coming at short notice."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-76-08",
+     "type": "phrasal_verb",
+     "title": "bail on",
+     "definition": "dejar plantado, rajarse",
+     "explanation": "Cancelar a última hora y mal. Con quien no conoces, usa «cancel».",
+     "fields": {
+      "english_text": "bail on",
+      "spanish_meaning": "dejar plantado, rajarse",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "He bailed on us an hour before the concert.",
+       "translation": "Nos dejó plantados una hora antes del concierto."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «dejar plantado, rajarse»?",
+       "a": "bail on"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Nos dejó plantados una hora antes del concierto.»",
+       "a": "He bailed on us an hour before the concert."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-76-09",
+     "type": "conversation_pattern",
+     "title": "Let's pencil it in",
+     "definition": "Apuntémoslo de forma provisional",
+     "explanation": "Como escribir a lápiz: fecha que puede cambiar.",
+     "fields": {
+      "english_text": "Let's pencil it in",
+      "spanish_meaning": "Apuntémoslo de forma provisional",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Let's pencil it in for the tenth.",
+       "translation": "Apuntémoslo de forma provisional para el día diez."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Apuntémoslo de forma provisional»?",
+       "a": "Let's pencil it in"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Apuntémoslo de forma provisional para el día diez.»",
+       "a": "Let's pencil it in for the tenth."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-76-10",
+     "type": "conversation_pattern",
+     "title": "I'll let you know by tonight",
+     "definition": "Te digo algo esta noche como muy tarde",
+     "explanation": "«By» marca el límite. «Let» va sin «to»: «let you know».",
+     "fields": {
+      "english_text": "I'll let you know by tonight",
+      "spanish_meaning": "Te digo algo esta noche como muy tarde",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I need to check with Ana, but I'll let you know by tonight.",
+       "translation": "Tengo que hablarlo con Ana, pero te digo algo esta noche como muy tarde."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Te digo algo esta noche como muy tarde»?",
+       "a": "I'll let you know by tonight"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Tengo que hablarlo con Ana, pero te digo algo esta noche como muy tarde.»",
+       "a": "I need to check with Ana, but I'll let you know by tonight."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
    "key": "en-57-opinions",
-   "order": 35,
+   "order": 41,
    "title": "Defender una opinión",
    "level": "B1–B2",
    "era": "B2 · Opinar y argumentar",
@@ -11991,7 +14091,7 @@
   },
   {
    "key": "en-58-comparing",
-   "order": 36,
+   "order": 42,
    "title": "Comparar y elegir",
    "level": "B1–B2",
    "era": "B2 · Opinar y argumentar",
@@ -12341,7 +14441,7 @@
   },
   {
    "key": "en-59-speculating",
-   "order": 37,
+   "order": 43,
    "title": "Especular y calcular probabilidades",
    "level": "B1–B2",
    "era": "B2 · Opinar y argumentar",
@@ -12691,7 +14791,7 @@
   },
   {
    "key": "en-60-cause-effect",
-   "order": 38,
+   "order": 44,
    "title": "Causas y consecuencias",
    "level": "B1–B2",
    "era": "B2 · Opinar y argumentar",
@@ -13041,7 +15141,7 @@
   },
   {
    "key": "en-61-hypothetical",
-   "order": 39,
+   "order": 45,
    "title": "Imaginar alternativas",
    "level": "B1–B2",
    "era": "B2 · Opinar y argumentar",
@@ -13390,8 +15490,708 @@
    ]
   },
   {
+   "key": "en-77-advice",
+   "order": 46,
+   "title": "Dar consejo sin mandar",
+   "level": "B1–B2",
+   "era": "B2 · Opinar y argumentar",
+   "description": "Aconsejar con tacto, recomendar algo y reaccionar a los consejos de otros.",
+   "affinity": [
+    "speaking",
+    "natural_expressions",
+    "grammar"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Dar consejo sin mandar"
+   ],
+   "cards": [
+    {
+     "uid": "en-77-01",
+     "type": "conversation_pattern",
+     "title": "Have you thought about…?",
+     "definition": "¿Has pensado en…?",
+     "explanation": "Consejo en forma de pregunta. Le sigue nombre o -ing.",
+     "fields": {
+      "english_text": "Have you thought about…?",
+      "spanish_meaning": "¿Has pensado en…?",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Have you thought about talking to her first?",
+       "translation": "¿Has pensado en hablar primero con ella?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¿Has pensado en…?»?",
+       "a": "Have you thought about…?"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Has pensado en hablar primero con ella?»",
+       "a": "Have you thought about talking to her first?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-77-02",
+     "type": "conversation_pattern",
+     "title": "You might want to…",
+     "definition": "Quizá te convenga…",
+     "explanation": "Muy educado: parece opcional, pero suele ser un consejo serio.",
+     "fields": {
+      "english_text": "You might want to…",
+      "spanish_meaning": "Quizá te convenga…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "You might want to check the date again.",
+       "translation": "Quizá te convenga comprobar otra vez la fecha."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Quizá te convenga…»?",
+       "a": "You might want to…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Quizá te convenga comprobar otra vez la fecha.»",
+       "a": "You might want to check the date again."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-77-03",
+     "type": "conversation_pattern",
+     "title": "If I were in your shoes,…",
+     "definition": "Si yo estuviera en tu lugar,…",
+     "explanation": "«Shoes», en plural. Le sigue «I'd» más infinitivo.",
+     "fields": {
+      "english_text": "If I were in your shoes,…",
+      "spanish_meaning": "Si yo estuviera en tu lugar,…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "If I were in your shoes, I'd take the job.",
+       "translation": "Si yo estuviera en tu lugar, aceptaría el trabajo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Si yo estuviera en tu lugar,…»?",
+       "a": "If I were in your shoes,…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Si yo estuviera en tu lugar, aceptaría el trabajo.»",
+       "a": "If I were in your shoes, I'd take the job."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-77-04",
+     "type": "grammar_rule",
+     "title": "Recommend y suggest con -ing o that",
+     "definition": "Recomendar una acción",
+     "explanation": "«I recommend going» o «I recommend that you go», no «I recommend you to go».",
+     "fields": {
+      "english_text": "Recommend y suggest con -ing o that",
+      "spanish_meaning": "Recomendar una acción"
+     },
+     "examples": [
+      {
+       "text": "I'd recommend booking a table in advance.",
+       "translation": "Yo recomendaría reservar mesa con antelación."
+      }
+     ],
+     "notes": "Patrón: recommend / suggest + -ing o + that + sujeto + verbo",
+     "questions": [
+      {
+       "q": "Corrige: «I suggest you to try it».",
+       "a": "I suggest (that) you try it. También «I suggest trying it»."
+      },
+      {
+       "q": "Di la frase entera en inglés: «Yo recomendaría reservar mesa con antelación.»",
+       "a": "I'd recommend booking a table in advance."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-77-05",
+     "type": "conversation_pattern",
+     "title": "It wouldn't hurt to…",
+     "definition": "No estaría de más…",
+     "explanation": "Consejo ligero: no pierdes nada. Le sigue infinitivo.",
+     "fields": {
+      "english_text": "It wouldn't hurt to…",
+      "spanish_meaning": "No estaría de más…",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "It wouldn't hurt to ask for a second opinion.",
+       "translation": "No estaría de más pedir una segunda opinión."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «No estaría de más…»?",
+       "a": "It wouldn't hurt to…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «No estaría de más pedir una segunda opinión.»",
+       "a": "It wouldn't hurt to ask for a second opinion."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-77-06",
+     "type": "conversation_pattern",
+     "title": "Whatever you do, don't…",
+     "definition": "Hagas lo que hagas, no…",
+     "explanation": "La advertencia más fuerte de una lista de consejos.",
+     "fields": {
+      "english_text": "Whatever you do, don't…",
+      "spanish_meaning": "Hagas lo que hagas, no…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Whatever you do, don't drive through the centre.",
+       "translation": "Hagas lo que hagas, no conduzcas por el centro."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Hagas lo que hagas, no…»?",
+       "a": "Whatever you do, don't…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Hagas lo que hagas, no conduzcas por el centro.»",
+       "a": "Whatever you do, don't drive through the centre."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-77-07",
+     "type": "conversation_pattern",
+     "title": "What worked for me was…",
+     "definition": "A mí lo que me funcionó fue…",
+     "explanation": "Compartes tu experiencia en vez de dar órdenes. Le sigue -ing.",
+     "fields": {
+      "english_text": "What worked for me was…",
+      "spanish_meaning": "A mí lo que me funcionó fue…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "What worked for me was practising every morning.",
+       "translation": "A mí lo que me funcionó fue practicar cada mañana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «A mí lo que me funcionó fue…»?",
+       "a": "What worked for me was…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «A mí lo que me funcionó fue practicar cada mañana.»",
+       "a": "What worked for me was practising every morning."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-77-08",
+     "type": "conversation_pattern",
+     "title": "Sleep on it",
+     "definition": "Consúltalo con la almohada",
+     "explanation": "Aconsejas esperar un día antes de decidir.",
+     "fields": {
+      "english_text": "Sleep on it",
+      "spanish_meaning": "Consúltalo con la almohada",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Don't answer today, sleep on it.",
+       "translation": "No contestes hoy, consúltalo con la almohada."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Consúltalo con la almohada»?",
+       "a": "Sleep on it"
+      },
+      {
+       "q": "Di la frase entera en inglés: «No contestes hoy, consúltalo con la almohada.»",
+       "a": "Don't answer today, sleep on it."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-77-09",
+     "type": "conversation_pattern",
+     "title": "I'll bear that in mind",
+     "definition": "Lo tendré en cuenta",
+     "explanation": "Agradeces un consejo sin prometer seguirlo.",
+     "fields": {
+      "english_text": "I'll bear that in mind",
+      "spanish_meaning": "Lo tendré en cuenta",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "That's useful, thanks, I'll bear that in mind.",
+       "translation": "Es útil, gracias, lo tendré en cuenta."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Lo tendré en cuenta»?",
+       "a": "I'll bear that in mind"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Es útil, gracias, lo tendré en cuenta.»",
+       "a": "That's useful, thanks, I'll bear that in mind."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-77-10",
+     "type": "conversation_pattern",
+     "title": "Easier said than done",
+     "definition": "Es fácil decirlo",
+     "explanation": "El consejo es bueno; cumplirlo, no tanto.",
+     "fields": {
+      "english_text": "Easier said than done",
+      "spanish_meaning": "Es fácil decirlo",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Just relax? Easier said than done.",
+       "translation": "¿Que me relaje? Es fácil decirlo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Es fácil decirlo»?",
+       "a": "Easier said than done"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Que me relaje? Es fácil decirlo.»",
+       "a": "Just relax? Easier said than done."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "en-78-society",
+   "order": 47,
+   "title": "Hablar de la actualidad y la sociedad",
+   "level": "B1–B2",
+   "era": "B2 · Opinar y argumentar",
+   "description": "Vivienda, trabajo, tecnología o clima: vocabulario para temas de los que habla todo el mundo.",
+   "affinity": [
+    "speaking",
+    "vocabulary",
+    "fluency"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Hablar de la actualidad y la sociedad"
+   ],
+   "cards": [
+    {
+     "uid": "en-78-01",
+     "type": "expression",
+     "title": "the cost of living",
+     "definition": "el coste de la vida",
+     "explanation": "Lo que cuesta vivir en un sitio. Sube o baja: «goes up», «goes down».",
+     "fields": {
+      "english_text": "the cost of living",
+      "spanish_meaning": "el coste de la vida",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "The cost of living has gone up a lot here.",
+       "translation": "El coste de la vida ha subido mucho aquí."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «el coste de la vida»?",
+       "a": "the cost of living"
+      },
+      {
+       "q": "Di la frase entera en inglés: «El coste de la vida ha subido mucho aquí.»",
+       "a": "The cost of living has gone up a lot here."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-78-02",
+     "type": "expression",
+     "title": "people from all walks of life",
+     "definition": "gente de todo tipo y condición",
+     "explanation": "«Walk of life» es posición social u oficio.",
+     "fields": {
+      "english_text": "people from all walks of life",
+      "spanish_meaning": "gente de todo tipo y condición",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "The club attracts people from all walks of life.",
+       "translation": "El club atrae a gente de todo tipo y condición."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «gente de todo tipo y condición»?",
+       "a": "people from all walks of life"
+      },
+      {
+       "q": "Di la frase entera en inglés: «El club atrae a gente de todo tipo y condición.»",
+       "a": "The club attracts people from all walks of life."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-78-03",
+     "type": "expression",
+     "title": "a growing concern",
+     "definition": "una preocupación creciente",
+     "explanation": "«Growing» sirve también para «interest» o «demand».",
+     "fields": {
+      "english_text": "a growing concern",
+      "spanish_meaning": "una preocupación creciente",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Housing is a growing concern for young people.",
+       "translation": "La vivienda es una preocupación creciente para los jóvenes."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «una preocupación creciente»?",
+       "a": "a growing concern"
+      },
+      {
+       "q": "Di la frase entera en inglés: «La vivienda es una preocupación creciente para los jóvenes.»",
+       "a": "Housing is a growing concern for young people."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-78-04",
+     "type": "collocation",
+     "title": "tackle a problem",
+     "definition": "plantar cara a un problema",
+     "explanation": "Actuar para resolverlo. También «tackle an issue».",
+     "fields": {
+      "english_text": "tackle a problem",
+      "spanish_meaning": "plantar cara a un problema",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "The city has to tackle the problem of noise.",
+       "translation": "La ciudad tiene que plantar cara al problema del ruido."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «plantar cara a un problema»?",
+       "a": "tackle a problem"
+      },
+      {
+       "q": "Di la frase entera en inglés: «La ciudad tiene que plantar cara al problema del ruido.»",
+       "a": "The city has to tackle the problem of noise."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-78-05",
+     "type": "collocation",
+     "title": "have access to",
+     "definition": "tener acceso a",
+     "explanation": "El nombre lleva «to»; el verbo, no: «access the file».",
+     "fields": {
+      "english_text": "have access to",
+      "spanish_meaning": "tener acceso a",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Not everyone has access to a good doctor.",
+       "translation": "No todo el mundo tiene acceso a un buen médico."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «tener acceso a»?",
+       "a": "have access to"
+      },
+      {
+       "q": "Di la frase entera en inglés: «No todo el mundo tiene acceso a un buen médico.»",
+       "a": "Not everyone has access to a good doctor."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-78-06",
+     "type": "conversation_pattern",
+     "title": "These days, more and more people…",
+     "definition": "Hoy en día, cada vez más gente…",
+     "explanation": "Presenta una tendencia. «People» va con verbo en plural.",
+     "fields": {
+      "english_text": "These days, more and more people…",
+      "spanish_meaning": "Hoy en día, cada vez más gente…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "These days, more and more people live alone.",
+       "translation": "Hoy en día, cada vez más gente vive sola."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Hoy en día, cada vez más gente…»?",
+       "a": "These days, more and more people…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Hoy en día, cada vez más gente vive sola.»",
+       "a": "These days, more and more people live alone."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-78-07",
+     "type": "expression",
+     "title": "the vast majority of",
+     "definition": "la inmensa mayoría de",
+     "explanation": "Con un plural detrás, verbo en plural: «the vast majority of people agree».",
+     "fields": {
+      "english_text": "the vast majority of",
+      "spanish_meaning": "la inmensa mayoría de",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "The vast majority of my friends rent.",
+       "translation": "La inmensa mayoría de mis amigos vive de alquiler."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «la inmensa mayoría de»?",
+       "a": "the vast majority of"
+      },
+      {
+       "q": "Di la frase entera en inglés: «La inmensa mayoría de mis amigos vive de alquiler.»",
+       "a": "The vast majority of my friends rent."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-78-08",
+     "type": "collocation",
+     "title": "make a difference",
+     "definition": "servir de algo, cambiar las cosas",
+     "explanation": "«Make», no «do». Con «no»: «it makes no difference».",
+     "fields": {
+      "english_text": "make a difference",
+      "spanish_meaning": "servir de algo, cambiar las cosas",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Small changes can make a difference.",
+       "translation": "Los cambios pequeños pueden cambiar las cosas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «servir de algo, cambiar las cosas»?",
+       "a": "make a difference"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Los cambios pequeños pueden cambiar las cosas.»",
+       "a": "Small changes can make a difference."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-78-09",
+     "type": "conversation_pattern",
+     "title": "It's not as simple as that",
+     "definition": "No es tan sencillo",
+     "explanation": "Frena una explicación demasiado fácil. Después, da el matiz.",
+     "fields": {
+      "english_text": "It's not as simple as that",
+      "spanish_meaning": "No es tan sencillo",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Just build more houses? It's not as simple as that.",
+       "translation": "¿Construir más casas y ya está? No es tan sencillo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «No es tan sencillo»?",
+       "a": "It's not as simple as that"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¿Construir más casas y ya está? No es tan sencillo.»",
+       "a": "Just build more houses? It's not as simple as that."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-78-10",
+     "type": "conversation_pattern",
+     "title": "There are two sides to every story",
+     "definition": "Toda historia tiene dos versiones",
+     "explanation": "Pide escuchar a la otra parte antes de juzgar.",
+     "fields": {
+      "english_text": "There are two sides to every story",
+      "spanish_meaning": "Toda historia tiene dos versiones",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Don't judge her yet, there are two sides to every story.",
+       "translation": "No la juzgues todavía, toda historia tiene dos versiones."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Toda historia tiene dos versiones»?",
+       "a": "There are two sides to every story"
+      },
+      {
+       "q": "Di la frase entera en inglés: «No la juzgues todavía, toda historia tiene dos versiones.»",
+       "a": "Don't judge her yet, there are two sides to every story."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
    "key": "en-62-b1-errors",
-   "order": 40,
+   "order": 48,
    "title": "Errores típicos que conviene dejar atrás",
    "level": "B1–B2",
    "era": "B2 · Precisión",
@@ -13731,7 +16531,7 @@
   },
   {
    "key": "en-63-precise-words",
-   "order": 41,
+   "order": 49,
    "title": "Palabras más precisas",
    "level": "B1–B2",
    "era": "B2 · Precisión",
@@ -14081,7 +16881,7 @@
   },
   {
    "key": "en-64-conversation-phrasals",
-   "order": 42,
+   "order": 50,
    "title": "Phrasal verbs para conversar",
    "level": "B1–B2",
    "era": "B2 · Precisión",
@@ -14431,7 +17231,7 @@
   },
   {
    "key": "en-65-collocations-3",
-   "order": 43,
+   "order": 51,
    "title": "Combinaciones naturales de palabras",
    "level": "B1–B2",
    "era": "B2 · Precisión",
@@ -14781,7 +17581,7 @@
   },
   {
    "key": "en-66-longer-sentences",
-   "order": 44,
+   "order": 52,
    "title": "Frases más largas sin perderse",
    "level": "B1–B2",
    "era": "B2 · Precisión",
@@ -15130,8 +17930,1048 @@
    ]
   },
   {
+   "key": "en-79-phrasals-5",
+   "order": 53,
+   "title": "Phrasal verbs para conversar II",
+   "level": "B1–B2",
+   "era": "B2 · Precisión",
+   "description": "Diez verbos que salen al hablar de relaciones, hábitos y decisiones.",
+   "affinity": [
+    "vocabulary",
+    "natural_expressions",
+    "speaking"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Phrasal verbs para conversar II"
+   ],
+   "cards": [
+    {
+     "uid": "en-79-01",
+     "type": "phrasal_verb",
+     "title": "get away with",
+     "definition": "salirse con la suya, librarse",
+     "explanation": "Hacer algo malo sin consecuencias. Le sigue nombre o -ing.",
+     "fields": {
+      "english_text": "get away with",
+      "spanish_meaning": "salirse con la suya, librarse",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "He never studies and always gets away with it.",
+       "translation": "Nunca estudia y siempre se sale con la suya."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «salirse con la suya, librarse»?",
+       "a": "get away with"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Nunca estudia y siempre se sale con la suya.»",
+       "a": "He never studies and always gets away with it."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-79-02",
+     "type": "phrasal_verb",
+     "title": "go through",
+     "definition": "pasar por (una mala época)",
+     "explanation": "También es revisar: «go through the list».",
+     "fields": {
+      "english_text": "go through",
+      "spanish_meaning": "pasar por (una mala época)",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "They're going through a difficult time.",
+       "translation": "Están pasando por una época difícil."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «pasar por (una mala época)»?",
+       "a": "go through"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Están pasando por una época difícil.»",
+       "a": "They're going through a difficult time."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-79-03",
+     "type": "phrasal_verb",
+     "title": "cut down on",
+     "definition": "reducir el consumo de",
+     "explanation": "Menos, no cero. Para dejarlo del todo, «give up».",
+     "fields": {
+      "english_text": "cut down on",
+      "spanish_meaning": "reducir el consumo de",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'm trying to cut down on sugar.",
+       "translation": "Intento reducir el azúcar."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «reducir el consumo de»?",
+       "a": "cut down on"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Intento reducir el azúcar.»",
+       "a": "I'm trying to cut down on sugar."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-79-04",
+     "type": "phrasal_verb",
+     "title": "back out",
+     "definition": "echarse atrás",
+     "explanation": "Romper un compromiso. Con lo que abandonas: «back out of a deal».",
+     "fields": {
+      "english_text": "back out",
+      "spanish_meaning": "echarse atrás",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "She promised to come, but she backed out.",
+       "translation": "Prometió venir, pero se echó atrás."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «echarse atrás»?",
+       "a": "back out"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Prometió venir, pero se echó atrás.»",
+       "a": "She promised to come, but she backed out."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-79-05",
+     "type": "phrasal_verb",
+     "title": "hit it off",
+     "definition": "congeniar enseguida",
+     "explanation": "Siempre con «it». «We hit it off» o «I hit it off with him».",
+     "fields": {
+      "english_text": "hit it off",
+      "spanish_meaning": "congeniar enseguida",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "We hit it off on the first day.",
+       "translation": "Congeniamos el primer día."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «congeniar enseguida»?",
+       "a": "hit it off"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Congeniamos el primer día.»",
+       "a": "We hit it off on the first day."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-79-06",
+     "type": "phrasal_verb",
+     "title": "grow apart",
+     "definition": "distanciarse con el tiempo",
+     "explanation": "Poco a poco y sin pelea. Si hubo pelea, «fall out».",
+     "fields": {
+      "english_text": "grow apart",
+      "spanish_meaning": "distanciarse con el tiempo",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "We were close, but we grew apart.",
+       "translation": "Estábamos muy unidos, pero nos distanciamos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «distanciarse con el tiempo»?",
+       "a": "grow apart"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Estábamos muy unidos, pero nos distanciamos.»",
+       "a": "We were close, but we grew apart."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-79-07",
+     "type": "phrasal_verb",
+     "title": "own up to",
+     "definition": "reconocer, admitir (una culpa)",
+     "explanation": "«To» es preposición: le sigue nombre o -ing.",
+     "fields": {
+      "english_text": "own up to",
+      "spanish_meaning": "reconocer, admitir (una culpa)",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Nobody owned up to breaking the window.",
+       "translation": "Nadie reconoció haber roto la ventana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «reconocer, admitir (una culpa)»?",
+       "a": "own up to"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Nadie reconoció haber roto la ventana.»",
+       "a": "Nobody owned up to breaking the window."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-79-08",
+     "type": "phrasal_verb",
+     "title": "drag on",
+     "definition": "alargarse demasiado",
+     "explanation": "De algo pesado que no acaba: reuniones, obras, juicios.",
+     "fields": {
+      "english_text": "drag on",
+      "spanish_meaning": "alargarse demasiado",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "The meeting dragged on for three hours.",
+       "translation": "La reunión se alargó tres horas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «alargarse demasiado»?",
+       "a": "drag on"
+      },
+      {
+       "q": "Di la frase entera en inglés: «La reunión se alargó tres horas.»",
+       "a": "The meeting dragged on for three hours."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-79-09",
+     "type": "phrasal_verb",
+     "title": "weigh up",
+     "definition": "sopesar",
+     "explanation": "Comparar lo bueno y lo malo antes de decidir. En Estados Unidos es más habitual «weigh» a secas.",
+     "fields": {
+      "english_text": "weigh up",
+      "spanish_meaning": "sopesar",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'm still weighing up my options.",
+       "translation": "Todavía estoy sopesando mis opciones."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «sopesar»?",
+       "a": "weigh up"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Todavía estoy sopesando mis opciones.»",
+       "a": "I'm still weighing up my options."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-79-10",
+     "type": "phrasal_verb",
+     "title": "stick to",
+     "definition": "ceñirse a, no abandonar",
+     "explanation": "Con planes, reglas o dietas. El pasado es «stuck».",
+     "fields": {
+      "english_text": "stick to",
+      "spanish_meaning": "ceñirse a, no abandonar",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I made a plan, and I stuck to it.",
+       "translation": "Hice un plan y me ceñí a él."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «ceñirse a, no abandonar»?",
+       "a": "stick to"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Hice un plan y me ceñí a él.»",
+       "a": "I made a plan, and I stuck to it."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "en-80-collocations-4",
+   "order": 54,
+   "title": "Combinaciones naturales de palabras II",
+   "level": "B1–B2",
+   "era": "B2 · Precisión",
+   "description": "Parejas que un nativo no piensa: verbo y nombre que van juntos.",
+   "affinity": [
+    "vocabulary",
+    "natural_expressions",
+    "fluency"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Combinaciones naturales de palabras II"
+   ],
+   "cards": [
+    {
+     "uid": "en-80-01",
+     "type": "collocation",
+     "title": "make an effort",
+     "definition": "hacer un esfuerzo",
+     "explanation": "«Make», no «do». Le sigue infinitivo con «to».",
+     "fields": {
+      "english_text": "make an effort",
+      "spanish_meaning": "hacer un esfuerzo",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "You could make an effort to be on time.",
+       "translation": "Podrías hacer un esfuerzo por llegar a tiempo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «hacer un esfuerzo»?",
+       "a": "make an effort"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Podrías hacer un esfuerzo por llegar a tiempo.»",
+       "a": "You could make an effort to be on time."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-80-02",
+     "type": "collocation",
+     "title": "get the hang of",
+     "definition": "cogerle el truco a",
+     "explanation": "Aprender a hacer algo con la práctica. Le sigue nombre o -ing.",
+     "fields": {
+      "english_text": "get the hang of",
+      "spanish_meaning": "cogerle el truco a",
+      "register": "informal"
+     },
+     "examples": [
+      {
+       "text": "It's hard at first, but you'll get the hang of it.",
+       "translation": "Al principio cuesta, pero le cogerás el truco."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «cogerle el truco a»?",
+       "a": "get the hang of"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Al principio cuesta, pero le cogerás el truco.»",
+       "a": "It's hard at first, but you'll get the hang of it."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-80-03",
+     "type": "collocation",
+     "title": "set an example",
+     "definition": "dar ejemplo",
+     "explanation": "«Set», no «give». Dar un ejemplo para explicar algo sí es «give an example».",
+     "fields": {
+      "english_text": "set an example",
+      "spanish_meaning": "dar ejemplo",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Parents should set an example.",
+       "translation": "Los padres deberían dar ejemplo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «dar ejemplo»?",
+       "a": "set an example"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Los padres deberían dar ejemplo.»",
+       "a": "Parents should set an example."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-80-04",
+     "type": "collocation",
+     "title": "gain experience",
+     "definition": "adquirir experiencia",
+     "explanation": "«Experience» sin plural cuando es lo aprendido trabajando.",
+     "fields": {
+      "english_text": "gain experience",
+      "spanish_meaning": "adquirir experiencia",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I took the job to gain experience.",
+       "translation": "Acepté el trabajo para adquirir experiencia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «adquirir experiencia»?",
+       "a": "gain experience"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Acepté el trabajo para adquirir experiencia.»",
+       "a": "I took the job to gain experience."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-80-05",
+     "type": "collocation",
+     "title": "keep an open mind",
+     "definition": "mantener la mente abierta",
+     "explanation": "El adjetivo es «open-minded».",
+     "fields": {
+      "english_text": "keep an open mind",
+      "spanish_meaning": "mantener la mente abierta",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Try to keep an open mind about the new boss.",
+       "translation": "Intenta mantener la mente abierta con el nuevo jefe."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «mantener la mente abierta»?",
+       "a": "keep an open mind"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Intenta mantener la mente abierta con el nuevo jefe.»",
+       "a": "Try to keep an open mind about the new boss."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-80-06",
+     "type": "collocation",
+     "title": "have a say in",
+     "definition": "tener voz en, poder opinar sobre",
+     "explanation": "«Say» es aquí un nombre: el derecho a opinar.",
+     "fields": {
+      "english_text": "have a say in",
+      "spanish_meaning": "tener voz en, poder opinar sobre",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Everyone should have a say in this decision.",
+       "translation": "Todos deberían poder opinar sobre esta decisión."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «tener voz en, poder opinar sobre»?",
+       "a": "have a say in"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Todos deberían poder opinar sobre esta decisión.»",
+       "a": "Everyone should have a say in this decision."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-80-07",
+     "type": "collocation",
+     "title": "lose patience",
+     "definition": "perder la paciencia",
+     "explanation": "Con una persona: «lose patience with someone».",
+     "fields": {
+      "english_text": "lose patience",
+      "spanish_meaning": "perder la paciencia",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I lost patience after an hour on the phone.",
+       "translation": "Perdí la paciencia tras una hora al teléfono."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «perder la paciencia»?",
+       "a": "lose patience"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Perdí la paciencia tras una hora al teléfono.»",
+       "a": "I lost patience after an hour on the phone."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-80-08",
+     "type": "collocation",
+     "title": "pay someone a compliment",
+     "definition": "hacer un cumplido a alguien",
+     "explanation": "«Pay», no «make». Con «e»: «complement» es complemento.",
+     "fields": {
+      "english_text": "pay someone a compliment",
+      "spanish_meaning": "hacer un cumplido a alguien",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "He paid me a compliment about my accent.",
+       "translation": "Me hizo un cumplido por mi acento."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «hacer un cumplido a alguien»?",
+       "a": "pay someone a compliment"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Me hizo un cumplido por mi acento.»",
+       "a": "He paid me a compliment about my accent."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-80-09",
+     "type": "collocation",
+     "title": "take advantage of",
+     "definition": "aprovechar, aprovecharse de",
+     "explanation": "Bueno con oportunidades; malo con personas.",
+     "fields": {
+      "english_text": "take advantage of",
+      "spanish_meaning": "aprovechar, aprovecharse de",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Let's take advantage of the good weather.",
+       "translation": "Aprovechemos el buen tiempo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «aprovechar, aprovecharse de»?",
+       "a": "take advantage of"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Aprovechemos el buen tiempo.»",
+       "a": "Let's take advantage of the good weather."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-80-10",
+     "type": "collocation",
+     "title": "break a habit",
+     "definition": "quitarse una costumbre",
+     "explanation": "«Bad habits are hard to break». Adquirirla es «get into the habit of».",
+     "fields": {
+      "english_text": "break a habit",
+      "spanish_meaning": "quitarse una costumbre",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "It took me months to break the habit.",
+       "translation": "Tardé meses en quitarme esa costumbre."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «quitarse una costumbre»?",
+       "a": "break a habit"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Tardé meses en quitarme esa costumbre.»",
+       "a": "It took me months to break the habit."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "en-81-b1-errors-2",
+   "order": 55,
+   "title": "Errores típicos que conviene dejar atrás II",
+   "level": "B1–B2",
+   "era": "B2 · Precisión",
+   "description": "Diez errores frecuentes que se cuelan al hablar deprisa.",
+   "affinity": [
+    "grammar",
+    "speaking",
+    "natural_expressions"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Errores típicos que conviene dejar atrás II"
+   ],
+   "cards": [
+    {
+     "uid": "en-81-01",
+     "type": "common_mistake",
+     "title": "I am here since Monday → I've been here since Monday",
+     "definition": "Estoy aquí desde el lunes",
+     "explanation": "Algo que empezó antes y sigue ahora: present perfect, no presente.",
+     "fields": {
+      "english_text": "I am here since Monday → I've been here since Monday",
+      "spanish_meaning": "Estoy aquí desde el lunes"
+     },
+     "examples": [
+      {
+       "text": "I've been here since Monday and I love it.",
+       "translation": "Estoy aquí desde el lunes y me encanta."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Corrige: «I am here since Monday».",
+       "a": "I've been here since Monday"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Estoy aquí desde el lunes y me encanta.»",
+       "a": "I've been here since Monday and I love it."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-81-02",
+     "type": "common_mistake",
+     "title": "Everybody are happy → Everybody is happy",
+     "definition": "Todo el mundo está contento",
+     "explanation": "«Everybody», «everyone» y «nobody» llevan verbo en singular.",
+     "fields": {
+      "english_text": "Everybody are happy → Everybody is happy",
+      "spanish_meaning": "Todo el mundo está contento"
+     },
+     "examples": [
+      {
+       "text": "Everybody is happy with the new office.",
+       "translation": "Todo el mundo está contento con la nueva oficina."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Corrige: «Everybody are happy».",
+       "a": "Everybody is happy"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Todo el mundo está contento con la nueva oficina.»",
+       "a": "Everybody is happy with the new office."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-81-03",
+     "type": "common_mistake",
+     "title": "I want that you come → I want you to come",
+     "definition": "Quiero que vengas",
+     "explanation": "«Want» no lleva «that»: persona más «to» e infinitivo.",
+     "fields": {
+      "english_text": "I want that you come → I want you to come",
+      "spanish_meaning": "Quiero que vengas"
+     },
+     "examples": [
+      {
+       "text": "I want you to come to my party.",
+       "translation": "Quiero que vengas a mi fiesta."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Corrige: «I want that you come».",
+       "a": "I want you to come"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Quiero que vengas a mi fiesta.»",
+       "a": "I want you to come to my party."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-81-04",
+     "type": "common_mistake",
+     "title": "The life is short → Life is short",
+     "definition": "La vida es corta",
+     "explanation": "Sin «the» cuando hablas de algo en general.",
+     "fields": {
+      "english_text": "The life is short → Life is short",
+      "spanish_meaning": "La vida es corta"
+     },
+     "examples": [
+      {
+       "text": "Do it now, because life is short.",
+       "translation": "Hazlo ahora, porque la vida es corta."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Corrige: «The life is short».",
+       "a": "Life is short"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Hazlo ahora, porque la vida es corta.»",
+       "a": "Do it now, because life is short."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-81-05",
+     "type": "common_mistake",
+     "title": "I'm agree with you → I agree with you",
+     "definition": "Estoy de acuerdo contigo",
+     "explanation": "«Agree» es verbo: no necesita «be». Negativo: «I don't agree».",
+     "fields": {
+      "english_text": "I'm agree with you → I agree with you",
+      "spanish_meaning": "Estoy de acuerdo contigo"
+     },
+     "examples": [
+      {
+       "text": "On that point, I agree with you.",
+       "translation": "En ese punto, estoy de acuerdo contigo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Corrige: «I'm agree with you».",
+       "a": "I agree with you"
+      },
+      {
+       "q": "Di la frase entera en inglés: «En ese punto, estoy de acuerdo contigo.»",
+       "a": "On that point, I agree with you."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-81-06",
+     "type": "common_mistake",
+     "title": "She has a work very interesting → She has a very interesting job",
+     "definition": "Tiene un trabajo muy interesante",
+     "explanation": "El adjetivo va delante. «A work» no existe para un empleo: es «a job».",
+     "fields": {
+      "english_text": "She has a work very interesting → She has a very interesting job",
+      "spanish_meaning": "Tiene un trabajo muy interesante"
+     },
+     "examples": [
+      {
+       "text": "She has a very interesting job in Leeds.",
+       "translation": "Tiene un trabajo muy interesante en Leeds."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Corrige: «She has a work very interesting».",
+       "a": "She has a very interesting job"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Tiene un trabajo muy interesante en Leeds.»",
+       "a": "She has a very interesting job in Leeds."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-81-07",
+     "type": "common_mistake",
+     "title": "I enjoyed very much the film → I enjoyed the film very much",
+     "definition": "La película me gustó mucho",
+     "explanation": "Nada entre el verbo y su objeto: «very much» va al final.",
+     "fields": {
+      "english_text": "I enjoyed very much the film → I enjoyed the film very much",
+      "spanish_meaning": "La película me gustó mucho"
+     },
+     "examples": [
+      {
+       "text": "I enjoyed the film very much, especially the ending.",
+       "translation": "La película me gustó mucho, sobre todo el final."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Corrige: «I enjoyed very much the film».",
+       "a": "I enjoyed the film very much"
+      },
+      {
+       "q": "Di la frase entera en inglés: «La película me gustó mucho, sobre todo el final.»",
+       "a": "I enjoyed the film very much, especially the ending."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-81-08",
+     "type": "common_mistake",
+     "title": "It's the more expensive hotel in town → It's the most expensive hotel in town",
+     "definition": "Es el hotel más caro de la ciudad",
+     "explanation": "Entre dos, «more»; entre todos, «the most». Y con lugares, «in», no «of».",
+     "fields": {
+      "english_text": "It's the more expensive hotel in town → It's the most expensive hotel in town",
+      "spanish_meaning": "Es el hotel más caro de la ciudad"
+     },
+     "examples": [
+      {
+       "text": "I think it's the most expensive hotel in town.",
+       "translation": "Creo que es el hotel más caro de la ciudad."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Corrige: «It's the more expensive hotel in town».",
+       "a": "It's the most expensive hotel in town"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Creo que es el hotel más caro de la ciudad.»",
+       "a": "I think it's the most expensive hotel in town."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-81-09",
+     "type": "common_mistake",
+     "title": "Although it was late, but we stayed → Although it was late, we stayed",
+     "definition": "Aunque era tarde, nos quedamos",
+     "explanation": "«Although» y «but» no van juntos en la misma frase: uno u otro.",
+     "fields": {
+      "english_text": "Although it was late, but we stayed → Although it was late, we stayed",
+      "spanish_meaning": "Aunque era tarde, nos quedamos"
+     },
+     "examples": [
+      {
+       "text": "Although it was late, we stayed for dessert.",
+       "translation": "Aunque era tarde, nos quedamos al postre."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Corrige: «Although it was late, but we stayed».",
+       "a": "Although it was late, we stayed"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Aunque era tarde, nos quedamos al postre.»",
+       "a": "Although it was late, we stayed for dessert."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-81-10",
+     "type": "common_mistake",
+     "title": "I've lost the bus → I've missed the bus",
+     "definition": "He perdido el autobús",
+     "explanation": "«Lose» es no encontrar algo; transportes y oportunidades, «miss».",
+     "fields": {
+      "english_text": "I've lost the bus → I've missed the bus",
+      "spanish_meaning": "He perdido el autobús"
+     },
+     "examples": [
+      {
+       "text": "Start without me, I've missed the bus.",
+       "translation": "Empezad sin mí, he perdido el autobús."
+      }
+     ],
+     "questions": [
+      {
+       "q": "Corrige: «I've lost the bus».",
+       "a": "I've missed the bus"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Empezad sin mí, he perdido el autobús.»",
+       "a": "Start without me, I've missed the bus."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
    "key": "en-67-meetings",
-   "order": 45,
+   "order": 56,
    "title": "Intervenir en reuniones",
    "level": "B1–B2",
    "era": "B2 · Trabajo y vida adulta",
@@ -15481,7 +19321,7 @@
   },
   {
    "key": "en-68-complaints",
-   "order": 46,
+   "order": 57,
    "title": "Quejarse y resolver problemas",
    "level": "B1–B2",
    "era": "B2 · Trabajo y vida adulta",
@@ -15831,7 +19671,7 @@
   },
   {
    "key": "en-69-explaining-work",
-   "order": 47,
+   "order": 58,
    "title": "Explicar un proyecto o un proceso",
    "level": "B1–B2",
    "era": "B2 · Trabajo y vida adulta",
@@ -16181,7 +20021,7 @@
   },
   {
    "key": "en-70-networking",
-   "order": 48,
+   "order": 59,
    "title": "Conversación profesional informal",
    "level": "B1–B2",
    "era": "B2 · Trabajo y vida adulta",
@@ -16530,8 +20370,358 @@
    ]
   },
   {
+   "key": "en-82-work-news",
+   "order": 60,
+   "title": "Dar buenas y malas noticias en el trabajo",
+   "level": "B1–B2",
+   "era": "B2 · Trabajo y vida adulta",
+   "description": "Anunciar un retraso, reconocer un fallo, felicitar y proponer una salida.",
+   "affinity": [
+    "professional_english",
+    "speaking",
+    "social_english"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "Dar buenas y malas noticias en el trabajo"
+   ],
+   "cards": [
+    {
+     "uid": "en-82-01",
+     "type": "conversation_pattern",
+     "title": "I'm afraid there's been a delay",
+     "definition": "Me temo que ha habido un retraso",
+     "explanation": "Mala noticia, dicha pronto y sin rodeos. Después, la nueva fecha.",
+     "fields": {
+      "english_text": "I'm afraid there's been a delay",
+      "spanish_meaning": "Me temo que ha habido un retraso",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'm afraid there's been a delay with your order.",
+       "translation": "Me temo que ha habido un retraso con tu pedido."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Me temo que ha habido un retraso»?",
+       "a": "I'm afraid there's been a delay"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Me temo que ha habido un retraso con tu pedido.»",
+       "a": "I'm afraid there's been a delay with your order."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-82-02",
+     "type": "conversation_pattern",
+     "title": "I'm pleased to say that…",
+     "definition": "Me alegra decir que…",
+     "explanation": "Abre una buena noticia. Más formal: «I'm delighted to announce».",
+     "fields": {
+      "english_text": "I'm pleased to say that…",
+      "spanish_meaning": "Me alegra decir que…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'm pleased to say that we got the contract.",
+       "translation": "Me alegra decir que hemos conseguido el contrato."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Me alegra decir que…»?",
+       "a": "I'm pleased to say that…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Me alegra decir que hemos conseguido el contrato.»",
+       "a": "I'm pleased to say that we got the contract."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-82-03",
+     "type": "conversation_pattern",
+     "title": "That was my mistake",
+     "definition": "Ha sido culpa mía",
+     "explanation": "Lo reconoces sin excusas. Más informal: «my bad».",
+     "fields": {
+      "english_text": "That was my mistake",
+      "spanish_meaning": "Ha sido culpa mía",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "That was my mistake, and I'll fix it today.",
+       "translation": "Ha sido culpa mía y lo arreglo hoy."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Ha sido culpa mía»?",
+       "a": "That was my mistake"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Ha sido culpa mía y lo arreglo hoy.»",
+       "a": "That was my mistake, and I'll fix it today."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-82-04",
+     "type": "conversation_pattern",
+     "title": "Unfortunately, we won't be able to…",
+     "definition": "Por desgracia, no podremos…",
+     "explanation": "Negativa profesional. «Be able to» hace de futuro de «can».",
+     "fields": {
+      "english_text": "Unfortunately, we won't be able to…",
+      "spanish_meaning": "Por desgracia, no podremos…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Unfortunately, we won't be able to finish by Friday.",
+       "translation": "Por desgracia, no podremos terminar para el viernes."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Por desgracia, no podremos…»?",
+       "a": "Unfortunately, we won't be able to…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Por desgracia, no podremos terminar para el viernes.»",
+       "a": "Unfortunately, we won't be able to finish by Friday."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-82-05",
+     "type": "conversation_pattern",
+     "title": "What we can do is…",
+     "definition": "Lo que sí podemos hacer es…",
+     "explanation": "Ofrece una salida justo después de la mala noticia.",
+     "fields": {
+      "english_text": "What we can do is…",
+      "spanish_meaning": "Lo que sí podemos hacer es…",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "What we can do is send you half of it now.",
+       "translation": "Lo que sí podemos hacer es enviarte ahora la mitad."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Lo que sí podemos hacer es…»?",
+       "a": "What we can do is…"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Lo que sí podemos hacer es enviarte ahora la mitad.»",
+       "a": "What we can do is send you half of it now."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-82-06",
+     "type": "conversation_pattern",
+     "title": "Congratulations on…!",
+     "definition": "¡Enhorabuena por…!",
+     "explanation": "Siempre en plural y con «on». Le sigue nombre o -ing.",
+     "fields": {
+      "english_text": "Congratulations on…!",
+      "spanish_meaning": "¡Enhorabuena por…!",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Congratulations on your promotion!",
+       "translation": "¡Enhorabuena por tu ascenso!"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «¡Enhorabuena por…!»?",
+       "a": "Congratulations on…!"
+      },
+      {
+       "q": "Di la frase entera en inglés: «¡Enhorabuena por tu ascenso!»",
+       "a": "Congratulations on your promotion!"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-82-07",
+     "type": "conversation_pattern",
+     "title": "You deserve it",
+     "definition": "Te lo mereces",
+     "explanation": "Sigue a una felicitación. Con una mala noticia sería cruel.",
+     "fields": {
+      "english_text": "You deserve it",
+      "spanish_meaning": "Te lo mereces",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Enjoy the holiday, you deserve it.",
+       "translation": "Disfruta de las vacaciones, te lo mereces."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Te lo mereces»?",
+       "a": "You deserve it"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Disfruta de las vacaciones, te lo mereces.»",
+       "a": "Enjoy the holiday, you deserve it."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-82-08",
+     "type": "conversation_pattern",
+     "title": "Thanks for letting me know",
+     "definition": "Gracias por avisarme",
+     "explanation": "Respuesta segura a cualquier noticia, buena o mala.",
+     "fields": {
+      "english_text": "Thanks for letting me know",
+      "spanish_meaning": "Gracias por avisarme",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Thanks for letting me know, I'll tell the others.",
+       "translation": "Gracias por avisarme, se lo digo a los demás."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «Gracias por avisarme»?",
+       "a": "Thanks for letting me know"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Gracias por avisarme, se lo digo a los demás.»",
+       "a": "Thanks for letting me know, I'll tell the others."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-82-09",
+     "type": "expression",
+     "title": "a setback",
+     "definition": "un contratiempo",
+     "explanation": "Algo que retrasa, pero no acaba con el plan.",
+     "fields": {
+      "english_text": "a setback",
+      "spanish_meaning": "un contratiempo",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "It's a setback, but we can still do it.",
+       "translation": "Es un contratiempo, pero todavía podemos conseguirlo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «un contratiempo»?",
+       "a": "a setback"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Es un contratiempo, pero todavía podemos conseguirlo.»",
+       "a": "It's a setback, but we can still do it."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    },
+    {
+     "uid": "en-82-10",
+     "type": "conversation_pattern",
+     "title": "It won't happen again",
+     "definition": "No volverá a pasar",
+     "explanation": "Cierra una disculpa. Solo sirve si explicas qué vas a cambiar.",
+     "fields": {
+      "english_text": "It won't happen again",
+      "spanish_meaning": "No volverá a pasar",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I'm really sorry, it won't happen again.",
+       "translation": "Lo siento mucho, no volverá a pasar."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «No volverá a pasar»?",
+       "a": "It won't happen again"
+      },
+      {
+       "q": "Di la frase entera en inglés: «Lo siento mucho, no volverá a pasar.»",
+       "a": "I'm really sorry, it won't happen again."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio",
+      "de B1+ a B2"
+     ]
+    }
+   ]
+  },
+  {
    "key": "en-09-storytelling",
-   "order": 49,
+   "order": 61,
    "title": "Contar historias",
    "level": "B1–B2",
    "era": "Contar y argumentar",
@@ -16868,7 +21058,7 @@
   },
   {
    "key": "en-10-collocations",
-   "order": 50,
+   "order": 62,
    "title": "Collocations de alto uso",
    "level": "B1–B2",
    "era": "Contar y argumentar",
@@ -17207,7 +21397,7 @@
   },
   {
    "key": "en-28-mistakes-2",
-   "order": 51,
+   "order": 63,
    "title": "Errores típicos II",
    "level": "B1–B2",
    "era": "Contar y argumentar",
@@ -17537,7 +21727,7 @@
   },
   {
    "key": "en-27-conditionals",
-   "order": 52,
+   "order": 64,
    "title": "Condicionales",
    "level": "B1–B2",
    "era": "Contar y argumentar",
@@ -17877,7 +22067,7 @@
   },
   {
    "key": "en-31-gerund",
-   "order": 53,
+   "order": 65,
    "title": "¿To o -ing?",
    "level": "B1–B2",
    "era": "Contar y argumentar",
@@ -18216,7 +22406,7 @@
   },
   {
    "key": "en-34-money-work",
-   "order": 54,
+   "order": 66,
    "title": "Dinero, trabajo y economía",
    "level": "B1–B2",
    "era": "Contar y argumentar",
@@ -18563,7 +22753,7 @@
   },
   {
    "key": "en-35-tech-media",
-   "order": 55,
+   "order": 67,
    "title": "Tecnología, medios e internet",
    "level": "B1–B2",
    "era": "Contar y argumentar",
@@ -18902,7 +23092,7 @@
   },
   {
    "key": "en-29-collocations-2",
-   "order": 56,
+   "order": 68,
    "title": "Collocations II",
    "level": "B2",
    "era": "Contar y argumentar",
@@ -19241,7 +23431,7 @@
   },
   {
    "key": "en-32-passive-reported",
-   "order": 57,
+   "order": 69,
    "title": "Pasiva y estilo indirecto",
    "level": "B2",
    "era": "Contar y argumentar",
@@ -19580,7 +23770,7 @@
   },
   {
    "key": "en-33-debate",
-   "order": 58,
+   "order": 70,
    "title": "Debatir y discrepar",
    "level": "B2",
    "era": "Contar y argumentar",
@@ -19920,7 +24110,7 @@
   },
   {
    "key": "en-11-professional",
-   "order": 59,
+   "order": 71,
    "title": "Inglés profesional: reuniones y emails",
    "level": "B1–B2",
    "era": "Inglés profesional",
@@ -20259,7 +24449,7 @@
   },
   {
    "key": "en-30-phrasal-3",
-   "order": 60,
+   "order": 72,
    "title": "Phrasal verbs del trabajo",
    "level": "B2",
    "era": "Inglés profesional",
@@ -20599,7 +24789,7 @@
   },
   {
    "key": "en-36-presentations",
-   "order": 61,
+   "order": 73,
    "title": "Presentaciones en inglés",
    "level": "B2",
    "era": "Inglés profesional",
@@ -20939,7 +25129,7 @@
   },
   {
    "key": "en-38-interviews",
-   "order": 62,
+   "order": 74,
    "title": "Entrevistas de trabajo",
    "level": "B2",
    "era": "Inglés profesional",
@@ -21279,7 +25469,7 @@
   },
   {
    "key": "en-37-negotiation",
-   "order": 63,
+   "order": 75,
    "title": "Negociar y cerrar acuerdos",
    "level": "B2",
    "era": "Inglés profesional",
@@ -21619,7 +25809,7 @@
   },
   {
    "key": "en-39-leading",
-   "order": 64,
+   "order": 76,
    "title": "Dirigir y dar feedback",
    "level": "B2–C1",
    "era": "Inglés profesional",
@@ -21959,7 +26149,7 @@
   },
   {
    "key": "en-12-nuance",
-   "order": 65,
+   "order": 77,
    "title": "Matizar y persuadir: hedging e idioms",
    "level": "B2–C1",
    "era": "Matiz y registro",
@@ -22299,7 +26489,7 @@
   },
   {
    "key": "en-40-idioms-2",
-   "order": 66,
+   "order": 78,
    "title": "Idioms II",
    "level": "B2–C1",
    "era": "Matiz y registro",
@@ -22638,7 +26828,7 @@
   },
   {
    "key": "en-41-formal",
-   "order": 67,
+   "order": 79,
    "title": "Registro formal y escritura",
    "level": "C1",
    "era": "Matiz y registro",
@@ -22978,7 +27168,7 @@
   },
   {
    "key": "en-42-british-humour",
-   "order": 68,
+   "order": 80,
    "title": "Ironía e understatement",
    "level": "C1",
    "era": "Matiz y registro",
@@ -23318,7 +27508,7 @@
   },
   {
    "key": "en-43-emphasis",
-   "order": 69,
+   "order": 81,
    "title": "Énfasis e inversión",
    "level": "C1",
    "era": "Matiz y registro",
@@ -23658,7 +27848,7 @@
   },
   {
    "key": "en-46-history",
-   "order": 70,
+   "order": 82,
    "title": "De dónde viene el inglés",
    "level": "B2",
    "era": "Matiz y registro",

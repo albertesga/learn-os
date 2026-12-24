@@ -90,7 +90,7 @@ fn core_pack_covers_the_module_map() {
     assert_eq!(
         shape,
         [
-            ("english".to_string(), 70, 700),
+            ("english".to_string(), 82, 820),
             ("history".into(), 78, 402),
             ("rhetoric".into(), 24, 192),
             ("humor".into(), 21, 159)

@@ -15,6 +15,11 @@ use crate::domain::starter_pack::{
 };
 use crate::error::{AppError, AppResult};
 
+/// SQL condition: the card with this id expression is the user's own, not one that came with the app.
+pub(crate) fn own_card(id: &str) -> String {
+    format!("NOT EXISTS (SELECT 1 FROM starter_pack_item sp WHERE sp.item_id = {id} AND sp.linked_existing = 0)")
+}
+
 /// Bundled packs, parsed once. A broken pack is a build error caught by the tests.
 pub fn packs() -> &'static [PackFile] {
     static PACKS: OnceLock<Vec<PackFile>> = OnceLock::new();

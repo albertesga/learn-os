@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/field';
+import { AreaTiles } from '@/features/knowledge/AreaTiles';
+import { useLibraryAreas } from '@/features/knowledge/useOrganization';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { GOAL_STATUS_LABELS, MEASURE_LABELS, PRIORITY_LABELS, type Goal, type GoalStatus, type GoalTemplate } from '@/lib/ipc/goals';
 import { GoalForm } from './GoalForm';
@@ -13,7 +15,7 @@ import { useAddCheck, useGoalHistory, useGoals, useGoalStatus, useMilestoneDone,
 function deadlineText(g: Goal): string | null {
   switch (g.deadline.state) {
     case 'pace':
-      return `Para llegar a la fecha (${g.deadlineOn}) hacen falta unas ${g.deadline.perWeek} ${g.unit || 'unidades'} por semana. Es solo orientativo.`;
+      return `Para llegar a la fecha (${g.deadlineOn}) hacen falta unas ${g.deadline.perWeek.toLocaleString('es')} ${g.unit || 'unidades'} por semana. Es solo orientativo.`;
     case 'passed':
       return `La fecha límite (${g.deadlineOn}) ya pasó. Puedes ampliarla, dar el objetivo por logrado o abandonarlo.`;
     default:
@@ -21,8 +23,13 @@ function deadlineText(g: Goal): string | null {
   }
 }
 
-/** Learning goals. Each goal is measured on its own: there is no overall score. */
-export function GoalsHome() {
+interface Props {
+  /** Opens the detail of a domain. */
+  onOpenDomain?: (domainId: string) => void;
+}
+
+/** Summary of the progress: the week, each area and the goals. Everything is measured on its own: there is no overall score. */
+export function GoalsHome({ onOpenDomain }: Props) {
   const profile = useLearningProfile();
   const goals = useGoals();
   const [editing, setEditing] = useState<Goal | 'new' | GoalTemplate | null>(null);
@@ -44,6 +51,7 @@ export function GoalsHome() {
   return (
     <div className="grid gap-12">
       <WeekBars domains={domains} />
+      {onOpenDomain && <Areas onOpen={onOpenDomain} />}
       <section aria-label="Tus objetivos" className="grid gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-2xl font-bold">Tus objetivos</h2>
@@ -72,6 +80,22 @@ export function GoalsHome() {
       </section>
       <TemplateGallery domains={domains} onCustomise={setEditing} />
     </div>
+  );
+}
+
+/** Cards of each area remembered, in progress and not started. There is no total: areas are not comparable. */
+function Areas({ onOpen }: { onOpen: (domainId: string) => void }) {
+  const areas = useLibraryAreas();
+  if (areas.isError) return <p role="alert" className="text-destructive">{areas.error.message}</p>;
+  if (!areas.data?.length) return null;
+  return (
+    <section aria-label="Tus áreas" className="grid gap-4">
+      <div>
+        <h2 className="text-2xl font-bold">Tus áreas</h2>
+        <p className="mt-1 text-muted-foreground">Una tarjeta cuenta como recordada cuando la has sacado de memoria, sin ver las opciones. Pulsa un área para ver el detalle.</p>
+      </div>
+      <AreaTiles label="Tus áreas" areas={areas.data} onChange={onOpen} />
+    </section>
   );
 }
 

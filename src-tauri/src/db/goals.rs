@@ -7,6 +7,7 @@ use serde::Serialize;
 
 use super::knowledge::json;
 use super::review::{db_now, get_settings as review_settings, remember_offset};
+use super::starter_pack::own_card;
 use crate::domain::goal_templates::{self, Template};
 use crate::domain::goals::{self as g, Deadline, GoalInput, Measure, MeasureKind, Progress};
 use crate::domain::historical_date::iso_day_number;
@@ -129,6 +130,8 @@ fn gained(
             );
             let mut args: Vec<rusqlite::types::Value> = vec![goal.domain_id.clone().into()];
             if goal.kind == MeasureKind::CardsCreated {
+                // Adding topics that come with the app is not creating cards.
+                sql.push_str(&format!(" AND {}", own_card("i.id")));
                 sql.push_str(&format!(
                     " AND substr(i.created_at, 1, 10) >= ?{}",
                     args.len() + 1

@@ -17,10 +17,12 @@ Con más de mil tarjetas, la Biblioteca es una lista plana ordenada por fecha: s
 - `visual-design`: estados vacíos con salida.
 
 ## Impact
-Una consulta nueva de solo lectura (`list_library_areas`) y un filtro opcional en `list_learning_sources`. Interfaz en `src/features/{knowledge,sources,graph,capture,video}` y `src/components`.
+Una consulta nueva de solo lectura (`list_library_areas`, en `src-tauri/src/db/knowledge_search.rs`) y un filtro opcional en `list_learning_sources` (`src-tauri/src/db/sources.rs`). Interfaz en `src/features/{knowledge,sources,graph,capture,video}` y `src/components`.
 
 ## Sensibilidad
 - Datos/esquema: no — solo lecturas sobre tablas existentes.
 - Migraciones: no.
 - Permisos/capabilities: no.
 - Seguridad (CSP, updater, secretos, privacidad): no.
+
+Autorización: `spec-gate` lo marca REVIEW por tocar `src-tauri/src/db/`. El usuario pidió el 2026-12-23 no esperar su OK en este trabajo; no hay marcador de aprobación porque solo lo registra el hook.

@@ -637,10 +637,11 @@ pub fn get_calendar(
             "review",
             "Repasos",
             &date,
-            if overdue {
-                format!("{n} repasos pendientes (vencidos)")
-            } else {
-                format!("{n} repasos programados")
+            match (overdue, n) {
+                (true, 1) => "1 repaso pendiente de días anteriores".into(),
+                (true, _) => format!("{n} repasos pendientes de días anteriores"),
+                (false, 1) => "1 repaso programado".into(),
+                (false, _) => format!("{n} repasos programados"),
             },
             if overdue { "overdue" } else { "due" },
         );
@@ -766,7 +767,11 @@ pub fn get_calendar(
             "deferred_review",
             "Repaso aplazado",
             &date,
-            format!("{n} repaso(s) aplazado(s) a este día"),
+            if n == 1 {
+                "1 repaso aplazado a este día".into()
+            } else {
+                format!("{n} repasos aplazados a este día")
+            },
             "deferred",
         );
         it.domain_id = Some(dom);

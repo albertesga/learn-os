@@ -5,6 +5,7 @@ use serde::Serialize;
 
 use super::calendar::{list_kinds, today_string, EntryKind};
 use super::review::db_now;
+use super::starter_pack::own_card;
 use crate::domain::analytics::model::{
     count_value, median, rubric_bands, Indicator, IndicatorKind, IndicatorValue,
     RubricDistribution, RUBRIC_NOTE,
@@ -204,9 +205,9 @@ pub fn domain_analytics_in(
 
     let consumption = vec![
         count_indicator(
-            conn, &w, d, "captured", "Conocimiento capturado", Consumption, "tarjetas",
-            "Tarjetas creadas en el periodo. Capturar no es haber aprendido.",
-            &format!("SELECT COUNT(*) FROM knowledge_item WHERE (?3 IS NULL OR domain_id = ?3) AND {}", within("created_at")),
+            conn, &w, d, "captured", "Tarjetas tuyas añadidas", Consumption, "tarjetas",
+            "Tarjetas creadas por ti en el periodo; las que trae la app no cuentan. Añadir no es haber aprendido.",
+            &format!("SELECT COUNT(*) FROM knowledge_item WHERE (?3 IS NULL OR domain_id = ?3) AND {} AND {}", own_card("knowledge_item.id"), within("created_at")),
         )?,
         count_indicator(
             conn, &w, d, "video_minutes", "Vídeo visto", Consumption, "min",
@@ -296,8 +297,8 @@ pub fn domain_analytics_in(
     let practice_by_dimension = practice_by_dimension(conn, &w, domain_id)?;
     let rubrics = rubrics(conn, &w, domain_id)?;
     let mut limitations = vec![
-        format!("Una tendencia solo se declara con al menos {MIN_OBSERVATIONS} observaciones en cada periodo y un intervalo que excluya 0 (convención del producto)."),
-        "Los repasos son adaptativos: los intervalos y la dificultad cambian, así que no son muestras aleatorias comparables.".into(),
+        format!("Una tendencia solo se declara con al menos {MIN_OBSERVATIONS} respuestas en cada periodo y si el intervalo de la diferencia no incluye el cero (convención de la app)."),
+        "Los repasos se adaptan a ti: cambian los intervalos y la dificultad, así que dos periodos nunca son del todo comparables.".into(),
     ];
     if w.previous_start.is_none() {
         limitations.push("«Todo el tiempo» no tiene periodo previo con el que comparar.".into());
@@ -623,7 +624,7 @@ pub fn dashboard(conn: &Connection, offset_minutes: Option<i32>) -> AppResult<Da
         .query_map([], |r| Ok(GoalBrief { id: r.get(0)?, title: r.get(1)?, domain_id: r.get(2)? }))?
         .collect::<Result<Vec<_>, _>>()?;
     let recent_cards = conn
-        .prepare("SELECT id, title, domain_id, created_at FROM knowledge_item WHERE archived_at IS NULL ORDER BY created_at DESC, id DESC LIMIT 5")?
+        .prepare(&format!("SELECT id, title, domain_id, created_at FROM knowledge_item WHERE archived_at IS NULL AND {} ORDER BY created_at DESC, id DESC LIMIT 5", own_card("knowledge_item.id")))?
         .query_map([], |r| {
             Ok(RecentCard { id: r.get(0)?, title: r.get(1)?, domain_id: r.get(2)?, created_at: r.get(3)? })
         })?

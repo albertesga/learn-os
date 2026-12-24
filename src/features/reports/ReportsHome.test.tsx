@@ -57,8 +57,8 @@ describe('ReportsHome', () => {
   it('every finding names its rule and data; suggestions cite a registered source', async () => {
     setup();
     await userEvent.click(await screen.findByRole('button', { name: 'Ver' }));
-    expect(await screen.findByText(/Regla «plan_completion» · 3 completadas de 10 planificadas/)).toBeInTheDocument();
-    expect(screen.getByText(/fuente: ROEDIGER-KARPICKE-2006/)).toBeInTheDocument();
+    expect(await screen.findByText(/Regla «plan cumplido»: 3 completadas de 10 planificadas/)).toBeInTheDocument();
+    expect(screen.getByText(/fuente: Roediger y Karpicke \(2006\)/)).toBeInTheDocument();
     expect(screen.queryByText(/puntuación total|nivel de inglés/i)).not.toBeInTheDocument();
   });
 

@@ -1,5 +1,12 @@
 ## ADDED Requirements
 
+### Requirement: Created cards are the user's own
+Los objetivos que miden tarjetas creadas SHALL contar solo las creadas por el usuario; importar temas incluidos en la app SHALL NOT hacerlos avanzar.
+
+#### Scenario: Importar no es crear
+- **WHEN** el objetivo es "Crear 30 observaciones originales" y el usuario importa un tema con 5 observaciones
+- **THEN** el objetivo sigue en 0 de 30
+
 ### Requirement: Topic goals behind a selector
 La galería SHALL listar solo las plantillas generales del dominio elegido. Las plantillas por tema y por época SHALL ofrecerse en un selector con un botón para añadir la elegida, con las mismas reglas de añadir y deshacer.
 

@@ -24,11 +24,11 @@ function CrossView({ period }: { period: Period }) {
   return <CrossPanel data={q.data} />;
 }
 
-/** Progress: dashboard, one analytics view per domain and a cross-domain view. No global score exists. */
-export function AnalyticsHome() {
+/** Progress in detail: today, one view per domain and all of them side by side. No global score exists. */
+export function AnalyticsHome({ initialDomainId }: { initialDomainId?: string }) {
   const profile = useLearningProfile();
   const dashboard = useDashboard();
-  const [view, setView] = useState<View>('dashboard');
+  const [view, setView] = useState<View>(initialDomainId ? `domain:${initialDomainId}` : 'dashboard');
   const [period, setPeriod] = useState<Period>('d30');
   const domains = profile.data?.catalog ?? [];
   const names = new Map(domains.map((d) => [d.id, d.name]));
@@ -40,7 +40,7 @@ export function AnalyticsHome() {
         <div>
           <h1 className="page-title">Evolución</h1>
           <p className="text-sm text-muted-foreground">
-            Qué has capturado, recordado y aplicado. Sin puntuación global: cada dominio y cada indicador van por separado.
+            Qué has capturado, recordado y aplicado. Cada área y cada dato van por separado, sin puntuación global.
           </p>
         </div>
         {view !== 'dashboard' && (
@@ -58,7 +58,7 @@ export function AnalyticsHome() {
 
       <nav className="flex flex-wrap gap-2" aria-label="Vistas de progreso">
         <Button variant={view === 'dashboard' ? 'default' : 'outline'} size="sm" onClick={() => setView('dashboard')}>
-          Panel
+          Hoy
         </Button>
         {domains.map((d) => (
           <Button key={d.id} variant={view === `domain:${d.id}` ? 'default' : 'outline'} size="sm" onClick={() => setView(`domain:${d.id}`)}>
@@ -66,7 +66,7 @@ export function AnalyticsHome() {
           </Button>
         ))}
         <Button variant={view === 'cross' ? 'default' : 'outline'} size="sm" onClick={() => setView('cross')}>
-          Transversal
+          Comparar áreas
         </Button>
       </nav>
 

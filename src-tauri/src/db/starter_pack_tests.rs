@@ -590,3 +590,73 @@ fn areas_split_their_cards_in_three_parts() {
     );
     assert_eq!((areas[1].remembered, areas[1].in_progress), (0, 0));
 }
+
+#[test]
+fn bundled_cards_are_not_cards_the_user_created() {
+    use crate::db::analytics::domain_analytics;
+    use crate::domain::analytics::{model::IndicatorValue, period::Period};
+    use crate::domain::goals::{GoalInput, Measure, MeasureKind};
+    let mut conn = fresh();
+    let created = |c: &Connection| {
+        let a = domain_analytics(c, "humor", Period::D7, Some(0)).unwrap();
+        a.groups
+            .iter()
+            .flat_map(|g| &g.indicators)
+            .find_map(|i| match (&i.value, i.key.as_str()) {
+                (IndicatorValue::Count { current, .. }, "captured") => Some(*current),
+                _ => None,
+            })
+            .unwrap_or(0)
+    };
+    let goal = crate::db::goals::save_goal(
+        &mut conn,
+        None,
+        &GoalInput {
+            domain_id: "humor".into(),
+            title: "Crear 30 premisas".into(),
+            start_level: String::new(),
+            target_value: 30,
+            unit: "premisas".into(),
+            deadline_on: None,
+            priority: 2,
+            measure_kind: MeasureKind::CardsCreated,
+            measure: Measure {
+                card_type_key: Some("premise".into()),
+                ..Default::default()
+            },
+            started_on: Some("2020-01-01".into()),
+            milestones: vec![],
+            card_ids: vec![],
+            skill_keys: vec![],
+        },
+        None,
+    )
+    .unwrap();
+    import(&mut conn, &module_sel("humor", &["hu-01-anatomy"]));
+    let progress = |c: &Connection| {
+        crate::db::goals::get_goal(c, goal.id, None)
+            .unwrap()
+            .progress
+            .current
+    };
+    assert_eq!((created(&conn), progress(&conn)), (0, 0));
+
+    let card_type_id = conn
+        .query_row(
+            "SELECT id FROM knowledge_card_type WHERE domain_id = 'humor' AND key = 'premise'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap();
+    kn::create_item(
+        &mut conn,
+        &ItemInput {
+            title: "Mi premisa".into(),
+            domain_id: "humor".into(),
+            card_type_id,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    assert_eq!((created(&conn), progress(&conn)), (1, 1));
+}

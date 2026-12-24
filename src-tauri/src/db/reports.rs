@@ -7,6 +7,7 @@ use serde_json::Value;
 
 use super::analytics::{self as an, scalar, secs, within, DomainAnalytics};
 use super::calendar::today_string;
+use super::starter_pack::own_card;
 use crate::domain::analytics::model::{IndicatorKind, IndicatorValue};
 use crate::domain::analytics::period::Windows;
 use crate::domain::reports::period::{month_windows, year_windows};
@@ -177,7 +178,7 @@ fn activity(conn: &Connection, w: &Windows) -> AppResult<Activity> {
         applications: q(format!(
             "SELECT COUNT(*) FROM knowledge_application WHERE id NOT IN (SELECT corrects_id FROM knowledge_application WHERE corrects_id IS NOT NULL) AND {}",
             within("occurred_on")))?,
-        captured: q(format!("SELECT COUNT(*) FROM knowledge_item WHERE {}", within("created_at")))?,
+        captured: q(format!("SELECT COUNT(*) FROM knowledge_item WHERE {} AND {}", own_card("knowledge_item.id"), within("created_at")))?,
     })
 }
 
@@ -374,7 +375,8 @@ fn yearly(conn: &Connection, w: &Windows, off: i32) -> AppResult<Yearly> {
             let n = scalar(
                 conn,
                 &format!(
-                    "SELECT COUNT(*) FROM knowledge_item WHERE domain_id = ?3 AND {}",
+                    "SELECT COUNT(*) FROM knowledge_item WHERE domain_id = ?3 AND {} AND {}",
+                    own_card("knowledge_item.id"),
                     within("created_at")
                 ),
                 mw.current_start,

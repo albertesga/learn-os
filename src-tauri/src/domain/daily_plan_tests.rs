@@ -240,7 +240,7 @@ fn starter_module_in_progress_titles_the_new_block() {
     );
     assert!(b.reasons[0]
         .text
-        .contains("6 tarjetas pendientes del módulo 2 de la ruta"));
+        .contains("6 tarjetas pendientes del tema 2 de la ruta"));
     // Same minutes as without the path: the rule does not change the allocation.
     let mins = |p: &Plan| {
         p.blocks
@@ -260,7 +260,7 @@ fn starter_module_to_import_is_a_note_not_a_block() {
     assert!(
         p.notes
             .iter()
-            .any(|n| n.contains("módulo 3 de la ruta de HI")),
+            .any(|n| n.contains("tema 3 de la ruta de HI")),
         "{:?}",
         p.notes
     );

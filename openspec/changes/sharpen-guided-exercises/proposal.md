@@ -19,10 +19,12 @@ Con la biblioteca completa, la sesión guiada pregunta peor de lo que permite el
 - `retrieval-prompts`: redacción de la pregunta genérica según el tipo.
 
 ## Impact
-- `domain/lesson.rs`, `domain/exercise_format.rs`, `domain/retrieval_prompt.rs` y `db/lesson.rs`. Sin cambios en la interfaz.
+- `domain/lesson.rs`, `domain/exercise_format.rs`, `domain/retrieval_prompt.rs` y `src-tauri/src/db/lesson.rs` (solo lectura). Sin cambios en la interfaz.
 
 ## Sensibilidad
 - Datos/esquema: no. No cambia ninguna tabla ni el historial.
 - Migraciones: no.
 - Permisos/capabilities: no.
 - Seguridad (CSP, updater, secretos, privacidad): no.
+
+Autorización: `spec-gate` lo marca REVIEW por tocar `src-tauri/src/db/`. El usuario pidió el 2026-12-23 no esperar su OK en este trabajo; no hay marcador de aprobación porque solo lo registra el hook.

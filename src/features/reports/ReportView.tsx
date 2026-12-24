@@ -9,6 +9,24 @@ const STATUS_LABELS: Record<string, string> = {
 };
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
+/** What each rule of the report looks at, in words. */
+const RULE_LABELS: Record<string, string> = {
+  overdue_reviews: 'repasos vencidos',
+  suggest_review_session: 'repasos vencidos',
+  plan_completion: 'plan cumplido',
+  suggest_lighter_plan: 'plan cumplido',
+  domain_inactive: 'actividad por área',
+  capture_without_recall: 'tarjetas sin repasar',
+  suggest_retrieval: 'tarjetas sin repasar',
+  suggest_more_data: 'respuestas suficientes',
+  suggest_application: 'uso de lo aprendido',
+};
+/** Studies behind a suggestion (see the evidence register of the project). */
+const REFERENCES: Record<string, string> = {
+  'CEPEDA-2006': 'Cepeda y otros (2006)',
+  'ROEDIGER-KARPICKE-2006': 'Roediger y Karpicke (2006)',
+};
+
 function FindingList({ items }: { items: Finding[] }) {
   if (items.length === 0) return <p className="text-sm text-muted-foreground">Nada que señalar.</p>;
   return (
@@ -17,7 +35,7 @@ function FindingList({ items }: { items: Finding[] }) {
         <li key={`${f.ruleId}-${f.domainId ?? ''}`}>
           {f.text}
           <span className="block text-xs text-muted-foreground">
-            Regla «{f.ruleId}» · {f.data}{f.reference ? ` · fuente: ${f.reference}` : ''}
+            Regla «{RULE_LABELS[f.ruleId] ?? f.ruleId}»: {f.data}{f.reference ? ` · fuente: ${REFERENCES[f.reference] ?? f.reference}` : ''}
           </span>
         </li>
       ))}
@@ -57,7 +75,14 @@ function Indicators({ domains, keys, empty }: { domains: Report['domains']; keys
 }
 
 /** A stored report. Consumption, recall and application are labelled apart; planned and completed are separate. */
-export function ReportView({ report, domainName }: { report: Report; domainName: (id: string | null) => string }) {
+interface Props {
+  report: Report;
+  domainName: (id: string | null) => string;
+  /** Label of an English skill. */
+  skillName?: (key: string) => string;
+}
+
+export function ReportView({ report, domainName, skillName = (k) => k }: Props) {
   const a = report.activity;
   const monthly = report.kind === 'monthly';
   return (
@@ -77,14 +102,14 @@ export function ReportView({ report, domainName }: { report: Report; domainName:
         <Indicators domains={report.domains} keys={['focus_minutes', 'video_minutes']} />
       </Section>
       <Section n={3} title="Conceptos aprendidos">
-        <p className="text-sm text-muted-foreground">Capturar es consumo; estos son los que avanzaron de estado (con evidencia).</p>
+        <p className="text-sm text-muted-foreground">Añadir una tarjeta no es aprenderla: debajo están las que avanzaron con práctica.</p>
         <Indicators domains={report.domains} keys={['captured']} />
         {report.statusReached.length === 0 ? (
           <p className="text-sm text-muted-foreground">Ninguna tarjeta avanzó de estado en este periodo.</p>
         ) : (
           <ul className="text-sm">
             {report.statusReached.map((s) => (
-              <li key={`${s.domainId}-${s.status}`}>{domainName(s.domainId)}: {s.count} → {STATUS_LABELS[s.status] ?? s.status}</li>
+              <li key={`${s.domainId}-${s.status}`}>{domainName(s.domainId)}: {s.count} en «{STATUS_LABELS[s.status] ?? s.status}»</li>
             ))}
           </ul>
         )}
@@ -123,9 +148,9 @@ export function ReportView({ report, domainName }: { report: Report; domainName:
         )}
       </Section>
       <Section n={8} title="Progreso hacia tus objetivos">
-        <p className="text-sm">{report.goals.active} activas · {report.goals.achieved} logradas · {report.goals.paused} pausadas</p>
+        <p className="text-sm">{report.goals.active} activos · {report.goals.achieved} logrados · {report.goals.paused} en pausa</p>
         {report.goals.achievedInPeriod.map((g) => (
-          <p key={g.id} className="text-sm">Lograda en el periodo: {g.title} ({domainName(g.domainId)})</p>
+          <p key={g.id} className="text-sm">Logrado en el periodo: {g.title} ({domainName(g.domainId)})</p>
         ))}
       </Section>
       <Section n={9} title="Áreas que requieren atención">
@@ -168,7 +193,7 @@ export function ReportView({ report, domainName }: { report: Report; domainName:
             ) : (
               <ul className="text-sm">
                 {report.yearly.englishSelfAssessments.map((s, k) => (
-                  <li key={`${s.date}-${s.skillKey ?? ''}-${k}`}>{s.date}: {s.level}{s.skillKey ? ` (${s.skillKey})` : ''}</li>
+                  <li key={`${s.date}-${s.skillKey ?? ''}-${k}`}>{s.date}: {s.level}{s.skillKey ? ` (${skillName(s.skillKey)})` : ''}</li>
                 ))}
               </ul>
             )}

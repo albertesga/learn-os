@@ -18,17 +18,25 @@ export function AreaBar({ area: a, className }: { area: LibraryArea; className?:
   );
 }
 
-/** The domains of the library as big buttons with their colour: the first way to narrow the list. */
-export function AreaTiles({ areas, value, onChange }: { areas: LibraryArea[]; value: string; onChange: (domainId: string) => void }) {
+interface TilesProps {
+  areas: LibraryArea[];
+  label?: string;
+  /** Chosen area, when the tiles filter a list; leave it out when each one opens its own screen. */
+  value?: string;
+  onChange: (domainId: string) => void;
+}
+
+/** The domains of the library as big buttons with their colour and their cards remembered, in progress and not started. */
+export function AreaTiles({ areas, label = 'Áreas', value, onChange }: TilesProps) {
   return (
-    <div role="group" aria-label="Áreas" className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3">
+    <div role="group" aria-label={label} className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3">
       {areas.map((a) => {
         const on = a.domainId === value;
         return (
           <button
             key={a.domainId}
             type="button"
-            aria-pressed={on}
+            aria-pressed={value === undefined ? undefined : on}
             aria-label={`${a.name}, ${a.total} ${a.total === 1 ? 'tarjeta' : 'tarjetas'}, ${areaText(a).toLowerCase()}`}
             onClick={() => onChange(on ? '' : a.domainId)}
             className={cn(

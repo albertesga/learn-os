@@ -52,7 +52,7 @@ const TABS = {
     { id: 'graph', name: 'Mapa de conexiones' },
   ],
   progress: [
-    { id: 'goals', name: 'Objetivos' },
+    { id: 'goals', name: 'Resumen' },
     { id: 'evolution', name: 'Evolución' },
     { id: 'reports', name: 'Informes' },
     { id: 'calendar', name: 'Calendario' },
@@ -191,8 +191,8 @@ function Main({ profile }: { profile: LearningProfile }) {
         )}
         {place.section === 'progress' && (
           <TabbedSection label="Progreso" tabs={TABS.progress} value={place.tab} onChange={(tab) => go({ section: 'progress', tab })} resetKey={jump.n}>
-            {place.tab === 'goals' && <GoalsHome />}
-            {place.tab === 'evolution' && <AnalyticsHome />}
+            {place.tab === 'goals' && <GoalsHome onOpenDomain={(domainId) => go({ section: 'progress', tab: 'evolution' }, { domainId })} />}
+            {place.tab === 'evolution' && <AnalyticsHome initialDomainId={jump.domainId} />}
             {place.tab === 'reports' && <ReportsHome />}
             {place.tab === 'calendar' && <CalendarHome onLaunch={launch} />}
           </TabbedSection>

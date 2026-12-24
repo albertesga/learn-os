@@ -1,7 +1,7 @@
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { defaultData } from '@/test/fakeBackend';
 import { fakeCalendar } from '@/test/fakeCalendar';
 import { fakeGoal } from '@/test/fakeGoals';
@@ -15,8 +15,13 @@ const catalog = [
   { id: 'humor', name: 'Humor', isBuiltin: true, options: [] },
 ];
 
-function setup(goals = [fakeGoal()], alreadyActive: number | null = null) {
+const topicTemplate = (topicId: number, title: string, activeGoalId: number | null = null) => ({
+  key: `topic:${topicId}`, domainId: 'humor', title, unit: 'tarjetas', targetValue: 7, measureKind: 'cards_status', cardTypeKey: null, minStatus: 'retrieved', skillKey: null, topicId, methodKey: null, activeGoalId,
+});
+
+function setup(goals = [fakeGoal()], alreadyActive: number | null = null, onOpenDomain?: (id: string) => void) {
   let activeGoalId = alreadyActive;
+  let topicGoalId: number | null = null;
   const calls: { cmd: string; args: Record<string, unknown> }[] = [];
   mockIPC((cmd, args) => {
     calls.push({ cmd, args: (args ?? {}) as Record<string, unknown> });
@@ -28,16 +33,20 @@ function setup(goals = [fakeGoal()], alreadyActive: number | null = null) {
       case 'list_goals':
         return goals;
       case 'list_goal_templates':
-        return [{ key: 'hu_30_observations', domainId: 'humor', title: 'Crear 30 observaciones originales', unit: 'observaciones', targetValue: 30, measureKind: 'cards_created', cardTypeKey: 'observation', minStatus: null, skillKey: null, topicId: null, methodKey: null, activeGoalId }];
+        return [{ key: 'hu_30_observations', domainId: 'humor', title: 'Crear 30 observaciones originales', unit: 'observaciones', targetValue: 30, measureKind: 'cards_created', cardTypeKey: 'observation', minStatus: null, skillKey: null, topicId: null, methodKey: null, activeGoalId }, topicTemplate(4, 'Recordar toda la época «Roma»'), topicTemplate(5, 'Recordar todo el tema «La premisa»', topicGoalId), topicTemplate(6, 'Recordar todo el tema «Juegos»', 3)];
+      case 'list_library_areas':
+        return [{ domainId: 'english', name: 'Inglés', total: 330, remembered: 12, inProgress: 30 }];
       case 'list_card_types':
         return [{ id: 1, domainId: 'humor', key: 'observation', label: 'Observación', fields: [], isBuiltin: true, archived: false }];
       case 'list_practice_skills':
         return [];
       case 'save_goal':
-        activeGoalId = 9;
+        if ((args as { input: { measure: { topicId: number | null } } }).input.measure.topicId) topicGoalId = 9;
+        else activeGoalId = 9;
         return fakeGoal({ id: 9 });
       case 'set_goal_status':
         activeGoalId = null;
+        topicGoalId = null;
         return fakeGoal();
       case 'set_milestone_done':
         return goals[0];
@@ -45,7 +54,7 @@ function setup(goals = [fakeGoal()], alreadyActive: number | null = null) {
         return null;
     }
   });
-  renderWithQuery(<GoalsHome />);
+  renderWithQuery(<GoalsHome onOpenDomain={onOpenDomain} />);
   return calls;
 }
 
@@ -68,7 +77,7 @@ describe('objetivos', () => {
 
   it('muestra el ritmo necesario como información', async () => {
     setup([fakeGoal({ deadlineOn: '2027-01-07', deadline: { state: 'pace', perWeek: 17.5, daysLeft: 28 } })]);
-    expect(await screen.findByText(/unas 17.5 expresiones por semana/)).toBeInTheDocument();
+    expect(await screen.findByText(/unas 17,5 expresiones por semana/)).toBeInTheDocument();
   });
 
   it('una plantilla se añade con una pulsación y se puede deshacer', async () => {
@@ -106,6 +115,27 @@ describe('objetivos', () => {
     expect(calls.some((c) => c.cmd === 'save_goal')).toBe(false);
     await userEvent.click(screen.getByRole('button', { name: 'Guardar' }));
     expect(calls.find((c) => c.cmd === 'save_goal')?.args).toMatchObject({ input: { targetValue: 12, measureKind: 'cards_created' } });
+  });
+
+  it('los objetivos por tema esperan en un selector y se añaden y deshacen igual', async () => {
+    const calls = setup([]);
+    const select = await screen.findByLabelText('Recordar un tema entero');
+    expect(screen.queryByText(/Recordar tod/, { selector: 'p' })).not.toBeInTheDocument();
+    expect(within(select).getAllByRole('group').map((g) => g.getAttribute('label'))).toEqual(['Épocas completas', 'Temas']);
+    expect(within(select).getByRole('option', { name: 'Juegos (añadido)' })).toBeInTheDocument();
+    await userEvent.selectOptions(select, 'La premisa');
+    await userEvent.click(screen.getByRole('button', { name: 'Añadir «Recordar todo el tema «La premisa»»' }));
+    expect(calls.find((c) => c.cmd === 'save_goal')?.args).toMatchObject({ input: { measureKind: 'cards_status', measure: { topicId: 5 } } });
+    await userEvent.click(await screen.findByRole('button', { name: 'Deshacer' }));
+    expect(calls.find((c) => c.cmd === 'set_goal_status')?.args).toMatchObject({ id: 9, status: 'abandoned' });
+  });
+
+  it('el resumen da las cifras de cada área, sin total, y abre su detalle', async () => {
+    const onOpenDomain = vi.fn();
+    setup([], null, onOpenDomain);
+    const area = await screen.findByRole('button', { name: 'Inglés, 330 tarjetas, 12 recordadas, 30 en marcha' });
+    await userEvent.click(area);
+    expect(onOpenDomain).toHaveBeenCalledWith('english');
   });
 
   it('un hito alcanzado por el progreso se indica y los estados cambian con un botón', async () => {

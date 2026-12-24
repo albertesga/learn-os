@@ -1,6 +1,7 @@
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import type { DomainAnalytics } from '@/lib/ipc/analytics';
-import { ComparisonLine, IndicatorView } from './IndicatorView';
+import { counted } from '@/lib/plural';
+import { ComparisonLine, IndicatorList, percent } from './IndicatorView';
 
 const BAND_LABELS = ['0–20 %', '20–40 %', '40–60 %', '60–80 %', '80–100 %'];
 
@@ -11,11 +12,7 @@ export function DomainPanel({ data }: { data: DomainAnalytics }) {
       {data.groups.map((g) => (
         <Card key={g.kind}>
           <CardTitle>{g.title}</CardTitle>
-          <ul className="divide-y">
-            {g.indicators.map((i) => (
-              <IndicatorView key={i.key} i={i} />
-            ))}
-          </ul>
+          <IndicatorList indicators={g.indicators} />
         </Card>
       ))}
 
@@ -27,8 +24,11 @@ export function DomainPanel({ data }: { data: DomainAnalytics }) {
         ) : (
           <ul className="divide-y">
             {data.practiceByDimension.map((d) => (
-              <li key={d.dimensionKey} className="space-y-1 py-2">
-                <span className="text-sm font-medium">{d.label}</span>
+              <li key={d.dimensionKey} className="space-y-2 py-3">
+                <span className="flex items-baseline justify-between gap-3 font-medium">
+                  {d.label}
+                  {d.comparison.currentRate !== null && <span className="font-semibold tabular-nums">{percent(d.comparison.currentRate)}</span>}
+                </span>
                 <ComparisonLine c={d.comparison} />
               </li>
             ))}
@@ -48,8 +48,11 @@ export function DomainPanel({ data }: { data: DomainAnalytics }) {
               return (
                 <li key={r.dimensionKey} className="space-y-1">
                   <p className="text-sm font-medium">
-                    {r.dimensionLabel} <span className="font-normal text-muted-foreground">(n = {r.n}
-                    {r.median !== null ? `, mediana ${Math.round(r.median * 100)} %` : ''})</span>
+                    {r.dimensionLabel}{' '}
+                    <span className="font-normal text-muted-foreground">
+                      ({counted(r.n, 'evaluación', 'evaluaciones')}
+                      {r.median !== null ? `, mediana ${percent(r.median)}` : ''})
+                    </span>
                   </p>
                   <div className="flex items-end gap-1" role="img" aria-label={`Distribución: ${r.bands.join(', ')}`}>
                     {r.bands.map((b, k) => (
@@ -66,14 +69,14 @@ export function DomainPanel({ data }: { data: DomainAnalytics }) {
         )}
       </Card>
 
-      <Card>
-        <CardTitle>Limitaciones de los datos</CardTitle>
-        <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+      <details className="px-1 text-sm text-muted-foreground">
+        <summary className="w-fit cursor-pointer py-1 font-medium">Qué pueden decir estos datos y qué no</summary>
+        <ul className="mt-1 list-disc space-y-1 pl-5">
           {data.limitations.map((l) => (
             <li key={l}>{l}</li>
           ))}
         </ul>
-      </Card>
+      </details>
     </div>
   );
 }

@@ -57,13 +57,16 @@ export function ReportsHome() {
   const names = new Map((profile.data?.catalog ?? []).map((d) => [d.id, d.name]));
   const domainName = (id: string | null) => (id ? (names.get(id) ?? id) : 'Sin dominio');
 
+  const skills = new Map((profile.data?.catalog.find((d) => d.id === 'english')?.options ?? []).map((o) => [o.key, o.label]));
+  const skillName = (key: string) => skills.get(key) ?? key;
+
   return (
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3 print:hidden">
         <div>
           <h1 className="page-title">Informes</h1>
           <p className="text-sm text-muted-foreground">
-            Cada informe se guarda como una instantánea inmutable; regenerar un periodo crea otra, nunca sobrescribe.
+            Un resumen del mes o del año para guardar. Cada informe queda como estaba; si generas otro del mismo periodo, se guarda aparte.
           </p>
         </div>
         <div className="flex flex-wrap items-end gap-2">
@@ -119,7 +122,7 @@ export function ReportsHome() {
           <div className="flex justify-end print:hidden">
             <Button variant="outline" size="sm" onClick={() => window.print()}>Imprimir o guardar como PDF</Button>
           </div>
-          <ReportView report={report.data.report} domainName={domainName} />
+          <ReportView report={report.data.report} domainName={domainName} skillName={skillName} />
         </>
       )}
       <div className="print:hidden"><Timeline domainName={domainName} /></div>

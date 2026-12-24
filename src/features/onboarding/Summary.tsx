@@ -25,7 +25,8 @@ function Section({ title, step, onEdit, children }: { title: string; step: numbe
   );
 }
 
-const dash = (v: string | number | null | undefined) => (v === null || v === undefined || v === '' ? '—' : String(v));
+/** Only the parts that have a value. */
+const joined = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' · ');
 
 export function Summary({ data, catalog, onEdit }: SummaryProps) {
   const domainName = (id: string) => catalog.find((d) => d.id === id)?.name ?? id;
@@ -39,15 +40,18 @@ export function Summary({ data, catalog, onEdit }: SummaryProps) {
         .filter((s) => s.level)
     : [];
   const overall = findGoal(data, 'english', null);
+  const levels = joined(
+    overall?.currentLevel && `Nivel CEFR actual ${overall.currentLevel}`,
+    overall?.targetLevel && `objetivo ${overall.targetLevel}`,
+    englishSkillLevels.map((s) => `${s.label} ${s.level}`).join(', '),
+  );
   const p = data.profile;
 
   return (
     <div className="grid gap-4">
       <Section title="Perfil" step={STEP.profile} onEdit={onEdit}>
-        <p>
-          <strong>{p.nickname}</strong> · {LABELS.language[p.uiLanguage] ?? p.uiLanguage}
-        </p>
-        <p>Franjas preferidas: {p.preferredTimeSlots.map((s) => LABELS.timeSlot[s]).join(', ') || '—'}</p>
+        <p>{joined(p.nickname, LABELS.language[p.uiLanguage] ?? p.uiLanguage)}</p>
+        {p.preferredTimeSlots.length > 0 && <p>Franjas preferidas: {p.preferredTimeSlots.map((s) => LABELS.timeSlot[s]).join(', ')}</p>}
       </Section>
 
       <Section title="Áreas y prioridades" step={STEP.domains} onEdit={onEdit}>
@@ -65,15 +69,14 @@ export function Summary({ data, catalog, onEdit }: SummaryProps) {
             <div key={c.domainId} className="border-b py-2 last:border-0">
               <p className="font-medium">{domainName(c.domainId)}</p>
               <p>
-                Interés {c.interestLevel}/5 · Nivel percibido {dash(c.perceivedLevel)}
-                {c.perceivedLevel ? '/5' : ''} · {c.weeklyMinutes} min/semana · {LABELS.session[c.preferredFormat]}
+                {joined(
+                  `Interés ${c.interestLevel}/5`,
+                  c.perceivedLevel !== null && `Nivel percibido ${c.perceivedLevel}/5`,
+                  `${c.weeklyMinutes} min/semana`,
+                  LABELS.session[c.preferredFormat],
+                )}
               </p>
-              {c.domainId === 'english' && (
-                <p data-testid="english-levels">
-                  CEFR actual {dash(overall?.currentLevel)} → objetivo {dash(overall?.targetLevel)}
-                  {englishSkillLevels.length > 0 && ` · ${englishSkillLevels.map((s) => `${s.label} ${s.level}`).join(', ')}`}
-                </p>
-              )}
+              {c.domainId === 'english' && levels && <p data-testid="english-levels">{levels}</p>}
               {c.desiredOutcome && <p>Objetivo: {c.desiredOutcome}</p>}
               {topics.length > 0 && <p className="text-muted-foreground">{topics.join(', ')}</p>}
             </div>

@@ -204,7 +204,7 @@ pub fn explain(kind: MeasureKind, m: &Measure, started_on: &str, linked: usize) 
         }
     };
     match kind {
-        MeasureKind::CardsCreated => format!("Tarjetas creadas desde {started_on} ({scope})."),
+        MeasureKind::CardsCreated => format!("Tarjetas creadas por ti desde {started_on} ({scope}); las que trae la app no cuentan."),
         MeasureKind::CardsStatus => match m.min_status.as_deref().and_then(KnowledgeStatus::parse) {
             Some(KnowledgeStatus::Applied) => format!(
                 "Tarjetas con al menos un uso real anotado en su ficha, en «Registrar aplicación» ({scope})."

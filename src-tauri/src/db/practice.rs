@@ -390,7 +390,10 @@ pub(crate) fn submit_attempt_at(
         super::focus::ensure_running(conn, id, &input.domain_id, input.stage_position)?;
     }
     let cards = load_cards(conn, &input.domain_id, &m)?;
-    let ex: Exercise = match exercise::generate(&m, &cards, &input.item_ids, input.seed) {
+    // A task done without cards is saved without them: none is picked in its place.
+    let without_cards = m.params.item_optional && input.item_ids.is_empty();
+    let candidates = if without_cards { &[][..] } else { &cards[..] };
+    let ex: Exercise = match exercise::generate(&m, candidates, &input.item_ids, input.seed) {
         Generated::Ready(ex) => ex,
         Generated::Insufficient { reason } => return Err(invalid("itemIds", reason)),
     };

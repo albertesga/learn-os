@@ -164,7 +164,7 @@ function ModuleRow({
           <p className="flex flex-wrap gap-2 text-xs text-muted-foreground">
             {m.level && <span>Nivel orientativo {m.level}</span>}
             {m.base && <span>Tema de base</span>}
-            {m.belowLevel && <span>Repaso opcional (por debajo de tu nivel declarado)</span>}
+            {m.belowLevel && <span>Repaso opcional (no pasa de tu nivel declarado)</span>}
             <span>{m.cardCount} tarjetas</span>
           </p>
           {m.description && <p className="text-sm text-muted-foreground">{m.description}</p>}

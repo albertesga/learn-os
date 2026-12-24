@@ -390,3 +390,74 @@ it('dice cuándo vuelve una tarjeta por días de calendario', () => {
   const at = (y: number, m: number, d: number, h = 1) => whenLabel(new Date(y, m, d, h).toISOString(), now);
   expect([at(2026, 11, 23), at(2026, 11, 24), at(2026, 11, 27), at(2027, 1, 23)]).toEqual(['hoy', 'mañana', 'en 4 días', 'en 2 meses']);
 });
+
+describe('hablar', () => {
+  const speakStep = fakeStep({
+    id: 'sp',
+    phase: 'use',
+    format: 'speak',
+    itemIds: [4],
+    question: 'Should offices disappear?',
+    detail: 'Cenas con unos amigos.',
+    answer: 'As far as I can see, offices still matter.',
+    speak: 'As far as I can see, offices still matter.',
+    seconds: 75,
+    criteria: [
+      { key: 'task', label: 'He respondido a la pregunta' },
+      { key: 'flow', label: 'He seguido hablando' },
+    ],
+    task: { points: ['Tu opinión', 'Una razón', 'Un ejemplo'], useful: ['as far as I can see'], followUp: 'What about you?', prepareSeconds: 30, repeatSeconds: 50 },
+    record: { kind: 'practice', methodKey: 'en_speaking', itemIds: [4], promptId: null },
+  });
+  const click = (name: string | RegExp) => userEvent.click(screen.getByRole('button', { name }));
+
+  it('la tarea oral esconde el modelo hasta terminar de hablar, se repite más corta y guarda la rúbrica', async () => {
+    const { sent, calls } = play([speakStep]);
+    expect(screen.getByText('Un ejemplo')).toBeInTheDocument();
+    expect(screen.getByText('as far as I can see')).toBeInTheDocument();
+    expect(screen.getByRole('timer')).toHaveTextContent('0:30');
+    expect(screen.queryByText(/offices still matter/)).not.toBeInTheDocument();
+    await click('Pausar');
+    await click('Seguir');
+    await click('Empezar a hablar');
+    expect(screen.getByRole('timer')).toHaveTextContent('1:15');
+    expect(screen.queryByText(/offices still matter/)).not.toBeInTheDocument();
+    await click('He terminado');
+    expect(screen.getByText(/offices still matter/)).toBeInTheDocument();
+    expect(screen.getByText('What about you?')).toBeInTheDocument();
+    await click('Repetir en 50 segundos');
+    expect(screen.getByRole('timer')).toHaveTextContent('0:50');
+    expect(screen.queryByText(/offices still matter/)).not.toBeInTheDocument();
+    await click('He terminado');
+    await click('Seguir');
+    await click(/He respondido a la pregunta/);
+    await click('Guardar');
+    expect(await screen.findByRole('heading', { name: 'Sesión terminada' })).toBeInTheDocument();
+    expect(sent('submit_practice_attempt')).toHaveLength(1);
+    expect(sent('submit_practice_attempt')[0]).toMatchObject({ methodKey: 'en_speaking', itemIds: [4], focusSessionId: 7, answer: { text: '', rubric: { task: true, flow: false } } });
+    expect(calls.some((c) => c.cmd === 'log_prompt_practice')).toBe(false);
+  });
+
+  it('con el teclado: Intro pasa de preparar a hablar y a comparar', async () => {
+    play([speakStep]);
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('heading', { name: 'Habla en voz alta' })).toBeInTheDocument();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('heading', { name: 'Compara con un modelo' })).toBeInTheDocument();
+    await userEvent.keyboard('{Enter}1');
+    expect(screen.getByRole('button', { name: /He respondido/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('"Dilo en inglés" enseña la frase después de decirla, se puede escuchar y no se registra', async () => {
+    installVoice();
+    const { calls } = play([fakeStep({ id: 'say', format: 'say', question: 'No te rindas todavía.', answer: "Don't give up yet.", speak: "Don't give up yet." })]);
+    expect(screen.getByText('No te rindas todavía.')).toBeInTheDocument();
+    expect(screen.queryByText("Don't give up yet.")).not.toBeInTheDocument();
+    await click('Ver respuesta');
+    expect(screen.getByText("Don't give up yet.")).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /escuchar/i })).toBeInTheDocument();
+    await click(/Me salió/);
+    expect(await screen.findByRole('heading', { name: 'Sesión terminada' })).toBeInTheDocument();
+    expect(calls.some((c) => ['record_review', 'submit_practice_attempt'].includes(c.cmd))).toBe(false);
+  });
+});

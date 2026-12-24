@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
-import { Pause, Play, Turtle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Turtle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { mmss } from '@/features/practice/format';
 import { checkAnswer } from '@/lib/ipc/lesson';
 import { speak } from '@/lib/speech';
 import { Frame, OptionButton, useStepKeys } from './Frame';
 import { Listening, PlayButton, QuestionCard, type StepProps } from './closedSteps';
 import { productionLabel, stepTitle } from './copy';
+import { SelfGrade } from './SelfGrade';
+import { selfAnswer } from './selfAnswer';
+import { Timer } from './Timer';
 
 /** A new card, before any question about it. */
 export function MeetStep({ step, onNext, canSpeak }: { step: StepProps['step']; onNext: () => void; canSpeak: boolean }) {
@@ -118,19 +120,13 @@ export function WriteStep({ step, domainId, answered, onAnswer }: StepProps) {
   );
 }
 
-const SELF: { rating: 1 | 2 | 3; label: string; outcome: 'fail' | 'partial' | 'success' }[] = [
-  { rating: 1, label: 'No me salió', outcome: 'fail' },
-  { rating: 2, label: 'A medias', outcome: 'partial' },
-  { rating: 3, label: 'Me salió', outcome: 'success' },
-];
-
 /** Free recall: the answer stays hidden until the attempt, then the user compares and judges. */
 export function RecallStep({ step, domainId, onAnswer }: StepProps) {
   const [text, setText] = useState('');
   const [shown, setShown] = useState(false);
   const grade = (n: number) => {
-    const s = SELF[n - 1];
-    if (s) onAnswer({ ok: s.rating > 1, rating: s.rating, text, attempt: { selfOutcome: s.outcome } });
+    const a = selfAnswer(n);
+    if (a) onAnswer({ ...a, text });
   };
   useStepKeys({ onNumber: shown ? grade : undefined, onEnter: shown ? undefined : () => setShown(true) });
   return (
@@ -138,16 +134,7 @@ export function RecallStep({ step, domainId, onAnswer }: StepProps) {
       title={stepTitle(step, domainId)}
       footer={
         shown ? (
-          <>
-            <p className="font-semibold">¿Cómo ha ido?</p>
-            <div className="flex flex-wrap gap-2">
-              {SELF.map((s, i) => (
-                <Button key={s.rating} variant={s.rating === 3 ? 'default' : 'outline'} onClick={() => grade(i + 1)}>
-                  {i + 1}. {s.label}
-                </Button>
-              ))}
-            </div>
-          </>
+          <SelfGrade onGrade={grade} />
         ) : (
           <>
             <p className="text-muted-foreground">Dilo en voz alta o escríbelo antes de mirar.</p>
@@ -176,56 +163,6 @@ export function RecallStep({ step, domainId, onAnswer }: StepProps) {
         </div>
       )}
     </Frame>
-  );
-}
-
-const beep = () => {
-  // A short tone made by the system: no audio files and no network.
-  try {
-    const ctx = new AudioContext();
-    const osc = ctx.createOscillator();
-    osc.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.25);
-    osc.onended = () => void ctx.close();
-  } catch {
-    // No audio: the timer is also visible.
-  }
-};
-
-function Timer({ seconds, onEnd }: { seconds: number; onEnd: () => void }) {
-  const [left, setLeft] = useState(seconds);
-  const [running, setRunning] = useState(false);
-  const end = useRef(onEnd);
-  useEffect(() => {
-    end.current = onEnd;
-  });
-  useEffect(() => {
-    if (!running) return;
-    const until = Date.now() + left * 1000;
-    const t = setInterval(() => {
-      const rest = Math.max(0, Math.round((until - Date.now()) / 1000));
-      setLeft(rest);
-      if (rest === 0) {
-        setRunning(false);
-        beep();
-        end.current();
-      }
-    }, 250);
-    return () => clearInterval(t);
-    // `left` is only the starting point of each run.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running]);
-  return (
-    <div className="flex items-center gap-5">
-      <p role="timer" aria-label="Tiempo restante" className="font-display text-6xl font-bold tabular-nums">
-        {mmss(left)}
-      </p>
-      <Button variant="domain" onClick={() => (left === 0 ? setLeft(seconds) : setRunning(!running))}>
-        {running ? <Pause /> : <Play />}
-        {running ? 'Pausar' : left === 0 ? 'Otra vez' : 'Empezar a hablar'}
-      </Button>
-    </div>
   );
 }
 

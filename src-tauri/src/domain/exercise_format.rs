@@ -11,6 +11,7 @@ use super::historical_date::{DateCertainty, DatePrecision, HistoricalDate};
 use super::knowledge::normalize;
 use super::methodology::Criterion;
 use super::retrieval_prompt::KnowledgeState;
+use super::speaking::SpeakingTask;
 
 /// Options of a closed question (convention).
 pub const OPTIONS: usize = 4;
@@ -49,6 +50,10 @@ pub enum Format {
     Recall,
     /// Two own sentences or examples.
     Sentence,
+    /// Say a whole sentence in English before seeing it.
+    Say,
+    /// Speaking task with time to prepare and a model answer afterwards.
+    Speak,
 }
 
 impl Format {
@@ -126,6 +131,20 @@ pub const CATALOGUE: &[FormatDef] = &[
         EN,
         Some(KnowledgeState::MeaningRecall),
         "Hace falta una expresión con su significado en español",
+    ),
+    def(
+        Format::Say,
+        "say",
+        EN,
+        None,
+        "Hace falta una expresión con una frase de ejemplo traducida de 4 a 12 palabras",
+    ),
+    def(
+        Format::Speak,
+        "speak",
+        EN,
+        Some(KnowledgeState::SpokenProduction),
+        "",
     ),
     def(
         Format::Timeline,
@@ -259,6 +278,19 @@ pub enum Target {
     Term,
 }
 
+/// What a speaking task adds to its question (situation in `detail`, model in `answer`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TaskGuide {
+    pub points: Vec<String>,
+    /// Expressions to try. The first one is the card the attempt counts for, if there is one.
+    pub useful: Vec<String>,
+    pub follow_up: String,
+    pub prepare_seconds: u32,
+    /// Time of the optional second attempt.
+    pub repeat_seconds: u32,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Step {
@@ -285,6 +317,7 @@ pub struct Step {
     pub seconds: Option<u32>,
     pub min_responses: u32,
     pub criteria: Vec<Criterion>,
+    pub task: Option<TaskGuide>,
     pub record: Record,
 }
 
@@ -309,6 +342,7 @@ impl Step {
             seconds: None,
             min_responses: 1,
             criteria: vec![],
+            task: None,
             record: Record::None,
         }
     }
@@ -753,6 +787,19 @@ pub fn order_words(t: &Material, phase: Phase, rng: &mut Rng) -> Option<Step> {
     Some(s)
 }
 
+/// Spanish sentence → say it in English before seeing it. The user compares.
+pub fn say(t: &Material, phase: Phase) -> Option<Step> {
+    let (text, translation) = sentence(t)?;
+    if translation.is_empty() {
+        return None;
+    }
+    let mut s = Step::new(phase, Format::Say, &[t]);
+    s.question = translation.clone();
+    s.answer = text.clone();
+    s.speak = Some(text.clone());
+    Some(s)
+}
+
 /// Written answer, checked by `answer_check`.
 pub fn translate(t: &Material, target: Target, phase: Phase) -> Option<Step> {
     let g = gloss(&t.card)?;
@@ -1122,6 +1169,37 @@ pub fn own_sentences(t: &Material, phase: Phase) -> Step {
     s
 }
 
+/// Seconds to prepare a speaking task (convention).
+pub const PREPARE_SECS: u32 = 30;
+/// Expressions shown in a speaking task.
+const USEFUL: usize = 4;
+
+/// Speaking task. `card` is something of the session to use while speaking.
+pub fn speak(task: &SpeakingTask, card: Option<&Material>, seconds: u32, phase: Phase) -> Step {
+    let items: Vec<&Material> = card.into_iter().collect();
+    let mut s = Step::new(phase, Format::Speak, &items);
+    s.question = task.prompt.clone();
+    s.detail = task.situation.clone();
+    s.answer = task.model.clone();
+    s.speak = Some(task.model.clone());
+    s.seconds = Some(seconds);
+    let mut seen = BTreeSet::new();
+    s.task = Some(TaskGuide {
+        points: task.points.clone(),
+        useful: card
+            .map(|m| term(&m.card))
+            .into_iter()
+            .chain(task.useful.iter().cloned())
+            .filter(|u| seen.insert(normalize(u)))
+            .take(USEFUL)
+            .collect(),
+        follow_up: task.follow_up.clone(),
+        prepare_seconds: PREPARE_SECS,
+        repeat_seconds: seconds * 2 / 3,
+    });
+    s
+}
+
 pub fn card_step(t: &Material) -> Step {
     let mut s = Step::new(Phase::Meet, Format::Card, &[t]);
     s.question = t.card.title.clone();
@@ -1146,7 +1224,7 @@ pub fn card_step(t: &Material) -> Step {
 pub fn build(f: Format, t: &Material, pool: &[Material], rng: &mut Rng) -> Option<Step> {
     let p = match f {
         Format::Translate | Format::Timeline => Phase::Recall,
-        Format::Minute | Format::Punchlines => Phase::Use,
+        Format::Minute | Format::Punchlines | Format::Speak => Phase::Use,
         _ => Phase::Recognise,
     };
     match f {
@@ -1159,6 +1237,10 @@ pub fn build(f: Format, t: &Material, pool: &[Material], rng: &mut Rng) -> Optio
         Format::OrderWords => {
             t.card.field("t.english_text")?;
             order_words(t, p, rng)
+        }
+        Format::Say => {
+            t.card.field("t.english_text")?;
+            say(t, p)
         }
         Format::Translate => {
             t.card.field("t.spanish_meaning")?;
@@ -1182,7 +1264,13 @@ pub fn build(f: Format, t: &Material, pool: &[Material], rng: &mut Rng) -> Optio
         Format::Minute => Some(minute(None, None, p, rng)),
         Format::Punchlines => (t.card.type_key == "technique").then(|| punchlines(t, p, rng)),
         Format::Choice => choose_meaning(t, pool, p, rng),
-        Format::Card | Format::Gap | Format::Fix | Format::Recall | Format::Sentence => None,
+        // A speaking task comes from the bundled content, not from a card.
+        Format::Card
+        | Format::Gap
+        | Format::Fix
+        | Format::Recall
+        | Format::Sentence
+        | Format::Speak => None,
     }
 }
 

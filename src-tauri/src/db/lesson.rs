@@ -23,6 +23,7 @@ use crate::domain::lesson::{self, Ask, Available, Fresh, PromptInfo, Selection, 
 use crate::domain::methodology::Registry;
 use crate::domain::retrieval_prompt::{KnowledgeState, QuestionType};
 use crate::domain::review_queue::Candidate;
+use crate::domain::speaking;
 use crate::error::{AppError, AppResult, Issue};
 
 /// Marks the Focus sessions created here (their objective starts with it).
@@ -191,6 +192,7 @@ fn available(
     prompts: &HashMap<i64, PromptInfo>,
 ) -> AppResult<Available> {
     let c = review::lesson_candidates(conn, domain_id, db_now(conn)?)?;
+    let modules: HashMap<i64, String> = module_items(conn, domain_id)?.into_iter().collect();
     let mut by_item: HashMap<i64, Vec<Candidate>> = HashMap::new();
     for x in c.fresh {
         by_item.entry(x.item_id).or_default().push(x);
@@ -243,7 +245,18 @@ fn available(
         })
         .collect();
     let deeper = lesson::take_turns(deeper);
+    let tasks = speaking::tasks(domain_id);
+    let speaks = !tasks.is_empty() && {
+        let next = pool.iter().find(|m| by_item.contains_key(&m.card.id));
+        sp::profile_for(conn, domain_id)?.is_independent()
+            || next.is_some_and(|n| {
+                modules
+                    .get(&n.card.id)
+                    .is_some_and(|k| tasks.iter().any(|t| t.module == *k))
+            })
+    };
     Ok(Available {
+        speaks,
         known: known_asks(&c.known, prompts),
         due: c.due.iter().map(ask_of).collect(),
         deeper,
@@ -298,23 +311,30 @@ struct NextUp<'a> {
     adds: bool,
 }
 
-fn target<'a>(path: Option<&'a DomainPath>, a: &Available, items: &[(i64, String)]) -> NextUp<'a> {
+fn target<'a>(
+    path: Option<&'a DomainPath>,
+    a: &Available,
+    items: &[(i64, String)],
+    climbing: bool,
+) -> NextUp<'a> {
     let find = |key: &str| path.and_then(|p| p.modules.iter().find(|m| m.key == key));
-    if let Some(f) = a.fresh.first() {
-        let key = items.iter().find(|(id, _)| *id == f.item_id).map(|x| &x.1);
-        return NextUp {
-            module: key.and_then(|k| find(k)),
-            adds: false,
-        };
-    }
     let next = path
         .and_then(|p| p.next.as_ref())
         .and_then(|n| find(&n.key))
         .filter(|m| !m.imported);
-    NextUp {
-        adds: next.is_some() && !a.new_paused && a.new_room > 0,
-        module: next,
+    let adds = next.is_some() && !a.new_paused && a.new_room > 0;
+    if let Some(f) = a.fresh.first() {
+        let key = items.iter().find(|(id, _)| *id == f.item_id).map(|x| &x.1);
+        // On the way to a higher level, the recommended topic goes before the waiting ones of the
+        // path even if it is still to be added. The user's own cards never wait for it.
+        if !(climbing && adds && key.is_some()) {
+            return NextUp {
+                module: key.and_then(|k| find(k)),
+                adds: false,
+            };
+        }
     }
+    NextUp { adds, module: next }
 }
 
 /// Stand-ins for the cards of a module that is not in the library yet (only to count them).
@@ -358,10 +378,11 @@ pub fn today(conn: &Connection, utc_offset: Option<i32>) -> AppResult<Today> {
         let pool = load_pool(conn, &id)?;
         let prompts = load_prompts(conn, &id)?;
         let mut a = available(conn, &id, &pool, &prompts)?;
+        let climbing = sp::profile_for(conn, &id)?.is_climbing();
         new_paused |= a.new_paused;
         let items = module_items(conn, &id)?;
         let dp = path.domains.iter().find(|p| p.domain_id == id);
-        let t = target(dp, &a, &items);
+        let t = target(dp, &a, &items, climbing);
         let adds_cards = if t.adds {
             t.module.map_or(0, |m| m.card_count)
         } else {
@@ -556,11 +577,15 @@ fn add_criteria(reg: &Registry, steps: &mut [Step]) {
     }
 }
 
-fn written_prompts(prompts: &HashMap<i64, PromptInfo>) -> HashMap<i64, i64> {
+/// The generated question of a productive state of each card.
+fn production_prompts(
+    prompts: &HashMap<i64, PromptInfo>,
+    state: KnowledgeState,
+) -> HashMap<i64, i64> {
     let mut out: HashMap<i64, i64> = HashMap::new();
     for p in prompts
         .values()
-        .filter(|p| p.state == KnowledgeState::WrittenProduction && p.from_template)
+        .filter(|p| p.state == state && p.from_template)
     {
         out.entry(p.item_id)
             .and_modify(|x| *x = (*x).min(p.id))
@@ -589,6 +614,8 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
     let mut pool = load_pool(conn, domain)?;
     let mut prompts = load_prompts(conn, domain)?;
     let mut a = available(conn, domain, &pool, &prompts)?;
+    let level = sp::profile_for(conn, domain)?;
+    let climbing = level.is_climbing();
     let mut items = module_items(conn, domain)?;
     let path = sp::get_path(conn)?;
     let dp = path.domains.iter().find(|p| p.domain_id == domain);
@@ -597,7 +624,7 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
             .and_then(|p| p.modules.iter().find(|m| &m.key == k))
             .map(|m| m.title.clone()),
         None => {
-            let t = target(dp, &a, &items);
+            let t = target(dp, &a, &items, climbing);
             if let (true, Some(m)) = (t.adds, t.module) {
                 added = add_module(conn, domain, &m.key)?.created;
                 pool = load_pool(conn, domain)?;
@@ -615,6 +642,9 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
             .map(|(id, _)| *id)
             .collect()
     });
+    if let Some(k) = &input.module_key {
+        a.speaks = level.is_independent() || speaking::tasks(domain).iter().any(|t| t.module == *k);
+    }
     if let Some(m) = &module {
         a.fresh.retain(|f| m.contains(&f.item_id));
         a.due.sort_by_key(|x| !m.contains(&x.item_id));
@@ -637,7 +667,7 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
         if known.is_empty() {
             known = a.known.clone();
         }
-        sel = lesson::free_practice(input.minutes, &known, input.seed);
+        sel = lesson::free_practice(input.minutes, &known, a.speaks, input.seed);
     }
     // What this session presents counts as known in its own exercises.
     let shown: HashSet<i64> = sel.fresh.iter().map(|f| f.item_id).collect();
@@ -645,7 +675,9 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
         m.met |= shown.contains(&m.card.id);
     }
     let reg = load_valid_registry(conn)?;
-    let written = written_prompts(&prompts);
+    let written = production_prompts(&prompts, KnowledgeState::WrittenProduction);
+    let spoken = production_prompts(&prompts, KnowledgeState::SpokenProduction);
+    let modules: HashMap<i64, String> = items.into_iter().collect();
     let accepts = accepts_fn(&reg);
     let mut steps = lesson::compose(
         &sel,
@@ -657,6 +689,10 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
             domain_id: domain,
             accepts: &accepts,
             written_prompt: &|id| written.get(&id).copied(),
+            spoken_prompt: &|id| spoken.get(&id).copied(),
+            module_of: &|id| modules.get(&id).map(String::as_str),
+            tasks: speaking::tasks(domain),
+            independent: level.is_independent(),
         },
         input.seed,
     );
@@ -934,7 +970,7 @@ pub fn list_formats(conn: &Connection) -> AppResult<Vec<FormatStatus>> {
             .partition(|d| !d.domains.is_empty());
         for d in own.into_iter().chain(any) {
             let mut rng = Rng::new(1);
-            let ok = d.format == Format::Minute
+            let ok = matches!(d.format, Format::Minute | Format::Speak)
                 || pool
                     .iter()
                     .any(|m| ef::build(d.format, m, &pool, &mut rng).is_some());
@@ -972,7 +1008,7 @@ fn default_count(f: Format) -> usize {
     match f {
         Format::Match => 2,
         Format::Timeline => 3,
-        Format::Minute | Format::Punchlines => 1,
+        Format::Minute | Format::Punchlines | Format::Speak => 1,
         _ => 8,
     }
 }
@@ -1038,11 +1074,17 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
     };
     let reg = load_valid_registry(conn)?;
     let accepts = accepts_fn(&reg);
-    let written = written_prompts(&prompts);
+    let written = production_prompts(&prompts, KnowledgeState::WrittenProduction);
+    let spoken = production_prompts(&prompts, KnowledgeState::SpokenProduction);
+    let modules: HashMap<i64, String> = module_items(conn, &input.domain_id)?.into_iter().collect();
     let ctx = UseContext {
         domain_id: &input.domain_id,
         accepts: &accepts,
         written_prompt: &|id| written.get(&id).copied(),
+        spoken_prompt: &|id| spoken.get(&id).copied(),
+        module_of: &|id| modules.get(&id).map(String::as_str),
+        tasks: speaking::tasks(&input.domain_id),
+        independent: true,
     };
     let mut rng = Rng::new(input.seed);
     // Cards already started first (due ones before), then the rest.
@@ -1057,6 +1099,9 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
     if def.format == Format::Minute {
         steps.push(lesson::minute_step(&[], &pool, &accepts, &mut rng));
     }
+    if def.format == Format::Speak {
+        steps.extend(lesson::speaking_round(&pool, &ctx, &mut rng));
+    }
     for m in order {
         if steps.len() >= count {
             break;
@@ -1065,7 +1110,7 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
             continue;
         }
         let step = match def.format {
-            Format::Minute => None,
+            Format::Minute | Format::Speak => None,
             Format::Punchlines if m.card.type_key == "technique" => {
                 Some(lesson::punchlines_step(m, &ctx, &mut rng))
             }

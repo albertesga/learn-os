@@ -42,6 +42,10 @@ export function stepTitle(step: Step, domainId: string): string {
       return 'Escríbelo bien';
     case 'recall':
       return 'Responde de memoria';
+    case 'say':
+      return 'Dilo en inglés';
+    case 'speak':
+      return 'Tarea oral';
     case 'minute':
       return 'Defiende esta idea en un minuto';
     case 'punchlines':

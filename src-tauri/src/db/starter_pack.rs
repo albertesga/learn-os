@@ -97,7 +97,7 @@ pub struct StarterPath {
     pub domains: Vec<DomainPath>,
 }
 
-fn profile_for(conn: &Connection, domain_id: &str) -> AppResult<ProfileAffinity> {
+pub(crate) fn profile_for(conn: &Connection, domain_id: &str) -> AppResult<ProfileAffinity> {
     let options = conn
         .prepare(
             "SELECT o.key, o.label, ifnull(u.importance, 3) FROM user_domain_option u
@@ -110,17 +110,18 @@ fn profile_for(conn: &Connection, domain_id: &str) -> AppResult<ProfileAffinity>
             ))
         })?
         .collect::<Result<HashMap<_, _>, _>>()?;
-    let current_level = conn
+    let (current_level, target_level) = conn
         .query_row(
-            "SELECT current_level FROM learning_goal WHERE domain_id = ?1 AND skill_key IS NULL AND framework = 'cefr'",
+            "SELECT current_level, target_level FROM learning_goal WHERE domain_id = ?1 AND skill_key IS NULL AND framework = 'cefr'",
             [domain_id],
-            |r| r.get::<_, Option<String>>(0),
+            |r| Ok((r.get(0)?, r.get(1)?)),
         )
         .optional()?
-        .flatten();
+        .unwrap_or_default();
     Ok(ProfileAffinity {
         options,
         current_level,
+        target_level,
     })
 }
 
@@ -255,7 +256,8 @@ fn domain_progress(
 
 /// SQL join that gives each card (alias `i`) its position among the new ones of a domain
 /// (`sp.pos`, NULL outside the path): the recommended module, those already started, the rest in
-/// the order of the current pack and, last, the ones below the declared level. The order stored
+/// the order of the current pack and, last, the ones below the declared level (with a higher
+/// target, also the started ones that do not go beyond the current level). The order stored
 /// when a card was imported is only used if its module is no longer in the pack.
 pub(crate) fn order_join(conn: &Connection, domain_id: &str) -> AppResult<String> {
     let Some(pack) = packs().iter().find(|p| p.domain_id == domain_id) else {
@@ -265,6 +267,7 @@ pub(crate) fn order_join(conn: &Connection, domain_id: &str) -> AppResult<String
     };
     let (path, progress) = domain_progress(conn, pack)?;
     let next = path.next.as_ref().map(|n| n.key.as_str());
+    let climbing = profile_for(conn, domain_id)?.is_climbing();
     let rows: Vec<String> = path
         .modules
         .iter()
@@ -272,7 +275,7 @@ pub(crate) fn order_join(conn: &Connection, domain_id: &str) -> AppResult<String
         .map(|(m, p)| {
             let group = match () {
                 _ if next == Some(m.key.as_str()) => 0,
-                _ if p.started => 1,
+                _ if p.started && !(climbing && m.below_level) => 1,
                 _ if m.below_level => 3,
                 _ => 2,
             };

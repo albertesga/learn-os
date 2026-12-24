@@ -8,6 +8,7 @@ use serde_json::Value;
 use super::exercise::Rng;
 use super::exercise_format::{self as ef, Format, Material, Phase, Record, Step, Target};
 use super::retrieval_prompt::{KnowledgeState, QuestionType};
+use super::speaking::SpeakingTask;
 
 /// (minutes, new cards at most) of the three sizes on offer.
 pub const SIZES: [(u32, usize); 3] = [(5, 2), (12, 4), (20, 5)];
@@ -15,6 +16,10 @@ pub const SIZES: [(u32, usize); 3] = [(5, 2), (12, 4), (20, 5)];
 const NEW_CARD_SECS: u32 = 45;
 /// Seconds kept for the final production.
 const USE_SECS: u32 = 75;
+/// Minutes from which an English session writes besides speaking.
+const LONG_SESSION: u32 = 20;
+/// Seconds to read the model of a speaking task and look back at it.
+const COMPARE_SECS: u32 = 45;
 /// Scored questions about the same card in one session.
 pub const MAX_PER_CARD: usize = 2;
 
@@ -24,6 +29,24 @@ pub fn new_cards_for(minutes: u32) -> usize {
         .rev()
         .find(|(m, _)| minutes >= *m)
         .map_or(SIZES[0].1, |s| s.1)
+}
+
+/// Seconds to speak in a task, by the length of the session (convention).
+pub fn speaking_seconds(minutes: u32) -> u32 {
+    match minutes {
+        0..=7 => 45,
+        8..=19 => 75,
+        _ => 90,
+    }
+}
+
+/// Seconds kept for the final production of a session.
+fn use_secs(minutes: u32, speaks: bool) -> u32 {
+    if !speaks {
+        return USE_SECS;
+    }
+    let written = if minutes >= LONG_SESSION { USE_SECS } else { 0 };
+    ef::PREPARE_SECS + speaking_seconds(minutes) + COMPARE_SECS + written
 }
 
 /// The offered size closest to the user's daily time.
@@ -66,6 +89,8 @@ pub struct Available {
     pub known: Vec<Ask>,
     /// There is a backlog: no new questions today.
     pub new_paused: bool,
+    /// The session will end with a speaking task, which takes longer than writing.
+    pub speaks: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -82,7 +107,7 @@ pub struct Selection {
 /// questions unless there are no new cards to fill the rest.
 pub fn select(minutes: u32, a: &Available) -> Selection {
     let mut out = Selection::default();
-    let mut left = (minutes * 60).saturating_sub(USE_SECS);
+    let mut left = (minutes * 60).saturating_sub(use_secs(minutes, a.speaks));
     let mut per_card: BTreeMap<i64, BTreeSet<&'static str>> = BTreeMap::new();
     let room = if a.new_paused { 0 } else { a.new_room };
 
@@ -164,10 +189,10 @@ pub fn take_turns(asks: Vec<Ask>) -> Vec<Ask> {
 }
 
 /// Practice when nothing else can be asked today: one question of each known card, as many as fit.
-pub fn free_practice(minutes: u32, known: &[Ask], seed: u32) -> Selection {
+pub fn free_practice(minutes: u32, known: &[Ask], speaks: bool, seed: u32) -> Selection {
     let mut asks = known.to_vec();
     Rng::new(seed).shuffle(&mut asks);
-    let mut left = (minutes * 60).saturating_sub(USE_SECS);
+    let mut left = (minutes * 60).saturating_sub(use_secs(minutes, speaks));
     let mut seen = BTreeSet::new();
     asks.retain(|a| {
         let fits = a.est_seconds <= left && seen.insert(a.item_id);
@@ -292,9 +317,12 @@ fn gap_step(p: &PromptInfo, m: &Material) -> Option<Step> {
     Some(s)
 }
 
-/// Warm-up formats of the recognise phase, by domain. Custom domains get the generic ones.
-fn warm_ups(domain_id: &str, audio: bool) -> Vec<Format> {
+/// Warm-up formats of the recognise phase, by domain. Custom domains get the generic ones. From B1,
+/// whole sentences are said instead of ordered.
+fn warm_ups(domain_id: &str, audio: bool, independent: bool) -> Vec<Format> {
     match domain_id {
+        "english" if independent && audio => vec![Format::Say, Format::Listen, Format::Dictation],
+        "english" if independent => vec![Format::Say, Format::Choice],
         "english" if audio => vec![Format::Listen, Format::OrderWords, Format::Dictation],
         "english" => vec![Format::OrderWords, Format::Choice],
         "history" => vec![
@@ -311,7 +339,7 @@ fn warm_ups(domain_id: &str, audio: bool) -> Vec<Format> {
 
 fn recognise(
     sel: &Selection,
-    domain_id: &str,
+    ctx: &UseContext,
     pool: &[Material],
     minutes: u32,
     audio: bool,
@@ -353,8 +381,10 @@ fn recognise(
         6..=14 => 2,
         _ => 3,
     };
-    let mut formats = warm_ups(domain_id, audio);
+    let mut formats = warm_ups(ctx.domain_id, audio, ctx.independent);
     rng.shuffle(&mut formats);
+    // Speaking is the scarcest practice: it is never the one left out.
+    formats.sort_by_key(|f| *f != Format::Say);
     let mut order = targets.clone();
     rng.shuffle(&mut order);
     let mut added = 0;
@@ -407,9 +437,118 @@ pub struct UseContext<'a> {
     pub accepts: &'a dyn Fn(&str, &str) -> bool,
     /// Production question (`written_production`) of a card.
     pub written_prompt: &'a dyn Fn(i64) -> Option<i64>,
+    /// Spoken question (`spoken_production`) of a card.
+    pub spoken_prompt: &'a dyn Fn(i64) -> Option<i64>,
+    /// Module of the path a card belongs to.
+    pub module_of: &'a dyn Fn(i64) -> Option<&'a str>,
+    pub tasks: &'a [SpeakingTask],
+    /// Declared level of B1 or more (English).
+    pub independent: bool,
+}
+
+/// A speaking task about what the session is about: the topic of the new cards, else one of the
+/// reviewed ones and else, from B1, any.
+fn pick_task<'a>(sel: &Selection, ctx: &UseContext<'a>, rng: &mut Rng) -> Option<&'a SpeakingTask> {
+    let items = sel
+        .fresh
+        .iter()
+        .map(|f| f.item_id)
+        .chain(sel.asks.iter().map(|a| a.item_id));
+    let mut options: Vec<&SpeakingTask> = vec![];
+    for id in items {
+        let Some(key) = (ctx.module_of)(id) else {
+            continue;
+        };
+        options = ctx.tasks.iter().filter(|t| t.module == key).collect();
+        if !options.is_empty() {
+            break;
+        }
+    }
+    if options.is_empty() && ctx.independent {
+        options = ctx.tasks.iter().collect();
+    }
+    (!options.is_empty()).then(|| options[rng.below(options.len())])
+}
+
+/// The task and how it is saved: an oral attempt with the first card of `session` that the method
+/// accepts (better one of the topic of the task), or with none.
+pub fn speak_step(
+    task: &SpeakingTask,
+    session: &[&Material],
+    seconds: u32,
+    ctx: &UseContext,
+) -> Step {
+    let of_topic = |m: &&Material| (ctx.module_of)(m.card.id) == Some(task.module.as_str());
+    let (topic, rest): (Vec<&Material>, Vec<&Material>) =
+        session.iter().copied().partition(of_topic);
+    let card = topic
+        .into_iter()
+        .chain(rest)
+        .find(|m| (ctx.accepts)(SPEAKING, &m.card.type_key));
+    let mut s = ef::speak(task, card, seconds, Phase::Use);
+    s.record = Record::Practice {
+        method_key: SPEAKING.into(),
+        item_ids: s.item_ids.clone(),
+        prompt_id: card.and_then(|m| (ctx.spoken_prompt)(m.card.id)),
+    };
+    s
 }
 
 const EXAMPLES: &str = "ge_example_generation";
+const SPEAKING: &str = "en_speaking";
+
+/// One task for the gallery, of a topic with cards already studied if there is one, to try with a
+/// known card of that topic.
+pub fn speaking_round(pool: &[Material], ctx: &UseContext, rng: &mut Rng) -> Option<Step> {
+    let known: Vec<(&str, &Material)> = pool
+        .iter()
+        .filter(|m| m.met)
+        .filter_map(|m| Some(((ctx.module_of)(m.card.id)?, m)))
+        .collect();
+    let studied = |t: &SpeakingTask| known.iter().any(|(k, _)| *k == t.module);
+    let mut options: Vec<&SpeakingTask> = ctx.tasks.iter().filter(|t| studied(t)).collect();
+    if options.is_empty() {
+        options = ctx.tasks.iter().collect();
+    }
+    if options.is_empty() {
+        return None;
+    }
+    let task = options[rng.below(options.len())];
+    let mut cards: Vec<&Material> = known
+        .iter()
+        .filter(|(k, _)| *k == task.module)
+        .map(|(_, m)| *m)
+        .collect();
+    rng.shuffle(&mut cards);
+    Some(speak_step(task, &cards, speaking_seconds(SIZES[1].0), ctx))
+}
+
+/// The final production. In English it is spoken whenever there is a task for the session; a long
+/// one writes too.
+fn use_steps(
+    sel: &Selection,
+    minutes: u32,
+    pool: &[Material],
+    ctx: &UseContext,
+    rng: &mut Rng,
+) -> Vec<Step> {
+    let Some(task) = pick_task(sel, ctx, rng) else {
+        return use_step(sel, pool, ctx, rng).into_iter().collect();
+    };
+    let session: Vec<&Material> = sel
+        .fresh
+        .iter()
+        .map(|f| f.item_id)
+        .chain(sel.asks.iter().map(|a| a.item_id))
+        .filter_map(|id| pool.iter().find(|m| m.card.id == id))
+        .collect();
+    let mut out = vec![];
+    if minutes >= LONG_SESSION {
+        out.extend(use_step(sel, pool, ctx, rng));
+    }
+    out.push(speak_step(task, &session, speaking_seconds(minutes), ctx));
+    out
+}
 
 fn use_step(sel: &Selection, pool: &[Material], ctx: &UseContext, rng: &mut Rng) -> Option<Step> {
     let mut ids: Vec<i64> = sel.fresh.iter().map(|f| f.item_id).collect();
@@ -542,14 +681,7 @@ pub fn compose(
         .filter_map(|f| pool.iter().find(|m| m.card.id == f.item_id))
         .map(ef::card_step)
         .collect();
-    steps.extend(recognise(
-        sel,
-        ctx.domain_id,
-        pool,
-        minutes,
-        audio,
-        &mut rng,
-    ));
+    steps.extend(recognise(sel, ctx, pool, minutes, audio, &mut rng));
 
     let mut asks: Vec<&Ask> = sel
         .asks
@@ -566,7 +698,7 @@ pub fn compose(
         }
     }
     if !steps.is_empty() {
-        steps.extend(use_step(sel, pool, ctx, &mut rng));
+        steps.extend(use_steps(sel, minutes, pool, ctx, &mut rng));
     }
     for (i, s) in steps.iter_mut().enumerate() {
         s.id = format!("s{i}");

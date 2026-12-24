@@ -8,12 +8,13 @@ import { stopSpeaking, useCanSpeak, useStopSpeaking } from '@/lib/speech';
 import { cn } from '@/lib/utils';
 import { ChoiceStep, MatchStep, OrderWordsStep, TimelineStep, type StepProps } from './closedSteps';
 import { MeetStep, RecallStep, UseStep, WriteStep } from './openSteps';
+import { SayStep, SpeakStep } from './spokenSteps';
 import { PHASE_LABELS } from './copy';
 import { VerdictContext } from './Frame';
 import { LessonEnd, RoundEnd } from './SessionEnd';
 import { useRecorder, type Answer } from './useRecorder';
 
-const SELF_JUDGED = ['recall', 'minute', 'punchlines', 'sentence'];
+const SELF_JUDGED = ['recall', 'say', 'speak', 'minute', 'punchlines', 'sentence'];
 
 const VIEWS: Partial<Record<Step['format'], (p: StepProps) => React.JSX.Element>> = {
   match: MatchStep,
@@ -24,6 +25,8 @@ const VIEWS: Partial<Record<Step['format'], (p: StepProps) => React.JSX.Element>
   fix: WriteStep,
   dictation: WriteStep,
   recall: RecallStep,
+  say: SayStep,
+  speak: SpeakStep,
   minute: UseStep,
   punchlines: UseStep,
   sentence: UseStep,

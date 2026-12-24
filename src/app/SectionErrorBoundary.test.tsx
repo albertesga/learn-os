@@ -44,7 +44,7 @@ it('un fallo en una pantalla muestra el error y deja navegar a otra', async () =
 
 it('el botón de salida lleva a otra pestaña', async () => {
   await start();
-  await userEvent.click(await screen.findByRole('button', { name: 'Ir a Objetivos' }));
-  expect(screen.getByRole('tab', { name: 'Objetivos' })).toHaveAttribute('aria-selected', 'true');
+  await userEvent.click(await screen.findByRole('button', { name: 'Ir a Resumen' }));
+  expect(screen.getByRole('tab', { name: 'Resumen' })).toHaveAttribute('aria-selected', 'true');
   expect(screen.queryByText('No se pudo mostrar Evolución')).not.toBeInTheDocument();
 });

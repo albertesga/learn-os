@@ -1,5 +1,6 @@
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import type { Dashboard } from '@/lib/ipc/analytics';
+import { counted } from '@/lib/plural';
 
 const STATUS: Record<string, string> = { planned: 'Planificada', done: 'Completada', skipped: 'Omitida', deferred: 'Aplazada' };
 
@@ -12,10 +13,10 @@ export function DashboardPanel({ data, domainName }: { data: Dashboard; domainNa
   };
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <Card className="md:col-span-2">
+      <Card>
         <CardTitle>Plan de hoy</CardTitle>
         <CardDescription>
-          {data.planCompleted} completadas de {data.planPlanned} planificadas
+          {counted(data.planCompleted, 'completada', 'completadas')} de {counted(data.planPlanned, 'planificada', 'planificadas')}
         </CardDescription>
         {data.plan.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">No hay nada planificado para hoy.</p>
@@ -46,58 +47,63 @@ export function DashboardPanel({ data, domainName }: { data: Dashboard; domainNa
         )}
       </Card>
 
-      <Card>
-        <CardTitle>Sesiones disponibles</CardTitle>
-        <ul className="mt-2 text-sm">
-          {data.availableSessions.map((s) => (
-            <li key={s.key}>{s.label}</li>
-          ))}
-        </ul>
-      </Card>
+      <details className="md:col-span-2">
+        <summary className="w-fit cursor-pointer py-1 font-medium">Más detalle</summary>
+        <div className="mt-3 grid gap-4 md:grid-cols-2">
+          <Card>
+            <CardTitle>Sesiones disponibles</CardTitle>
+            <ul className="mt-2 text-sm">
+              {data.availableSessions.map((s) => (
+                <li key={s.key}>{s.label}</li>
+              ))}
+            </ul>
+          </Card>
 
-      <Card>
-        <CardTitle>Objetivos activos</CardTitle>
-        {data.activeGoals.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">No hay objetivos activos.</p>
-        ) : (
-          byDomain(data.activeGoals).map(([id, goals]) => (
-            <div key={id} className="mt-2">
-              <p className="text-xs font-medium uppercase text-muted-foreground">{domainName(id)}</p>
-              <ul className="text-sm">{goals.map((g) => <li key={g.id}>{g.title}</li>)}</ul>
-            </div>
-          ))
-        )}
-      </Card>
+          <Card>
+            <CardTitle>Objetivos activos</CardTitle>
+            {data.activeGoals.length === 0 ? (
+              <p className="mt-2 text-sm text-muted-foreground">No hay objetivos activos.</p>
+            ) : (
+              byDomain(data.activeGoals).map(([id, goals]) => (
+                <div key={id} className="mt-2">
+                  <p className="text-xs font-medium uppercase text-muted-foreground">{domainName(id)}</p>
+                  <ul className="text-sm">{goals.map((g) => <li key={g.id}>{g.title}</li>)}</ul>
+                </div>
+              ))
+            )}
+          </Card>
 
-      <Card>
-        <CardTitle>Conocimiento capturado recientemente</CardTitle>
-        {data.recentCards.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">Aún no hay tarjetas.</p>
-        ) : (
-          byDomain(data.recentCards).map(([id, cards]) => (
-            <div key={id} className="mt-2">
-              <p className="text-xs font-medium uppercase text-muted-foreground">{domainName(id)}</p>
-              <ul className="text-sm">{cards.map((c) => <li key={c.id}>{c.title}</li>)}</ul>
-            </div>
-          ))
-        )}
-      </Card>
+          <Card>
+            <CardTitle>Tarjetas tuyas más recientes</CardTitle>
+            {data.recentCards.length === 0 ? (
+              <p className="mt-2 text-sm text-muted-foreground">Aún no has creado tarjetas propias.</p>
+            ) : (
+              byDomain(data.recentCards).map(([id, cards]) => (
+                <div key={id} className="mt-2">
+                  <p className="text-xs font-medium uppercase text-muted-foreground">{domainName(id)}</p>
+                  <ul className="text-sm">{cards.map((c) => <li key={c.id}>{c.title}</li>)}</ul>
+                </div>
+              ))
+            )}
+          </Card>
 
-      <Card className="md:col-span-2">
-        <CardTitle>Actividad reciente</CardTitle>
-        {data.recentActivity.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">Sin actividad registrada todavía.</p>
-        ) : (
-          <ul className="mt-2 divide-y text-sm">
-            {data.recentActivity.map((a, k) => (
-              <li key={`${a.kind}-${a.at}-${k}`} className="flex justify-between py-1">
-                <span>{a.label}{a.domainId ? ` · ${domainName(a.domainId)}` : ''}</span>
-                <span className="text-muted-foreground">{a.at.slice(0, 10)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
+          <Card className="md:col-span-2">
+            <CardTitle>Actividad reciente</CardTitle>
+            {data.recentActivity.length === 0 ? (
+              <p className="mt-2 text-sm text-muted-foreground">Sin actividad registrada todavía.</p>
+            ) : (
+              <ul className="mt-2 divide-y text-sm">
+                {data.recentActivity.map((a, k) => (
+                  <li key={`${a.kind}-${a.at}-${k}`} className="flex justify-between py-1">
+                    <span>{a.label}{a.domainId ? ` · ${domainName(a.domainId)}` : ''}</span>
+                    <span className="text-muted-foreground">{a.at.slice(0, 10)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </div>
+      </details>
     </div>
   );
 }

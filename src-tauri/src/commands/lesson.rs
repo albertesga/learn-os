@@ -47,6 +47,12 @@ pub async fn add_path_module(
     db.with(|c| repo::add_module(c, &domain_id, &module_key))
 }
 
+/// Adds every topic that is still missing from the library.
+#[tauri::command]
+pub async fn add_all_path_modules(db: State<'_, DbState>) -> AppResult<ModuleAdded> {
+    db.with(repo::add_all_modules)
+}
+
 #[tauri::command]
 pub async fn check_answer(
     db: State<'_, DbState>,

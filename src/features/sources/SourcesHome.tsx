@@ -1,7 +1,9 @@
 import { BookOpenText, Plus, Video } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
+import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/field';
+import { Tabs } from '@/components/ui/tabs';
 import { IpcError } from '@/lib/ipc/core';
 import { SOURCE_KIND_LABELS, sourceKindSchema, type SourceKind } from '@/lib/ipc/knowledge';
 import { emptyLearningSource, learningSourceInputSchema, MEDIA_KIND_LABELS, type LearningSource, type SourceDetail } from '@/lib/ipc/sources';
@@ -10,6 +12,7 @@ import { toVideoInput } from '@/lib/ipc/video';
 import { useCreateVideoSource, useUpdateVideoSource, useVideoPlayer } from '@/features/video/useVideo';
 import { TranscriptPanel } from '@/features/video/TranscriptPanel';
 import { VideoPlayerView } from '@/features/video/VideoPlayerView';
+import { cn } from '@/lib/utils';
 import { SourceDetailView } from './SourceDetailView';
 import { SourceForm } from './SourceForm';
 import { useCreateSource, useLearningSource, useLearningSources, useUpdateSource } from './useSources';
@@ -21,16 +24,18 @@ interface Props {
   /** Optional card-extraction panel for a source (added by the extraction feature). */
   renderExtraction?: (detail: SourceDetail) => ReactNode;
   initialSourceId?: number | null;
+  /** Opens the form of a new source of this kind. */
+  initialNew?: SourceKind;
 }
 
 const issuesOf = (e: unknown) =>
   e instanceof IpcError ? Object.fromEntries(e.issues.map((i) => [i.path, i.message])) : ({} as Record<string, string>);
 
-export function SourcesHome({ onOpenItem, renderExtraction, initialSourceId }: Props) {
-  const [view, setView] = useState<View>(initialSourceId ? { kind: 'detail', id: initialSourceId } : { kind: 'list' });
+export function SourcesHome({ onOpenItem, renderExtraction, initialSourceId, initialNew }: Props) {
+  const [view, setView] = useState<View>(initialSourceId ? { kind: 'detail', id: initialSourceId } : initialNew ? { kind: 'new' } : { kind: 'list' });
   switch (view.kind) {
     case 'new':
-      return <NewSource onDone={(id) => setView({ kind: 'detail', id })} onCancel={() => setView({ kind: 'list' })} />;
+      return <NewSource sourceKind={initialNew} onDone={(id) => setView({ kind: 'detail', id })} onCancel={() => setView({ kind: 'list' })} />;
     case 'edit':
       return <EditSource id={view.id} onDone={() => setView({ kind: 'detail', id: view.id })} />;
     case 'watch':
@@ -62,18 +67,31 @@ function SourceList({ onOpen, onNew }: { onOpen: (id: number) => void; onNew: ()
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<SourceKind | ''>('');
   const [archived, setArchived] = useState(false);
+  const [scope, setScope] = useState<'own' | 'bundled'>('own');
   const q = useDebounced(query, 200);
-  const list = useLearningSources({ query: q || undefined, kind: kind || null, includeArchived: archived });
+  const list = useLearningSources({ query: q || undefined, kind: kind || null, scope, includeArchived: archived, limit: 500 });
+  const narrowed = !!q || !!kind;
   return (
-    <section className="space-y-4">
+    <section className="space-y-5">
       <div className="flex items-center justify-between">
         <h1 className="page-title">Fuentes</h1>
         <Button onClick={onNew}>
           <Plus /> Nueva fuente
         </Button>
       </div>
-      <p className="text-sm text-muted-foreground">Libros, artículos y vídeos de los que aprendes. Una fuente puede alimentar muchas tarjetas.</p>
-      <div className="flex flex-wrap gap-2">
+      <Tabs
+        label="Origen de las fuentes"
+        tabs={[
+          { id: 'own', label: 'Tuyas' },
+          { id: 'bundled', label: 'Incluidas' },
+        ]}
+        value={scope}
+        onChange={setScope}
+      />
+      <p className="text-muted-foreground">
+        {scope === 'own' ? 'Libros, artículos y vídeos de los que aprendes. Una fuente puede alimentar muchas tarjetas.' : 'Las páginas que citan las tarjetas de los temas incluidos. Si trabajas sobre una, pasa a las tuyas.'}
+      </p>
+      <div className={cn('flex flex-wrap items-center gap-2', list.data?.length === 0 && !narrowed && !archived && 'hidden')}>
         <Input aria-label="Buscar fuentes" placeholder="Buscar por título, autor o URL" className="max-w-xs" value={query} onChange={(e) => setQuery(e.target.value)} />
         <Select aria-label="Filtrar por tipo" className="w-40" value={kind} onChange={(e) => setKind(e.target.value ? sourceKindSchema.parse(e.target.value) : '')}>
           <option value="">Todos los tipos</option>
@@ -88,20 +106,37 @@ function SourceList({ onOpen, onNew }: { onOpen: (id: number) => void; onNew: ()
         </label>
       </div>
       {list.isError && <p role="alert" className="text-destructive">{list.error.message}</p>}
-      {list.data?.length === 0 && <p className="text-sm text-muted-foreground">Aún no hay fuentes.</p>}
+      {list.data?.length === 0 &&
+        (narrowed ? (
+          <p className="text-muted-foreground">No hay fuentes con esa búsqueda.</p>
+        ) : scope === 'own' ? (
+          <EmptyState icon={BookOpenText} title="Aún no has añadido fuentes" action={<Button onClick={onNew}>Añadir una fuente</Button>}>
+            Guarda aquí el libro, el artículo o el vídeo del que quieres aprender y crea tarjetas a partir de él.
+          </EmptyState>
+        ) : (
+          <EmptyState icon={BookOpenText} title="No hay fuentes incluidas">
+            Aparecerán al añadir temas del camino.
+          </EmptyState>
+        ))}
       <ul className="space-y-2" aria-label="Fuentes">
         {list.data?.map((s) => (
           <li key={s.id}>
-            <button type="button" onClick={() => onOpen(s.id)} className="flex w-full items-start gap-3 rounded-md border bg-card p-3 text-left hover:bg-muted">
+            <button type="button" onClick={() => onOpen(s.id)} className="flex w-full items-start gap-3 rounded-2xl bg-muted px-5 py-3.5 text-left hover:bg-border">
               {s.kind === 'video' ? <Video aria-hidden className="mt-0.5 size-4" /> : <BookOpenText aria-hidden className="mt-0.5 size-4" />}
               <span>
                 <span className="font-medium">{s.title}</span>
-                <span className="block text-xs text-muted-foreground">
-                  {SOURCE_KIND_LABELS[s.kind]}
-                  {s.mediaKind ? ` · ${MEDIA_KIND_LABELS[s.mediaKind]}` : ''}
-                  {s.author ? ` · ${s.author}` : ''} · {s.cardCount} {s.cardCount === 1 ? 'tarjeta' : 'tarjetas'} · {s.excerptCount} {s.excerptCount === 1 ? 'cita' : 'citas'}
-                  {s.kind === 'video' ? ` · ${s.timestampCount} marcas` : ''}
-                  {s.archivedAt ? ' · Archivada' : ''}
+                <span className="block text-sm text-muted-foreground">
+                  {[
+                    SOURCE_KIND_LABELS[s.kind],
+                    s.mediaKind && MEDIA_KIND_LABELS[s.mediaKind],
+                    s.author,
+                    s.cardCount > 0 && `${s.cardCount} ${s.cardCount === 1 ? 'tarjeta' : 'tarjetas'}`,
+                    s.excerptCount > 0 && `${s.excerptCount} ${s.excerptCount === 1 ? 'cita' : 'citas'}`,
+                    s.timestampCount > 0 && `${s.timestampCount} ${s.timestampCount === 1 ? 'marca' : 'marcas'}`,
+                    s.archivedAt && 'archivada',
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
                 </span>
               </span>
             </button>
@@ -112,7 +147,7 @@ function SourceList({ onOpen, onNew }: { onOpen: (id: number) => void; onNew: ()
   );
 }
 
-function NewSource({ onDone, onCancel }: { onDone: (id: number) => void; onCancel: () => void }) {
+function NewSource({ sourceKind, onDone, onCancel }: { sourceKind?: SourceKind; onDone: (id: number) => void; onCancel: () => void }) {
   const create = useCreateSource();
   const createVideo = useCreateVideoSource();
   const error = create.error ?? createVideo.error;
@@ -121,7 +156,7 @@ function NewSource({ onDone, onCancel }: { onDone: (id: number) => void; onCance
       <h1 className="page-title">Nueva fuente</h1>
       {error && <p role="alert" className="text-sm text-destructive">{error.message}</p>}
       <SourceForm
-        initial={emptyLearningSource()}
+        initial={emptyLearningSource(sourceKind)}
         errors={issuesOf(error)}
         submitting={create.isPending || createVideo.isPending}
         submitLabel="Crear fuente"

@@ -177,6 +177,7 @@ fn affinity_picks_rome_after_the_base_module() {
     assert_eq!((r.index, r.rule.as_str()), (0, "base"));
     let done = ModuleProgress {
         imported: true,
+        started: true,
         pending_new: 0,
     };
     let r = next_module(&ms, &[done], &p).unwrap();
@@ -190,10 +191,78 @@ fn module_in_progress_wins_over_affinity() {
     let p = profile(&[("roman", "Roma", 5)], None);
     let prog = [ModuleProgress {
         imported: true,
+        started: true,
         pending_new: 4,
     }];
     let r = next_module(&ms, &prog, &p).unwrap();
     assert_eq!((r.index, r.rule.as_str()), (0, "in_progress"));
+}
+
+#[test]
+fn modules_added_but_not_started_follow_the_same_rules_before_the_missing_ones() {
+    let ms = modules(&[
+        ("a1", true, &[], Some("A1")),
+        ("b2", false, &[], Some("B2")),
+        ("b2-pro", false, &["professional_english"], Some("B2")),
+        ("c1", false, &[], Some("C1")),
+    ]);
+    let p = profile(
+        &[("professional_english", "Inglés profesional", 5)],
+        Some("B2"),
+    );
+    let waiting = ModuleProgress {
+        imported: true,
+        started: false,
+        pending_new: 10,
+    };
+    let missing = ModuleProgress::default();
+    // The whole library added, nothing started: the declared level and the interests decide.
+    let r = next_module(&ms, &[waiting; 4], &p).unwrap();
+    assert_eq!((r.index, r.rule.as_str()), (2, "affinity"));
+    // Added beats missing, even if the missing one is a better match.
+    let r = next_module(&ms, &[waiting, missing, missing, waiting], &p).unwrap();
+    assert_eq!(r.index, 3);
+    // Without interests, a topic of the declared level goes before one without level.
+    let ms2 = modules(&[("sounds", false, &[], None), ("b2", false, &[], Some("B2"))]);
+    let r = next_module(&ms2, &[waiting; 2], &profile(&[], Some("B2"))).unwrap();
+    assert_eq!(r.index, 1);
+    // Only modules below the level are waiting: a missing one that fits comes first.
+    let r = next_module(&ms, &[waiting, missing, missing, missing], &p).unwrap();
+    assert_eq!(r.index, 2);
+}
+
+#[test]
+fn repeated_titles_expressions_and_questions_are_reported() {
+    let mut a = module("a", 1, Value::Null);
+    let mut b = module("b", 2, Value::Null);
+    b["cards"][0]["title"] = "TARJETA A-1".into();
+    for (m, text) in [(&mut a, "Look after"), (&mut b, "look after ")] {
+        m["cards"][0]["fields"] =
+            serde_json::json!({"english_text": text, "spanish_meaning": "Cuidar"});
+    }
+    b["cards"][0]["questions"][1]["q"] = "¿Qué? ".into();
+    let problems = quality_problems(&parsed(vec![a, b]), "");
+    for expected in ["mismo título", "misma expresión", "pregunta repetida"] {
+        assert!(
+            problems
+                .iter()
+                .any(|e| e.contains("b-1") && e.contains(expected)),
+            "{expected}: {problems:?}"
+        );
+    }
+}
+
+#[test]
+fn generic_types_are_allowed_and_need_a_source() {
+    let mut m = module("a", 1, Value::Null);
+    m["cards"][0]["type"] = "idea".into();
+    let p = parsed(vec![m.clone()]);
+    assert_eq!(validate(&p, &types(), &options()), Vec::<String>::new());
+    let f = to_import_file(&p, &[]).unwrap();
+    assert_eq!(f.items[0].card_type_domain_id, None);
+    m["cards"][0]["sources"] = serde_json::json!([]);
+    let problems = quality_problems(&parsed(vec![m]), "");
+    assert!(problems.iter().any(|e| e.contains("requiere fuente")));
 }
 
 #[test]
@@ -224,6 +293,7 @@ fn completed_path_has_no_recommendation() {
     let ms = modules(&[("a", false, &[], None)]);
     let done = ModuleProgress {
         imported: true,
+        started: true,
         pending_new: 0,
     };
     assert!(next_module(&ms, &[done], &ProfileAffinity::default()).is_none());

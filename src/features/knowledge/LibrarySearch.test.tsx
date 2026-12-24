@@ -61,6 +61,32 @@ describe('búsqueda y organización', () => {
     await waitFor(async () => expect(within(await results()).getAllByRole('listitem')).toHaveLength(2));
   });
 
+  it('explora por área y por tema, y las tarjetas sin estudiar dicen «Sin empezar»', async () => {
+    const backend = installKnowledgeBackend();
+    await seed(backend);
+    render(<App />);
+    await openScreen('Biblioteca');
+    const history = await screen.findByRole('button', { name: /^Historia, 1 tarjeta/ });
+    expect(screen.queryByLabelText('Tema')).toBeNull();
+    await userEvent.click(history);
+    expect(history).toHaveAttribute('aria-pressed', 'true');
+    await waitFor(async () => expect(within(await results()).queryByText('Break the ice')).toBeNull());
+    expect(within(await results()).getByRole('button', { name: /Batalla de Maratón/ })).toHaveTextContent('Sin empezar');
+    expect(backend.calls.filter((c) => c.cmd === 'search_knowledge').at(-1)!.args).toMatchObject({ query: { domainIds: ['history'] } });
+    await userEvent.click(history);
+    await waitFor(async () => expect(within(await results()).getByText('Break the ice')).toBeInTheDocument());
+  });
+
+  it('Favoritas vacía explica cómo se llena', async () => {
+    const backend = installKnowledgeBackend();
+    await seed(backend);
+    render(<App />);
+    await openScreen('Biblioteca');
+    await userEvent.click(await screen.findByRole('tab', { name: 'Favoritas' }));
+    expect(await screen.findByRole('heading', { name: 'Aún no tienes favoritas' })).toBeInTheDocument();
+    expect(screen.getByText(/pulsa la estrella/)).toBeInTheDocument();
+  });
+
   it('crea temas anidados, los asigna desde el editor y filtra por tema', async () => {
     const backend = installKnowledgeBackend();
     await seed(backend);

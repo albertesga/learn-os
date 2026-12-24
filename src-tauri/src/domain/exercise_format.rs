@@ -16,6 +16,8 @@ use super::retrieval_prompt::KnowledgeState;
 pub const OPTIONS: usize = 4;
 /// Cards of one matching board and of one timeline (convention).
 pub const PAIRS: usize = 4;
+/// Cards considered close to another one in the path (convention).
+const NEAR: usize = 12;
 const TEXT_MAX: usize = 110;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
@@ -196,6 +198,8 @@ pub struct Material {
     pub card: CardData,
     /// (text, translation) of every example.
     pub examples: Vec<(String, String)>,
+    /// The user has already been asked about it, or meets it in this session.
+    pub met: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -404,13 +408,34 @@ pub fn mask(text: &str, title: &str) -> String {
     out
 }
 
-fn same_type<'a>(t: &Material, pool: &'a [Material]) -> Vec<&'a Material> {
-    pool.iter()
-        .filter(|m| m.card.id != t.card.id && m.card.type_key == t.card.type_key)
-        .collect()
+/// The other cards that pass `keep`, the closest ones in the path first. The pool comes in path
+/// order, so what is close is about the same topic or period and can really be mistaken for `t`.
+/// The nearest ones are shuffled among themselves.
+fn nearest<'a>(
+    t: &Material,
+    pool: &'a [Material],
+    keep: impl Fn(&Material) -> bool,
+    rng: &mut Rng,
+) -> Vec<&'a Material> {
+    let at = pool
+        .iter()
+        .position(|m| m.card.id == t.card.id)
+        .unwrap_or(0);
+    let mut out: Vec<(usize, &Material)> = pool
+        .iter()
+        .enumerate()
+        .filter(|(_, m)| m.card.id != t.card.id && keep(m))
+        .map(|(i, m)| (i.abs_diff(at), m))
+        .collect();
+    out.sort_by_key(|(d, _)| *d);
+    let mut out: Vec<&Material> = out.into_iter().map(|(_, m)| m).collect();
+    let near = out.len().min(NEAR);
+    rng.shuffle(&mut out[..near]);
+    out
 }
 
-/// Up to `n` other cards with a different `key`, same type first, in a seeded order.
+/// Up to `n` other cards with a different `key`: same type first, and the closest ones in the path
+/// before the rest.
 fn distractors<'a>(
     t: &Material,
     pool: &'a [Material],
@@ -421,13 +446,8 @@ fn distractors<'a>(
     let mut seen: BTreeSet<String> = key(&t.card).iter().map(|k| normalize(k)).collect();
     // The same meaning under two titles would make two right answers.
     let own = meaning_keys(&t.card);
-    let mut same = same_type(t, pool);
-    let mut rest: Vec<&Material> = pool
-        .iter()
-        .filter(|m| m.card.id != t.card.id && m.card.type_key != t.card.type_key)
-        .collect();
-    rng.shuffle(&mut same);
-    rng.shuffle(&mut rest);
+    let same = nearest(t, pool, |m| m.card.type_key == t.card.type_key, rng);
+    let rest = nearest(t, pool, |m| m.card.type_key != t.card.type_key, rng);
     same.into_iter()
         .chain(rest)
         .filter(|m| meaning_keys(&m.card).is_disjoint(&own))
@@ -463,8 +483,17 @@ pub fn match_board(
 ) -> Option<Step> {
     let mut chosen: Vec<&Material> = vec![];
     let (mut terms, mut taken) = (BTreeSet::new(), BTreeSet::new());
-    let mut others: Vec<&Material> = pool.iter().collect();
-    rng.shuffle(&mut others);
+    // The same type first: a date next to a definition gives the pair away.
+    let others = targets.first().map_or_else(Vec::new, |t| {
+        let mut same = nearest(t, pool, |m| m.card.type_key == t.card.type_key, rng);
+        same.extend(nearest(
+            t,
+            pool,
+            |m| m.card.type_key != t.card.type_key,
+            rng,
+        ));
+        same
+    });
     for m in targets.iter().copied().chain(others) {
         if chosen.len() == PAIRS {
             break;
@@ -556,6 +585,18 @@ pub fn choose_meaning(
     Some(s)
 }
 
+fn title_of(c: &CardData) -> Option<String> {
+    Some(c.title.clone())
+}
+
+/// What an example is an instance of: a joke belongs to its technique; any other card, to itself.
+fn example_of(c: &CardData) -> Option<String> {
+    match c.type_key.as_str() {
+        "joke" => c.field("t.technique"),
+        _ => title_of(c),
+    }
+}
+
 /// Text (a description or an example) → choose the card it belongs to.
 fn choose_term(
     t: &Material,
@@ -563,9 +604,11 @@ fn choose_term(
     phase: Phase,
     format: Format,
     question: String,
+    label: &dyn Fn(&CardData) -> Option<String>,
     rng: &mut Rng,
 ) -> Option<Step> {
-    let others = distractors(t, pool, OPTIONS - 1, rng, &|c| Some(c.title.clone()));
+    let answer = label(&t.card)?;
+    let others = distractors(t, pool, OPTIONS - 1, rng, label);
     if others.len() < OPTIONS - 1 {
         return None;
     }
@@ -575,12 +618,12 @@ fn choose_term(
     s.options = options_from(
         std::iter::once(t)
             .chain(others)
-            .map(|m| (m.card.id, m.card.title.clone()))
+            .filter_map(|m| Some((m.card.id, label(&m.card)?)))
             .collect(),
         rng,
     );
     s.correct = vec![t.card.id.to_string()];
-    s.answer = t.card.title.clone();
+    s.answer = answer;
     s.explanation = gloss(&t.card).unwrap_or_default();
     Some(s)
 }
@@ -593,10 +636,10 @@ pub fn choose_by_description(
     rng: &mut Rng,
 ) -> Option<Step> {
     let q = mask(&clip(&gloss(&t.card)?, 200), &t.card.title);
-    choose_term(t, pool, phase, Format::Choice, q, rng)
+    choose_term(t, pool, phase, Format::Choice, q, &title_of, rng)
 }
 
-/// Example → which device or technique is it.
+/// Example → which device or technique is it. The cases of a debate topic do not illustrate one.
 pub fn choose_by_example(
     t: &Material,
     pool: &[Material],
@@ -604,8 +647,16 @@ pub fn choose_by_example(
     format: Format,
     rng: &mut Rng,
 ) -> Option<Step> {
-    let q = mask(&t.examples.first()?.0, &t.card.title);
-    choose_term(t, pool, phase, format, q, rng)
+    if t.card.type_key == "debate_topic" {
+        return None;
+    }
+    let example = &t.examples.first()?.0;
+    // The title of a joke gives nothing away.
+    let q = match t.card.type_key.as_str() {
+        "joke" => example.clone(),
+        _ => mask(example, &t.card.title),
+    };
+    choose_term(t, pool, phase, format, q, &example_of, rng)
 }
 
 /// Heard term → choose its meaning. The text stays hidden until the attempt.
@@ -880,7 +931,8 @@ pub fn century(t: &Material, phase: Phase, rng: &mut Rng) -> Option<Step> {
     Some(s)
 }
 
-/// Cards whose dates cannot be confused with each other, in chronological order.
+/// Cards whose dates cannot be confused with each other, in chronological order. The ones the user
+/// already knows are used before the rest.
 fn separated<'a>(
     first: Option<&'a Material>,
     pool: &'a [Material],
@@ -889,6 +941,7 @@ fn separated<'a>(
 ) -> Vec<&'a Material> {
     let mut others: Vec<&Material> = pool.iter().collect();
     rng.shuffle(&mut others);
+    others.sort_by_key(|m| !m.met);
     let mut out: Vec<(&Material, (i32, i32))> = vec![];
     for m in first.into_iter().chain(others) {
         if out.len() == n {
@@ -978,7 +1031,7 @@ pub fn who(t: &Material, pool: &[Material], phase: Phase, rng: &mut Rng) -> Opti
         .map(|h| mask(&clip(&h, 200), &c.title))
         .filter(|h| seen.insert(h.clone()))
         .collect();
-    let mut s = choose_term(t, pool, phase, Format::Who, String::new(), rng)?;
+    let mut s = choose_term(t, pool, phase, Format::Who, String::new(), &title_of, rng)?;
     s.hints = hints;
     s.explanation = clip(&definition, 240);
     s.answer = dated(t);
@@ -1019,12 +1072,25 @@ pub const PREMISES: [&str; 12] = [
     "Mi planta de interior ha visto más series que yo.",
 ];
 
-pub fn minute(support: Option<&Material>, phase: Phase, rng: &mut Rng) -> Step {
-    let items: Vec<&Material> = support.into_iter().collect();
+/// One minute defending a thesis: the debate topic of the session if there is one, or an everyday
+/// one. `support` is something to try while speaking.
+pub fn minute(
+    topic: Option<&Material>,
+    support: Option<&Material>,
+    phase: Phase,
+    rng: &mut Rng,
+) -> Step {
+    let items: Vec<&Material> = support.into_iter().chain(topic).collect();
     let mut s = Step::new(phase, Format::Minute, &items);
-    s.question = THESES[rng.below(THESES.len())].to_string();
+    s.question = topic.map_or_else(
+        || THESES[rng.below(THESES.len())].to_string(),
+        |t| t.card.title.clone(),
+    );
     s.detail = support
-        .map(|m| format!("Puedes apoyarte en «{}».", m.card.title))
+        .map(|m| {
+            let g = clip(&gloss(&m.card).unwrap_or_default(), 160);
+            format!("Prueba «{}»: {g}", m.card.title)
+        })
         .unwrap_or_default();
     s.seconds = Some(60);
     s
@@ -1113,7 +1179,7 @@ pub fn build(f: Format, t: &Material, pool: &[Material], rng: &mut Rng) -> Optio
         }
         Format::Device | Format::Technique => choose_by_example(t, pool, p, f, rng),
         Format::TrueFalse => true_false(t, pool, p, rng),
-        Format::Minute => Some(minute(None, p, rng)),
+        Format::Minute => Some(minute(None, None, p, rng)),
         Format::Punchlines => (t.card.type_key == "technique").then(|| punchlines(t, p, rng)),
         Format::Choice => choose_meaning(t, pool, p, rng),
         Format::Card | Format::Gap | Format::Fix | Format::Recall | Format::Sentence => None,

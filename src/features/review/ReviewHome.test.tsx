@@ -2,7 +2,7 @@ import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fakePrompt } from '@/test/fakePrompts';
 import { fakeMemory, fakeQueue, fakeQueueItem } from '@/test/fakeReview';
 import { MemoryPanel } from './MemoryPanel';
@@ -45,12 +45,37 @@ function backend(queue = fakeQueue()) {
 }
 
 describe('repaso diario', () => {
-  it('muestra lo de hoy, explica lo aplazado y no promete memorización', async () => {
-    backend(fakeQueue({ explanation: 'Hoy caben 100 repasos; 20 pasan a otro día.', catchUpDays: 3 }));
+  it('dice cuántas tocan hoy y cuántos repasos vencidos quedan para otro día', async () => {
+    backend(fakeQueue({ dueTotal: 21, catchUpDays: 3 }));
     wrap(<ReviewHome />);
-    expect(await screen.findByText(/20 pasan a otro día/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Empezar repaso \(1\)/ })).toBeEnabled();
-    expect(screen.getByText(/unos 3 días/)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: '1 pregunta para hoy' })).toBeInTheDocument();
+    expect(screen.getByText(/20 repasos vencidos quedan para otro día. Con tus límites te pondrías al día en unos 3 días/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Empezar repaso' })).toBeEnabled();
+  });
+
+  it('las preguntas nuevas que aún no tocan no se cuentan como atraso', async () => {
+    backend(
+      fakeQueue({
+        items: [fakeQueueItem({ isNew: true })],
+        dueTotal: 0,
+        deferredCounts: [{ reason: 'limit_new', label: 'por el límite diario de preguntas nuevas', count: 4148 }],
+        explanation: '4148 aplazadas: 4148 por el límite diario de preguntas nuevas',
+      }),
+    );
+    wrap(<ReviewHome />);
+    expect(await screen.findByText(/Son preguntas nuevas: entran poco a poco, hasta 10 al día/)).toBeInTheDocument();
+    expect(screen.queryByText(/4148/)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /Lo que queda para otro día/ }));
+    expect(screen.getByText('4148')).toBeInTheDocument();
+  });
+
+  it('sin nada para hoy ofrece hacer un ejercicio', async () => {
+    backend(fakeQueue({ items: [], dueTotal: 0 }));
+    const onOpenExercises = vi.fn();
+    wrap(<ReviewHome onOpenExercises={onOpenExercises} />);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Nada que repasar hoy' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Hacer un ejercicio' }));
+    expect(onOpenExercises).toHaveBeenCalled();
   });
 
   it('primero intento, luego respuesta y valoración con intervalos; el detalle es opcional', async () => {
@@ -68,7 +93,7 @@ describe('repaso diario', () => {
     expect(screen.getByText(/La corrección no borra el original/)).toBeInTheDocument();
   });
 
-  it('Aplazados lista el motivo de cada pregunta', async () => {
+  it('lo que queda para otro día lista el motivo de cada pregunta', async () => {
     backend(
       fakeQueue({
         items: [],
@@ -78,7 +103,7 @@ describe('repaso diario', () => {
     );
     const user = userEvent.setup();
     wrap(<ReviewHome />);
-    await user.click(await screen.findByRole('tab', { name: 'Aplazados' }));
+    await user.click(await screen.findByRole('button', { name: /Lo que queda para otro día/ }));
     expect((await screen.findAllByText(/Límite diario de repasos/)).length).toBeGreaterThan(0);
   });
 

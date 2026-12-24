@@ -1,14 +1,14 @@
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import type { CrossDomain, Indicator } from '@/lib/ipc/analytics';
-import { IndicatorView } from './IndicatorView';
+import { amount, IndicatorList } from './IndicatorView';
 
 function summary(i: Indicator | undefined): string {
-  if (!i) return '—';
+  if (!i) return 'Sin datos';
   const v = i.value;
   if (v.type === 'no_data') return 'Sin datos';
-  if (v.type === 'count') return `${v.current} ${i.unit}`;
+  if (v.type === 'count') return amount(v.current, i.unit);
   const c = v.comparison;
-  return c.currentRate === null ? 'Sin datos' : `${Math.round(c.currentRate * 100)} % (n = ${c.currentN})`;
+  return c.currentRate === null ? 'Sin datos' : `${Math.round(c.currentRate * 100)} % (${c.currentSuccesses} de ${c.currentN})`;
 }
 
 /** Cross-domain view: independent panels side by side. There is deliberately no total or overall figure. */
@@ -47,12 +47,8 @@ export function CrossPanel({ data }: { data: CrossDomain }) {
         </div>
       </Card>
       <Card>
-        <CardTitle>Transversal</CardTitle>
-        <ul className="divide-y">
-          {data.shared.map((i) => (
-            <IndicatorView key={i.key} i={i} />
-          ))}
-        </ul>
+        <CardTitle>En toda la app</CardTitle>
+        <IndicatorList indicators={data.shared} />
         <p className="mt-2 text-sm">
           Planificado: {data.plannedVsCompleted.planned} · Completado: {data.plannedVsCompleted.completed} · Omitido o
           aplazado: {data.plannedVsCompleted.skippedOrDeferred}

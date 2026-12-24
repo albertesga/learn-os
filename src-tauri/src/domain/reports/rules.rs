@@ -86,7 +86,7 @@ pub fn evaluate(f: &Facts) -> Findings {
             None,
             "Dedica una sesión corta de repaso a ponerte al día antes de capturar más.".into(),
             format!("{} repasos vencidos", f.overdue_reviews),
-            Some("CEPEDA-2006"),
+            None,
         ));
     }
 
@@ -143,11 +143,11 @@ pub fn evaluate(f: &Facts) -> Findings {
                 "suggest_more_data",
                 Some(d),
                 format!(
-                    "Faltan observaciones en {} para valorar el recuerdo: sigue repasando.",
+                    "Faltan respuestas en {} para valorar el recuerdo: sigue repasando.",
                     d.domain_name
                 ),
                 format!(
-                    "{} repasos; se necesitan al menos {DEFAULT_MIN_OBSERVATIONS} por periodo",
+                    "{} respuestas de un día para otro; se necesitan al menos {DEFAULT_MIN_OBSERVATIONS} por periodo",
                     d.recall_n
                 ),
                 None,
@@ -194,14 +194,15 @@ mod tests {
     }
 
     #[test]
-    fn overdue_reviews_cite_the_rule_and_a_verified_source() {
+    fn overdue_reviews_cite_the_rule_and_its_data() {
         let r = evaluate(&Facts {
             overdue_reviews: 25,
             ..Default::default()
         });
         assert_eq!(r.attention[0].rule_id, "overdue_reviews");
         assert!(r.attention[0].data.contains("25"));
-        assert_eq!(r.suggestions[0].reference.as_deref(), Some("CEPEDA-2006"));
+        // Catching up before adding more is a convention of the app: no study is cited for it.
+        assert_eq!(r.suggestions[0].reference, None);
     }
 
     #[test]

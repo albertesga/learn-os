@@ -115,7 +115,7 @@ function DomainView({ path, onImport, busy }: { path: DomainPath; onImport: (s: 
           <p className="mt-1 text-sm text-muted-foreground">{next.reason}</p>
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">Ruta de {path.name} recorrida: todos los módulos están importados y con evidencia.</p>
+        <p className="text-sm text-muted-foreground">Has recorrido todo {path.name}: ya tienes todos los temas y has practicado cada uno.</p>
       )}
       <div className="flex justify-end">
         <Button size="sm" variant="outline" onClick={() => onImport({ domainId: path.domainId })} disabled={busy}>
@@ -163,7 +163,7 @@ function ModuleRow({
           </p>
           <p className="flex flex-wrap gap-2 text-xs text-muted-foreground">
             {m.level && <span>Nivel orientativo {m.level}</span>}
-            {m.base && <span>Módulo base</span>}
+            {m.base && <span>Tema de base</span>}
             {m.belowLevel && <span>Repaso opcional (por debajo de tu nivel declarado)</span>}
             <span>{m.cardCount} tarjetas</span>
           </p>

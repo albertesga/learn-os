@@ -42,7 +42,7 @@ fn load_pool(conn: &Connection, domain_id: &str) -> AppResult<Vec<Material>> {
     let mut pool: Vec<Material> = conn
         .prepare(&format!(
             "{CARD_SELECT} {} WHERE i.domain_id = ?1 AND i.archived_at IS NULL ORDER BY {}",
-            focus::PATH_JOIN,
+            sp::order_join(conn, domain_id)?,
             focus::PATH_ORDER
         ))?
         .query_map([domain_id], card_from_row)?
@@ -50,6 +50,7 @@ fn load_pool(conn: &Connection, domain_id: &str) -> AppResult<Vec<Material>> {
             r.map(|card| Material {
                 card,
                 examples: vec![],
+                met: false,
             })
         })
         .collect::<Result<_, _>>()?;
@@ -68,7 +69,12 @@ fn load_pool(conn: &Connection, domain_id: &str) -> AppResult<Vec<Material>> {
         let (id, text, translation) = row?;
         by_item.entry(id).or_default().push((text, translation));
     }
+    let met: HashSet<i64> = conn
+        .prepare("SELECT DISTINCT item_id FROM review_log")?
+        .query_map([], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
     for m in &mut pool {
+        m.met = met.contains(&m.card.id);
         m.examples = by_item.remove(&m.card.id).unwrap_or_default();
         m.card.examples = m.examples.iter().map(|e| e.0.clone()).collect();
     }
@@ -117,10 +123,10 @@ fn load_prompts(conn: &Connection, domain_id: &str) -> AppResult<HashMap<i64, Pr
         .collect())
 }
 
-/// Card → position in the path of its module (cards outside the path are absent).
+/// Card → module of the path (cards outside the path are absent).
 fn module_items(conn: &Connection, domain_id: &str) -> AppResult<Vec<(i64, String)>> {
     Ok(conn
-        .prepare("SELECT item_id, module_key FROM starter_pack_item WHERE domain_id = ?1 ORDER BY module_order, card_order")?
+        .prepare("SELECT item_id, module_key FROM starter_pack_item WHERE domain_id = ?1 ORDER BY card_order")?
         .query_map([domain_id], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?)
 }
@@ -142,6 +148,24 @@ fn best<'a>(
     cands
         .filter(|c| prompts.contains_key(&c.prompt_id))
         .min_by_key(|c| (!prompts[&c.prompt_id].from_template, c.prompt_id))
+}
+
+/// The questions the user (or the starter pack) wrote for a card, in order. Cards answered by
+/// typing English keep the translation, which corrects itself.
+fn own_questions<'a>(
+    m: &Material,
+    cands: impl Iterator<Item = &'a Candidate>,
+    prompts: &HashMap<i64, PromptInfo>,
+) -> Vec<&'a Candidate> {
+    if ef::utterance(&m.card).is_some() {
+        return vec![];
+    }
+    let mut out: Vec<&Candidate> = cands
+        .filter(|c| c.state == KnowledgeState::MeaningRecall)
+        .filter(|c| prompts.get(&c.prompt_id).is_some_and(|p| !p.from_template))
+        .collect();
+    out.sort_by_key(|c| c.prompt_id);
+    out
 }
 
 /// One question from memory of each card already studied, for practice that records nothing.
@@ -177,34 +201,48 @@ fn available(
             let list = by_item.get(&m.card.id)?;
             let pick =
                 |s: KnowledgeState| best(list.iter().filter(|x| x.state == s), prompts).map(ask_of);
+            // A different one of its own questions for each card, so that four new cards are not
+            // asked the same thing.
+            let own = own_questions(m, list.iter(), prompts);
+            let own = (!own.is_empty()).then(|| ask_of(own[m.card.id as usize % own.len()]));
             let f = Fresh {
                 item_id: m.card.id,
                 recognition: pick(KnowledgeState::Recognition),
-                meaning: pick(KnowledgeState::MeaningRecall),
+                meaning: own.or_else(|| pick(KnowledgeState::MeaningRecall)),
             };
             (f.recognition.is_some() || f.meaning.is_some()).then_some(f)
         })
         .collect();
-    // One new question per state and card: the extra wordings of a card stay in "Repasar".
+    // One new question per state and card. The extra wordings of a card stay in "Repasar", except
+    // its own questions, which come one per session.
     let asked_states: HashSet<(i64, String)> = conn
         .prepare("SELECT DISTINCT item_id, knowledge_state FROM review_log")?
         .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?;
     let mut groups: BTreeMap<(i64, &str), Vec<&Candidate>> = BTreeMap::new();
     for x in &c.deeper {
-        if !asked_states.contains(&(x.item_id, x.state.as_str().to_string())) {
-            groups
-                .entry((x.item_id, x.state.as_str()))
-                .or_default()
-                .push(x);
-        }
+        groups
+            .entry((x.item_id, x.state.as_str()))
+            .or_default()
+            .push(x);
     }
-    let mut deeper: Vec<Ask> = groups
-        .into_values()
-        .filter_map(|g| best(g.into_iter(), prompts).map(ask_of))
+    let cards: HashMap<i64, &Material> = pool.iter().map(|m| (m.card.id, m)).collect();
+    let deeper: Vec<Ask> = groups
+        .into_iter()
+        .filter_map(|((id, state), g)| {
+            let own = cards
+                .get(&id)
+                .map_or_else(Vec::new, |m| own_questions(m, g.iter().copied(), prompts));
+            if let Some(first) = own.first() {
+                return Some(ask_of(first));
+            }
+            if asked_states.contains(&(id, state.to_string())) {
+                return None;
+            }
+            best(g.into_iter(), prompts).map(ask_of)
+        })
         .collect();
-    let order = |s: KnowledgeState| KnowledgeState::ALL.iter().position(|x| *x == s);
-    deeper.sort_by_key(|a| (order(a.state), a.item_id));
+    let deeper = lesson::take_turns(deeper);
     Ok(Available {
         known: known_asks(&c.known, prompts),
         due: c.due.iter().map(ask_of).collect(),
@@ -436,12 +474,12 @@ pub fn add_module(
     module_key: &str,
 ) -> AppResult<ModuleAdded> {
     sp::module_cards(domain_id, module_key)?;
-    let done: bool = conn.query_row(
+    let already: bool = conn.query_row(
         "SELECT EXISTS (SELECT 1 FROM starter_pack_import WHERE domain_id = ?1 AND module_key = ?2)",
         params![domain_id, module_key],
         |r| r.get(0),
     )?;
-    if done {
+    if already {
         return Ok(ModuleAdded {
             created: 0,
             linked: 0,
@@ -454,6 +492,23 @@ pub fn add_module(
             module_keys: vec![module_key.into()],
         },
     )?;
+    let s = sp::commit(conn, &pending, &[])?;
+    Ok(ModuleAdded {
+        created: s.created,
+        linked: s.skipped_duplicate,
+    })
+}
+
+/// Adds every module of the user's domains that is not in the library yet, in one transaction.
+/// Same rules as adding one: nothing counts as learned and the user's own cards are not touched.
+pub fn add_all_modules(conn: &mut Connection) -> AppResult<ModuleAdded> {
+    let selection = sp::missing(conn)?;
+    let Some(pending) = sp::prepare_many(conn, &selection)? else {
+        return Ok(ModuleAdded {
+            created: 0,
+            linked: 0,
+        });
+    };
     let s = sp::commit(conn, &pending, &[])?;
     Ok(ModuleAdded {
         created: s.created,
@@ -584,6 +639,11 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
         }
         sel = lesson::free_practice(input.minutes, &known, input.seed);
     }
+    // What this session presents counts as known in its own exercises.
+    let shown: HashSet<i64> = sel.fresh.iter().map(|f| f.item_id).collect();
+    for m in &mut pool {
+        m.met |= shown.contains(&m.card.id);
+    }
     let reg = load_valid_registry(conn)?;
     let written = written_prompts(&prompts);
     let accepts = accepts_fn(&reg);
@@ -649,7 +709,7 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
 
 // ---------- finishing ----------
 
-fn is_guided(conn: &Connection, id: i64) -> AppResult<bool> {
+pub(crate) fn is_guided(conn: &Connection, id: i64) -> AppResult<bool> {
     Ok(conn
         .query_row(
             "SELECT objective LIKE ?2 || '%' FROM focus_session WHERE id = ?1",
@@ -995,7 +1055,7 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
     let mut steps: Vec<Step> = vec![];
     let mut used: HashSet<i64> = HashSet::new();
     if def.format == Format::Minute {
-        steps.push(lesson::minute_step(&pool, &accepts, &mut rng));
+        steps.push(lesson::minute_step(&[], &pool, &accepts, &mut rng));
     }
     for m in order {
         if steps.len() >= count {
@@ -1038,7 +1098,11 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
         } else {
             used.insert(m.card.id);
         }
-        record_round_step(def, m, &mut s, &mut rec, &prompts, &accepts);
+        let known = s
+            .item_ids
+            .iter()
+            .all(|id| pool.iter().any(|x| x.card.id == *id && x.met));
+        record_round_step(def, m, &mut s, known, &mut rec, &prompts, &accepts);
         steps.push(s);
     }
     if steps.is_empty() {
@@ -1056,11 +1120,12 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
 }
 
 /// Chooses how each step is saved: a review of the question of that state, a practice attempt of
-/// the equivalent method, or nothing (warm-up).
+/// the equivalent method, or nothing (warm-up). `known`: the user has already met all its cards.
 fn record_round_step(
     def: &FormatDef,
     m: &Material,
     s: &mut Step,
+    known: bool,
     rec: &mut Recordable,
     prompts: &HashMap<i64, PromptInfo>,
     accepts: &dyn Fn(&str, &str) -> bool,
@@ -1108,11 +1173,14 @@ fn record_round_step(
                 s.record = Record::Review { prompt_id };
                 return;
             }
-            s.record = Record::Practice {
-                method_key: "hi_timeline".into(),
-                item_ids: s.item_ids.clone(),
-                prompt_id: None,
-            };
+            // The attempt is evidence of every card on it: with one never studied it is a warm-up.
+            if known {
+                s.record = Record::Practice {
+                    method_key: "hi_timeline".into(),
+                    item_ids: s.item_ids.clone(),
+                    prompt_id: None,
+                };
+            }
         }
         _ => {}
     }

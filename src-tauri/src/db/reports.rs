@@ -5,8 +5,9 @@ use rusqlite::{params, Connection};
 use serde::Serialize;
 use serde_json::Value;
 
-use super::analytics::{self as an, scalar, secs, within, DomainAnalytics};
+use super::analytics::{self as an, scalar, secs, within, DomainAnalytics, FROM_MEMORY, STANDING};
 use super::calendar::today_string;
+use super::starter_pack::own_card;
 use crate::domain::analytics::model::{IndicatorKind, IndicatorValue};
 use crate::domain::analytics::period::Windows;
 use crate::domain::reports::period::{month_windows, year_windows};
@@ -173,19 +174,22 @@ fn activity(conn: &Connection, w: &Windows) -> AppResult<Activity> {
         skipped_or_deferred: q(format!("SELECT COUNT(*) FROM calendar_entry WHERE status IN ('skipped','deferred') AND {}", within("planned_on")))?,
         focus_sessions: q(format!("SELECT COUNT(*) FROM focus_session WHERE status = 'completed' AND {}", within("ended_at")))?,
         video_sessions: q(format!("SELECT COUNT(*) FROM video_session WHERE status = 'completed' AND {}", within("ended_at")))?,
-        reviews: q(format!("SELECT COUNT(*) FROM review_log WHERE {}", within("reviewed_at")))?,
+        reviews: q(format!("SELECT COUNT(*) FROM review_log l WHERE {STANDING} AND {}", within("l.reviewed_at")))?,
         applications: q(format!(
             "SELECT COUNT(*) FROM knowledge_application WHERE id NOT IN (SELECT corrects_id FROM knowledge_application WHERE corrects_id IS NOT NULL) AND {}",
             within("occurred_on")))?,
-        captured: q(format!("SELECT COUNT(*) FROM knowledge_item WHERE {}", within("created_at")))?,
+        captured: q(format!("SELECT COUNT(*) FROM knowledge_item WHERE {} AND {}", own_card("knowledge_item.id"), within("created_at")))?,
     })
 }
 
+/// Cards that went up to a state that needs having recalled them. Going down is not an advance.
 fn status_reached(conn: &Connection, w: &Windows) -> AppResult<Vec<StatusReached>> {
     let sql = format!(
-        "SELECT i.domain_id, h.to_status, COUNT(DISTINCT h.item_id)
+        "WITH up(status, n) AS (VALUES ('retrieved', 1), ('applied', 2), ('consolidating', 3), ('consolidated', 4))
+         SELECT i.domain_id, h.to_status, COUNT(DISTINCT h.item_id)
          FROM knowledge_status_history h JOIN knowledge_item i ON i.id = h.item_id
-         WHERE h.to_status IN ('understanding','practiced','retrieved','applied','consolidating','consolidated')
+         JOIN up t ON t.status = h.to_status LEFT JOIN up b ON b.status = h.from_status
+         WHERE t.n > ifnull(b.n, 0)
            AND {} GROUP BY i.domain_id, h.to_status ORDER BY i.domain_id, h.to_status",
         within("h.created_at")
     );
@@ -374,7 +378,8 @@ fn yearly(conn: &Connection, w: &Windows, off: i32) -> AppResult<Yearly> {
             let n = scalar(
                 conn,
                 &format!(
-                    "SELECT COUNT(*) FROM knowledge_item WHERE domain_id = ?3 AND {}",
+                    "SELECT COUNT(*) FROM knowledge_item WHERE domain_id = ?3 AND {} AND {}",
+                    own_card("knowledge_item.id"),
                     within("created_at")
                 ),
                 mw.current_start,
@@ -391,9 +396,9 @@ fn yearly(conn: &Connection, w: &Windows, off: i32) -> AppResult<Yearly> {
         }
     }
     let sql = format!(
-        "SELECT i.id, i.title, i.domain_id, MAX(l.interval_days)
+        "SELECT i.id, i.title, i.domain_id, MAX(l.elapsed_days)
          FROM review_log l JOIN knowledge_item i ON i.id = l.item_id
-         WHERE l.outcome = 'success' AND {} GROUP BY i.id ORDER BY 4 DESC, i.id LIMIT 5",
+         WHERE l.outcome = 'success' AND l.elapsed_days >= 1 AND {STANDING} AND {FROM_MEMORY} AND {} GROUP BY i.id ORDER BY 4 DESC, i.id LIMIT 5",
         within("l.reviewed_at")
     );
     let mut st = conn.prepare(&sql)?;

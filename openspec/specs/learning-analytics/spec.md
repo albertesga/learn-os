@@ -7,7 +7,7 @@ Panel principal, analíticas independientes por dominio, vista transversal y com
 ## Requirements
 
 ### Requirement: Dashboard
-El panel principal SHALL mostrar el plan de aprendizaje de hoy, repasos vencidos, sesiones disponibles, metas activas, conocimiento capturado recientemente y actividad reciente, con secciones visualmente separadas por dominio. Lo planificado y lo completado SHALL mostrarse como cifras distintas.
+La vista de hoy en Evolución SHALL mostrar el plan de aprendizaje de hoy y los repasos vencidos a la vista, y las sesiones disponibles, los objetivos activos, las tarjetas añadidas hace poco y la actividad reciente en un detalle plegado, con secciones separadas por dominio. Lo planificado y lo completado SHALL mostrarse como cifras distintas.
 
 #### Scenario: Planificado y completado
 - **WHEN** hay 3 sesiones planificadas hoy y 1 completada
@@ -80,3 +80,46 @@ Los indicadores SHALL calcularse desde los registros reales y recalcularse bajo 
 #### Scenario: Offline
 - **WHEN** la app se usa sin conexión
 - **THEN** el panel y las analíticas se muestran con los mismos datos
+
+### Requirement: Summary by area
+La primera pantalla de Progreso SHALL mostrar, junto a los minutos de la semana, cada dominio con sus tarjetas recordadas, en marcha y sin empezar, en una barra y con las cifras escritas. SHALL NOT mostrar un total, una media ni una puntuación que combine dominios, y SHALL llevar al detalle del dominio.
+
+#### Scenario: De un vistazo
+- **WHEN** el usuario tiene 12 tarjetas de Historia recordadas y 30 en marcha de 330
+- **THEN** ve en Historia "12 recordadas, 30 en marcha" sobre 330 y una barra con esas partes
+
+#### Scenario: Ver el detalle
+- **WHEN** pulsa Historia en el resumen
+- **THEN** se abre Evolución en Historia
+
+### Requirement: Bundled cards are not the user's own
+Los recuentos de tarjetas añadidas (Evolución, informes y "Tarjetas añadidas hace poco") SHALL contar solo las creadas por el usuario y SHALL NOT contar las que trae la app, aunque se importen en el periodo.
+
+#### Scenario: Añadir todos los temas
+- **WHEN** el usuario importa los 20 temas de Humor y crea 1 tarjeta propia
+- **THEN** Evolución muestra 1 tarjeta tuya añadida en Humor
+
+### Requirement: Comparisons in plain language
+Las comparaciones entre periodos SHALL redactarse sin abreviaturas estadísticas ("n =", "pp"), indicando cuántas respuestas hay en cada periodo. Cada proporción SHALL llevar una barra además de la cifra.
+
+#### Scenario: Pocos datos
+- **WHEN** un indicador tiene 4 respuestas y hacen falta 10
+- **THEN** la pantalla muestra el porcentaje, dice que son 4 respuestas y que hacen falta 10 en cada periodo para hablar de tendencia
+
+### Requirement: Each answer counts once
+Los indicadores y los informes SHALL contar una sola vez cada respuesta. Si el usuario corrige una valoración, SHALL contar la corrección y no la original.
+
+#### Scenario: Valoración corregida
+- **WHEN** el usuario falla una pregunta y corrige la valoración a acertada
+- **THEN** Evolución muestra 1 repaso y 1 acierto, no 2 repasos y 1 acierto
+
+### Requirement: Recall from memory
+El porcentaje de recuerdo de un día para otro SHALL contar solo respuestas dadas de memoria en un día local posterior al del repaso anterior. Elegir entre opciones y ordenar hechos en pantalla SHALL NOT contar como recuerdo en ese indicador ni en el de largo plazo.
+
+#### Scenario: Primera sesión
+- **WHEN** el usuario acierta 5 preguntas minutos después de leer las tarjetas
+- **THEN** el recuerdo de un día para otro aparece sin datos
+
+#### Scenario: Al día siguiente
+- **WHEN** al día siguiente contesta de memoria 4 de esas 5 y reconoce otras 3 entre opciones
+- **THEN** el recuerdo de un día para otro es 4 de 5

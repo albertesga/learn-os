@@ -5,6 +5,7 @@ use serde::Serialize;
 
 use super::calendar::{list_kinds, today_string, EntryKind};
 use super::review::db_now;
+use super::starter_pack::own_card;
 use crate::domain::analytics::model::{
     count_value, median, rubric_bands, Indicator, IndicatorKind, IndicatorValue,
     RubricDistribution, RUBRIC_NOTE,
@@ -169,11 +170,19 @@ fn proportion_indicator(
     })
 }
 
+/// SQL condition: no correction replaces this row of `review_log l`, so each answer counts once.
+pub(crate) const STANDING: &str = "NOT EXISTS (SELECT 1 FROM review_log v WHERE v.voids_id = l.id)";
+
+/// SQL condition: the answer of `review_log l` was not in view. Choosing among options or ordering
+/// facts that are on screen is not recalling them.
+pub(crate) const FROM_MEMORY: &str =
+    "l.knowledge_state <> 'recognition' AND l.question_type <> 'timeline_reconstruction'";
+
 fn review_rate_sql(extra: &str) -> String {
     format!(
         "SELECT COALESCE(SUM(l.outcome = 'success'), 0), COUNT(*)
          FROM review_log l JOIN knowledge_item i ON i.id = l.item_id
-         WHERE {} AND (?3 IS NULL OR i.domain_id = ?3) {extra}",
+         WHERE {STANDING} AND {} AND (?3 IS NULL OR i.domain_id = ?3) {extra}",
         within("l.reviewed_at")
     )
 }
@@ -204,9 +213,9 @@ pub fn domain_analytics_in(
 
     let consumption = vec![
         count_indicator(
-            conn, &w, d, "captured", "Conocimiento capturado", Consumption, "tarjetas",
-            "Tarjetas creadas en el periodo. Capturar no es haber aprendido.",
-            &format!("SELECT COUNT(*) FROM knowledge_item WHERE (?3 IS NULL OR domain_id = ?3) AND {}", within("created_at")),
+            conn, &w, d, "captured", "Tarjetas tuyas añadidas", Consumption, "tarjetas",
+            "Tarjetas creadas por ti en el periodo; las que trae la app no cuentan. Añadir no es haber aprendido.",
+            &format!("SELECT COUNT(*) FROM knowledge_item WHERE (?3 IS NULL OR domain_id = ?3) AND {} AND {}", own_card("knowledge_item.id"), within("created_at")),
         )?,
         count_indicator(
             conn, &w, d, "video_minutes", "Vídeo visto", Consumption, "min",
@@ -217,9 +226,11 @@ pub fn domain_analytics_in(
 
     let recall = vec![
         proportion_indicator(
-            conn, &w, d, "recall_all", "Recuerdo en repasos", Recall,
-            "Repasos con resultado correcto sobre el total de repasos del periodo.",
-            &review_rate_sql(""),
+            conn, &w, d, "recall_all", "Recuerdo de un día para otro", Recall,
+            "Respuestas correctas de memoria en un día posterior al del repaso anterior. Elegir entre opciones y ordenar no cuentan.",
+            &review_rate_sql(&format!(
+                "AND {FROM_MEMORY} AND date(julianday(l.reviewed_at) - l.elapsed_days, '{off} minutes') < date(l.reviewed_at, '{off} minutes')"
+            )),
         )?,
         proportion_indicator(
             conn, &w, d, "recall_meaning", "Recuerdo de significado", Recall,
@@ -233,13 +244,13 @@ pub fn domain_analytics_in(
         )?,
         proportion_indicator(
             conn, &w, d, "recall_long_term", "Recuerdo a largo plazo", Recall,
-            &format!("Repasos con al menos {LONG_TERM_DAYS} días desde el repaso anterior (convención del producto)."),
-            &review_rate_sql(&format!("AND l.elapsed_days >= {LONG_TERM_DAYS}")),
+            &format!("Respuestas de memoria con al menos {LONG_TERM_DAYS} días desde el repaso anterior (convención de la app)."),
+            &review_rate_sql(&format!("AND {FROM_MEMORY} AND l.elapsed_days >= {LONG_TERM_DAYS}")),
         )?,
         count_indicator(
             conn, &w, d, "reviews_done", "Repasos realizados", Recall, "repasos",
             "Número de repasos registrados.",
-            &format!("SELECT COUNT(*) FROM review_log l JOIN knowledge_item i ON i.id = l.item_id WHERE (?3 IS NULL OR i.domain_id = ?3) AND {}", within("l.reviewed_at")),
+            &format!("SELECT COUNT(*) FROM review_log l JOIN knowledge_item i ON i.id = l.item_id WHERE {STANDING} AND (?3 IS NULL OR i.domain_id = ?3) AND {}", within("l.reviewed_at")),
         )?,
     ];
 
@@ -296,8 +307,9 @@ pub fn domain_analytics_in(
     let practice_by_dimension = practice_by_dimension(conn, &w, domain_id)?;
     let rubrics = rubrics(conn, &w, domain_id)?;
     let mut limitations = vec![
-        format!("Una tendencia solo se declara con al menos {MIN_OBSERVATIONS} observaciones en cada periodo y un intervalo que excluya 0 (convención del producto)."),
-        "Los repasos son adaptativos: los intervalos y la dificultad cambian, así que no son muestras aleatorias comparables.".into(),
+        format!("Una tendencia solo se declara con al menos {MIN_OBSERVATIONS} respuestas en cada periodo y si el intervalo de la diferencia no incluye el cero (convención de la app)."),
+        "Muchos aciertos los valoras tú y varias respuestas pueden ser de la misma tarjeta: el intervalo es orientativo.".into(),
+        "Los repasos se adaptan a ti: cambian los intervalos y la dificultad, así que dos periodos nunca son del todo comparables.".into(),
     ];
     if w.previous_start.is_none() {
         limitations.push("«Todo el tiempo» no tiene periodo previo con el que comparar.".into());
@@ -623,7 +635,7 @@ pub fn dashboard(conn: &Connection, offset_minutes: Option<i32>) -> AppResult<Da
         .query_map([], |r| Ok(GoalBrief { id: r.get(0)?, title: r.get(1)?, domain_id: r.get(2)? }))?
         .collect::<Result<Vec<_>, _>>()?;
     let recent_cards = conn
-        .prepare("SELECT id, title, domain_id, created_at FROM knowledge_item WHERE archived_at IS NULL ORDER BY created_at DESC, id DESC LIMIT 5")?
+        .prepare(&format!("SELECT id, title, domain_id, created_at FROM knowledge_item WHERE archived_at IS NULL AND {} ORDER BY created_at DESC, id DESC LIMIT 5", own_card("knowledge_item.id")))?
         .query_map([], |r| {
             Ok(RecentCard { id: r.get(0)?, title: r.get(1)?, domain_id: r.get(2)?, created_at: r.get(3)? })
         })?

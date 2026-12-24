@@ -15,6 +15,9 @@ export const ORIGIN_LABELS: Record<FocusOrigin, string> = {
   daily_plan: 'Plan diario',
 };
 
+/** The stored name of the study stage is "Input", a term of language teaching that says little elsewhere. */
+const stageLabel = z.string().transform((l) => (l === 'Input' ? 'Material nuevo' : l));
+
 export const stageStateSchema = z.enum(['pending', 'current', 'done', 'skipped']);
 export type StageState = z.infer<typeof stageStateSchema>;
 
@@ -29,7 +32,7 @@ export type OfferedMethod = z.infer<typeof offeredMethodSchema>;
 
 const setupStageSchema = z.object({
   key: z.string(),
-  label: z.string(),
+  label: stageLabel,
   description: z.string(),
   weight: z.number().int(),
   offersMethods: z.boolean(),
@@ -73,7 +76,7 @@ const planPreviewSchema = z.object({
   stage: z.string(),
   methodKey: z.string().nullable(),
   minutes: z.number().int(),
-  label: z.string(),
+  label: stageLabel,
   methodLabel: z.string().nullable(),
 });
 export type PlanPreviewStage = z.infer<typeof planPreviewSchema>;
@@ -105,7 +108,7 @@ export type FocusResults = z.infer<typeof focusResultsSchema>;
 const sessionStageSchema = z.object({
   position: z.number().int(),
   stage: z.string(),
-  label: z.string(),
+  label: stageLabel,
   methodKey: z.string().nullable(),
   methodLabel: z.string().nullable(),
   plannedMinutes: z.number().int(),

@@ -12,8 +12,8 @@ import {
 
 export const GRAPH_KEY = ['graph'] as const;
 
-export const useGraph = (filter: GraphFilter) =>
-  useQuery({ queryKey: [...GRAPH_KEY, 'data', filter], queryFn: () => getGraph(filter), staleTime: 0 });
+export const useGraph = (filter: GraphFilter, enabled = true) =>
+  useQuery({ queryKey: [...GRAPH_KEY, 'data', filter], queryFn: () => getGraph(filter), staleTime: 0, enabled });
 export const useLinkHistory = (id: number | null) =>
   useQuery({ queryKey: [...GRAPH_KEY, 'history', id], queryFn: () => getGraphLinkHistory(id as number), enabled: id !== null });
 

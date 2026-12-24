@@ -151,7 +151,7 @@ describe('resumen y perfil', () => {
     const backend = installFakeBackend({ data, onboardingStep: 5 });
     const first = renderFlow();
     await screen.findByRole('heading', { name: 'Resumen' });
-    expect(screen.getByTestId('english-levels')).toHaveTextContent('CEFR actual B1 → objetivo C1');
+    expect(screen.getByTestId('english-levels')).toHaveTextContent('Nivel CEFR actual B1 · objetivo C1');
     await userEvent.click(screen.getByRole('button', { name: /Terminar/ }));
     expect(await screen.findByRole('heading', { name: 'Tu perfil de aprendizaje, Tito' })).toBeInTheDocument();
     expect(backend.saves.at(-1)).toMatchObject({ completedStep: 6, complete: true });
@@ -197,12 +197,12 @@ describe('niveles de inglés y errores', () => {
     const backend = installFakeBackend({ data, onboardingStep: 6, onboardingCompletedAt: '2026-12-10T10:00:00.000Z' });
     renderFlow();
     const levels = await screen.findByTestId('english-levels');
-    expect(levels).toHaveTextContent('CEFR actual B1 → objetivo C1 · Listening B2, Speaking B1');
+    expect(levels).toHaveTextContent('Nivel CEFR actual B1 · objetivo C1 · Listening B2, Speaking B1');
 
     await userEvent.click(screen.getByRole('button', { name: 'Editar configuración por área' }));
     await userEvent.selectOptions(screen.getByLabelText('Nivel CEFR actual'), 'B2');
     await userEvent.click(screen.getByRole('button', { name: /Guardar/ }));
-    expect(await screen.findByTestId('english-levels')).toHaveTextContent('CEFR actual B2 → objetivo C1');
+    expect(await screen.findByTestId('english-levels')).toHaveTextContent('Nivel CEFR actual B2 · objetivo C1');
     expect(backend.saves.at(-1)).toMatchObject({ completedStep: 6, complete: true });
   });
 

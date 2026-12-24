@@ -1,5 +1,5 @@
-import { ArrowLeft, Check, Play, Plus } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowLeft, Check, ChevronDown, Play, Plus } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Scene } from '@/components/scenes/Scene';
 import { Button } from '@/components/ui/button';
@@ -12,7 +12,7 @@ import type { DomainPath, ModuleStatus } from '@/lib/ipc/starterPack';
 import { useCanSpeak } from '@/lib/speech';
 import { cn } from '@/lib/utils';
 import { roadPath, stopCell } from './road';
-import { shortTitle, STATE_LABELS, topicGroups, topicState } from './topic';
+import { groupSummary, shortTitle, STATE_LABELS, topicGroups, topicState, type TopicGroup } from './topic';
 
 interface Props {
   initialDomainId?: string;
@@ -60,7 +60,7 @@ export function PathHome({ initialDomainId, onStart }: Props) {
     <div className={domainClass(current.domainId)}>
       <header className="relative flex min-h-64 items-center overflow-hidden bg-domain text-domain-on">
         <Scene domainId={current.domainId} />
-        <div className="relative mx-auto w-full max-w-6xl px-10 py-8"><div className="grid max-w-[min(36rem,58%)] justify-items-start gap-3">
+        <div className="relative mx-auto w-full max-w-6xl px-10 py-8"><div className="grid max-w-[min(34rem,52%)] justify-items-start gap-3">
           <h1 className="text-4xl leading-[1.05] font-bold tracking-tight">Camino de {current.name.toLowerCase()}</h1>
           <p className="text-lg">
             {remembered === 0 ? `${total} tarjetas en ${current.modules.length} temas.` : `Has recordado sin mirar ${remembered} de ${total} tarjetas.`} Puedes entrar en cualquier tema.
@@ -91,11 +91,7 @@ export function PathHome({ initialDomainId, onStart }: Props) {
             </button>
           ))}
         </div>
-        <div className="mt-8 grid gap-10">
-          {topicGroups(current).map((g, i) => (
-            <Road key={g.era ?? i} era={g.era} topics={g.topics} nextKey={current.next?.key} onOpen={(key) => setView({ kind: 'topic', key })} />
-          ))}
-        </div>
+        <Blocks key={current.domainId} groups={topicGroups(current)} nextKey={current.next?.key} onOpen={(key) => setView({ kind: 'topic', key })} />
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t-2 pt-6">
           <p className="text-muted-foreground">¿Prefieres añadir muchas tarjetas a la vez y decidir una a una?</p>
           <Button variant="outline" onClick={() => setView({ kind: 'import' })}>
@@ -107,27 +103,85 @@ export function PathHome({ initialDomainId, onStart }: Props) {
   );
 }
 
-function Road({ era, topics, nextKey, onOpen }: { era: string | null; topics: { module: ModuleStatus; title: string }[]; nextKey?: string; onOpen: (key: string) => void }) {
+/** The path in blocks. Only the one with the suggested topic starts open, so the screen shows where the user is. */
+function Blocks({ groups, nextKey, onOpen }: { groups: TopicGroup[]; nextKey?: string; onOpen: (key: string) => void }) {
+  const at = Math.max(0, groups.findIndex((g) => g.topics.some((t) => t.module.key === nextKey)));
+  const [open, setOpen] = useState<Set<number>>(() => new Set([at]));
+  const toggle = (i: number) =>
+    setOpen((was) => {
+      const next = new Set(was);
+      if (!next.delete(i)) next.add(i);
+      return next;
+    });
+  return (
+    <div className="mt-8 grid gap-3">
+      {groups.map((g, i) =>
+        g.era === null ? (
+          <section key={i} aria-label="Temas">
+            <Road topics={g.topics} nextKey={nextKey} onOpen={onOpen} />
+          </section>
+        ) : (
+          <Block key={g.era} group={{ ...g, era: g.era }} number={i + 1} here={i === at && nextKey !== undefined} open={open.has(i)} onToggle={() => toggle(i)}>
+            <Road topics={g.topics} nextKey={nextKey} onOpen={onOpen} />
+          </Block>
+        ),
+      )}
+    </div>
+  );
+}
+
+function Block({ group, number, here, open, onToggle, children }: { group: TopicGroup & { era: string }; number: number; here: boolean; open: boolean; onToggle: () => void; children: ReactNode }) {
+  const sum = groupSummary(group);
+  const complete = sum.done === group.topics.length;
+  return (
+    <section aria-label={group.era} className={cn('rounded-3xl', open ? 'border-2' : 'bg-domain-soft')}>
+      <h2>
+        <button type="button" aria-expanded={open} onClick={onToggle} className="flex w-full items-center gap-5 rounded-3xl px-6 py-4 text-left">
+          <span aria-hidden className={cn('grid size-12 shrink-0 place-items-center rounded-full font-display text-xl font-bold', complete || here ? 'bg-domain text-domain-on' : 'bg-background text-domain-text')}>
+            {complete ? <Check className="size-6" strokeWidth={3} /> : number}
+          </span>
+          <span className="grid min-w-0 flex-1 gap-0.5">
+            <span className="font-display text-xl leading-tight font-bold">{group.era}</span>
+            <span className="text-[15px]">
+              {group.topics.length} {group.topics.length === 1 ? 'tema' : 'temas'}
+              {sum.level && `, nivel orientativo ${sum.level}`}
+              {here && ', vas por aquí'}
+            </span>
+          </span>
+          <span className="hidden w-52 shrink-0 gap-1.5 text-right text-sm sm:grid">
+            <span>
+              {sum.remembered} de {sum.total} recordadas
+            </span>
+            <span aria-hidden className={cn('h-2.5 overflow-hidden rounded-full', open ? 'bg-domain-soft' : 'bg-background')}>
+              <span className="block h-full rounded-full bg-domain" style={{ width: `${sum.total ? (sum.remembered / sum.total) * 100 : 0}%` }} />
+            </span>
+          </span>
+          <ChevronDown aria-hidden className={cn('size-6 shrink-0 transition-transform', open && 'rotate-180')} />
+        </button>
+      </h2>
+      {open && <div className="px-4 pt-4 pb-2">{children}</div>}
+    </section>
+  );
+}
+
+function Road({ topics, nextKey, onOpen }: { topics: TopicGroup['topics']; nextKey?: string; onOpen: (key: string) => void }) {
   const rows = Math.ceil(topics.length / COLS);
   return (
-    <section aria-label={era ?? 'Temas'}>
-      {era && <h2 className="mb-4 text-2xl font-bold">{era}</h2>}
-      <div className="relative" style={{ height: rows * ROW }}>
-        <svg aria-hidden viewBox={`0 0 100 ${rows * ROW}`} preserveAspectRatio="none" className="absolute inset-0 size-full">
-          <path d={roadPath(topics.length, COLS, ROW, DOT_CENTRE)} fill="none" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" className="stroke-domain-soft" />
-        </svg>
-        <ol className="relative grid h-full grid-cols-4" style={{ gridAutoRows: ROW }}>
-          {topics.map(({ module: m, title }, i) => {
-            const cell = stopCell(i, COLS);
-            return (
-              <li key={m.key} style={{ gridRow: cell.row + 1, gridColumn: cell.col + 1 }}>
-                <Stop module={m} title={title} next={m.key === nextKey} onOpen={() => onOpen(m.key)} />
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </section>
+    <div className="relative" style={{ height: rows * ROW }}>
+      <svg aria-hidden viewBox={`0 0 100 ${rows * ROW}`} preserveAspectRatio="none" className="absolute inset-0 size-full">
+        <path d={roadPath(topics.length, COLS, ROW, DOT_CENTRE)} fill="none" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" className="stroke-domain-soft" />
+      </svg>
+      <ol className="relative grid h-full grid-cols-4" style={{ gridAutoRows: ROW }}>
+        {topics.map(({ module: m, title }, i) => {
+          const cell = stopCell(i, COLS);
+          return (
+            <li key={m.key} style={{ gridRow: cell.row + 1, gridColumn: cell.col + 1 }}>
+              <Stop module={m} title={title} next={m.key === nextKey} onOpen={() => onOpen(m.key)} />
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
@@ -159,7 +213,7 @@ function Stop({ module: m, title, next, onOpen }: { module: ModuleStatus; title:
       </span>
       <span className="grid gap-0.5">
         <span className="line-clamp-2 leading-tight font-semibold">{title}</span>
-        <span className="text-sm text-muted-foreground">{state === 'todo' ? (m.level ? `Nivel orientativo ${m.level}` : `${m.cardCount} tarjetas`) : `${m.remembered} de ${m.cardCount}`}</span>
+        <span className="text-sm text-muted-foreground">{state === 'todo' ? `${m.cardCount} tarjetas` : `${m.remembered} de ${m.cardCount}`}</span>
       </span>
     </button>
   );
@@ -177,7 +231,7 @@ function Topic({ path, module: m, minutes, onBack, onStart }: { path: DomainPath
     <div className={domainClass(path.domainId)}>
       <header className="relative flex min-h-72 items-center overflow-hidden bg-domain text-domain-on">
         <Scene domainId={path.domainId} />
-        <div className="relative mx-auto w-full max-w-6xl px-10 py-8"><div className="grid max-w-[min(36rem,58%)] justify-items-start gap-4">
+        <div className="relative mx-auto w-full max-w-6xl px-10 py-8"><div className="grid max-w-[min(34rem,52%)] justify-items-start gap-4">
           <button type="button" onClick={onBack} className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-xl px-2 font-semibold hover:underline">
             <ArrowLeft aria-hidden className="size-5" /> Camino de {path.name.toLowerCase()}
           </button>

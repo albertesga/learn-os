@@ -61,9 +61,9 @@ describe('navegación', () => {
 
   // Every screen of the app, old names included, two presses away at most.
   it.each([
-    ['Practicar', ['Ejercicios', 'Repasar', 'Sesión a medida', 'Por metodología']],
+    ['Practicar', ['Ejercicios', 'Repasar', 'Sesión a medida']],
     ['Biblioteca', ['Tarjetas', 'Por ordenar', 'Fuentes', 'Vídeos', 'Mapa de conexiones']],
-    ['Progreso', ['Objetivos', 'Evolución', 'Informes', 'Calendario']],
+    ['Progreso', ['Resumen', 'Evolución', 'Informes', 'Calendario']],
     ['Ajustes', ['Perfil', 'Tiempo y repaso', 'Métodos', 'Datos y copias']],
   ])('%s abre sus pantallas con una pulsación más', async (section, tabs) => {
     installFakeBackend(done);
@@ -82,7 +82,7 @@ describe('navegación', () => {
     installFakeBackend(done);
     render(<App />);
     await openScreen('Progreso');
-    (await screen.findByRole('tab', { name: 'Objetivos' })).focus();
+    (await screen.findByRole('tab', { name: 'Resumen' })).focus();
     await userEvent.keyboard('{ArrowRight}');
     expect(screen.getByRole('tab', { name: 'Evolución' })).toHaveFocus();
     expect(screen.getByRole('tab', { name: 'Evolución' })).toHaveAttribute('aria-selected', 'true');

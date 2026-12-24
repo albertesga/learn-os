@@ -1,17 +1,21 @@
-import { ArrowDownUp, FolderTree, Plus, Search, Settings2, Shapes, SlidersHorizontal, Star } from 'lucide-react';
+import { ArrowDownUp, BookOpen, FolderTree, Plus, Search, Settings2, Shapes, SlidersHorizontal, Star } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select } from '@/components/ui/field';
 import { SOURCE_KIND_LABELS, STATUS_LABELS, STATUSES, type ItemSummary, type KnowledgeStatus, type SourceKind } from '@/lib/ipc/knowledge';
 import { snippetParts, type SearchQuery, type SortBy } from '@/lib/ipc/organization';
 import type { LearningDomain } from '@/lib/ipc/profile';
+import { FillLibrary } from '@/features/starter/FillLibrary';
 import { domainClass } from '@/lib/domainTheme';
 import { cn } from '@/lib/utils';
 import { formatDate, todayIso } from './format';
 import { flattenTree } from './tree';
 import { useDebounced } from './useDebounced';
 import { useCardTypes } from './useKnowledge';
-import { useCollections, useRecent, useSearch, useTags, useTopics } from './useOrganization';
+import { AreaTiles } from './AreaTiles';
+import { TopicPicker } from './TopicPicker';
+import { useCollections, useLibraryAreas, useRecent, useSearch, useTags } from './useOrganization';
 
 type Tab = 'all' | 'recent' | 'favorites';
 
@@ -110,16 +114,17 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
   const recent = useRecent();
   const types = useCardTypes(filters.domainId || null);
   const tags = useTags();
-  const topics = useTopics();
+  const areas = useLibraryAreas();
   const collections = useCollections();
-  const flatTopics = useMemo(() => flattenTree(topics.data ?? []), [topics.data]);
   const flatCollections = useMemo(() => flattenTree(collections.data ?? []), [collections.data]);
   const domainName = (id: string) => domains.find((d) => d.id === id)?.name ?? id;
-  const activeFilters = Object.entries(filters).filter(([k, v]) => k !== 'sort' && v !== '' && v !== false).length;
+  const activeFilters = Object.entries(filters).filter(([k, v]) => k !== 'sort' && k !== 'domainId' && k !== 'topicId' && v !== '' && v !== false).length;
 
   const items: (ItemSummary & { snippet?: string | null })[] = tab === 'recent' ? (recent.data ?? []) : (results.data?.items ?? []);
   const total = tab === 'recent' ? items.length : (results.data?.total ?? 0);
   const error = tab === 'recent' ? recent.error : results.error;
+  const narrowed = !!debounced.trim() || activeFilters > 0 || !!filters.domainId || !!filters.topicId;
+  const empty = items.length === 0 && !(tab === 'recent' ? recent : results).isPending && !error;
 
   return (
     <section className="space-y-5">
@@ -129,6 +134,8 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
           <Plus /> Nueva tarjeta
         </Button>
       </div>
+
+      {tab === 'all' && !narrowed && <FillLibrary />}
 
       <div className="relative">
         <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -145,6 +152,20 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
           }}
         />
       </div>
+
+      {tab === 'all' && !!areas.data?.length && (
+        <div className="grid gap-3">
+          <AreaTiles areas={areas.data} value={filters.domainId} onChange={(domainId) => set({ domainId, topicId: '', cardTypeId: '' })} />
+          {filters.domainId && (
+            <TopicPicker
+              domainId={filters.domainId}
+              allLabel={`Todos los temas de ${domainName(filters.domainId)}`}
+              value={filters.topicId ? Number(filters.topicId) : null}
+              onChange={(id) => set({ topicId: id === null ? '' : String(id) })}
+            />
+          )}
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="tablist" aria-label="Vistas" className="flex gap-1">
@@ -194,7 +215,7 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
             <Button
               variant="outline"
               size="sm"
-              onClick={() => onImportExport(tab === 'all' && (debounced.trim() || activeFilters > 0) ? { ...query, limit: undefined, offset: undefined } : null)}
+              onClick={() => onImportExport(tab === 'all' && narrowed ? { ...query, limit: undefined, offset: undefined } : null)}
             >
               <ArrowDownUp /> Importar y exportar
             </Button>
@@ -204,18 +225,6 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
 
       {tab !== 'recent' && showFilters && (
           <div className="grid gap-3 rounded-2xl bg-muted p-5 sm:grid-cols-2 lg:grid-cols-4">
-            <Field label="Dominio">
-              {(id) => (
-                <Select id={id} value={filters.domainId} onChange={(e) => set({ domainId: e.target.value, cardTypeId: '' })}>
-                  <option value="">Todos</option>
-                  {domains.map((d) => (
-                    <option key={d.id} value={d.id}>
-                      {d.name}
-                    </option>
-                  ))}
-                </Select>
-              )}
-            </Field>
             <Field label="Tipo">
               {(id) => (
                 <Select id={id} value={filters.cardTypeId} onChange={(e) => set({ cardTypeId: e.target.value })}>
@@ -248,18 +257,6 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
                   {(tags.data ?? []).map((t) => (
                     <option key={t.id} value={t.name}>
                       {t.name} ({t.itemCount})
-                    </option>
-                  ))}
-                </Select>
-              )}
-            </Field>
-            <Field label="Tema">
-              {(id) => (
-                <Select id={id} value={filters.topicId} onChange={(e) => set({ topicId: e.target.value })}>
-                  <option value="">Todos</option>
-                  {flatTopics.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.path}
                     </option>
                   ))}
                 </Select>
@@ -313,7 +310,7 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
               Incluir archivadas
             </label>
             <div className="sm:col-span-2 lg:col-span-4">
-              <Button variant="ghost" size="sm" onClick={() => set(EMPTY)} disabled={activeFilters === 0}>
+              <Button variant="ghost" size="sm" onClick={() => set({ ...EMPTY, domainId: filters.domainId, topicId: filters.topicId })} disabled={activeFilters === 0}>
                 Quitar filtros
               </Button>
             </div>
@@ -325,13 +322,21 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
           {error.message}
         </p>
       )}
-      <p className="text-xs text-muted-foreground" aria-live="polite">
+      <p className={cn('text-[15px] text-muted-foreground', empty && 'sr-only')} aria-live="polite">
         {total === 1 ? '1 tarjeta' : `${total} tarjetas`}
       </p>
-      {items.length === 0 && !results.isPending && (
-        <p className="text-muted-foreground">
-          {tab === 'all' && !debounced && activeFilters === 0 ? 'Aún no hay tarjetas. Crea la primera con «Nueva tarjeta».' : 'No hay resultados.'}
-        </p>
+      {empty && tab === 'favorites' && !debounced && (
+        <EmptyState icon={Star} title="Aún no tienes favoritas">
+          Abre una tarjeta y pulsa la estrella para tenerla siempre a mano.
+        </EmptyState>
+      )}
+      {empty && tab !== 'favorites' && !narrowed && (
+        <EmptyState icon={BookOpen} title="Tu biblioteca está vacía" action={<Button onClick={onNew}>Crear una tarjeta</Button>}>
+          Añade los temas incluidos con el botón de arriba o crea tu primera tarjeta.
+        </EmptyState>
+      )}
+      {empty && narrowed && (tab === 'all' || debounced) && (
+        <p className="text-muted-foreground">No hay tarjetas con esa búsqueda.</p>
       )}
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3" aria-label="Tarjetas">
         {items.map((it) => (
@@ -359,7 +364,7 @@ export function LibrarySearch({ domains, onOpen, onNew, onTypes, onOrganize, onI
               <span className="block text-sm">
                 <Memory status={it.status} />
                 <span className="mt-1.5 block text-muted-foreground">
-                  {domainName(it.domainId)}, {it.cardTypeLabel.toLowerCase()}
+                  {filters.domainId ? it.cardTypeLabel : `${domainName(it.domainId)}, ${it.cardTypeLabel.toLowerCase()}`}
                   {it.nextReviewAt && `. Repaso ${formatDate(it.nextReviewAt)}`}
                 </span>
               </span>
@@ -391,10 +396,10 @@ function Memory({ status }: { status: KnowledgeStatus }) {
     <span className="flex items-center gap-2 font-medium text-domain-text">
       <span aria-hidden className="flex gap-1">
         {STATUSES.map((s, i) => (
-          <span key={s} className={cn('h-2 w-3 rounded-full', i <= at ? 'bg-domain' : 'bg-domain/20')} />
+          <span key={s} className={cn('h-2 w-3 rounded-full', at > 0 && i <= at ? 'bg-domain' : 'bg-domain/20')} />
         ))}
       </span>
-      {STATUS_LABELS[status]}
+      {status === 'captured' ? 'Sin empezar' : STATUS_LABELS[status]}
     </span>
   );
 }

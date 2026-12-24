@@ -8,6 +8,7 @@ import {
   previewStarterImport,
   type StarterSelection,
 } from '@/lib/ipc/starterPack';
+import { addAllPathModules } from '@/lib/ipc/lesson';
 import { KNOWLEDGE_KEY } from '@/features/knowledge/useKnowledge';
 
 export const STARTER_KEY = ['starter'] as const;
@@ -33,6 +34,12 @@ export const useCommitStarter = () => {
       void qc.invalidateQueries();
     },
   });
+};
+
+/** Adds every topic that is not in the library yet. */
+export const useFillLibrary = () => {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: addAllPathModules, onSuccess: () => void qc.invalidateQueries() });
 };
 
 export const useCancelStarter = () => useMutation({ mutationFn: (previewId: string) => cancelStarterImport(previewId) });

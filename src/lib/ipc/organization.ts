@@ -80,6 +80,17 @@ export function snippetParts(snippet: string): { text: string; match: boolean }[
 
 export const searchKnowledge = (query: SearchQuery) => call('search_knowledge', { query }, searchResultSchema);
 
+/** Cards of a domain in three parts that never overlap: remembered, in progress and not started (the rest). */
+export const libraryAreaSchema = z.object({
+  domainId: z.string(),
+  name: z.string(),
+  total: z.number().int(),
+  remembered: z.number().int(),
+  inProgress: z.number().int(),
+});
+export type LibraryArea = z.infer<typeof libraryAreaSchema>;
+export const listLibraryAreas = () => call('list_library_areas', {}, z.array(libraryAreaSchema));
+
 export const listTopics = (includeArchived = false) => call('list_topics', { includeArchived }, z.array(treeNodeSchema));
 export const createTopic = (input: NodeInput) => call('create_topic', { input }, treeNodeSchema);
 export const updateTopic = (id: number, update: NodeUpdate) => call('update_topic', { id, update }, treeNodeSchema);

@@ -201,3 +201,21 @@ Al calcular los minutos hechos esta semana para el plan diario, el sistema SHALL
 #### Scenario: Vídeo cuenta
 - **WHEN** Historia tiene 90 min semanales y esta semana hay 30 min de Focus y 45 de vídeo de Historia
 - **THEN** el plan considera que a Historia le quedan 15 minutos
+
+### Requirement: Short start form
+El inicio de una sesión a medida SHALL pedir solo el área y la duración, con valores por defecto que permiten empezar con una pulsación. El origen, el tema, el objetivo y las etapas SHALL estar en "Personalizar". Si el plan diario está disponible, SHALL usarse como valor por defecto con su motivo a la vista.
+
+#### Scenario: Empezar sin configurar
+- **WHEN** el usuario abre Sesión a medida y pulsa "Empezar sesión"
+- **THEN** empieza una sesión con el área y los minutos del plan diario, o los del perfil si no hay plan
+
+#### Scenario: Personalizar
+- **WHEN** el usuario pulsa "Personalizar"
+- **THEN** puede elegir origen, tema, objetivo, etapas y minutos de cada una como antes
+
+### Requirement: Guided sessions in the history
+El historial de sesiones SHALL sumar las respuestas registradas en las sesiones guiadas y SHALL omitir las cifras que no existen, en lugar de mostrar "0 de 0".
+
+#### Scenario: Sesión guiada con aciertos
+- **WHEN** el usuario termina una sesión guiada con 5 aciertos de 5
+- **THEN** el historial muestra "5 de 5 aciertos"

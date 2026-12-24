@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use rusqlite::{params, Connection, OptionalExtension, Transaction};
 use serde::{Deserialize, Serialize};
 
+use super::analytics::{FROM_MEMORY, STANDING};
 use super::knowledge::json;
 use super::methodology::{engine_for_domain, ensure_domain, load_valid_registry};
 use super::practice::{attempt_row, AttemptRecord, ATTEMPT_COLS};
@@ -297,16 +298,14 @@ struct ResolvedStart {
     plan: Vec<PlannedStage>,
 }
 
-/// Starter-path cards first, in path order (module, position), then the rest by age.
-pub(crate) const PATH_JOIN: &str =
-    "LEFT JOIN (SELECT item_id, min(module_order * 100000 + card_order) AS pos
-                          FROM starter_pack_item GROUP BY item_id) sp ON sp.item_id = i.id";
+/// Starter-path cards first (see `starter_pack::order_join`), then the rest by age.
 pub(crate) const PATH_ORDER: &str = "sp.pos IS NULL, sp.pos, i.id";
 
 pub(crate) fn domain_item_ids(conn: &Connection, domain_id: &str) -> AppResult<Vec<i64>> {
+    let join = super::starter_pack::order_join(conn, domain_id)?;
     Ok(conn
         .prepare(&format!(
-            "SELECT i.id FROM knowledge_item i {PATH_JOIN}
+            "SELECT i.id FROM knowledge_item i {join}
              WHERE i.domain_id = ?1 AND i.archived_at IS NULL ORDER BY {PATH_ORDER} LIMIT ?2"
         ))?
         .query_map(params![domain_id, f::MAX_SCOPE_ITEMS as i64], |r| r.get(0))?
@@ -328,10 +327,11 @@ fn topic_item_ids(conn: &Connection, domain_id: &str, topic_id: i64) -> AppResul
         }
         _ => {}
     }
+    let join = super::starter_pack::order_join(conn, domain_id)?;
     Ok(conn
         .prepare(
             &format!("WITH RECURSIVE sub(id) AS (SELECT ?2 UNION SELECT kt.id FROM knowledge_topic kt JOIN sub ON kt.parent_id = sub.id)
-             SELECT i.id FROM knowledge_item i {PATH_JOIN}
+             SELECT i.id FROM knowledge_item i {join}
              WHERE i.id IN (SELECT it.item_id FROM knowledge_item_topic it WHERE it.topic_id IN (SELECT id FROM sub))
                AND i.domain_id = ?1 AND i.archived_at IS NULL
              ORDER BY {PATH_ORDER} LIMIT ?3"),
@@ -1121,6 +1121,25 @@ fn briefs(reg: &Registry, attempts: &[SessionAttempt]) -> Vec<AttemptBrief> {
         .collect()
 }
 
+/// Guided sessions save their questions as reviews, not as practice attempts.
+fn add_guided_answers(conn: &Connection, id: i64, r: &mut FocusResults) -> AppResult<()> {
+    let sql = format!(
+        "SELECT count(*), ifnull(sum(l.outcome = 'success'), 0), ifnull(sum(l.outcome = 'partial'), 0),
+                ifnull(sum(l.outcome = 'fail'), 0),
+                ifnull(sum(l.outcome = 'success' AND l.elapsed_days >= 1 AND {FROM_MEMORY}), 0)
+         FROM review_log l WHERE l.focus_session_id = ?1 AND {STANDING}"
+    );
+    let n: [u32; 5] = conn.query_row(&sql, [id], |r| {
+        Ok([r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?])
+    })?;
+    r.reviews_completed += n[0];
+    r.reviews_success += n[1];
+    r.reviews_partial += n[2];
+    r.reviews_fail += n[3];
+    r.delayed_reviews_success += n[4];
+    Ok(())
+}
+
 pub fn get_session(conn: &Connection, id: i64) -> AppResult<FocusSessionDetail> {
     let sr = load_stage_registry(conn)?;
     session_detail(conn, &sr, id)
@@ -1154,6 +1173,10 @@ fn session_detail(conn: &Connection, sr: &StageRegistry, id: i64) -> AppResult<F
         .collect();
     let attempts = session_attempts(conn, id)?;
     let b = briefs(&sr.reg, &attempts);
+    let mut results = summarize(&b);
+    if super::lesson::is_guided(conn, id)? {
+        add_guided_answers(conn, id, &mut results)?;
+    }
     let studied_ids = session_items(conn, id, "studied")?;
     let created_ids = session_items(conn, id, "created")?;
     let touched = f::touched_items(&b, &studied_ids, &created_ids);
@@ -1191,7 +1214,7 @@ fn session_detail(conn: &Connection, sr: &StageRegistry, id: i64) -> AppResult<F
         current_position: t.current,
         stages,
         scope_count: s.scope.len() as u32,
-        results: summarize(&b),
+        results,
         attempts,
         studied: item_refs(conn, &studied_ids)?,
         created: item_refs(conn, &created_ids)?,

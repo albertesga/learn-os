@@ -36,7 +36,7 @@ describe('biblioteca de conocimiento', () => {
   it('crea una tarjeta de inglés con campos del tipo, ejemplo y referencia', async () => {
     const backend = installKnowledgeBackend();
     await openLibrary();
-    expect(await screen.findByText(/Aún no hay tarjetas/)).toBeInTheDocument();
+    expect(await screen.findByText('Tu biblioteca está vacía')).toBeInTheDocument();
     await createIdiom();
 
     const sent = backend.calls.find((c) => c.cmd === 'create_knowledge_item')!.args.input as Record<string, unknown>;
@@ -57,7 +57,7 @@ describe('biblioteca de conocimiento', () => {
     await userEvent.click(within(screen.getByRole('main')).getByRole('button', { name: /Biblioteca/ }));
     const list = await screen.findByRole('list', { name: 'Tarjetas' });
     expect(within(list).getByText('Break the ice')).toBeInTheDocument();
-    expect(within(list).getByText('Capturado')).toBeInTheDocument();
+    expect(within(list).getByText('Sin empezar')).toBeInTheDocument();
   });
 
   it('muestra errores de validación del backend', async () => {

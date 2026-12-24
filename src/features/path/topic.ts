@@ -10,9 +10,14 @@ export function topicState(m: ModuleStatus): TopicState {
 
 export const STATE_LABELS: Record<TopicState, string> = { done: 'recordado', started: 'en curso', todo: 'por empezar' };
 
+export interface TopicGroup {
+  era: string | null;
+  topics: { module: ModuleStatus; title: string }[];
+}
+
 /** Topics of a domain grouped by era; the title loses the era prefix that the group already shows. */
-export function topicGroups(path: DomainPath): { era: string | null; topics: { module: ModuleStatus; title: string }[] }[] {
-  const groups: ReturnType<typeof topicGroups> = [];
+export function topicGroups(path: DomainPath): TopicGroup[] {
+  const groups: TopicGroup[] = [];
   for (const m of path.modules) {
     const last = groups.at(-1);
     const topic = { module: m, title: shortTitle(m) };
@@ -23,3 +28,15 @@ export function topicGroups(path: DomainPath): { era: string | null; topics: { m
 }
 
 export const shortTitle = (m: Pick<ModuleStatus, 'title' | 'era'>) => (m.era && m.title.startsWith(`${m.era} · `) ? m.title.slice(m.era.length + 3) : m.title);
+
+/** What a block shows when it is closed: how many cards were recalled and the levels its topics cover. */
+export function groupSummary(g: TopicGroup): { remembered: number; total: number; done: number; level: string | null } {
+  const modules = g.topics.map((t) => t.module);
+  const levels = [...new Set(modules.flatMap((m) => m.level?.split('–') ?? []))].sort();
+  return {
+    remembered: modules.reduce((n, m) => n + Math.min(m.remembered, m.cardCount), 0),
+    total: modules.reduce((n, m) => n + m.cardCount, 0),
+    done: modules.filter((m) => topicState(m) === 'done').length,
+    level: levels.length > 1 ? `${levels[0]}–${levels.at(-1)}` : (levels[0] ?? null),
+  };
+}

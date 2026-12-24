@@ -105,11 +105,31 @@ pub struct SourceDetail {
     pub supports_seek: bool,
 }
 
+/// `Bundled`: it came with the cards of the learning path and the user has added nothing to it.
+/// `Own`: every other source.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SourceScope {
+    Own,
+    Bundled,
+}
+
+/// Only cards added by the path cite it (not cards the user already had), and it has no work of the user.
+const IS_BUNDLED: &str = "(EXISTS (SELECT 1 FROM knowledge_item_source c JOIN starter_pack_item p ON p.item_id = c.item_id AND p.linked_existing = 0
+                 WHERE c.source_id = s.id)
+        AND NOT EXISTS (SELECT 1 FROM knowledge_item_source c WHERE c.source_id = s.id AND c.removed_at IS NULL
+                 AND NOT EXISTS (SELECT 1 FROM starter_pack_item p WHERE p.item_id = c.item_id AND p.linked_existing = 0))
+        AND s.summary = '' AND s.personal_notes = '' AND s.main_concepts_json = '[]'
+        AND NOT EXISTS (SELECT 1 FROM source_excerpt x WHERE x.source_id = s.id AND x.archived_at IS NULL)
+        AND NOT EXISTS (SELECT 1 FROM video_timestamp t WHERE t.source_id = s.id AND t.archived_at IS NULL)
+        AND NOT EXISTS (SELECT 1 FROM source_attachment a WHERE a.source_id = s.id AND a.archived_at IS NULL))";
+
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct SourceFilter {
     pub query: Option<String>,
     pub kind: Option<SourceKind>,
+    pub scope: Option<SourceScope>,
     pub include_archived: bool,
     pub limit: Option<u32>,
     pub offset: Option<u32>,
@@ -218,6 +238,7 @@ pub fn list_sources(conn: &Connection, f: &SourceFilter) -> AppResult<Vec<Source
              FROM knowledge_source s
              WHERE (?2 OR s.archived_at IS NULL) AND (?3 IS NULL OR s.kind = ?3)
                AND (s.title LIKE ?1 OR s.author LIKE ?1 OR s.url LIKE ?1 OR s.publisher LIKE ?1)
+               AND (?6 IS NULL OR {IS_BUNDLED} = ?6)
              ORDER BY ifnull(s.updated_at, s.created_at) DESC, s.id DESC LIMIT ?4 OFFSET ?5"
         ))?
         .query_map(
@@ -226,7 +247,8 @@ pub fn list_sources(conn: &Connection, f: &SourceFilter) -> AppResult<Vec<Source
                 f.include_archived,
                 kind,
                 f.limit.unwrap_or(100).clamp(1, 500),
-                f.offset.unwrap_or(0)
+                f.offset.unwrap_or(0),
+                f.scope.map(|s| s == SourceScope::Bundled)
             ],
             |r| {
                 Ok(SourceSummary {

@@ -20,11 +20,11 @@ const domain = {
   windows: { currentStart: 0, currentEnd: 1, previousStart: 0, previousEnd: 0, days: 30 },
   groups: [
     { kind: 'recall', title: 'Recuerdo', indicators: [
-      { key: 'recall_all', label: 'Recuerdo en repasos', kind: 'recall', unit: '% correcto', description: '', value: { type: 'proportion', comparison: comparison({}) } },
+      { key: 'recall_all', label: 'Recuerdo de un día para otro', kind: 'recall', unit: '% correcto', description: '', value: { type: 'proportion', comparison: comparison({}) } },
       { key: 'recall_form', label: 'Recuerdo de forma', kind: 'recall', unit: '% correcto', description: '', value: { type: 'no_data' } },
     ] },
     { kind: 'consumption', title: 'Consumo', indicators: [
-      { key: 'captured', label: 'Conocimiento capturado', kind: 'consumption', unit: 'tarjetas', description: '', value: { type: 'count', current: 2000, previous: 1900, absoluteChange: 100 } },
+      { key: 'captured', label: 'Tarjetas tuyas añadidas', kind: 'consumption', unit: 'tarjetas', description: '', value: { type: 'count', current: 2000, previous: 1900, absoluteChange: 100 } },
     ] },
   ],
   practiceByDimension: [],
@@ -38,7 +38,7 @@ const dashboard = {
   planPlanned: 3, planCompleted: 1, overdueReviews: [], availableSessions: [], activeGoals: [], recentCards: [], recentActivity: [],
 };
 
-function setup() {
+function setup(initialDomainId?: string) {
   mockIPC((cmd) => {
     switch (cmd) {
       case 'get_learning_profile':
@@ -53,7 +53,7 @@ function setup() {
   });
   render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-      <AnalyticsHome />
+      <AnalyticsHome initialDomainId={initialDomainId} />
     </QueryClientProvider>,
   );
 }
@@ -61,7 +61,7 @@ function setup() {
 describe('AnalyticsHome', () => {
   it('shows planned and completed as separate figures', async () => {
     setup();
-    expect(await screen.findByText(/1 completadas de 3 planificadas/)).toBeInTheDocument();
+    expect(await screen.findByText(/1 completada de 3 planificadas/)).toBeInTheDocument();
   });
 
   it('declares insufficient data instead of a trend', async () => {
@@ -69,13 +69,28 @@ describe('AnalyticsHome', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Inglés' }));
     expect(await screen.findAllByText(/Datos insuficientes/)).not.toHaveLength(0);
     expect(screen.queryByText('Mejora')).not.toBeInTheDocument();
-    expect(screen.getByText(/al menos 10 observaciones/)).toBeInTheDocument();
+    expect(screen.getByText(/al menos 10 respuestas/)).toBeInTheDocument();
+  });
+
+  it('opens on the domain it is asked for and says both periods in plain words', async () => {
+    setup('english');
+    expect(await screen.findByText(/Bien 4 de 5\. Periodo anterior: 1 de 5 \(20 %\)/)).toBeInTheDocument();
+    const bar = screen.getAllByTestId('rate-bar')[0]!;
+    expect(bar.firstElementChild).toHaveStyle({ width: '80%' });
+    expect(bar.lastElementChild).toHaveStyle({ left: '20%' });
+    expect(document.body).not.toHaveTextContent(/n =|\bpp\b/);
+  });
+
+  it('keeps today at sight and folds the rest', async () => {
+    setup();
+    expect((await screen.findByText('Repasos vencidos')).closest('details')).toBeNull();
+    expect(screen.getByText('Actividad reciente').closest('details')).not.toHaveAttribute('open');
   });
 
   it('shows no data as such, captured cards as consumption and the rubric disclaimer without a total', async () => {
     setup();
     await userEvent.click(await screen.findByRole('button', { name: 'Inglés' }));
-    expect(await screen.findByText('Sin datos')).toBeInTheDocument();
+    expect(await screen.findByText('Nada en este periodo: recuerdo de forma.')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Consumo' })).toBeInTheDocument();
     expect(screen.getByText(/no es una medida validada externamente/)).toBeInTheDocument();
     expect(screen.queryByText(/puntuación total|nivel de inglés/i)).not.toBeInTheDocument();

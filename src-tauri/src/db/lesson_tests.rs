@@ -286,6 +286,51 @@ fn adding_a_topic_twice_does_nothing() {
 }
 
 #[test]
+fn adding_every_topic_fills_the_library_of_the_chosen_domains_only() {
+    let mut c = fresh_db();
+    c.execute(
+        "UPDATE user_domain_config SET is_selected = 0 WHERE domain_id = 'humor'",
+        [],
+    )
+    .unwrap();
+    add_module(&mut c, "history", "hi-01-01").unwrap();
+    let a = add_all_modules(&mut c).unwrap();
+    let path = sp::get_path(&c).unwrap();
+    let expected: usize = path
+        .domains
+        .iter()
+        .flat_map(|d| &d.modules)
+        .map(|m| m.card_count)
+        .sum();
+    assert!(path
+        .domains
+        .iter()
+        .all(|d| d.domain_id != "humor" && d.modules.iter().all(|m| m.imported)));
+    assert_eq!(a.created, expected - 4, "the module already there is kept");
+    assert_eq!(count(&c, "SELECT count(*) FROM knowledge_evidence"), 0);
+    // Added is not learned, and the day keeps its size.
+    let run = start(&mut c, &input("rhetoric", 10)).unwrap();
+    assert_eq!(run.added_cards, 0);
+    assert!(run.steps.len() < 40, "{}", run.steps.len());
+    let again = add_all_modules(&mut c).unwrap();
+    assert_eq!((again.created, again.linked), (0, 0));
+}
+
+#[test]
+fn if_adding_every_topic_fails_the_library_stays_as_it_was() {
+    let mut c = fresh_db();
+    c.execute_batch(
+        "CREATE TRIGGER fail_late BEFORE INSERT ON starter_pack_item WHEN NEW.domain_id = 'humor'
+         BEGIN SELECT RAISE(ABORT, 'disk'); END;",
+    )
+    .unwrap();
+    assert!(add_all_modules(&mut c).is_err());
+    for t in ["knowledge_item", "starter_pack_import", "knowledge_source"] {
+        assert_eq!(count(&c, &format!("SELECT count(*) FROM {t}")), 0, "{t}");
+    }
+}
+
+#[test]
 fn a_chosen_topic_brings_its_own_cards() {
     let mut c = fresh_db();
     let mut i = input("history", 12);
@@ -302,6 +347,42 @@ fn a_chosen_topic_brings_its_own_cards() {
         .iter()
         .filter(|s| s.phase == Phase::Meet)
         .all(|s| ids.contains(&s.item_ids[0])));
+}
+
+#[test]
+fn a_first_session_only_uses_the_cards_it_showed() {
+    let mut c = fresh_db();
+    for minutes in [5, 12, 20] {
+        let run = start(&mut c, &input("history", minutes)).unwrap();
+        let shown: HashSet<i64> = run
+            .steps
+            .iter()
+            .filter(|s| s.phase == Phase::Meet)
+            .flat_map(|s| s.item_ids.clone())
+            .collect();
+        let used: Vec<&Step> = run.steps.iter().filter(|s| s.phase == Phase::Use).collect();
+        assert!(!used.is_empty());
+        assert!(used
+            .iter()
+            .all(|s| s.item_ids.iter().all(|id| shown.contains(id))));
+        close_abandoned(&mut c).unwrap();
+    }
+}
+
+#[test]
+fn the_history_shows_the_answers_of_a_guided_session() {
+    let mut c = fresh_db();
+    let run = start(&mut c, &input("english", 12)).unwrap();
+    let now = db_now(&c).unwrap();
+    let prompts = review_prompts(&run.steps);
+    answer(&mut c, prompts[0], 3, run.session_id, now);
+    answer(&mut c, prompts[1], 1, run.session_id, now);
+    finish(&mut c, run.session_id, Some(0)).unwrap();
+    let r = &focus::list_sessions(&c, &Default::default()).unwrap()[0].results;
+    assert_eq!(
+        (r.reviews_completed, r.reviews_success, r.reviews_fail),
+        (2, 1, 1)
+    );
 }
 
 #[test]
@@ -379,11 +460,7 @@ fn every_format_of_the_gallery_works_with_the_starter_cards() {
         empty.iter().all(|f| f.available == (f.key == "minute")),
         "{empty:?}"
     );
-    for d in &sp::get_path(&c).unwrap().domains {
-        for m in &d.modules {
-            add_module(&mut c, &d.domain_id, &m.key).unwrap();
-        }
-    }
+    add_all_modules(&mut c).unwrap();
     let all = list_formats(&c).unwrap();
     assert!(all.iter().all(|f| f.available), "{all:?}");
     for f in &all {
@@ -551,11 +628,12 @@ fn a_card_lowered_by_the_user_is_not_raised_again() {
 }
 
 fn topics(c: &mut Connection, domain: &str) {
-    let path = sp::get_path(c).unwrap();
-    let d = path.domains.iter().find(|d| d.domain_id == domain).unwrap();
-    for m in &d.modules {
-        add_module(c, domain, &m.key).unwrap();
-    }
+    let all = sp::StarterSelection {
+        domain_id: Some(domain.into()),
+        module_keys: vec![],
+    };
+    let pending = sp::prepare(c, &all).unwrap();
+    sp::commit(c, &pending, &[]).unwrap();
 }
 
 /// Reviews the generated question of this state of every card of the library at `at`.
@@ -661,7 +739,8 @@ fn without_a_local_voice_nothing_has_to_be_heard() {
 fn warm_ups_leave_no_trace() {
     let mut c = fresh_db();
     topics(&mut c, "history");
-    for format in ["who", "before", "century", "true_false"] {
+    // Ordering facts never studied is one too: the attempt would be evidence of all of them.
+    for format in ["who", "before", "century", "true_false", "timeline"] {
         let r = compose_round(
             &c,
             &RoundInput {
@@ -890,4 +969,68 @@ fn answers_of_the_starter_cards_are_checked_fairly() {
     ] {
         assert_eq!(verdict(title, target, given), expected, "{title}: {given}");
     }
+}
+
+#[test]
+fn a_session_asks_the_own_questions_of_its_cards_one_per_day() {
+    for d in ["history", "rhetoric", "humor"] {
+        let mut c = fresh_db();
+        let run = start(&mut c, &input(d, 12)).unwrap();
+        let prompts = load_prompts(&c, d).unwrap();
+        let recall = |run: &LessonRun| -> Vec<(i64, i64)> {
+            run.steps
+                .iter()
+                .filter(|s| s.phase == Phase::Recall)
+                .filter_map(|s| match s.record {
+                    Record::Review { prompt_id } => Some((s.item_ids[0], prompt_id)),
+                    _ => None,
+                })
+                .collect()
+        };
+        let first = recall(&run);
+        assert_eq!(first.len(), 4, "{d}");
+        assert!(
+            first.iter().all(|(_, p)| !prompts[p].from_template),
+            "{d}: the generic question is not used"
+        );
+        // Yesterday: started, and their first question is not due yet.
+        let now = db_now(&c).unwrap() - DAY;
+        answer_all(&mut c, &run, now);
+        finish(&mut c, run.session_id, Some(0)).unwrap();
+        // Another day: a question of those cards that has not been asked yet, once per session.
+        let run = start(&mut c, &input(d, 20)).unwrap();
+        let mut again: Vec<i64> = vec![];
+        for (item, p) in recall(&run) {
+            let own = prompts.get(&p).is_some_and(|i| !i.from_template);
+            if own && first.iter().any(|(i, q)| *i == item && *q != p) {
+                again.push(item);
+            }
+        }
+        assert!(!again.is_empty(), "{d}: its other questions come later");
+        let unique: HashSet<i64> = again.iter().copied().collect();
+        assert_eq!(unique.len(), again.len(), "{d}");
+    }
+}
+
+#[test]
+fn a_card_without_own_questions_gets_the_generic_one() {
+    let mut c = fresh_db();
+    add_module(&mut c, "humor", "hu-01-anatomy").unwrap();
+    c.execute_batch(
+        "UPDATE retrieval_prompt SET archived_at = '2026-01-01T00:00:00.000Z' WHERE template_key IS NULL;",
+    )
+    .unwrap();
+    let run = start(&mut c, &input("humor", 5)).unwrap();
+    let prompts = load_prompts(&c, "humor").unwrap();
+    let asked: Vec<i64> = run
+        .steps
+        .iter()
+        .filter(|s| s.phase == Phase::Recall)
+        .filter_map(|s| match s.record {
+            Record::Review { prompt_id } => Some(prompt_id),
+            _ => None,
+        })
+        .collect();
+    assert!(!asked.is_empty());
+    assert!(asked.iter().all(|p| prompts[p].from_template));
 }

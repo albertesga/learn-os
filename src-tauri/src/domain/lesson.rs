@@ -146,6 +146,23 @@ pub fn select(minutes: u32, a: &Available) -> Selection {
     out
 }
 
+/// New questions of cards of other days, one of each kind per round, so that a kind with many
+/// waiting does not leave the others out. Older cards first.
+pub fn take_turns(asks: Vec<Ask>) -> Vec<Ask> {
+    let order = |s: KnowledgeState| KnowledgeState::ALL.iter().position(|x| *x == s);
+    let mut by_state: BTreeMap<Option<usize>, Vec<Ask>> = BTreeMap::new();
+    for a in asks {
+        by_state.entry(order(a.state)).or_default().push(a);
+    }
+    let mut turns: Vec<(usize, Option<usize>, Ask)> = vec![];
+    for (state, mut list) in by_state {
+        list.sort_by_key(|a| a.item_id);
+        turns.extend(list.into_iter().enumerate().map(|(i, a)| (i, state, a)));
+    }
+    turns.sort_by_key(|(i, state, _)| (*i, *state));
+    turns.into_iter().map(|t| t.2).collect()
+}
+
 /// Practice when nothing else can be asked today: one question of each known card, as many as fit.
 pub fn free_practice(minutes: u32, known: &[Ask], seed: u32) -> Selection {
     let mut asks = known.to_vec();
@@ -412,9 +429,10 @@ fn use_step(sel: &Selection, pool: &[Material], ctx: &UseContext, rng: &mut Rng)
     };
     match ctx.domain_id {
         "history" => {
+            // Only facts the user already knows: the attempt counts as evidence of every one.
             let accepted: Vec<Material> = pool
                 .iter()
-                .filter(|m| (ctx.accepts)("hi_timeline", &m.card.type_key))
+                .filter(|m| m.met && (ctx.accepts)("hi_timeline", &m.card.type_key))
                 .cloned()
                 .collect();
             let anchor = accepted
@@ -425,14 +443,9 @@ fn use_step(sel: &Selection, pool: &[Material], ctx: &UseContext, rng: &mut Rng)
                 return Some(s);
             }
         }
-        "rhetoric" => return Some(minute_step(pool, ctx.accepts, rng)),
+        "rhetoric" => return Some(minute_step(&session, pool, ctx.accepts, rng)),
         "humor" => {
-            let t = session
-                .iter()
-                .copied()
-                .find(|m| m.card.type_key == "technique")
-                .or_else(|| pool.iter().find(|m| m.card.type_key == "technique"));
-            if let Some(t) = t {
+            if let Some(t) = prefer_known(&session, pool, |m| m.card.type_key == "technique", rng) {
                 return Some(punchlines_step(t, ctx, rng));
             }
         }
@@ -466,14 +479,34 @@ fn has_span(m: &Material) -> bool {
     ef::date_of(&m.card).as_ref().and_then(ef::span).is_some()
 }
 
-pub fn minute_step(pool: &[Material], accepts: &dyn Fn(&str, &str) -> bool, rng: &mut Rng) -> Step {
-    // The method needs one of these cards whenever the library has any.
-    let mut support: Vec<&Material> = pool
-        .iter()
-        .filter(|m| accepts("rh_one_minute", &m.card.type_key))
-        .collect();
-    rng.shuffle(&mut support);
-    let mut s = ef::minute(support.first().copied(), Phase::Use, rng);
+/// A card to use in the final production: one of the session, else one already known, else any.
+fn prefer_known<'a>(
+    session: &[&'a Material],
+    pool: &'a [Material],
+    keep: impl Fn(&Material) -> bool,
+    rng: &mut Rng,
+) -> Option<&'a Material> {
+    if let Some(m) = session.iter().copied().find(|m| keep(m)) {
+        return Some(m);
+    }
+    let mut others: Vec<&Material> = pool.iter().filter(|m| keep(m)).collect();
+    rng.shuffle(&mut others);
+    others.sort_by_key(|m| !m.met);
+    others.first().copied()
+}
+
+/// The minute about a debate topic of the session, or an everyday thesis, with a device to try.
+pub fn minute_step(
+    session: &[&Material],
+    pool: &[Material],
+    accepts: &dyn Fn(&str, &str) -> bool,
+    rng: &mut Rng,
+) -> Step {
+    let usable = |m: &Material| accepts("rh_one_minute", &m.card.type_key);
+    let is_topic = |m: &Material| m.card.type_key == "debate_topic";
+    let topic = session.iter().copied().find(|m| usable(m) && is_topic(m));
+    let support = prefer_known(session, pool, |m| usable(m) && !is_topic(m), rng);
+    let mut s = ef::minute(topic, support, Phase::Use, rng);
     s.record = Record::Practice {
         method_key: "rh_one_minute".into(),
         item_ids: s.item_ids.clone(),

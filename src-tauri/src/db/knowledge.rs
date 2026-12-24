@@ -915,6 +915,24 @@ pub(crate) fn insert_source(tx: &Transaction, s: &SourceInput) -> AppResult<i64>
     Ok(tx.last_insert_rowid())
 }
 
+/// The same page cited by several cards is one source: reuses it when kind, title and URL match.
+fn source_for(tx: &Transaction, s: &SourceInput) -> AppResult<i64> {
+    let url = s.url.trim();
+    if !url.is_empty() {
+        let found: Option<i64> = tx
+            .query_row(
+                "SELECT id FROM knowledge_source WHERE url = ?1 AND kind = ?2 AND title = ?3 ORDER BY id LIMIT 1",
+                params![url, enum_text(&s.kind)?, s.title.trim()],
+                |r| r.get(0),
+            )
+            .optional()?;
+        if let Some(id) = found {
+            return Ok(id);
+        }
+    }
+    insert_source(tx, s)
+}
+
 /// Citations are immutable: kept ones are reactivated, changed ones are replaced (old marked removed),
 /// missing ones are marked removed. Sources are never deleted.
 fn write_citations(tx: &Transaction, item_id: i64, list: &[CitationInput]) -> AppResult<()> {
@@ -952,7 +970,7 @@ fn write_citations(tx: &Transaction, item_id: i64, list: &[CitationInput]) -> Ap
             }
         }
         let source_id = match (&c.new_source, c.source_id, c.id) {
-            (Some(s), _, _) => insert_source(tx, s)?,
+            (Some(s), _, _) => source_for(tx, s)?,
             (None, Some(sid), _) => {
                 let ok: bool = tx.query_row(
                     "SELECT EXISTS (SELECT 1 FROM knowledge_source WHERE id = ?1)",

@@ -39,8 +39,9 @@ function install() {
 
 async function openPractice() {
   render(<App />);
-  await openScreen('Practicar', 'Por metodología');
-  await screen.findByRole('heading', { name: 'Por metodología' });
+  await openScreen('Practicar');
+  await userEvent.click(await screen.findByRole('button', { name: 'Practicar por metodología' }));
+  await screen.findByRole('heading', { name: 'Practicar por metodología' });
 }
 
 describe('práctica', () => {

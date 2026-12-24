@@ -616,17 +616,17 @@ pub fn daily_plan(input: &PlanInput) -> DailyPlan {
     let mut stages = Vec::new();
     if d.due_count > 0 {
         stages.push("warm_up".to_string());
-        reasons.push(format!(
-            "Calentamiento: tienes {} repaso(s) vencido(s).",
-            d.due_count
-        ));
+        reasons.push(match d.due_count {
+            1 => "Calentamiento: tienes 1 repaso vencido.".to_string(),
+            n => format!("Calentamiento: tienes {n} repasos vencidos."),
+        });
     }
     if d.new_count > 0 {
         stages.push("input".to_string());
-        reasons.push(format!(
-            "Input: tienes {} tarjeta(s) nueva(s).",
-            d.new_count
-        ));
+        reasons.push(match d.new_count {
+            1 => "Material nuevo: tienes 1 tarjeta sin estudiar.".to_string(),
+            n => format!("Material nuevo: tienes {n} tarjetas sin estudiar."),
+        });
     }
     stages.extend(["retrieval", "application", "reflection"].map(String::from));
     DailyPlan::Ready {

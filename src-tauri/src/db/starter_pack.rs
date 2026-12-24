@@ -15,6 +15,11 @@ use crate::domain::starter_pack::{
 };
 use crate::error::{AppError, AppResult};
 
+/// SQL condition: the card with this id expression is the user's own, not one that came with the app.
+pub(crate) fn own_card(id: &str) -> String {
+    format!("NOT EXISTS (SELECT 1 FROM starter_pack_item sp WHERE sp.item_id = {id} AND sp.linked_existing = 0)")
+}
+
 /// Bundled packs, parsed once. A broken pack is a build error caught by the tests.
 pub fn packs() -> &'static [PackFile] {
     static PACKS: OnceLock<Vec<PackFile>> = OnceLock::new();
@@ -139,6 +144,13 @@ fn topic_id(conn: &Connection, path: &[String]) -> AppResult<Option<i64>> {
 }
 
 fn domain_path(conn: &Connection, pack: &PackFile) -> AppResult<DomainPath> {
+    Ok(domain_progress(conn, pack)?.0)
+}
+
+fn domain_progress(
+    conn: &Connection,
+    pack: &PackFile,
+) -> AppResult<(DomainPath, Vec<ModuleProgress>)> {
     let name: String = conn
         .query_row(
             "SELECT name FROM learning_domain WHERE id = ?1",
@@ -152,11 +164,11 @@ fn domain_path(conn: &Connection, pack: &PackFile) -> AppResult<DomainPath> {
         .prepare("SELECT DISTINCT module_key FROM starter_pack_import WHERE pack_id = ?1 AND domain_id = ?2")?
         .query_map(params![pack.pack_id, pack.domain_id], |r| r.get(0))?
         .collect::<Result<_, _>>()?;
-    // module key → (status, has evidence) of each linked card.
-    let mut linked: HashMap<String, Vec<(String, bool)>> = HashMap::new();
+    // module key → (status, has evidence, the user already had it) of each linked card.
+    let mut linked: HashMap<String, Vec<(String, bool, bool)>> = HashMap::new();
     let mut stmt = conn.prepare(
         "SELECT s.module_key, i.status,
-                EXISTS (SELECT 1 FROM knowledge_evidence e WHERE e.item_id = i.id)
+                EXISTS (SELECT 1 FROM knowledge_evidence e WHERE e.item_id = i.id), s.linked_existing
          FROM starter_pack_item s JOIN knowledge_item i ON i.id = s.item_id
          WHERE s.pack_id = ?1 AND s.domain_id = ?2 AND i.archived_at IS NULL",
     )?;
@@ -165,23 +177,25 @@ fn domain_path(conn: &Connection, pack: &PackFile) -> AppResult<DomainPath> {
             r.get::<_, String>(0)?,
             r.get::<_, String>(1)?,
             r.get::<_, bool>(2)?,
+            r.get::<_, bool>(3)?,
         ))
     })? {
-        let (k, st, ev) = row?;
-        linked.entry(k).or_default().push((st, ev));
+        let (k, st, ev, own) = row?;
+        linked.entry(k).or_default().push((st, ev, own));
     }
     let mut modules = vec![];
     let mut progress = vec![];
     for m in &pack.modules {
         let cards = linked.get(&m.key).cloned().unwrap_or_default();
         let mut status_counts = BTreeMap::new();
-        for (st, _) in &cards {
+        for (st, ..) in &cards {
             *status_counts.entry(st.clone()).or_insert(0) += 1;
         }
         let pending_new = cards.iter().filter(|c| !c.1).count() as u32;
         let is_imported = imported.contains(&m.key) || !cards.is_empty();
         progress.push(ModuleProgress {
             imported: is_imported,
+            started: cards.iter().any(|(_, studied, own)| *studied && !own),
             pending_new,
         });
         modules.push(ModuleStatus {
@@ -201,7 +215,7 @@ fn domain_path(conn: &Connection, pack: &PackFile) -> AppResult<DomainPath> {
             },
             remembered: cards
                 .iter()
-                .filter(|(st, _)| {
+                .filter(|(st, ..)| {
                     KnowledgeStatus::parse(st).is_some_and(|s| s >= KnowledgeStatus::Retrieved)
                 })
                 .count() as u32,
@@ -229,13 +243,52 @@ fn domain_path(conn: &Connection, pack: &PackFile) -> AppResult<DomainPath> {
         },
     );
     let completed = progress.iter().all(|p| p.imported && p.pending_new == 0);
-    Ok(DomainPath {
+    let path = DomainPath {
         domain_id: pack.domain_id.clone(),
         name,
         modules,
         next,
         completed,
-    })
+    };
+    Ok((path, progress))
+}
+
+/// SQL join that gives each card (alias `i`) its position among the new ones of a domain
+/// (`sp.pos`, NULL outside the path): the recommended module, those already started, the rest in
+/// the order of the current pack and, last, the ones below the declared level. The order stored
+/// when a card was imported is only used if its module is no longer in the pack.
+pub(crate) fn order_join(conn: &Connection, domain_id: &str) -> AppResult<String> {
+    let Some(pack) = packs().iter().find(|p| p.domain_id == domain_id) else {
+        return Ok(
+            "LEFT JOIN (SELECT NULL AS item_id, NULL AS pos) sp ON sp.item_id = i.id".into(),
+        );
+    };
+    let (path, progress) = domain_progress(conn, pack)?;
+    let next = path.next.as_ref().map(|n| n.key.as_str());
+    let rows: Vec<String> = path
+        .modules
+        .iter()
+        .zip(&progress)
+        .map(|(m, p)| {
+            let group = match () {
+                _ if next == Some(m.key.as_str()) => 0,
+                _ if p.started => 1,
+                _ if m.below_level => 3,
+                _ => 2,
+            };
+            // Keys only have lowercase letters, digits and hyphens (checked by `validate`).
+            format!("('{}', {})", m.key, group * 10_000 + m.order)
+        })
+        .collect();
+    Ok(format!(
+        "LEFT JOIN (SELECT s.item_id, min(ifnull(o.pos, 40000 + s.module_order) * 100000 + s.card_order) AS pos
+                    FROM starter_pack_item s
+                    LEFT JOIN (SELECT column1 AS module_key, column2 AS pos FROM (VALUES {})) o
+                           ON o.module_key = s.module_key
+                    WHERE s.domain_id = '{}' GROUP BY s.item_id) sp ON sp.item_id = i.id",
+        rows.join(", "),
+        pack.domain_id
+    ))
 }
 
 /// The path of every selected domain (all built-in domains when none is selected).
@@ -299,8 +352,48 @@ fn selection(sel: &StarterSelection) -> AppResult<Vec<(&'static PackFile, Vec<St
     }
 }
 
+/// Modules of the user's domains that are not in the library: (domain, keys).
+pub fn missing(conn: &Connection) -> AppResult<Vec<(String, Vec<String>)>> {
+    Ok(get_path(conn)?
+        .domains
+        .into_iter()
+        .map(|d| {
+            let keys = d.modules.into_iter().filter(|m| !m.imported);
+            (d.domain_id, keys.map(|m| m.key).collect::<Vec<_>>())
+        })
+        .filter(|(_, keys)| !keys.is_empty())
+        .collect())
+}
+
+/// Prepares modules of several domains as one import. `None` if there is nothing to add.
+pub fn prepare_many(
+    conn: &Connection,
+    modules: &[(String, Vec<String>)],
+) -> AppResult<Option<PendingStarter>> {
+    if modules.is_empty() {
+        return Ok(None);
+    }
+    let chosen = modules
+        .iter()
+        .map(|(d, keys)| Ok((pack_for(d)?, keys.clone())))
+        .collect::<AppResult<Vec<_>>>()?;
+    prepare_chosen(conn, chosen, "biblioteca").map(Some)
+}
+
 pub fn prepare(conn: &Connection, sel: &StarterSelection) -> AppResult<PendingStarter> {
-    let chosen = selection(sel)?;
+    let scope = match (&sel.domain_id, sel.module_keys.as_slice()) {
+        (None, _) => "todo".to_string(),
+        (Some(d), []) => d.clone(),
+        (Some(d), keys) => format!("{d}/{}", keys.join(",")),
+    };
+    prepare_chosen(conn, selection(sel)?, &scope)
+}
+
+fn prepare_chosen(
+    conn: &Connection,
+    chosen: Vec<(&'static PackFile, Vec<String>)>,
+    scope: &str,
+) -> AppResult<PendingStarter> {
     let mut file = None;
     let mut modules = vec![];
     let mut positions = HashMap::new();
@@ -329,11 +422,6 @@ pub fn prepare(conn: &Connection, sel: &StarterSelection) -> AppResult<PendingSt
         .first()
         .map(|(p, _)| (p.pack_id.clone(), p.pack_version.clone()))
         .unwrap_or_default();
-    let scope = match (&sel.domain_id, sel.module_keys.as_slice()) {
-        (None, _) => "todo".to_string(),
-        (Some(d), []) => d.clone(),
-        (Some(d), keys) => format!("{d}/{}", keys.join(",")),
-    };
     let name = format!("starter-pack/{pack_id}@{pack_version}/{scope}");
     let pending = imp::prepare(
         conn,
@@ -424,19 +512,16 @@ pub fn plan_info(conn: &Connection, domain_id: &str) -> AppResult<Option<PlanSta
         return Ok(None);
     };
     let path = domain_path(conn, pack)?;
-    let current = path
-        .modules
-        .iter()
-        .find(|m| m.imported && m.pending_new > 0)
+    let next = path
+        .next
+        .as_ref()
+        .and_then(|n| path.modules.iter().find(|m| m.key == n.key));
+    let current = next
+        .filter(|m| m.imported)
         .map(|m| (m.title.clone(), m.order, m.pending_new));
-    let unimported = match &path.next {
-        Some(n) if n.rule != "in_progress" => path
-            .modules
-            .iter()
-            .find(|m| m.key == n.key)
-            .map(|m| (m.title.clone(), m.order)),
-        _ => None,
-    };
+    let unimported = next
+        .filter(|m| !m.imported)
+        .map(|m| (m.title.clone(), m.order));
     Ok(Some(PlanStarter {
         current,
         unimported,

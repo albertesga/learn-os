@@ -430,6 +430,55 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchResult> {
     Ok(SearchResult { total, items })
 }
 
+/// Cards of a domain in three parts that never overlap. A count of cards, not an estimate of level.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LibraryArea {
+    pub domain_id: String,
+    pub name: String,
+    pub total: u32,
+    /// Recalled at least once without seeing the answer ("retrieved" or higher), as in the path.
+    pub remembered: u32,
+    /// With some recorded evidence, but not remembered yet.
+    pub in_progress: u32,
+}
+
+/// Every domain that has cards, in the order of the catalogue. Archived cards do not count.
+pub fn library_areas(conn: &Connection) -> AppResult<Vec<LibraryArea>> {
+    let mut areas: Vec<LibraryArea> = vec![];
+    let mut st = conn.prepare(
+        "SELECT d.id, d.name, i.status, EXISTS (SELECT 1 FROM knowledge_evidence e WHERE e.item_id = i.id) AS seen, count(*)
+         FROM knowledge_item i JOIN learning_domain d ON d.id = i.domain_id
+         WHERE i.archived_at IS NULL GROUP BY d.id, i.status, seen ORDER BY d.sort_order, d.id",
+    )?;
+    let mut rows = st.query([])?;
+    while let Some(r) = rows.next()? {
+        let id: String = r.get(0)?;
+        if areas.last().is_none_or(|a| a.domain_id != id) {
+            areas.push(LibraryArea {
+                domain_id: id,
+                name: r.get(1)?,
+                total: 0,
+                remembered: 0,
+                in_progress: 0,
+            });
+        }
+        let Some(area) = areas.last_mut() else {
+            continue;
+        };
+        let n: u32 = r.get(4)?;
+        area.total += n;
+        if KnowledgeStatus::parse(&r.get::<_, String>(2)?)
+            .is_some_and(|s| s >= KnowledgeStatus::Retrieved)
+        {
+            area.remembered += n;
+        } else if r.get(3)? {
+            area.in_progress += n;
+        }
+    }
+    Ok(areas)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

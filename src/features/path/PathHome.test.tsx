@@ -11,7 +11,16 @@ afterEach(() => clearMocks());
 
 const path = fakePath([
   // The pack's order; the profile puts English first.
-  { domainId: 'history', name: 'Historia', next: null, completed: false, modules: [fakeModule({ key: 'hi-01', title: 'Prehistoria · Neolítico', era: 'Prehistoria', level: null })] },
+  {
+    domainId: 'history',
+    name: 'Historia',
+    next: null,
+    completed: false,
+    modules: [
+      fakeModule({ key: 'hi-01', title: 'Prehistoria · Neolítico', era: 'Prehistoria', level: null, imported: true, remembered: 4 }),
+      fakeModule({ key: 'hi-02', title: 'Roma · La República', era: 'Roma', level: null }),
+    ],
+  },
   {
     domainId: 'english',
     name: 'Inglés',
@@ -73,6 +82,17 @@ describe('Aprender', () => {
     expect(calls.find((c) => c.cmd === 'add_path_module')?.args).toEqual({ domainId: 'english', moduleKey: 'en-03' });
     await userEvent.click(screen.getByRole('button', { name: 'Camino de inglés' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Camino de inglés' })).toBeInTheDocument();
+  });
+
+  it('divide el camino en bloques con su avance y abre solo el que toca', async () => {
+    setup('history');
+    const rome = await screen.findByRole('button', { name: /^Roma/ });
+    expect(rome).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('La República')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Prehistoria/ })).toHaveTextContent('4 de 10 recordadas');
+    await userEvent.click(rome);
+    expect(screen.getByText('La República')).toBeInTheDocument();
+    expect(screen.getByText('Neolítico')).toBeInTheDocument();
   });
 
   it('agrupa Historia por épocas y conserva la importación con detalle', async () => {

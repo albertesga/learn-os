@@ -5,7 +5,7 @@ import { AnalyticsHome } from '@/features/analytics/AnalyticsHome';
 import { InboxHome } from '@/features/capture/InboxHome';
 import { useInboxCounts } from '@/features/capture/useCapture';
 import { DataHome } from '@/features/data/DataHome';
-import { ExerciseGallery } from '@/features/exercises/ExerciseGallery';
+import { ExercisesHome } from '@/features/exercises/ExercisesHome';
 import { FocusHome, type FocusEntry } from '@/features/focus/FocusHome';
 import { GoalsHome } from '@/features/goals/GoalsHome';
 import { KnowledgeLibrary } from '@/features/knowledge/KnowledgeLibrary';
@@ -17,7 +17,6 @@ import { PathHome } from '@/features/path/PathHome';
 import { CalendarHome } from '@/features/planner/CalendarHome';
 import { TimeSettings } from '@/features/planner/TimeSettings';
 import { toDateString } from '@/features/planner/dates';
-import { PracticeHome } from '@/features/practice/PracticeHome';
 import { ReportsHome } from '@/features/reports/ReportsHome';
 import { ReviewHome } from '@/features/review/ReviewHome';
 import { ReviewSettingsPanel } from '@/features/review/ReviewSettingsPanel';
@@ -44,7 +43,6 @@ const TABS = {
     { id: 'exercises', name: 'Ejercicios' },
     { id: 'review', name: 'Repasar' },
     { id: 'custom', name: 'Sesión a medida' },
-    { id: 'methods', name: 'Por metodología' },
   ],
   library: [
     { id: 'cards', name: 'Tarjetas' },
@@ -54,7 +52,7 @@ const TABS = {
     { id: 'graph', name: 'Mapa de conexiones' },
   ],
   progress: [
-    { id: 'goals', name: 'Objetivos' },
+    { id: 'goals', name: 'Resumen' },
     { id: 'evolution', name: 'Evolución' },
     { id: 'reports', name: 'Informes' },
     { id: 'calendar', name: 'Calendario' },
@@ -76,6 +74,8 @@ interface Jump {
   sourceId?: number;
   focus?: FocusEntry;
   domainId?: string;
+  /** New source of this kind. */
+  newSource?: 'video';
 }
 
 /** Where the old screen names of the calendar and the recommendations live now. */
@@ -158,11 +158,10 @@ function Main({ profile }: { profile: LearningProfile }) {
         {place.section === 'practice' && (
           <TabbedSection label="Practicar" tabs={TABS.practice} value={place.tab} onChange={(tab) => go({ section: 'practice', tab })} bare={immersive} resetKey={jump.n}>
             {place.tab === 'exercises' && (
-              <ExerciseGallery onOpenPath={openPath} onStart={(round, name) => setPlaying({ kind: 'round', round, name, n: 0 })} />
+              <ExercisesHome onOpenPath={openPath} onStart={(round, name) => setPlaying({ kind: 'round', round, name, n: 0 })} />
             )}
-            {place.tab === 'review' && <ReviewHome onOpenSettings={() => go({ section: 'settings', tab: 'time' })} />}
+            {place.tab === 'review' && <ReviewHome onOpenSettings={() => go({ section: 'settings', tab: 'time' })} onOpenExercises={() => go(SCREENS.practice!)} />}
             {place.tab === 'custom' && <FocusHome entry={jump.focus} onImmersiveChange={onImmersiveChange} />}
-            {place.tab === 'methods' && <PracticeHome />}
           </TabbedSection>
         )}
         {place.section === 'library' && (
@@ -173,10 +172,16 @@ function Main({ profile }: { profile: LearningProfile }) {
               <SourcesHome
                 onOpenItem={openItem}
                 initialSourceId={jump.sourceId}
+                initialNew={jump.newSource}
                 renderExtraction={(d) => <ExtractionPanel detail={d} domains={profile.catalog} onOpenItem={openItem} />}
               />
             )}
-            {place.tab === 'videos' && <VideoSessionsHome initialSourceId={jump.sourceId} onOpenItem={openItem} onStartFocus={startFocus} />}
+            {place.tab === 'videos' && <VideoSessionsHome
+                initialSourceId={jump.sourceId}
+                onOpenItem={openItem}
+                onStartFocus={startFocus}
+                onAddVideo={() => go({ section: 'library', tab: 'sources' }, { newSource: 'video' })}
+              />}
             {place.tab === 'graph' && (
               <Suspense fallback={<p className="text-muted-foreground">Cargando el mapa…</p>}>
                 <GraphHome onOpenItem={openItem} />
@@ -186,8 +191,8 @@ function Main({ profile }: { profile: LearningProfile }) {
         )}
         {place.section === 'progress' && (
           <TabbedSection label="Progreso" tabs={TABS.progress} value={place.tab} onChange={(tab) => go({ section: 'progress', tab })} resetKey={jump.n}>
-            {place.tab === 'goals' && <GoalsHome />}
-            {place.tab === 'evolution' && <AnalyticsHome />}
+            {place.tab === 'goals' && <GoalsHome onOpenDomain={(domainId) => go({ section: 'progress', tab: 'evolution' }, { domainId })} />}
+            {place.tab === 'evolution' && <AnalyticsHome initialDomainId={jump.domainId} />}
             {place.tab === 'reports' && <ReportsHome />}
             {place.tab === 'calendar' && <CalendarHome onLaunch={launch} />}
           </TabbedSection>

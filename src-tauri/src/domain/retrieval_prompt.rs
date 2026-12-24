@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
 use super::exercise::{cloze_of, CardData, Rng};
+use super::knowledge::normalize;
 
 /// Minimum distractors for a multiple-choice prompt (product convention).
 pub const MIN_DISTRACTORS: usize = 3;
@@ -276,6 +277,19 @@ fn render(pattern: &str, card: &CardData, related_title: Option<&str>) -> Option
     Some(out)
 }
 
+/// The generic question in the words that fit the card type. The template keeps its key, so a
+/// question that already has reviews is still the same one.
+fn wording<'a>(t: &'a Template, card: &CardData) -> &'a str {
+    match (t.key.as_str(), card.type_key.as_str()) {
+        ("hi_short", "person") => "¿Quién fue «{title}»?",
+        ("hi_short", "concept" | "interpretation") => "¿Qué es «{title}»?",
+        ("hi_short", _) => "¿Qué fue «{title}»?",
+        ("hu_explain", "technique" | "wordplay" | "joke" | "punchline" | "callback") => &t.pattern,
+        ("hu_explain", _) => "Explica «{title}» con tus palabras",
+        _ => &t.pattern,
+    }
+}
+
 fn distractors(
     card: &CardData,
     all: &[CardData],
@@ -426,12 +440,21 @@ fn draft_for(
             return None;
         }
     }
-    let mut prompt = render(&t.pattern, card, related.first().map(|c| c.title.trim()))?;
+    let pattern = wording(t, card);
+    let mut prompt = render(pattern, card, related.first().map(|c| c.title.trim()))?;
     if let Some(s) = prompt_suffix {
         prompt = format!("{prompt}: {s}");
     }
+    // When the question already names the card, a field that only repeats its title is no answer.
+    let asks_title = t.pattern.contains("{title}");
+    let title = normalize(&card.title);
     let answer = answer_override
-        .or_else(|| card.first(&t.answer_refs))
+        .or_else(|| {
+            t.answer_refs
+                .iter()
+                .filter_map(|r| card.field(r))
+                .find(|v| !asks_title || normalize(v) != title)
+        })
         .unwrap_or_default();
     Some(PromptDraft {
         state: t.state,

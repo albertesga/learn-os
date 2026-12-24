@@ -150,6 +150,7 @@ fn material(id: i64, ty: &str, title: &str, fields: Value) -> Material {
             created_at: String::new(),
         },
         examples: vec![],
+        met: false,
     }
 }
 
@@ -219,4 +220,54 @@ fn a_timeline_question_names_its_facts_or_places_its_own() {
         (s.format, s.detail.as_str()),
         (Format::Recall, "Cuatro · Uno")
     );
+}
+
+#[test]
+fn new_questions_of_other_days_take_turns_by_kind() {
+    let kinds = |v: Vec<Ask>| v.iter().map(|a| (a.state, a.item_id)).collect::<Vec<_>>();
+    let out = take_turns(vec![
+        ask(3, 3, MeaningRecall),
+        ask(1, 1, MeaningRecall),
+        ask(2, 2, MeaningRecall),
+        ask(4, 2, ContextualUse),
+        ask(5, 1, FormRecall),
+    ]);
+    assert_eq!(
+        kinds(out),
+        vec![
+            (MeaningRecall, 1),
+            (FormRecall, 1),
+            (ContextualUse, 2),
+            (MeaningRecall, 2),
+            (MeaningRecall, 3)
+        ]
+    );
+}
+
+#[test]
+fn the_minute_uses_what_the_session_taught() {
+    let none = serde_json::json!({});
+    let mut pool = vec![
+        material(1, "debate_topic", "¿Votar?", none.clone()),
+        material(2, "technique", "Anáfora", none.clone()),
+        material(3, "technique", "Eco", none.clone()),
+    ];
+    let yes = |_: &str, _: &str| true;
+    for seed in 0..6 {
+        // A device of the session and an everyday thesis.
+        let s = minute_step(&[&pool[2]], &pool, &yes, &mut Rng::new(seed));
+        assert_eq!(s.item_ids, vec![3]);
+        assert!(s.detail.starts_with("Prueba «Eco»"), "{}", s.detail);
+        assert!(ef::THESES.contains(&s.question.as_str()));
+        // A debate topic is what is argued, never the support.
+        let s = minute_step(&[&pool[0]], &pool, &yes, &mut Rng::new(seed));
+        assert_eq!(s.question, "¿Votar?");
+        assert!(!s.detail.contains("Votar"), "{}", s.detail);
+    }
+    // Without one in the session, a known one goes before the rest.
+    pool[1].met = true;
+    for seed in 0..6 {
+        let s = minute_step(&[], &pool, &yes, &mut Rng::new(seed));
+        assert_eq!(s.item_ids, vec![2]);
+    }
 }

@@ -121,6 +121,8 @@ export type SourceDetail = z.infer<typeof sourceDetailSchema>;
 export interface SourceFilter {
   query?: string;
   kind?: SourceKind | null;
+  /** `bundled`: came with the cards of the path and the user added nothing to it. `own`: the rest. */
+  scope?: 'own' | 'bundled' | null;
   includeArchived?: boolean;
   limit?: number;
   offset?: number;

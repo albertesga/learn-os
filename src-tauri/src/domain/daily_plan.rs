@@ -461,7 +461,7 @@ pub fn build_plan(i: &PlanInput) -> Plan {
                         Reason {
                             rule: "starter_path".into(),
                             text: format!(
-                                "Ruta de inicio: {} tarjetas pendientes del módulo {} de la ruta («{}»); la sesión empieza por ellas.",
+                                "Ruta de inicio: {} tarjetas pendientes del tema {} de la ruta («{}»); la sesión empieza por ellas.",
                                 st.pending, st.order, st.title
                             ),
                         },
@@ -523,7 +523,7 @@ pub fn build_plan(i: &PlanInput) -> Plan {
     for (n, d) in doms.iter().enumerate() {
         if let (0, Some((title, order))) = (new_cards[n], &d.starter_unimported) {
             notes.push(format!(
-                "Te queda el módulo {order} de la ruta de {} («{title}»): añádelo desde Aprender.",
+                "Te queda el tema {order} de la ruta de {} («{title}»): añádelo desde Aprender.",
                 d.name
             ));
         }

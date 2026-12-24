@@ -800,7 +800,14 @@
       "ruta de inicio",
       "heurística práctica"
      ],
-     "sources": [],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Calambur",
+       "url": "https://es.wikipedia.org/wiki/Calambur",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
      "notes": "Heurística práctica del oficio cómico: orientación para practicar, no evidencia de eficacia."
     },
     {
@@ -836,7 +843,14 @@
       "ruta de inicio",
       "heurística práctica"
      ],
-     "sources": [],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Paronomasia",
+       "url": "https://es.wikipedia.org/wiki/Paronomasia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
      "notes": "Heurística práctica del oficio cómico: orientación para practicar, no evidencia de eficacia."
     },
     {
@@ -1922,7 +1936,14 @@
       "ruta de inicio",
       "heurística práctica"
      ],
-     "sources": [],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Parodia",
+       "url": "https://es.wikipedia.org/wiki/Parodia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
      "notes": "Heurística práctica del oficio cómico: orientación para practicar, no evidencia de eficacia."
     },
     {
@@ -1958,7 +1979,14 @@
       "ruta de inicio",
       "heurística práctica"
      ],
-     "sources": [],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Sátira",
+       "url": "https://es.wikipedia.org/wiki/Sátira",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
      "notes": "Heurística práctica del oficio cómico: orientación para practicar, no evidencia de eficacia."
     },
     {
@@ -4087,7 +4115,14 @@
       "ruta de inicio",
       "heurística práctica"
      ],
-     "sources": [],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Comedia física",
+       "url": "https://es.wikipedia.org/wiki/Comedia_física",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
      "notes": "Heurística práctica del oficio cómico: orientación para practicar, no evidencia de eficacia."
     },
     {
@@ -5046,6 +5081,622 @@
      ],
      "sources": [],
      "notes": "Heurística práctica del oficio cómico: orientación para practicar, no evidencia de eficacia."
+    }
+   ]
+  },
+  {
+   "key": "hu-19-why-we-laugh",
+   "order": 19,
+   "title": "Por qué nos reímos",
+   "era": "Cultura del humor",
+   "description": "Las explicaciones clásicas de la risa y para qué sirven al escribir.",
+   "affinity": [
+    "observational",
+    "social_humor"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Humor",
+    "Por qué nos reímos"
+   ],
+   "cards": [
+    {
+     "uid": "hu-19-01",
+     "type": "idea",
+     "title": "Teoría de la superioridad",
+     "definition": "Nos reímos al sentirnos por encima de otro o de nuestro yo anterior.",
+     "explanation": "Se asocia a Platón, Aristóteles y sobre todo a Hobbes, que habló de una «gloria repentina». Explica la burla, pero no el juego de palabras.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "Alguien tropieza, no se hace daño y se nos escapa la risa."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Teoría de la superioridad»?",
+       "a": "Nos reímos al sentirnos por encima de otro o de nuestro yo anterior."
+      },
+      {
+       "q": "¿Qué autor habló de «gloria repentina»?",
+       "a": "Thomas Hobbes."
+      },
+      {
+       "q": "¿Qué tipo de humor explica mal?",
+       "a": "Los juegos de palabras y el absurdo."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Philosophy of Humor",
+       "url": "https://plato.stanford.edu/archives/fall2025/entries/humor/",
+       "kind": "website",
+       "publisher": "Stanford Encyclopedia of Philosophy",
+       "author": "John Morreall"
+      }
+     ]
+    },
+    {
+     "uid": "hu-19-02",
+     "type": "idea",
+     "title": "Teoría del alivio",
+     "definition": "La risa libera tensión acumulada.",
+     "explanation": "La defendieron Herbert Spencer y Sigmund Freud. Hoy casi nadie la defiende como explicación completa, pero ayuda a entender el humor sobre temas prohibidos.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "En un funeral alguien dice una tontería y no se puede parar de reír."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Teoría del alivio»?",
+       "a": "La risa libera tensión acumulada."
+      },
+      {
+       "q": "¿Qué dos autores se asocian a ella?",
+       "a": "Spencer y Freud."
+      },
+      {
+       "q": "¿Cómo la usas al escribir?",
+       "a": "Creando tensión antes del remate."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Philosophy of Humor",
+       "url": "https://plato.stanford.edu/archives/fall2025/entries/humor/",
+       "kind": "website",
+       "publisher": "Stanford Encyclopedia of Philosophy",
+       "author": "John Morreall"
+      }
+     ]
+    },
+    {
+     "uid": "hu-19-03",
+     "type": "idea",
+     "title": "Teoría de la incongruencia",
+     "definition": "Nos reímos cuando algo no encaja con lo que esperábamos.",
+     "explanation": "Aparece en Kant y Schopenhauer y es hoy la más aceptada. Es la base de «planteamiento y remate».",
+     "fields": {},
+     "examples": [
+      {
+       "text": "Un notario que firma con un sello de dinosaurios."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Teoría de la incongruencia»?",
+       "a": "Nos reímos cuando algo no encaja con lo que esperábamos."
+      },
+      {
+       "q": "¿Con qué parte del chiste conecta?",
+       "a": "Con la suposición que rompe el remate."
+      },
+      {
+       "q": "¿Basta con que algo no encaje?",
+       "a": "No: también hay cosas incongruentes que asustan o confunden."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Philosophy of Humor",
+       "url": "https://plato.stanford.edu/archives/fall2025/entries/humor/",
+       "kind": "website",
+       "publisher": "Stanford Encyclopedia of Philosophy",
+       "author": "John Morreall"
+      }
+     ]
+    },
+    {
+     "uid": "hu-19-04",
+     "type": "idea",
+     "title": "Teoría de la violación benigna",
+     "definition": "Hace gracia lo que transgrede una norma y a la vez parece inofensivo.",
+     "explanation": "La propusieron Peter McGraw y Caleb Warren. Ayuda a entender por qué el mismo chiste divierte a unos y ofende a otros.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "Un payaso le da un tortazo a otro y todos sabemos que nadie sale herido."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Teoría de la violación benigna»?",
+       "a": "Hace gracia lo que transgrede una norma y a la vez parece inofensivo."
+      },
+      {
+       "q": "¿Qué dos condiciones deben darse a la vez?",
+       "a": "Que haya una transgresión y que se sienta inofensiva."
+      },
+      {
+       "q": "Un chiste ofende. ¿Qué condición falló?",
+       "a": "La de parecer inofensivo."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "People Think Immoral Behavior Is Funny–But Only if It Also Seems Benign",
+       "url": "https://www.psychologicalscience.org/news/releases/people-think-immoral-behavior-is-funny-but-only-if-it-also-seems-benign.html",
+       "kind": "website",
+       "publisher": "Association for Psychological Science"
+      }
+     ]
+    },
+    {
+     "uid": "hu-19-05",
+     "type": "idea",
+     "title": "Lo mecánico sobre lo vivo",
+     "definition": "Para Bergson, reímos cuando una persona se comporta como una máquina.",
+     "explanation": "Lo expuso en su ensayo «La risa». La rigidez y la repetición automática resultan cómicas.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "Alguien sigue diciendo «adelante, pase» cuando ya no queda nadie en la puerta."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Lo mecánico sobre lo vivo»?",
+       "a": "Para Bergson, reímos cuando una persona se comporta como una máquina."
+      },
+      {
+       "q": "¿En qué libro lo explica?",
+       "a": "En «La risa»."
+      },
+      {
+       "q": "¿Qué técnica cómica se apoya en esta idea?",
+       "a": "La repetición de un gesto o de una muletilla."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Henri Bergson",
+       "url": "https://es.wikipedia.org/wiki/Henri_Bergson",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-19-06",
+     "type": "idea",
+     "title": "La risa es social",
+     "definition": "Nos reímos mucho más acompañados que solos.",
+     "explanation": "El psicólogo Robert Provine observó que la mayoría de las risas en conversación no siguen a un chiste.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "Dices «bueno, nos vemos» y los dos os reís sin motivo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «La risa es social»?",
+       "a": "Nos reímos mucho más acompañados que solos."
+      },
+      {
+       "q": "¿Qué suele provocar la risa en una charla corriente?",
+       "a": "Frases normales, no chistes."
+      },
+      {
+       "q": "¿Qué consejo práctico sale de aquí?",
+       "a": "Buscar conexión antes que ingenio."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Risa",
+       "url": "https://es.wikipedia.org/wiki/Risa",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hu-20-masters",
+   "order": 20,
+   "title": "Maestros del humor",
+   "era": "Cultura del humor",
+   "description": "Quién hizo qué y qué puedes aprender de cada uno.",
+   "affinity": [
+    "storytelling",
+    "irony",
+    "wordplay"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Humor",
+    "Maestros del humor"
+   ],
+   "cards": [
+    {
+     "uid": "hu-20-01",
+     "type": "note",
+     "title": "Aristófanes",
+     "definition": "Comediógrafo de la Atenas clásica que se burló de políticos y filósofos.",
+     "explanation": "En «Lisístrata» las mujeres hacen huelga de sexo para acabar con la guerra. Premisa imposible, consecuencias lógicas.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "En «Las nubes» convierte a Sócrates en un charlatán colgado de una cesta."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quién fue Aristófanes?",
+       "a": "Comediógrafo de la Atenas clásica que se burló de políticos y filósofos."
+      },
+      {
+       "q": "¿Cuál es la premisa de «Lisístrata»?",
+       "a": "Una huelga de sexo para acabar con la guerra."
+      },
+      {
+       "q": "¿Qué técnica del absurdo aprendes de él?",
+       "a": "Partir de una locura y seguirla con lógica."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Aristófanes",
+       "url": "https://es.wikipedia.org/wiki/Aristófanes",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Lisístrata",
+       "url": "https://es.wikipedia.org/wiki/Lisístrata",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Las nubes",
+       "url": "https://es.wikipedia.org/wiki/Las_nubes",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-20-02",
+     "type": "note",
+     "title": "Plauto",
+     "definition": "Comediógrafo romano maestro del enredo.",
+     "explanation": "Usa gemelos, criados listos y viejos avaros. Sus tramas inspiraron a autores posteriores como Shakespeare.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "En «Los gemelos» todo el mundo confunde a dos hermanos idénticos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quién fue Plauto?",
+       "a": "Comediógrafo romano maestro del enredo."
+      },
+      {
+       "q": "¿Qué recurso mueve «Los gemelos»?",
+       "a": "La confusión de identidades."
+      },
+      {
+       "q": "¿Qué personaje suele llevar la trama?",
+       "a": "El esclavo astuto."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Plauto",
+       "url": "https://es.wikipedia.org/wiki/Plauto",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Menecmos",
+       "url": "https://es.wikipedia.org/wiki/Menecmos",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-20-03",
+     "type": "note",
+     "title": "Miguel de Cervantes",
+     "definition": "Autor del Quijote, que nace como parodia de los libros de caballerías.",
+     "explanation": "El humor sale del choque entre lo que ve don Quijote y lo que ve Sancho.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "Don Quijote ve gigantes; Sancho, molinos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quién fue Miguel de Cervantes?",
+       "a": "Autor del Quijote, que nace como parodia de los libros de caballerías."
+      },
+      {
+       "q": "¿Qué género parodia el Quijote?",
+       "a": "Los libros de caballerías."
+      },
+      {
+       "q": "¿Qué pareja cómica forman los protagonistas?",
+       "a": "El idealista y el serio que ve la realidad."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Don Quijote de la Mancha",
+       "url": "https://es.wikipedia.org/wiki/Don_Quijote_de_la_Mancha",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-20-04",
+     "type": "note",
+     "title": "Francisco de Quevedo",
+     "definition": "Poeta del Siglo de Oro que llevó la caricatura verbal al extremo.",
+     "explanation": "Agranda un solo rasgo hasta que se come a la persona.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "«Érase un hombre a una nariz pegado.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quién fue Francisco de Quevedo?",
+       "a": "Poeta del Siglo de Oro que llevó la caricatura verbal al extremo."
+      },
+      {
+       "q": "¿Qué rasgo exagera ese verso?",
+       "a": "La nariz."
+      },
+      {
+       "q": "Escribe un «érase una persona a un … pegada».",
+       "a": "Elige un objeto o rasgo real: un móvil, una mochila o una prisa."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Francisco de Quevedo",
+       "url": "https://es.wikipedia.org/wiki/Francisco_de_Quevedo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): A una nariz",
+       "url": "https://es.wikipedia.org/wiki/A_una_nariz",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-20-05",
+     "type": "note",
+     "title": "Oscar Wilde",
+     "definition": "Escritor irlandés famoso por sus paradojas y su comedia de salón.",
+     "explanation": "Toma una idea respetable y le da la vuelta con elegancia.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "«Puedo resistirlo todo, excepto la tentación.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quién fue Oscar Wilde?",
+       "a": "Escritor irlandés famoso por sus paradojas y su comedia de salón."
+      },
+      {
+       "q": "¿Qué figura usa la frase?",
+       "a": "La paradoja."
+      },
+      {
+       "q": "Dale la vuelta a «la puntualidad es una virtud».",
+       "a": "Por ejemplo, «la puntualidad es la manera de esperar solo»."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Oscar Wilde",
+       "url": "https://es.wikipedia.org/wiki/Oscar_Wilde",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-20-06",
+     "type": "note",
+     "title": "Charles Chaplin",
+     "definition": "Actor y director que mezcló humor físico y emoción en el cine mudo.",
+     "explanation": "Su personaje, Charlot, conserva la dignidad mientras todo se hunde.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "En «La quimera del oro» se come un zapato con modales de restaurante."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quién fue Charles Chaplin?",
+       "a": "Actor y director que mezcló humor físico y emoción en el cine mudo."
+      },
+      {
+       "q": "¿Qué contraste hace gracia en la escena del zapato?",
+       "a": "Buenos modales ante una comida desesperada."
+      },
+      {
+       "q": "¿Qué aprendes de su personaje?",
+       "a": "Que la dignidad del que pierde da risa y ternura."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Charles Chaplin",
+       "url": "https://es.wikipedia.org/wiki/Charles_Chaplin",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): La quimera del oro",
+       "url": "https://es.wikipedia.org/wiki/La_quimera_del_oro",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-20-07",
+     "type": "note",
+     "title": "Miguel Gila",
+     "definition": "Humorista español conocido por sus monólogos al teléfono.",
+     "explanation": "Trata la guerra como un trámite doméstico. El tono cotidiano hace el resto.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "«¿Es el enemigo? ¡Que se ponga!»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quién fue Miguel Gila?",
+       "a": "Humorista español conocido por sus monólogos al teléfono."
+      },
+      {
+       "q": "¿Qué contraste usa Gila?",
+       "a": "Un tema terrible con tono de llamada de vecino."
+      },
+      {
+       "q": "Escribe una llamada corriente a alguien imposible.",
+       "a": "Mantén el tono de gestión y deja huecos para la otra voz."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Miguel Gila",
+       "url": "https://es.wikipedia.org/wiki/Miguel_Gila",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-20-08",
+     "type": "note",
+     "title": "Monty Python",
+     "definition": "Grupo británico que renovó el sketch con el absurdo.",
+     "explanation": "Cortaban escenas sin remate y enlazaban una con otra.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "Un personaje dice «este es el sketch más absurdo que hemos hecho» y todos se marchan sin rematar."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué fue Monty Python?",
+       "a": "Grupo británico que renovó el sketch con el absurdo."
+      },
+      {
+       "q": "¿Qué hacían con el remate final?",
+       "a": "Lo evitaban y pasaban a otra escena."
+      },
+      {
+       "q": "Tienes un sketch divertido sin final. ¿Qué harían ellos?",
+       "a": "Cortarlo ahí y enlazar con la escena siguiente."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Monty Python",
+       "url": "https://es.wikipedia.org/wiki/Monty_Python",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
     }
    ]
   }

@@ -29,15 +29,19 @@ La pantalla "Ruta de inicio" SHALL mostrar por dominio los módulos en orden, ag
 - **THEN** el siguiente recomendado de Inglés sigue siendo el módulo 1
 
 ### Requirement: Profile affinity
-Cada módulo SHALL declarar las opciones del dominio con las que es afín (subdestrezas de Inglés, periodos de Historia, capacidades de Retórica, estilos de Humor) y si es un módulo base. El siguiente módulo recomendado SHALL elegirse de forma determinista con los pasos de `design.md` (módulo en curso, módulos base, nivel de Inglés, importancia de las opciones afines en el perfil, orden de la ruta) y SHALL mostrar su motivo con los datos del perfil que lo causan.
+Cada módulo SHALL declarar las opciones del dominio con las que es afín y si es un módulo base. El siguiente módulo recomendado SHALL elegirse de forma determinista en este orden: módulo empezado con tarjetas pendientes, módulos añadidos sin empezar y, si no hay, módulos sin añadir; dentro de cada grupo, módulos base, nivel de Inglés, importancia de las opciones afines en el perfil y orden de la ruta. SHALL mostrar su motivo con los datos del perfil que lo causan.
 
 #### Scenario: Interés en Roma
 - **WHEN** el perfil marca "Civilización romana" con importancia 5 y "Edad Media" con 2, y ya está importado el módulo base de Historia
 - **THEN** se recomienda la primera etapa de Roma con el motivo "Afín a tu interés Civilización romana (importancia 5)"
 
 #### Scenario: En curso antes que afín
-- **WHEN** hay un módulo importado con tarjetas sin evidencia y otro más afín sin importar
+- **WHEN** hay un módulo empezado con tarjetas pendientes y otro más afín sin importar
 - **THEN** se sigue recomendando el módulo en curso
+
+#### Scenario: Toda la biblioteca añadida
+- **WHEN** el usuario declara nivel B2, tiene todos los temas de Inglés añadidos y no ha empezado ninguno
+- **THEN** se recomienda un tema cuyo tramo incluye B2 y no el primero de la ruta
 
 ### Requirement: English level floor
 Los módulos de Inglés cuyo nivel orientativo queda por debajo del nivel actual declarado en el perfil SHALL mostrarse como "repaso opcional" y SHALL NOT recomendarse; seguirán siendo importables.
@@ -65,11 +69,15 @@ Las tarjetas importadas desde el paquete SHALL entrar sin evidencias, con el est
 - **THEN** todas sus tarjetas están en Capturado y las analíticas no muestran ninguna consolidada
 
 ### Requirement: Path order for new cards
-El sistema SHALL guardar para cada tarjeta importada desde el paquete su módulo y su posición. Al elegir tarjetas nuevas de un dominio (Focus por dominio y plan diario), SHALL tomar primero las de la ruta en orden de módulo y posición, y después el resto por antigüedad.
+El sistema SHALL guardar para cada tarjeta importada desde el paquete su módulo y su posición. Al elegir tarjetas nuevas de un dominio, SHALL tomar primero las de la ruta en el orden de módulos de la versión actual del paquete y después el resto por antigüedad. Los módulos por debajo del nivel declarado SHALL ir después de los demás.
 
 #### Scenario: Focus por dominio
 - **WHEN** el usuario inicia Focus en Inglés con 30 tarjetas nuevas de la ruta y 5 propias
-- **THEN** las primeras tarjetas nuevas son las del módulo en curso en el orden del paquete
+- **THEN** las primeras tarjetas nuevas son las de la ruta en el orden del paquete
+
+#### Scenario: Tema intercalado en una versión nueva
+- **WHEN** una versión nueva coloca un tema antes de otro ya añadido y el usuario lo añade
+- **THEN** sus tarjetas nuevas salen antes que las del otro tema
 
 ### Requirement: Pack versions never overwrite cards
 Una versión nueva del paquete SHALL mostrar sus módulos nuevos como no importados y SHALL NOT modificar tarjetas ya importadas ni su historial.
@@ -86,14 +94,18 @@ Si la biblioteca no tiene tarjetas, Hoy SHALL proponer la primera sesión del te
 - **THEN** ve la primera sesión propuesta y puede empezarla con una pulsación
 
 ### Requirement: Core pack coverage
-El paquete `core` SHALL cubrir los cuatro dominios iniciales con el mapa de módulos de `design.md`: Inglés en 12 módulos ordenados por nivel orientativo de A1 a C1, Historia en 11 épocas con 3 etapas importables cada una, Retórica en 8 módulos y Humor en 7 módulos de técnicas concretas.
+El paquete `core` SHALL cubrir los cuatro dominios iniciales con el mapa de módulos de `design.md`, agrupados en bloques con nombre: Inglés de A1 a C1 por situación, Historia desde la Prehistoria hasta el siglo XXI con temas de fuera de Europa, Retórica del argumento al escenario y Humor de la técnica al oficio.
 
 #### Scenario: Ver la ruta de Historia
 - **WHEN** el usuario abre la ruta de Historia
-- **THEN** ve 11 épocas en orden cronológico, cada una con 3 etapas que puede importar por separado
+- **THEN** ve las épocas en orden cronológico, cada una con sus etapas, que puede empezar por separado, y al final el bloque de Asia, África y América
+
+#### Scenario: Ver la ruta de Inglés
+- **WHEN** el usuario abre la ruta de Inglés
+- **THEN** ve los temas en bloques con nombre y nivel orientativo creciente
 
 ### Requirement: Card quality rules
-Cada tarjeta del paquete SHALL tener título, definición corta, explicación, al menos un ejemplo y al menos dos preguntas de recuperación. Las tarjetas de Historia SHALL tener fecha histórica con precisión y certeza y al menos una fuente de referencia. Las técnicas de Humor SHALL rotularse como heurística práctica.
+Cada tarjeta del paquete SHALL tener título, definición corta, explicación, al menos un ejemplo y al menos dos preguntas de recuperación distintas con respuesta. Las tarjetas de Historia SHALL tener fecha histórica con precisión y certeza y al menos una fuente de referencia. Las técnicas de Humor SHALL rotularse como heurística práctica.
 
 #### Scenario: Tarjeta sin preguntas
 - **WHEN** una tarjeta del paquete tiene una sola pregunta
@@ -127,3 +139,39 @@ Pulsar "Empezar" en un tema sin importar SHALL añadir todas sus tarjetas en una
 #### Scenario: Error al añadir
 - **WHEN** la importación falla
 - **THEN** no se crea ninguna tarjeta y se muestra el motivo con la opción de reintentar
+
+### Requirement: No repeated content
+Dos tarjetas del mismo dominio y tipo SHALL NOT compartir título, y dos tarjetas de Inglés SHALL NOT enseñar la misma expresión con el mismo significado.
+
+#### Scenario: Título repetido
+- **WHEN** dos temas de Retórica incluyen la tarjeta "Metáfora" del mismo tipo
+- **THEN** el test de calidad falla indicando los dos `uid`
+
+### Requirement: Stable identities across versions
+Una versión nueva del paquete SHALL conservar la clave de los módulos y el `uid` de las tarjetas publicadas, aunque cambie su posición en la ruta.
+
+#### Scenario: Tema nuevo intercalado
+- **WHEN** la versión nueva coloca un tema nuevo entre dos ya publicados
+- **THEN** los temas ya añadidos siguen apareciendo como añadidos con su avance
+
+### Requirement: Fill the library in one tap
+La Biblioteca SHALL mostrar cuántos temas y tarjetas de la ruta faltan por añadir en los dominios del usuario y SHALL ofrecer añadirlos todos con una pulsación, en una transacción y con las reglas de duplicados existentes. Añadirlos SHALL NOT cambiar los límites diarios ni contar como aprendido.
+
+#### Scenario: Biblioteca vacía
+- **WHEN** el usuario abre la Biblioteca sin tarjetas y pulsa "Añadir todos los temas"
+- **THEN** se añaden todas las tarjetas de sus dominios sin evidencia y el aviso desaparece
+
+#### Scenario: Ya estaba todo
+- **WHEN** no falta ningún tema por añadir
+- **THEN** la Biblioteca no muestra el aviso
+
+#### Scenario: Error al añadir
+- **WHEN** la importación falla
+- **THEN** no se crea ninguna tarjeta y se muestra el motivo con la opción de reintentar
+
+### Requirement: Shared sources
+Al importar tarjetas, una fuente con el mismo tipo, título y URL que otra ya guardada SHALL reutilizarse en lugar de duplicarse.
+
+#### Scenario: Misma página en cinco tarjetas
+- **WHEN** se importa un tema con cinco tarjetas que citan la misma página
+- **THEN** la Biblioteca guarda una fuente citada por cinco tarjetas

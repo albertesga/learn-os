@@ -91,9 +91,9 @@ fn core_pack_covers_the_module_map() {
         shape,
         [
             ("english".to_string(), 45, 450),
-            ("history".into(), 33, 132),
-            ("rhetoric".into(), 19, 152),
-            ("humor".into(), 18, 137)
+            ("history".into(), 66, 330),
+            ("rhetoric".into(), 23, 184),
+            ("humor".into(), 20, 151)
         ]
     );
     let history = packs().iter().find(|p| p.domain_id == "history").unwrap();
@@ -102,7 +102,7 @@ fn core_pack_covers_the_module_map() {
         .iter()
         .filter_map(|m| m.era.as_deref())
         .collect();
-    assert_eq!(eras.len(), 11);
+    assert_eq!(eras.len(), 13);
     // A block is one consecutive run of modules: the path shows each name once.
     for p in packs() {
         let mut blocks: Vec<&str> = p

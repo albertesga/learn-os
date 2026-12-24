@@ -1750,10 +1750,16 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Wikipedia (es): Método socrático",
+       "url": "https://es.wikipedia.org/wiki/Método_socrático",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
     },
     {
      "uid": "rh-19-02",
@@ -1787,10 +1793,16 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Wikipedia (es): Método socrático",
+       "url": "https://es.wikipedia.org/wiki/Método_socrático",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
     },
     {
      "uid": "rh-19-03",
@@ -1824,10 +1836,16 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Wikipedia (es): Método socrático",
+       "url": "https://es.wikipedia.org/wiki/Método_socrático",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
     },
     {
      "uid": "rh-19-04",
@@ -1861,10 +1879,16 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Wikipedia (es): Método socrático",
+       "url": "https://es.wikipedia.org/wiki/Método_socrático",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
     },
     {
      "uid": "rh-19-05",
@@ -1898,10 +1922,16 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Wikipedia (es): Método socrático",
+       "url": "https://es.wikipedia.org/wiki/Método_socrático",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
     },
     {
      "uid": "rh-19-06",
@@ -1935,10 +1965,16 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Wikipedia (es): Sakichi Toyoda",
+       "url": "https://es.wikipedia.org/wiki/Sakichi_Toyoda",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
     },
     {
      "uid": "rh-19-07",
@@ -2743,8 +2779,722 @@
    ]
   },
   {
-   "key": "rh-05-rhythm",
+   "key": "rh-10-data-traps",
    "order": 9,
+   "title": "Trampas con datos",
+   "era": "Argumentar y pensar",
+   "description": "Cifras ciertas que llevan a conclusiones falsas.",
+   "affinity": [
+    "critical_thinking",
+    "argumentation",
+    "presentation"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Trampas con datos"
+   ],
+   "cards": [
+    {
+     "uid": "rh-10-01",
+     "type": "fallacy",
+     "title": "Confundir correlación con causa",
+     "definition": "Concluir que una cosa provoca otra porque ocurren a la vez.",
+     "explanation": "Puede haber una tercera causa, la relación puede ir al revés o ser casualidad.",
+     "fields": {
+      "purpose": "Buscar explicaciones alternativas a una relación.",
+      "when_useful": "Al leer titulares del tipo «quien hace X vive más».",
+      "when_inappropriate": "Una correlación fuerte y repetida es una buena pista para investigar."
+     },
+     "examples": [
+      {
+       "text": "«Donde se venden más helados hay más ahogamientos: el helado es peligroso.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Confundir correlación con causa»?",
+       "a": "Concluir que una cosa provoca otra porque ocurren a la vez."
+      },
+      {
+       "q": "En el ejemplo de los helados, ¿cuál es la tercera causa?",
+       "a": "El calor: sube la venta de helados y la gente que se baña."
+      },
+      {
+       "q": "¿Qué tres alternativas revisas ante una correlación?",
+       "a": "Una causa común, la causa invertida y el azar."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Cum hoc ergo propter hoc",
+       "url": "https://es.wikipedia.org/wiki/Cum_hoc_ergo_propter_hoc",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-10-02",
+     "type": "fallacy",
+     "title": "Media que engaña",
+     "definition": "Usar el promedio para describir un grupo muy desigual.",
+     "explanation": "Un valor extremo arrastra la media. La mediana, el valor del centro, resiste mejor.",
+     "fields": {
+      "purpose": "Pedir la mediana o el reparto cuando hay extremos.",
+      "when_useful": "Con sueldos, precios de vivienda o tiempos de espera.",
+      "when_inappropriate": "Si los datos son parecidos entre sí, la media funciona bien."
+     },
+     "examples": [
+      {
+       "text": "«En este bar el patrimonio medio es de diez millones.» Acaba de entrar un millonario."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Media que engaña»?",
+       "a": "Usar el promedio para describir un grupo muy desigual."
+      },
+      {
+       "q": "¿Qué medida pides si hay valores extremos?",
+       "a": "La mediana."
+      },
+      {
+       "q": "Nueve personas ganan 1.000 y una gana 91.000. ¿Media y mediana?",
+       "a": "Media 10.000; mediana 1.000."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Mediana (estadística)",
+       "url": "https://es.wikipedia.org/wiki/Mediana_(estadística)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-10-03",
+     "type": "fallacy",
+     "title": "Eje cortado",
+     "definition": "Dibujar una gráfica que no empieza en cero para agrandar una diferencia.",
+     "explanation": "En un gráfico de barras el ojo compara longitudes: si falta la base, una diferencia pequeña parece enorme.",
+     "fields": {
+      "purpose": "Leer la escala antes que el dibujo.",
+      "when_useful": "Siempre que veas barras en prensa o en una presentación.",
+      "when_inappropriate": "En gráficas de líneas, no partir de cero puede ser correcto si se avisa."
+     },
+     "examples": [
+      {
+       "text": "Una barra de 51 % que mide el triple que la de 49 % porque el eje empieza en 48."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Eje cortado»?",
+       "a": "Dibujar una gráfica que no empieza en cero para agrandar una diferencia."
+      },
+      {
+       "q": "¿Qué miras primero en una gráfica de barras?",
+       "a": "Dónde empieza el eje y qué unidades usa."
+      },
+      {
+       "q": "¿Por qué afecta más a las barras que a las líneas?",
+       "a": "Porque en las barras se compara la longitud completa."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-10-04",
+     "type": "fallacy",
+     "title": "Porcentaje sin cantidad",
+     "definition": "Dar un cambio en porcentaje sin decir de cuánto se partía.",
+     "explanation": "«Se duplica» suena enorme, aunque sea pasar de uno a dos casos entre un millón.",
+     "fields": {
+      "purpose": "Pedir los números absolutos.",
+      "when_useful": "En noticias de salud, rebajas y resultados de empresa.",
+      "when_inappropriate": "Con cantidades grandes y conocidas, el porcentaje aclara más que confunde."
+     },
+     "examples": [
+      {
+       "text": "«El riesgo aumenta un cien por cien», y no se dice que pasa de 1 a 2 entre 100.000."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Porcentaje sin cantidad»?",
+       "a": "Dar un cambio en porcentaje sin decir de cuánto se partía."
+      },
+      {
+       "q": "¿Qué preguntas ante «ha subido un 50 %»?",
+       "a": "¿De cuánto a cuánto?"
+      },
+      {
+       "q": "Un precio sube un 50 % y luego baja un 50 %. ¿Vuelve al inicial?",
+       "a": "No: queda en el 75 % del inicial."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    },
+    {
+     "uid": "rh-10-05",
+     "type": "fallacy",
+     "title": "Selección interesada",
+     "definition": "Mostrar solo los datos que apoyan la conclusión y callar los demás.",
+     "explanation": "Cada dato puede ser cierto y el conjunto, engañoso. En inglés se llama «cherry picking».",
+     "fields": {
+      "purpose": "Preguntar qué se ha dejado fuera.",
+      "when_useful": "Al evaluar informes, testimonios de clientes o estudios sueltos.",
+      "when_inappropriate": "Resumir exige elegir; no es trampa si se dice con qué criterio."
+     },
+     "examples": [
+      {
+       "text": "«Mirad qué bien fuimos en marzo y en agosto», y no se mencionan los otros diez meses."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Selección interesada»?",
+       "a": "Mostrar solo los datos que apoyan la conclusión y callar los demás."
+      },
+      {
+       "q": "¿Qué pregunta destapa la selección interesada?",
+       "a": "«¿Y qué dicen los datos que no aparecen?»"
+      },
+      {
+       "q": "¿Cómo la evitas en tu propia presentación?",
+       "a": "Explicando el criterio y mostrando al menos un dato en contra."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia de evidencia incompleta",
+       "url": "https://es.wikipedia.org/wiki/Falacia_de_evidencia_incompleta",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-10-06",
+     "type": "fallacy",
+     "title": "Francotirador de Texas",
+     "definition": "Encontrar un patrón en los datos y fingir que se buscaba desde el principio.",
+     "explanation": "Viene de quien dispara a un granero y pinta la diana alrededor de los agujeros.",
+     "fields": {
+      "purpose": "Desconfiar de patrones hallados a posteriori.",
+      "when_useful": "Con coincidencias llamativas, rachas y conglomerados de casos.",
+      "when_inappropriate": "Buscar patrones sirve para tener ideas; luego hay que probarlas con datos nuevos."
+     },
+     "examples": [
+      {
+       "text": "«He revisado cien pueblos y en este hay más gemelos: algo tendrá el agua.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Francotirador de Texas»?",
+       "a": "Encontrar un patrón en los datos y fingir que se buscaba desde el principio."
+      },
+      {
+       "q": "¿Cómo se comprueba si el patrón es real?",
+       "a": "Con datos nuevos, sin mover la diana."
+      },
+      {
+       "q": "¿De dónde sale el nombre?",
+       "a": "De pintar la diana alrededor de los disparos ya hechos."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia del francotirador",
+       "url": "https://es.wikipedia.org/wiki/Falacia_del_francotirador",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-10-07",
+     "type": "fallacy",
+     "title": "Sesgo de supervivencia",
+     "definition": "Sacar conclusiones mirando solo los casos que llegaron hasta el final.",
+     "explanation": "Los que fracasaron no salen en la foto, y son justo los que faltan para entender.",
+     "fields": {
+      "purpose": "Preguntar por los que no se ven.",
+      "when_useful": "Con consejos de gente de éxito, empresas veteranas o edificios antiguos.",
+      "when_inappropriate": "Estudiar a quien acertó da ideas, siempre que se compare con quien no."
+     },
+     "examples": [
+      {
+       "text": "«Tres multimillonarios dejaron la carrera, así que estudiar no hace falta.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Sesgo de supervivencia»?",
+       "a": "Sacar conclusiones mirando solo los casos que llegaron hasta el final."
+      },
+      {
+       "q": "¿A quién falta mirar en «todos los que triunfaron madrugaban»?",
+       "a": "A los que madrugaban y no triunfaron."
+      },
+      {
+       "q": "«Los muebles antiguos eran mejores.» ¿Qué se olvida?",
+       "a": "Que los malos se rompieron y no han llegado hasta hoy."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Sesgo del superviviente",
+       "url": "https://es.wikipedia.org/wiki/Sesgo_del_superviviente",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-10-08",
+     "type": "fallacy",
+     "title": "Tasa base olvidada",
+     "definition": "Juzgar un caso por su parecido sin mirar lo frecuente que es.",
+     "explanation": "Si algo es muy raro, incluso una buena señal da muchas falsas alarmas.",
+     "fields": {
+      "purpose": "Empezar por lo común antes de fijarse en lo llamativo.",
+      "when_useful": "En diagnósticos, sospechas y selección de personal.",
+      "when_inappropriate": "Con información muy específica del caso, la frecuencia general pesa menos."
+     },
+     "examples": [
+      {
+       "text": "«Lee poesía y es tímido: seguro que es bibliotecario y no comercial», aunque haya muchos más comerciales."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Tasa base olvidada»?",
+       "a": "Juzgar un caso por su parecido sin mirar lo frecuente que es."
+      },
+      {
+       "q": "¿Qué pregunta te haces antes de juzgar por el parecido?",
+       "a": "¿Cómo de frecuente es esto en general?"
+      },
+      {
+       "q": "Una prueba falla en 1 de cada 100 sanos y hay 1 enfermo entre 10.000. ¿La mayoría de positivos son reales?",
+       "a": "No: habría unos 100 falsos por cada enfermo."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Falacia de la frecuencia base",
+       "url": "https://es.wikipedia.org/wiki/Falacia_de_la_frecuencia_base",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-11-biases",
+   "order": 10,
+   "title": "Sesgos que nublan el juicio",
+   "era": "Argumentar y pensar",
+   "description": "Atajos de la mente que conviene conocer para argumentar mejor.",
+   "affinity": [
+    "critical_thinking",
+    "argumentation",
+    "negotiation"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Sesgos que nublan el juicio"
+   ],
+   "cards": [
+    {
+     "uid": "rh-11-01",
+     "type": "communication_principle",
+     "title": "Sesgo de confirmación",
+     "definition": "Tendencia a buscar y recordar lo que apoya lo que ya creemos.",
+     "explanation": "Afecta a todos, también a quien lo conoce. Se combate buscando a propósito la prueba contraria.",
+     "fields": {
+      "purpose": "Diseñar preguntas que puedan quitarte la razón.",
+      "when_useful": "Antes de decidir algo que te apetece mucho.",
+      "when_inappropriate": "No sirve para descalificar a los demás: «eso es sesgo tuyo» no es un argumento."
+     },
+     "examples": [
+      {
+       "text": "Lees diez opiniones de un coche que ya quieres comprar y solo recuerdas las buenas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Sesgo de confirmación»?",
+       "a": "Tendencia a buscar y recordar lo que apoya lo que ya creemos."
+      },
+      {
+       "q": "¿Qué pregunta te protege de él?",
+       "a": "«¿Qué tendría que ver para cambiar de opinión?»"
+      },
+      {
+       "q": "¿Conocerlo basta para evitarlo?",
+       "a": "No. Ayuda buscar activamente pruebas en contra."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Sesgo de confirmación",
+       "url": "https://es.wikipedia.org/wiki/Sesgo_de_confirmación",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-11-02",
+     "type": "communication_principle",
+     "title": "Efecto ancla",
+     "definition": "La primera cifra que se oye suele arrastrar las estimaciones posteriores.",
+     "explanation": "Funciona incluso cuando la cifra no tiene relación con el asunto.",
+     "fields": {
+      "purpose": "Entender por qué importa quién dice el primer número.",
+      "when_useful": "Al negociar, tasar o pedir un presupuesto.",
+      "when_inappropriate": "No des una cifra absurda: pierdes credibilidad."
+     },
+     "examples": [
+      {
+       "text": "El vendedor dice «vale 900, pero te lo dejo en 500» y 500 parece poco."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Efecto ancla»?",
+       "a": "La primera cifra que se oye suele arrastrar las estimaciones posteriores."
+      },
+      {
+       "q": "¿Cómo te preparas contra un ancla?",
+       "a": "Decidiendo tu cifra antes de oír la del otro."
+      },
+      {
+       "q": "¿Por qué se tacha el precio antiguo en rebajas?",
+       "a": "Para que sirva de ancla y el nuevo parezca barato."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Efecto de anclaje",
+       "url": "https://es.wikipedia.org/wiki/Efecto_de_anclaje",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-11-03",
+     "type": "communication_principle",
+     "title": "Heurística de disponibilidad",
+     "definition": "Juzgar algo como más probable cuanto más fácil es recordar un ejemplo.",
+     "explanation": "Lo reciente, lo dramático y lo que sale en las noticias parece más frecuente de lo que es.",
+     "fields": {
+      "purpose": "Sustituir el recuerdo por el dato.",
+      "when_useful": "Al valorar riesgos o al decidir por un caso reciente.",
+      "when_inappropriate": "Un recuerdo vívido sirve como ejemplo, no como estadística."
+     },
+     "examples": [
+      {
+       "text": "Tras ver un accidente aéreo en la tele, decides ir en coche porque «es más seguro»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Heurística de disponibilidad»?",
+       "a": "Juzgar algo como más probable cuanto más fácil es recordar un ejemplo."
+      },
+      {
+       "q": "¿Por qué se teme más al avión que al coche?",
+       "a": "En parte, porque los accidentes aéreos se recuerdan mejor. También influye no tener el control."
+      },
+      {
+       "q": "¿Cómo usa esto un buen orador?",
+       "a": "Con un caso concreto y vívido, acompañado del dato real."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Heurística de disponibilidad",
+       "url": "https://es.wikipedia.org/wiki/Heurística_de_disponibilidad",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-11-04",
+     "type": "communication_principle",
+     "title": "Coste hundido",
+     "definition": "Seguir con algo solo porque ya se ha invertido mucho en ello.",
+     "explanation": "Lo gastado no vuelve, decidas lo que decidas. Solo cuentan los costes y beneficios futuros.",
+     "fields": {
+      "purpose": "Decidir mirando hacia delante.",
+      "when_useful": "En proyectos que se alargan, inversiones y relaciones.",
+      "when_inappropriate": "Terminar lo empezado también puede tener valor: aprender, cumplir o mantener la palabra."
+     },
+     "examples": [
+      {
+       "text": "«La película es malísima, pero he pagado la entrada, así que me quedo.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Coste hundido»?",
+       "a": "Seguir con algo solo porque ya se ha invertido mucho en ello."
+      },
+      {
+       "q": "¿Qué pregunta ayuda a decidir?",
+       "a": "«Si empezara hoy de cero, ¿entraría en esto?»"
+      },
+      {
+       "q": "¿Qué costes hay que tener en cuenta?",
+       "a": "Solo los que todavía se pueden evitar."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Costo hundido",
+       "url": "https://es.wikipedia.org/wiki/Costo_hundido",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-11-05",
+     "type": "communication_principle",
+     "title": "Sesgo retrospectivo",
+     "definition": "Creer, una vez conocido el resultado, que era evidente desde el principio.",
+     "explanation": "Deforma el recuerdo de lo que dudábamos y nos hace injustos con quien decidió antes.",
+     "fields": {
+      "purpose": "Juzgar decisiones con la información que había entonces.",
+      "when_useful": "Al analizar errores propios o ajenos.",
+      "when_inappropriate": "No es excusa para no revisar fallos: había señales que se podían mirar."
+     },
+     "examples": [
+      {
+       "text": "«Estaba clarísimo que ese negocio iba a cerrar», dicho el día después del cierre."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Sesgo retrospectivo»?",
+       "a": "Creer, una vez conocido el resultado, que era evidente desde el principio."
+      },
+      {
+       "q": "¿Qué ayuda a reducirlo?",
+       "a": "Pensar qué otros resultados eran posibles y por qué. Con tus previsiones por escrito puedes comprobar qué creías."
+      },
+      {
+       "q": "¿Cómo se evalúa bien una decisión pasada?",
+       "a": "Por la información disponible en ese momento, no por el resultado."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Prejuicio de retrospectiva",
+       "url": "https://es.wikipedia.org/wiki/Prejuicio_de_retrospectiva",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-11-06",
+     "type": "communication_principle",
+     "title": "Efecto halo",
+     "definition": "Una cualidad llamativa contagia la valoración de todas las demás.",
+     "explanation": "Quien nos parece atractivo o seguro suele parecernos también más listo o más capaz.",
+     "fields": {
+      "purpose": "Valorar cada aspecto por separado.",
+      "when_useful": "En entrevistas, evaluaciones y publicidad con famosos.",
+      "when_inappropriate": "Una buena primera impresión no es un engaño; el error es no comprobar el resto."
+     },
+     "examples": [
+      {
+       "text": "«Habla con tanta seguridad que seguro que el plan es bueno.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Efecto halo»?",
+       "a": "Una cualidad llamativa contagia la valoración de todas las demás."
+      },
+      {
+       "q": "¿Cómo lo reduces en una entrevista de trabajo?",
+       "a": "Puntuando cada criterio por separado y antes de comentarlo."
+      },
+      {
+       "q": "¿Por qué anuncia relojes un deportista?",
+       "a": "Para que su prestigio se contagie al producto."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Efecto halo",
+       "url": "https://es.wikipedia.org/wiki/Efecto_halo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-11-07",
+     "type": "communication_principle",
+     "title": "Error fundamental de atribución",
+     "definition": "Explicar lo que hacen los demás por su carácter y olvidar sus circunstancias.",
+     "explanation": "Si alguien llega tarde, pensamos que es irresponsable antes que en el tráfico o en una urgencia. No pasa siempre: es una tendencia.",
+     "fields": {
+      "purpose": "Dar otra explicación posible antes de juzgar.",
+      "when_useful": "En conflictos de equipo y mensajes ambiguos.",
+      "when_inappropriate": "Si la conducta se repite en muchas situaciones, el carácter sí cuenta."
+     },
+     "examples": [
+      {
+       "text": "«No me ha saludado: qué borde.» Iba al hospital y ni te vio."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Error fundamental de atribución»?",
+       "a": "Explicar lo que hacen los demás por su carácter y olvidar sus circunstancias."
+      },
+      {
+       "q": "¿Qué explicación alternativa buscas antes de juzgar a alguien?",
+       "a": "Una que tenga que ver con su situación."
+      },
+      {
+       "q": "¿Cómo se nota en un debate?",
+       "a": "En que se habla de cómo es el rival y no de sus razones."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Sesgo de correspondencia",
+       "url": "https://es.wikipedia.org/wiki/Sesgo_de_correspondencia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-11-08",
+     "type": "communication_principle",
+     "title": "Efecto de encuadre",
+     "definition": "La misma información lleva a decisiones distintas según se presente.",
+     "explanation": "«90 % de supervivencia» y «10 % de mortalidad» dicen lo mismo y no se sienten igual.",
+     "fields": {
+      "purpose": "Reformular los datos en positivo y en negativo antes de decidir.",
+      "when_useful": "Al leer publicidad, informes médicos o propuestas.",
+      "when_inappropriate": "Elegir un marco es inevitable; esconder el otro cuando importa es manipular."
+     },
+     "examples": [
+      {
+       "text": "El yogur se anuncia «95 % sin grasa» y no «con un 5 % de grasa»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Efecto de encuadre»?",
+       "a": "La misma información lleva a decisiones distintas según se presente."
+      },
+      {
+       "q": "¿Cómo compruebas si te influye el marco?",
+       "a": "Dándole la vuelta a la frase y viendo si decides lo mismo."
+      },
+      {
+       "q": "Reformula «fracasa uno de cada diez».",
+       "a": "Nueve de cada diez salen bien."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Efecto marco",
+       "url": "https://es.wikipedia.org/wiki/Efecto_marco",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-05-rhythm",
+   "order": 11,
    "title": "Repetición y ritmo",
    "era": "Estilo",
    "description": "Figuras que hacen un mensaje memorable.",
@@ -3106,7 +3856,7 @@
   },
   {
    "key": "rh-06-figures",
-   "order": 10,
+   "order": 12,
    "title": "Figuras de pensamiento",
    "era": "Estilo",
    "description": "Metáfora, ironía, preguntas retóricas y cómo anticipar objeciones.",
@@ -3469,7 +4219,7 @@
   },
   {
    "key": "rh-12-figures-2",
-   "order": 11,
+   "order": 13,
    "title": "Figuras II: decir una cosa con otra",
    "era": "Estilo",
    "description": "Recursos que cambian el sentido para que una idea se vea.",
@@ -3520,8 +4270,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Metonimia",
+       "url": "https://es.wikipedia.org/wiki/Metonimia",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -3563,8 +4313,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Sinécdoque",
+       "url": "https://es.wikipedia.org/wiki/Sinécdoque",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -3606,8 +4356,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Oxímoron",
+       "url": "https://es.wikipedia.org/wiki/Oxímoron",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -3649,8 +4399,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Paradoja",
+       "url": "https://es.wikipedia.org/wiki/Paradoja",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -3692,8 +4442,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Personificación",
+       "url": "https://es.wikipedia.org/wiki/Personificación",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -3735,8 +4485,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Alegoría",
+       "url": "https://es.wikipedia.org/wiki/Alegoría",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -3778,8 +4528,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Eufemismo",
+       "url": "https://es.wikipedia.org/wiki/Eufemismo",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -3821,8 +4571,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Perífrasis (retórica)",
+       "url": "https://es.wikipedia.org/wiki/Perífrasis_(retórica)",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -3832,7 +4582,7 @@
   },
   {
    "key": "rh-13-figures-3",
-   "order": 12,
+   "order": 14,
    "title": "Figuras III: el orden de las palabras",
    "era": "Estilo",
    "description": "Recursos que se oyen: quitar, repetir y cortar.",
@@ -3882,8 +4632,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Asíndeton",
+       "url": "https://es.wikipedia.org/wiki/Asíndeton",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -3925,8 +4675,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Polisíndeton",
+       "url": "https://es.wikipedia.org/wiki/Polisíndeton",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -3968,8 +4718,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Elipsis (figura retórica)",
+       "url": "https://es.wikipedia.org/wiki/Elipsis_(figura_retórica)",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -4011,8 +4761,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Hipérbaton",
+       "url": "https://es.wikipedia.org/wiki/Hipérbaton",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -4054,8 +4804,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Anadiplosis",
+       "url": "https://es.wikipedia.org/wiki/Anadiplosis",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -4097,8 +4847,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Apóstrofe",
+       "url": "https://es.wikipedia.org/wiki/Apóstrofe",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -4140,8 +4890,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Epifonema",
+       "url": "https://es.wikipedia.org/wiki/Epifonema",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -4183,8 +4933,8 @@
      ],
      "sources": [
       {
-       "title": "Wikipedia (es): Figura retórica",
-       "url": "https://es.wikipedia.org/wiki/Figura_retórica",
+       "title": "Wikipedia (es): Reticencia",
+       "url": "https://es.wikipedia.org/wiki/Reticencia",
        "kind": "website",
        "publisher": "Wikipedia"
       }
@@ -4194,7 +4944,7 @@
   },
   {
    "key": "rh-14-storytelling",
-   "order": 13,
+   "order": 15,
    "title": "Contar historias que convencen",
    "era": "Presentar y contar",
    "description": "Personaje, conflicto, giro y sentido.",
@@ -4509,7 +5259,7 @@
   },
   {
    "key": "rh-16-slides",
-   "order": 14,
+   "order": 16,
    "title": "Presentaciones y datos",
    "era": "Presentar y contar",
    "description": "Diapositivas que ayudan y cifras que se entienden.",
@@ -4824,7 +5574,7 @@
   },
   {
    "key": "rh-21-impromptu",
-   "order": 15,
+   "order": 17,
    "title": "Improvisar con estructura",
    "era": "Presentar y contar",
    "description": "Moldes para hablar bien cuando nadie te ha avisado.",
@@ -5138,8 +5888,345 @@
    ]
   },
   {
+   "key": "rh-22-speeches",
+   "order": 18,
+   "title": "Discursos que dejaron huella",
+   "era": "Presentar y contar",
+   "description": "Qué hicieron bien ocho discursos célebres.",
+   "affinity": [
+    "public_speaking",
+    "persuasion",
+    "storytelling"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Discursos que dejaron huella"
+   ],
+   "cards": [
+    {
+     "uid": "rh-22-01",
+     "type": "speech",
+     "title": "Oración fúnebre de Pericles",
+     "definition": "Elogio de los atenienses caídos en el primer año de la guerra del Peloponeso, según Tucídides.",
+     "explanation": "En vez de detenerse en las batallas, elogia la ciudad por la que murieron. Conocemos la versión que escribió Tucídides, no una transcripción.",
+     "fields": {
+      "purpose": "Dar sentido a una pérdida y unir a la ciudad.",
+      "when_useful": "Como modelo para hablar de valores en un momento difícil.",
+      "when_inappropriate": "En un pésame personal: ahí importa la persona."
+     },
+     "examples": [
+      {
+       "text": "Habla poco de los muertos y mucho del modo de vida que defendían."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué giro hace respecto a un elogio fúnebre corriente?",
+       "a": "Elogia a la ciudad y su forma de vida más que las hazañas."
+      },
+      {
+       "q": "¿Por quién conocemos el texto?",
+       "a": "Por el historiador Tucídides."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Discurso fúnebre de Pericles",
+       "url": "https://es.wikipedia.org/wiki/Discurso_fúnebre_de_Pericles",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-22-02",
+     "type": "speech",
+     "title": "Primera catilinaria de Cicerón",
+     "definition": "Discurso de Cicerón ante el Senado romano contra Catilina, en el 63 a. C.",
+     "explanation": "Arranca con preguntas dirigidas al acusado, que estaba presente. La sala entera queda como testigo.",
+     "fields": {
+      "purpose": "Aislar a un rival y mover al Senado.",
+      "when_useful": "Para estudiar cómo abre un ataque.",
+      "when_inappropriate": "En una discusión cotidiana resulta agresivo."
+     },
+     "examples": [
+      {
+       "text": "«¿Hasta cuándo, Catilina, abusarás de nuestra paciencia?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué recurso usa en la frase inicial?",
+       "a": "La pregunta retórica."
+      },
+      {
+       "q": "¿Por qué era tan tensa la escena?",
+       "a": "Porque Catilina estaba delante."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Catilinarias",
+       "url": "https://es.wikipedia.org/wiki/Catilinarias",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-22-03",
+     "type": "speech",
+     "title": "Discurso de Gettysburg",
+     "definition": "Palabras de Lincoln en 1863 al inaugurar un cementerio militar.",
+     "explanation": "Duró unos dos minutos. Pasa del origen del país a la tarea de los vivos.",
+     "fields": {
+      "purpose": "Convertir un homenaje en un compromiso.",
+      "when_useful": "Como prueba de que lo breve puede bastar.",
+      "when_inappropriate": "Imitar su solemnidad en contextos pequeños."
+     },
+     "examples": [
+      {
+       "text": "«El gobierno del pueblo, por el pueblo y para el pueblo.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué figura contiene su frase más famosa?",
+       "a": "La repetición de «pueblo» en una serie de tres."
+      },
+      {
+       "q": "¿Qué orden temporal sigue?",
+       "a": "Pasado, presente y futuro."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Discurso de Gettysburg",
+       "url": "https://es.wikipedia.org/wiki/Discurso_de_Gettysburg",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-22-04",
+     "type": "speech",
+     "title": "Clara Campoamor y el voto femenino",
+     "definition": "Defensa del sufragio de las mujeres en las Cortes españolas, el 1 de octubre de 1931.",
+     "explanation": "Rebate la idea de aplazar el derecho con un argumento de principio: la ciudadanía no se gana por méritos.",
+     "fields": {
+      "purpose": "Convencer a una cámara dividida, incluido su propio partido.",
+      "when_useful": "Para aprender a refutar un «todavía no».",
+      "when_inappropriate": "Sacarlo de contexto como simple lema."
+     },
+     "examples": [
+      {
+       "text": "«Yo, señores diputados, me siento ciudadano antes que mujer.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Contra qué argumento principal luchaba?",
+       "a": "Contra la idea de que las mujeres aún no estaban preparadas para votar."
+      },
+      {
+       "q": "¿Qué se aprobó tras el debate?",
+       "a": "El derecho al voto de las mujeres."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Clara Campoamor",
+       "url": "https://es.wikipedia.org/wiki/Clara_Campoamor",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-22-05",
+     "type": "speech",
+     "title": "Sangre, esfuerzo, lágrimas y sudor",
+     "definition": "Primer discurso de Churchill como primer ministro en los Comunes, en mayo de 1940.",
+     "explanation": "No promete una salida fácil. Reconoce lo peor y fija un único objetivo: la victoria.",
+     "fields": {
+      "purpose": "Ganar confianza diciendo la verdad incómoda.",
+      "when_useful": "Al dirigir un equipo en una crisis.",
+      "when_inappropriate": "Dramatizar un problema pequeño."
+     },
+     "examples": [
+      {
+       "text": "«No tengo nada que ofrecer salvo sangre, esfuerzo, lágrimas y sudor.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Por qué dar malas noticias aumentó su credibilidad?",
+       "a": "Porque no ocultó la dificultad y dejó claro el objetivo."
+      },
+      {
+       "q": "¿Qué recurso forman los cuatro sustantivos?",
+       "a": "Una enumeración."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Sangre, esfuerzo, lágrimas y sudor",
+       "url": "https://es.wikipedia.org/wiki/Sangre,_esfuerzo,_lágrimas_y_sudor",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-22-06",
+     "type": "speech",
+     "title": "Discurso de investidura de Kennedy",
+     "definition": "Discurso con el que John F. Kennedy empezó su presidencia en enero de 1961.",
+     "explanation": "Su frase más citada invierte el orden de las palabras para invertir la responsabilidad.",
+     "fields": {
+      "purpose": "Pedir compromiso en lugar de prometer.",
+      "when_useful": "Al inaugurar una etapa o un proyecto.",
+      "when_inappropriate": "Pedir sacrificios sin ofrecer nada."
+     },
+     "examples": [
+      {
+       "text": "«No preguntes qué puede hacer tu país por ti, sino qué puedes hacer tú por tu país.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué figura usa la frase?",
+       "a": "El quiasmo."
+      },
+      {
+       "q": "¿Qué cambia al invertir las palabras?",
+       "a": "Quién tiene que actuar."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): John F. Kennedy",
+       "url": "https://es.wikipedia.org/wiki/John_F._Kennedy",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-22-07",
+     "type": "speech",
+     "title": "Tengo un sueño",
+     "definition": "Discurso de Martin Luther King en la Marcha sobre Washington, el 28 de agosto de 1963.",
+     "explanation": "Une la promesa fundacional del país con imágenes concretas de un futuro posible.",
+     "fields": {
+      "purpose": "Hacer imaginable un cambio.",
+      "when_useful": "Para estudiar repetición e imágenes.",
+      "when_inappropriate": "Copiar la fórmula sin tener una visión propia."
+     },
+     "examples": [
+      {
+       "text": "Repite «tengo un sueño» y cada vez añade una escena distinta y visible."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué figura es repetir «tengo un sueño» al inicio?",
+       "a": "La anáfora."
+      },
+      {
+       "q": "¿Qué aporta cada repetición?",
+       "a": "Una imagen concreta del futuro que propone."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Yo tengo un sueño",
+       "url": "https://es.wikipedia.org/wiki/Yo_tengo_un_sueño",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-22-08",
+     "type": "speech",
+     "title": "Mandela en el juicio de Rivonia",
+     "definition": "Declaración de Nelson Mandela ante el tribunal de Pretoria en abril de 1964.",
+     "explanation": "No niega los hechos de los que se hace responsable: explica por qué. Termina aceptando el riesgo de morir por su ideal.",
+     "fields": {
+      "purpose": "Convertir una defensa judicial en una causa pública.",
+      "when_useful": "Para ver cómo se construye ethos.",
+      "when_inappropriate": "Usar la épica sin que haya nada en juego."
+     },
+     "examples": [
+      {
+       "text": "«Es un ideal por el que estoy dispuesto a morir.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué tipo de prueba retórica domina en el cierre?",
+       "a": "El ethos: respalda sus ideas con su propia vida."
+      },
+      {
+       "q": "¿Dónde lo pronunció?",
+       "a": "Ante el tribunal que lo juzgaba, en Pretoria."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Estoy dispuesto a morir",
+       "url": "https://es.wikipedia.org/wiki/Estoy_dispuesto_a_morir",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Proceso de Rivonia",
+       "url": "https://es.wikipedia.org/wiki/Proceso_de_Rivonia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "key": "rh-07-applied",
-   "order": 16,
+   "order": 19,
    "title": "Persuasión aplicada",
    "era": "Persuadir, negociar y debatir",
    "description": "Recursos prácticos para presentaciones y propuestas.",
@@ -5454,8 +6541,401 @@
    ]
   },
   {
+   "key": "rh-20-influence",
+   "order": 20,
+   "title": "Principios de influencia",
+   "era": "Persuadir, negociar y debatir",
+   "description": "Por qué decimos que sí y cómo usarlo sin manipular.",
+   "affinity": [
+    "persuasion",
+    "negotiation",
+    "critical_thinking"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "Principios de influencia"
+   ],
+   "cards": [
+    {
+     "uid": "rh-20-01",
+     "type": "communication_principle",
+     "title": "Reciprocidad",
+     "definition": "Tendemos a devolver lo que nos dan.",
+     "explanation": "Un favor sincero abre puertas. Un regalo con trampa crea una deuda que no pediste.",
+     "fields": {
+      "purpose": "Entender por qué dar primero funciona.",
+      "when_useful": "Al empezar relaciones de trabajo y colaboración.",
+      "when_inappropriate": "Dar para cobrar después: se nota y rompe la confianza."
+     },
+     "examples": [
+      {
+       "text": "En la degustación del súper, después de probar el queso cuesta irse sin comprar."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Reciprocidad»?",
+       "a": "Tendemos a devolver lo que nos dan."
+      },
+      {
+       "q": "¿Cómo te defiendes de un regalo interesado?",
+       "a": "Aceptándolo como lo que es, una táctica, sin sentirte en deuda."
+      },
+      {
+       "q": "Da un uso honesto en el trabajo.",
+       "a": "Compartir algo útil sin pedir nada a cambio."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Robert Cialdini",
+       "url": "https://es.wikipedia.org/wiki/Robert_Cialdini",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "The Science of Persuasion",
+       "url": "https://www.influenceatwork.com/?p=1087",
+       "kind": "website",
+       "publisher": "Influence at Work"
+      }
+     ]
+    },
+    {
+     "uid": "rh-20-02",
+     "type": "communication_principle",
+     "title": "Compromiso y coherencia",
+     "definition": "Queremos actuar de acuerdo con lo que ya dijimos o hicimos.",
+     "explanation": "Un primer paso pequeño y voluntario facilita el siguiente. Según Cialdini, pesa más si es voluntario, activo y público.",
+     "fields": {
+      "purpose": "Ayudar a cumplir lo que alguien ya quiere hacer.",
+      "when_useful": "Con metas propias, equipos y hábitos.",
+      "when_inappropriate": "Arrancar un sí pequeño con engaño para colar uno grande."
+     },
+     "examples": [
+      {
+       "text": "Firmas una petición por la limpieza del parque y luego te cuesta negarte a ir a limpiarlo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Compromiso y coherencia»?",
+       "a": "Queremos actuar de acuerdo con lo que ya dijimos o hicimos."
+      },
+      {
+       "q": "¿Cómo lo usas contigo mismo?",
+       "a": "Diciendo tu objetivo en voz alta o por escrito a otra persona."
+      },
+      {
+       "q": "¿Qué lo hace más fuerte?",
+       "a": "Que el compromiso sea voluntario, activo y público."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Robert Cialdini",
+       "url": "https://es.wikipedia.org/wiki/Robert_Cialdini",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "The Science of Persuasion",
+       "url": "https://www.influenceatwork.com/?p=1087",
+       "kind": "website",
+       "publisher": "Influence at Work"
+      }
+     ]
+    },
+    {
+     "uid": "rh-20-03",
+     "type": "communication_principle",
+     "title": "Prueba social",
+     "definition": "En la duda, miramos lo que hacen los demás.",
+     "explanation": "Pesa más cuando la situación es confusa y la gente se nos parece.",
+     "fields": {
+      "purpose": "Reducir la incertidumbre de quien decide.",
+      "when_useful": "Con testimonios reales y datos de uso.",
+      "when_inappropriate": "Con reseñas falsas o números inflados."
+     },
+     "examples": [
+      {
+       "text": "Dos restaurantes juntos, uno lleno y otro vacío: entras en el lleno."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Prueba social»?",
+       "a": "En la duda, miramos lo que hacen los demás."
+      },
+      {
+       "q": "¿Qué falacia aparece si se abusa?",
+       "a": "La apelación a la popularidad."
+      },
+      {
+       "q": "¿Qué testimonio suele convencer más?",
+       "a": "El de alguien parecido a quien escucha."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Robert Cialdini",
+       "url": "https://es.wikipedia.org/wiki/Robert_Cialdini",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "The Science of Persuasion",
+       "url": "https://www.influenceatwork.com/?p=1087",
+       "kind": "website",
+       "publisher": "Influence at Work"
+      }
+     ]
+    },
+    {
+     "uid": "rh-20-04",
+     "type": "communication_principle",
+     "title": "Simpatía",
+     "definition": "Decimos que sí con más facilidad a quien nos cae bien.",
+     "explanation": "Influyen el parecido, el elogio sincero y haber colaborado.",
+     "fields": {
+      "purpose": "Cuidar la relación además del argumento.",
+      "when_useful": "Al principio de una reunión o venta.",
+      "when_inappropriate": "Halagos falsos."
+     },
+     "examples": [
+      {
+       "text": "Descubrís que sois del mismo pueblo y la reunión se vuelve otra."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Simpatía»?",
+       "a": "Decimos que sí con más facilidad a quien nos cae bien."
+      },
+      {
+       "q": "¿Qué preguntas te haces para no dejarte llevar?",
+       "a": "«¿Aceptaría esto si me lo propusiera otra persona?»"
+      },
+      {
+       "q": "¿Qué crea simpatía de forma honesta?",
+       "a": "Buscar puntos en común reales."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Robert Cialdini",
+       "url": "https://es.wikipedia.org/wiki/Robert_Cialdini",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "The Science of Persuasion",
+       "url": "https://www.influenceatwork.com/?p=1087",
+       "kind": "website",
+       "publisher": "Influence at Work"
+      }
+     ]
+    },
+    {
+     "uid": "rh-20-05",
+     "type": "communication_principle",
+     "title": "Autoridad",
+     "definition": "Damos más peso a quien parece saber del tema.",
+     "explanation": "Títulos, uniformes y seguridad funcionan como atajo, incluso cuando no corresponden.",
+     "fields": {
+      "purpose": "Mostrar por qué se te puede creer.",
+      "when_useful": "Cuando tu experiencia tiene relación directa con el tema.",
+      "when_inappropriate": "Títulos ajenos al asunto o símbolos vacíos."
+     },
+     "examples": [
+      {
+       "text": "El anuncio saca a un actor con bata blanca recomendando un dentífrico."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Autoridad»?",
+       "a": "Damos más peso a quien parece saber del tema."
+      },
+      {
+       "q": "¿Qué dos preguntas haces ante un experto?",
+       "a": "¿Es experto en esto? ¿Qué gana diciéndolo?"
+      },
+      {
+       "q": "¿Cómo muestras autoridad sin presumir?",
+       "a": "Contando un caso que hayas resuelto."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Robert Cialdini",
+       "url": "https://es.wikipedia.org/wiki/Robert_Cialdini",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "The Science of Persuasion",
+       "url": "https://www.influenceatwork.com/?p=1087",
+       "kind": "website",
+       "publisher": "Influence at Work"
+      }
+     ]
+    },
+    {
+     "uid": "rh-20-06",
+     "type": "communication_principle",
+     "title": "Escasez",
+     "definition": "Valoramos más lo que parece limitado.",
+     "explanation": "Según Cialdini, lo que podemos perder suele pesar más que lo que podemos ganar.",
+     "fields": {
+      "purpose": "Avisar de un límite que existe de verdad.",
+      "when_useful": "Con plazas, fechas o existencias reales.",
+      "when_inappropriate": "Con cuentas atrás falsas."
+     },
+     "examples": [
+      {
+       "text": "«Solo quedan dos habitaciones a este precio.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Escasez»?",
+       "a": "Valoramos más lo que parece limitado."
+      },
+      {
+       "q": "¿Qué haces cuando te meten prisa?",
+       "a": "Preguntarte si lo querrías igual sin el límite."
+      },
+      {
+       "q": "¿Cuándo es honesto usarla?",
+       "a": "Cuando el límite es real y ayuda a decidir."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Robert Cialdini",
+       "url": "https://es.wikipedia.org/wiki/Robert_Cialdini",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "The Science of Persuasion",
+       "url": "https://www.influenceatwork.com/?p=1087",
+       "kind": "website",
+       "publisher": "Influence at Work"
+      }
+     ]
+    },
+    {
+     "uid": "rh-20-07",
+     "type": "communication_principle",
+     "title": "Unidad",
+     "definition": "Nos influye más quien consideramos de los nuestros.",
+     "explanation": "Va más allá de caer bien: familia, barrio, profesión o causa común.",
+     "fields": {
+      "purpose": "Hablar desde una identidad compartida real.",
+      "when_useful": "Al movilizar a un grupo con una meta común.",
+      "when_inappropriate": "Crear un «nosotros» contra un «ellos»."
+     },
+     "examples": [
+      {
+       "text": "«De enfermera a enfermera: este turno no se aguanta así.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Unidad»?",
+       "a": "Nos influye más quien consideramos de los nuestros."
+      },
+      {
+       "q": "¿En qué se diferencia de la simpatía?",
+       "a": "En que no es parecerse, sino pertenecer al mismo grupo."
+      },
+      {
+       "q": "¿Qué riesgo tiene?",
+       "a": "Que sirva para excluir a los de fuera."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "The gentle science of persuasion, part seven: Unity",
+       "url": "https://blogs.wpcarey.asu.edu/20250422-gentle-science-persuasion-part-seven-unity",
+       "kind": "website",
+       "publisher": "W. P. Carey School of Business, Arizona State University"
+      }
+     ]
+    },
+    {
+     "uid": "rh-20-08",
+     "type": "communication_principle",
+     "title": "Prueba de la transparencia",
+     "definition": "Preguntarte si seguirías usando una técnica con el otro delante sabiéndolo.",
+     "explanation": "Si tu recurso solo funciona cuando no se nota, es manipulación. Convención práctica.",
+     "fields": {
+      "purpose": "Separar persuadir de manipular.",
+      "when_useful": "Antes de usar cualquier principio de influencia.",
+      "when_inappropriate": "Como excusa: avisar no convierte en bueno un engaño."
+     },
+     "examples": [
+      {
+       "text": "«¿Me importaría que supieran por qué he puesto este plazo?»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Prueba de la transparencia»?",
+       "a": "Preguntarte si seguirías usando una técnica con el otro delante sabiéndolo."
+      },
+      {
+       "q": "Aplícala a un plazo inventado.",
+       "a": "No la supera: si lo supieran, dejaría de funcionar y se enfadarían."
+      },
+      {
+       "q": "¿Qué distingue persuadir de manipular?",
+       "a": "Que la otra persona pueda decidir con la información que importa."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio",
+      "convención práctica"
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
    "key": "rh-17-negotiation",
-   "order": 17,
+   "order": 21,
    "title": "Negociar",
    "era": "Persuadir, negociar y debatir",
    "description": "Preparar, proponer y ceder sin perder de vista lo que buscas.",
@@ -5502,10 +6982,16 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Getting to Yes: Negotiating Agreement",
+       "url": "https://www.pon.harvard.edu/tag/getting-to-yes-negotiating-agreement/",
+       "kind": "website",
+       "publisher": "Program on Negotiation, Harvard Law School"
+      }
+     ]
     },
     {
      "uid": "rh-17-02",
@@ -5539,10 +7025,22 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Wikipedia (es): William Ury",
+       "url": "https://es.wikipedia.org/wiki/William_Ury",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Zone of possible agreement (ZOPA)",
+       "url": "https://www.pon.harvard.edu/tag/zone-of-possible-agreement/",
+       "kind": "website",
+       "publisher": "Program on Negotiation, Harvard Law School"
+      }
+     ]
     },
     {
      "uid": "rh-17-03",
@@ -5613,10 +7111,16 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Zone of possible agreement (ZOPA)",
+       "url": "https://www.pon.harvard.edu/tag/zone-of-possible-agreement/",
+       "kind": "website",
+       "publisher": "Program on Negotiation, Harvard Law School"
+      }
+     ]
     },
     {
      "uid": "rh-17-05",
@@ -5724,10 +7228,16 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Getting to Yes: Negotiating Agreement",
+       "url": "https://www.pon.harvard.edu/tag/getting-to-yes-negotiating-agreement/",
+       "kind": "website",
+       "publisher": "Program on Negotiation, Harvard Law School"
+      }
+     ]
     },
     {
      "uid": "rh-17-08",
@@ -5761,16 +7271,22 @@
      ],
      "tags": [
       "retórica",
-      "ruta de inicio",
-      "convención práctica"
+      "ruta de inicio"
      ],
-     "sources": []
+     "sources": [
+      {
+       "title": "Getting to Yes: Negotiating Agreement",
+       "url": "https://www.pon.harvard.edu/tag/getting-to-yes-negotiating-agreement/",
+       "kind": "website",
+       "publisher": "Program on Negotiation, Harvard Law School"
+      }
+     ]
     }
    ]
   },
   {
    "key": "rh-08-debate",
-   "order": 18,
+   "order": 22,
    "title": "Debate y réplica",
    "era": "Persuadir, negociar y debatir",
    "description": "Técnicas para responder bien bajo presión.",
@@ -6085,7 +7601,7 @@
   },
   {
    "key": "rh-23-debate-topics",
-   "order": 19,
+   "order": 23,
    "title": "Temas para debatir",
    "era": "Persuadir, negociar y debatir",
    "description": "Ocho cuestiones con buenas razones a cada lado. Defiende las dos.",

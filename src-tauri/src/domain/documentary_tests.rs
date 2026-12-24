@@ -137,6 +137,20 @@ fn a_video_out_of_time_leaves_its_page_or_goes() {
 }
 
 #[test]
+fn only_pages_of_the_catalog_can_be_opened() {
+    let c = catalog_of(vec![
+        film("con-ficha"),
+        entry("sin-ficha", "https://example.org/v"),
+    ]);
+    assert_eq!(
+        page_of(&c, "con-ficha"),
+        Some("https://www.filmaffinity.com/es/film468267.html")
+    );
+    assert_eq!(page_of(&c, "sin-ficha"), None);
+    assert_eq!(page_of(&c, "https://example.org/v"), None);
+}
+
+#[test]
 fn unknown_fields_and_versions_are_rejected() {
     assert!(parse(r#"{"format":"otro","version":1,"checkedOn":"2026-12-24","items":[]}"#).is_err());
     assert!(parse(
@@ -149,4 +163,45 @@ fn unknown_fields_and_versions_are_rejected() {
 fn the_bundled_catalog_is_valid() {
     let c = catalog().unwrap();
     assert_eq!(validate(c, &bundled_modules()), Vec::<String>::new());
+}
+
+#[test]
+fn the_bundled_catalog_covers_every_domain_and_every_block_of_history() {
+    let c = catalog().unwrap();
+    let covered: HashSet<&str> = c
+        .items
+        .iter()
+        .flat_map(|d| d.modules.iter().map(String::as_str))
+        .collect();
+    for (_, text) in BUNDLED {
+        let pack = parse_pack(text).unwrap();
+        let free = c
+            .items
+            .iter()
+            .filter(|d| d.domain_id == pack.domain_id && d.watch.is_some())
+            .count();
+        assert!(free >= 10, "{}: {free} free videos", pack.domain_id);
+        if pack.domain_id == "history" {
+            let blocks: HashSet<_> = pack.modules.iter().map(|m| &m.era).collect();
+            for block in blocks {
+                assert!(
+                    pack.modules
+                        .iter()
+                        .any(|m| &m.era == block && covered.contains(m.key.as_str())),
+                    "{block:?} has no documentary"
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn only_documentaries_carry_a_rating() {
+    for d in &catalog().unwrap().items {
+        assert!(
+            d.filmaffinity.is_none() || d.kind == DocumentaryKind::Documentary,
+            "{}",
+            d.key
+        );
+    }
 }

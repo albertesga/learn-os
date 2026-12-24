@@ -1,4 +1,5 @@
-import { Check, ExternalLink, Play, Star } from 'lucide-react';
+import { Check, ChevronDown, ExternalLink, Play, Star } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { useOpenVideoSession } from '@/features/video/useVideoSessions';
 import { domainClass } from '@/lib/domainTheme';
@@ -17,6 +18,10 @@ export interface Watching {
 interface Props {
   /** Groups of cards; the ones with a title show it with their count. */
   groups: { title?: string; items: Documentary[] }[];
+  /** Titled groups fold, and only the first one starts open. */
+  folded?: boolean;
+  /** Topic of the path that a card says it goes with. */
+  topicOf?: (d: Documentary) => string | undefined;
   /** Shows the questions to look for while watching. */
   detailed?: boolean;
   /** Off when the screen already offers to resume the open session. */
@@ -25,7 +30,7 @@ interface Props {
 }
 
 /** Documentaries as cards. With a video session half done, it is resumed before starting another one. */
-export function DocumentaryList({ groups, detailed, offerResume = true, onWatch }: Props) {
+export function DocumentaryList({ groups, folded = false, topicOf, detailed, offerResume = true, onWatch }: Props) {
   const open = useOpenVideoSession();
   const { ready, watched } = useSavedVideos();
   const watch = useWatchDocumentary();
@@ -38,6 +43,7 @@ export function DocumentaryList({ groups, detailed, offerResume = true, onWatch 
         <li key={d.key}>
           <Item
             d={d}
+            topic={topicOf?.(d)}
             detailed={detailed}
             watched={watched.has(linkOf(d))}
             busy={watch.isPending && watch.variables.key === d.key}
@@ -50,7 +56,7 @@ export function DocumentaryList({ groups, detailed, offerResume = true, onWatch 
     </ul>
   );
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-4">
       {pending && offerResume && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 px-5 py-3">
           <p>
@@ -66,14 +72,11 @@ export function DocumentaryList({ groups, detailed, offerResume = true, onWatch 
           {error.message}
         </p>
       )}
-      {groups.map(({ title, items }) =>
+      {groups.map(({ title, items }, i) =>
         title ? (
-          <section key={title} aria-label={title} className="grid gap-3">
-            <h2 className="text-xl font-bold">
-              {title} <span className="text-base font-normal text-muted-foreground">{counted(items.length, 'vídeo', 'vídeos')}</span>
-            </h2>
+          <Group key={title} title={title} items={items} startsOpen={!folded || i === 0}>
             {cards(items)}
-          </section>
+          </Group>
         ) : (
           <div key="all">{cards(items)}</div>
         ),
@@ -82,8 +85,31 @@ export function DocumentaryList({ groups, detailed, offerResume = true, onWatch 
   );
 }
 
+function Group({ title, items, startsOpen, children }: { title: string; items: Documentary[]; startsOpen: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(startsOpen);
+  const free = items.filter((d) => d.watch).length;
+  return (
+    <section aria-label={title} className={cn('rounded-3xl', open ? 'border-2' : cn('bg-domain-soft', domainClass(items[0]!.domainId)))}>
+      <h2>
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center gap-5 rounded-3xl px-6 py-4 text-left">
+          <span className="grid min-w-0 flex-1 gap-0.5">
+            <span className="font-display text-xl leading-tight font-bold">{title}</span>
+            <span className="text-[15px]">
+              {counted(items.length, 'vídeo', 'vídeos')}
+              {free < items.length && `, ${free === 0 ? 'ninguno gratis' : counted(free, 'gratis', 'gratis')}`}
+            </span>
+          </span>
+          <ChevronDown aria-hidden className={cn('size-6 shrink-0 transition-transform', open && 'rotate-180')} />
+        </button>
+      </h2>
+      {open && <div className="px-4 pt-1 pb-4">{children}</div>}
+    </section>
+  );
+}
+
 interface ItemProps {
   d: Documentary;
+  topic?: string;
   detailed?: boolean;
   watched: boolean;
   busy: boolean;
@@ -92,7 +118,7 @@ interface ItemProps {
   onPage: () => void;
 }
 
-function Item({ d, detailed, watched, busy, disabled, onWatch, onPage }: ItemProps) {
+function Item({ d, topic, detailed, watched, busy, disabled, onWatch, onPage }: ItemProps) {
   const language = languageLabel(d);
   return (
     <article aria-label={d.title} className={cn('flex h-full flex-col overflow-hidden rounded-3xl bg-domain-soft', domainClass(d.domainId))}>
@@ -109,6 +135,7 @@ function Item({ d, detailed, watched, busy, disabled, onWatch, onPage }: ItemPro
       </div>
       <div className="flex flex-1 flex-col items-start gap-3 p-5">
         <div>
+          {topic && <p className="mb-1 text-[15px] font-semibold">{topic}</p>}
           <h3 className="font-display text-xl leading-tight font-bold text-domain-text">{d.title}</h3>
           <p className="mt-1 text-[15px] text-muted-foreground">{creditText(d)}</p>
         </div>
@@ -146,10 +173,10 @@ function Item({ d, detailed, watched, busy, disabled, onWatch, onPage }: ItemPro
   );
 }
 
-/** Rating and votes of FilmAffinity. For a free video, it is also the way to its page. */
+/** Rating and votes of FilmAffinity. For a free video, it is also the way to its page. Talks and lessons are not films: they have none. */
 function Rating({ d, onPage }: { d: Documentary; onPage: () => void }) {
   const f = d.filmaffinity;
-  if (!f) return <p className="text-[15px] text-muted-foreground">Sin ficha en FilmAffinity</p>;
+  if (!f) return d.kind === 'documentary' ? <p className="text-[15px] text-muted-foreground">Sin ficha encontrada en FilmAffinity</p> : null;
   const text =
     f.rating === null || f.votes === null ? (
       'Aún sin nota en FilmAffinity'

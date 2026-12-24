@@ -5,7 +5,7 @@ import type { VideoSourceInput } from '@/lib/ipc/video';
 import { topicGroups } from '@/features/path/topic';
 import { plain } from '@/lib/text';
 
-export const KIND_LABELS: Record<Documentary['kind'], string> = { documentary: 'Documental', lecture: 'Conferencia', talk: 'Charla' };
+export const KIND_LABELS: Record<Documentary['kind'], string> = { documentary: 'Documental', lecture: 'Conferencia', talk: 'Charla', lesson: 'Lección en vídeo' };
 
 const LANGUAGE_LABELS = { es: null, ca: 'En catalán', en: 'En inglés' } as const;
 export const languageLabel = (d: Documentary) => d.watch && LANGUAGE_LABELS[d.watch.language];
@@ -33,9 +33,11 @@ export const linkOf = (d: Documentary) => d.watch?.url ?? d.filmaffinity?.url ??
 
 /** The documentary as a video source of the library: only its data and its link. */
 export function toSource(d: Documentary): { input: LearningSourceInput; video: VideoSourceInput } {
+  // The library has no kind for a short lesson.
+  const kind = d.kind === 'lesson' ? 'other' : d.kind;
   return {
-    input: { ...emptyLearningSource('video'), title: d.title, author: d.by ?? d.watch?.channel ?? '', url: linkOf(d), mediaKind: d.kind },
-    video: { videoKind: d.kind, location: 'web', localPath: '', duration: d.minutes === null ? '' : String(d.minutes * 60), language: d.watch?.language ?? '' },
+    input: { ...emptyLearningSource('video'), title: d.title, author: d.by ?? d.watch?.channel ?? '', url: linkOf(d), mediaKind: kind },
+    video: { videoKind: kind, location: 'web', localPath: '', duration: d.minutes === null ? '' : String(d.minutes * 60), language: d.watch?.language ?? '' },
   };
 }
 
@@ -45,14 +47,17 @@ export interface Shelf {
   items: Documentary[];
 }
 
-/** Documentaries of a domain in the order of its path, by block. Each one goes with its first topic. */
+/** Documentaries of a domain in the order of its path, by block. Each one goes with its first topic, the free ones first. */
 export function shelves(path: DomainPath, items: Documentary[], query = ''): Shelf[] {
-  const q = plain(query.trim());
+  // Every word counts, in any order.
+  const words = plain(query).split(/\s+/).filter(Boolean);
   const titles = new Map(path.modules.map((m) => [m.key, m.title]));
-  const found = items.filter(
-    (d) => d.domainId === path.domainId && (!q || plain([d.title, d.by ?? '', d.watch?.channel ?? '', d.about, ...d.modules.map((m) => titles.get(m) ?? '')].join(' ')).includes(q)),
-  );
+  const found = items.filter((d) => {
+    if (d.domainId !== path.domainId) return false;
+    const text = plain([d.title, d.by ?? '', d.watch?.channel ?? '', d.about, ...d.modules.map((m) => titles.get(m) ?? '')].join(' '));
+    return words.every((w) => text.includes(w));
+  });
   return topicGroups(path)
-    .map((g) => ({ era: g.era, items: g.topics.flatMap((t) => found.filter((d) => d.modules[0] === t.module.key)) }))
+    .map((g) => ({ era: g.era, items: g.topics.flatMap((t) => found.filter((d) => d.modules[0] === t.module.key).sort((a, b) => Number(!a.watch) - Number(!b.watch))) }))
     .filter((s) => s.items.length > 0);
 }

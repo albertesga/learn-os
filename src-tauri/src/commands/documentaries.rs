@@ -3,7 +3,7 @@ use tauri::{AppHandle, State};
 use tauri_plugin_opener::OpenerExt;
 
 use crate::db::DbState;
-use crate::domain::documentary::{catalog, offered_on, Catalog};
+use crate::domain::documentary::{catalog, offered_on, page_of, Catalog};
 use crate::error::{AppError, AppResult};
 
 #[tauri::command]
@@ -19,14 +19,9 @@ pub async fn documentaries_list(db: State<'_, DbState>) -> AppResult<Catalog> {
 /// URL: only the pages of the catalog can be opened.
 #[tauri::command]
 pub async fn documentary_open_page(app: AppHandle, key: String) -> AppResult<()> {
-    let page = catalog()
-        .map_err(AppError::Internal)?
-        .items
-        .iter()
-        .find(|d| d.key == key)
-        .and_then(|d| d.filmaffinity.as_ref())
+    let page = page_of(catalog().map_err(AppError::Internal)?, &key)
         .ok_or_else(|| AppError::validation("Este documental no tiene ficha"))?;
     app.opener()
-        .open_url(page.url.clone(), None::<&str>)
+        .open_url(page, None::<&str>)
         .map_err(|e| AppError::Internal(format!("No se pudo abrir el navegador: {e}")))
 }

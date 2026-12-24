@@ -4,7 +4,7 @@ import { call } from './core';
 export const documentarySchema = z.object({
   key: z.string(),
   domainId: z.string(),
-  kind: z.enum(['documentary', 'lecture', 'talk']),
+  kind: z.enum(['documentary', 'lecture', 'talk', 'lesson']),
   title: z.string(),
   /** Director, creator or speaker. */
   by: z.string().nullable(),

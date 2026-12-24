@@ -90,10 +90,10 @@ fn core_pack_covers_the_module_map() {
     assert_eq!(
         shape,
         [
-            ("english".to_string(), 45, 450),
-            ("history".into(), 66, 330),
-            ("rhetoric".into(), 23, 184),
-            ("humor".into(), 20, 151)
+            ("english".to_string(), 46, 460),
+            ("history".into(), 78, 402),
+            ("rhetoric".into(), 24, 192),
+            ("humor".into(), 21, 159)
         ]
     );
     let history = packs().iter().find(|p| p.domain_id == "history").unwrap();
@@ -136,7 +136,7 @@ fn core_pack_covers_the_module_map() {
 
 #[test]
 fn published_modules_and_cards_keep_their_identity() {
-    let published = include_str!("../../starter-pack/published/2026.12.1.txt");
+    let published = include_str!("../../starter-pack/published/2026.12.2.txt");
     let mut checked = 0;
     for line in published.lines() {
         let mut parts = line.split(' ');
@@ -153,7 +153,7 @@ fn published_modules_and_cards_keep_their_identity() {
         checked += before.len();
         assert_eq!(uids, before, "{key}");
     }
-    assert_eq!(checked, 365);
+    assert_eq!(checked, 1115);
 }
 
 #[test]

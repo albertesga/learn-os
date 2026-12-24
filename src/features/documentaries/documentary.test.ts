@@ -50,6 +50,12 @@ describe('documentales', () => {
     expect(video).toMatchObject({ videoKind: 'lecture', location: 'web', duration: '4200', language: 'es' });
   });
 
+  it('una lección en vídeo se guarda como otro tipo de vídeo', () => {
+    const lesson = doc({ kind: 'lesson', by: 'TED-Ed' });
+    expect(creditText(lesson)).toBe('Lección en vídeo de TED-Ed');
+    expect(toSource(lesson)).toMatchObject({ input: { mediaKind: 'other' }, video: { videoKind: 'other' } });
+  });
+
   it('sin vídeo gratuito, la fuente enlaza a su ficha', () => {
     const page = 'https://www.filmaffinity.com/es/film1.html';
     const { input, video } = toSource(doc({ watch: null, by: 'Ana Ruiz', minutes: null, filmaffinity: { url: page, rating: 7.2, votes: 30 } }));
@@ -65,5 +71,6 @@ describe('documentales', () => {
     ]);
     const keys = (q: string) => shelves(path, items, q).flatMap((s) => s.items.map((d) => d.key));
     expect([keys('berlin'), keys('ERUPCION'), keys('canal'), keys('egipto')]).toEqual([['b'], ['a'], ['a', 'b'], []]);
+    expect([keys(' muro ciudad '), keys('muro erupcion')]).toEqual([['b'], []]);
   });
 });

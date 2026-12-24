@@ -2,7 +2,7 @@
  "format": "learn-os.starter-pack",
  "version": 1,
  "packId": "core",
- "packVersion": "2026.12.2",
+ "packVersion": "2026.12.3",
  "domainId": "history",
  "title": "Historia: de la Prehistoria a hoy",
  "notes": "Selección introductoria, de perspectiva europea e hispánica, sin pretensión de exhaustividad. Fechas con precisión y certeza; fuentes de referencia en cada tarjeta.",
@@ -1430,8 +1430,338 @@
    ]
   },
   {
-   "key": "hi-02-06",
+   "key": "hi-02-sparta",
    "order": 7,
+   "title": "Grecia antigua · Esparta y las guerras médicas",
+   "era": "Grecia antigua",
+   "description": "La ciudad de los soldados, sus esclavos y las batallas que frenaron a Persia.",
+   "affinity": [
+    "ancient",
+    "greek",
+    "military",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "02 · Grecia antigua",
+    "Esparta y las guerras médicas"
+   ],
+   "cards": [
+    {
+     "uid": "hi-02-sparta-01",
+     "type": "person",
+     "title": "Licurgo de Esparta",
+     "definition": "Legislador casi legendario al que los espartanos atribuían sus leyes.",
+     "explanation": "Las fuentes antiguas no se ponen de acuerdo sobre cuándo vivió, ni siquiera sobre si existió. Se le atribuye gran parte de la constitución espartana: la educación a cargo del Estado y una vida sobria y militar.",
+     "date": {
+      "start": {
+       "year": -900
+      },
+      "end": {
+       "year": -650
+      },
+      "precision": "century",
+      "certainty": "disputed",
+      "display": "entre los s. IX y VII a. C. (fecha y existencia discutidas)"
+     },
+     "fields": {
+      "location": "Esparta",
+      "significance": "Muestra cómo una ciudad justifica sus normas poniéndolas en boca de un fundador."
+     },
+     "examples": [
+      {
+       "text": "La tradición cuenta que reformó la ciudad siguiendo el oráculo de Delfos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Licurgo de Esparta y dónde actuó?",
+       "a": "Entre los s. IX y VII a. C. (fecha y existencia discutidas). Esparta."
+      },
+      {
+       "q": "¿Por qué se duda de Licurgo?",
+       "a": "Porque las fuentes antiguas se contradicen sobre su época y no es seguro que existiera."
+      },
+      {
+       "q": "¿Qué reformas se le atribuyen?",
+       "a": "Que el Estado educara a los jóvenes y que todos llevaran una vida sobria y militar."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Licurgo (Esparta)",
+       "url": "https://es.wikipedia.org/wiki/Licurgo_(Esparta)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-02-sparta-02",
+     "type": "concept",
+     "title": "Ilotas",
+     "definition": "Población sometida que trabajaba la tierra para los espartanos.",
+     "explanation": "Pertenecían al Estado, y muchos venían de Mesenia, la región vecina conquistada. Eran mucho más numerosos que los ciudadanos, y el miedo a que se rebelaran condicionaba la política de la ciudad.",
+     "date": {
+      "start": {
+       "year": -700
+      },
+      "end": {
+       "year": -370
+      },
+      "precision": "century",
+      "certainty": "disputed",
+      "display": "desde el s. VIII–VII a. C."
+     },
+     "fields": {
+      "location": "Laconia y Mesenia",
+      "significance": "Sin su trabajo, los ciudadanos no podrían haberse dedicado a la guerra."
+     },
+     "examples": [
+      {
+       "text": "Cada año, los espartanos les declaraban la guerra de forma solemne."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Ilotas?",
+       "a": "Desde el s. VIII–VII a. C. Laconia y Mesenia."
+      },
+      {
+       "q": "¿Qué hacían los ilotas?",
+       "a": "Cultivar la tierra de los espartanos."
+      },
+      {
+       "q": "¿Por qué marcaban la política de Esparta?",
+       "a": "Porque eran muchos más que los ciudadanos y se temía su rebelión."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Ilota",
+       "url": "https://es.wikipedia.org/wiki/Ilota",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-02-sparta-03",
+     "type": "concept",
+     "title": "Agogé",
+     "definition": "Educación colectiva y obligatoria de los niños espartanos.",
+     "explanation": "Empezaba a los siete años, cuando dejaban la casa familiar, y entrenaba la disciplina, la resistencia y el combate.",
+     "date": {
+      "start": {
+       "year": -700
+      },
+      "end": {
+       "year": -370
+      },
+      "precision": "century",
+      "certainty": "disputed",
+      "display": "desde los s. VIII–VII a. C."
+     },
+     "fields": {
+      "location": "Esparta",
+      "significance": "Convertía a los ciudadanos en soldados profesionales, algo raro en Grecia."
+     },
+     "examples": [
+      {
+       "text": "A los jóvenes se les daba poca comida, y si los pillaban robándola los castigaban por torpes, no por robar."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Agogé?",
+       "a": "Desde los s. VIII–VII a. C. Esparta."
+      },
+      {
+       "q": "¿A qué edad empezaba la agogé?",
+       "a": "A los siete años."
+      },
+      {
+       "q": "¿Qué buscaba formar?",
+       "a": "Soldados disciplinados y resistentes, leales a la ciudad."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Educación espartana",
+       "url": "https://es.wikipedia.org/wiki/Educación_espartana",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-02-sparta-04",
+     "type": "event",
+     "title": "Batalla de Salamina",
+     "definition": "Victoria naval griega sobre la flota persa de Jerjes en el estrecho de Salamina.",
+     "explanation": "El ateniense Temístocles atrajo a los persas a un paso estrecho donde su superioridad en barcos no servía.",
+     "date": {
+      "start": {
+       "year": -480
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "480 a. C."
+     },
+     "fields": {
+      "location": "Golfo Sarónico",
+      "significance": "Dejó al ejército persa sin apoyo por mar y cambió el rumbo de la guerra."
+     },
+     "examples": [
+      {
+       "text": "Esquilo, que vivió la guerra, la contó en su tragedia «Los persas»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Salamina?",
+       "a": "480 a. C. Golfo Sarónico."
+      },
+      {
+       "q": "¿Quién ideó la estrategia griega?",
+       "a": "Temístocles."
+      },
+      {
+       "q": "¿Por qué pelear en un estrecho favorecía a los griegos?",
+       "a": "Porque los barcos persas, más numerosos, no podían maniobrar."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Salamina",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Salamina",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-02-sparta-05",
+     "type": "event",
+     "title": "Batalla de Platea",
+     "definition": "Última gran batalla terrestre de la segunda guerra médica.",
+     "explanation": "Una alianza de ciudades griegas, al mando del espartano Pausanias, venció al ejército que había dejado Jerjes con Mardonio al frente.",
+     "date": {
+      "start": {
+       "year": -479
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "479 a. C."
+     },
+     "fields": {
+      "location": "Beocia",
+      "significance": "Acabó con el intento persa de conquistar Grecia."
+     },
+     "examples": [
+      {
+       "text": "Ese mismo año, los griegos vencieron también en Mícala."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Platea?",
+       "a": "479 a. C. Beocia."
+      },
+      {
+       "q": "¿Quién mandaba a los griegos en Platea?",
+       "a": "El espartano Pausanias."
+      },
+      {
+       "q": "¿Qué consecuencia tuvo?",
+       "a": "Los persas abandonaron la invasión de Grecia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Platea",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Platea",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-02-sparta-06",
+     "type": "event",
+     "title": "Batalla de Leuctra",
+     "definition": "Derrota de Esparta ante Tebas que terminó con su dominio en Grecia.",
+     "explanation": "El tebano Epaminondas concentró sus mejores tropas en un ala en lugar de repartirlas por toda la línea.",
+     "date": {
+      "start": {
+       "year": -371
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "371 a. C."
+     },
+     "fields": {
+      "location": "Beocia",
+      "significance": "Rompió la fama de invencible del ejército espartano."
+     },
+     "examples": [
+      {
+       "text": "En la batalla murió el rey espartano Cleómbroto."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Batalla de Leuctra?",
+       "a": "371 a. C. Beocia."
+      },
+      {
+       "q": "¿Qué general tebano venció a Esparta?",
+       "a": "Epaminondas."
+      },
+      {
+       "q": "¿Qué hizo diferente con sus tropas?",
+       "a": "Reforzó mucho un ala en lugar de repartirlas por igual."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Batalla de Leuctra",
+       "url": "https://es.wikipedia.org/wiki/Batalla_de_Leuctra",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-02-06",
+   "order": 8,
    "title": "Grecia antigua · Alejandro y el helenismo",
    "era": "Grecia antigua",
    "description": "Macedonia conquista Grecia y Persia.",
@@ -1643,7 +1973,7 @@
   },
   {
    "key": "hi-02-thought",
-   "order": 8,
+   "order": 9,
    "title": "Grecia antigua · Pensamiento y ciencia",
    "era": "Grecia antigua",
    "description": "Las preguntas que todavía nos hacemos.",
@@ -1979,7 +2309,7 @@
   },
   {
    "key": "hi-02-culture",
-   "order": 9,
+   "order": 10,
    "title": "Grecia antigua · Mitos, teatro y arte",
    "era": "Grecia antigua",
    "description": "Homero, la tragedia y el Partenón.",
@@ -2308,7 +2638,7 @@
   },
   {
    "key": "hi-03-07",
-   "order": 10,
+   "order": 11,
    "title": "Roma · Monarquía y República",
    "era": "Roma",
    "description": "De la Roma legendaria a la potencia del Mediterráneo.",
@@ -2527,7 +2857,7 @@
   },
   {
    "key": "hi-03-08",
-   "order": 11,
+   "order": 12,
    "title": "Roma · Crisis de la República",
    "era": "Roma",
    "description": "Violencia política, generales y guerras civiles.",
@@ -2739,7 +3069,7 @@
   },
   {
    "key": "hi-03-09",
-   "order": 12,
+   "order": 13,
    "title": "Roma · Imperio y caída de Occidente",
    "era": "Roma",
    "description": "Augusto, el cristianismo y el final de Occidente.",
@@ -2955,7 +3285,7 @@
   },
   {
    "key": "hi-03-life",
-   "order": 13,
+   "order": 14,
    "title": "Roma · Vida y poder en la Roma imperial",
    "era": "Roma",
    "description": "Emperadores, espectáculos y una ciudad enterrada.",
@@ -3283,8 +3613,349 @@
    ]
   },
   {
+   "key": "hi-03-pompeii",
+   "order": 15,
+   "title": "Roma · Pompeya y Herculano",
+   "era": "Roma",
+   "description": "Una ciudad parada en el año 79 y lo que nos sigue contando.",
+   "affinity": [
+    "ancient",
+    "roman",
+    "intellectual"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "03 · Roma",
+    "Pompeya y Herculano"
+   ],
+   "cards": [
+    {
+     "uid": "hi-03-pompeii-01",
+     "type": "event",
+     "title": "Pompeya, colonia romana",
+     "definition": "Sila instaló en Pompeya a veteranos de su ejército y la convirtió en colonia.",
+     "explanation": "La ciudad se había levantado contra Roma en la guerra social. Con la colonia, el latín y las costumbres romanas se impusieron.",
+     "date": {
+      "start": {
+       "year": -80
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "80 a. C."
+     },
+     "fields": {
+      "location": "Bahía de Nápoles",
+      "significance": "Explica por qué la ciudad que vemos hoy es tan romana sin haber nacido romana."
+     },
+     "examples": [
+      {
+       "text": "Sila quería tierras y casas para dos mil soldados retirados."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Pompeya, colonia romana?",
+       "a": "80 a. C. Bahía de Nápoles."
+      },
+      {
+       "q": "¿Quién la convirtió en colonia?",
+       "a": "Sila."
+      },
+      {
+       "q": "¿Era Pompeya romana de origen?",
+       "a": "No: era una ciudad itálica que acabó bajo Roma."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Pompeya",
+       "url": "https://es.wikipedia.org/wiki/Pompeya",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-03-pompeii-02",
+     "type": "person",
+     "title": "Plinio el Viejo",
+     "definition": "Naturalista y almirante romano que murió durante la erupción del Vesubio.",
+     "explanation": "Escribió la «Historia natural», una enciclopedia de lo que se sabía de la naturaleza. Mandaba la flota de Miseno y se acercó en barco a la erupción.",
+     "date": {
+      "start": {
+       "year": 23
+      },
+      "end": {
+       "year": 79
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "23–79"
+     },
+     "fields": {
+      "location": "Roma y bahía de Nápoles",
+      "significance": "Su obra guardó conocimientos de muchos libros antiguos que se han perdido."
+     },
+     "examples": [
+      {
+       "text": "La «Historia natural» tiene 37 libros."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Plinio el Viejo y dónde actuó?",
+       "a": "23–79. Roma y bahía de Nápoles."
+      },
+      {
+       "q": "¿Cómo murió?",
+       "a": "Al acercarse con sus barcos a la erupción del Vesubio."
+      },
+      {
+       "q": "¿Qué gran obra escribió?",
+       "a": "La «Historia natural»."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Plinio el Viejo",
+       "url": "https://es.wikipedia.org/wiki/Plinio_el_Viejo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-03-pompeii-03",
+     "type": "person",
+     "title": "Plinio el Joven",
+     "definition": "Escritor y político romano que vio la erupción desde Miseno.",
+     "explanation": "Contó en dos cartas al historiador Tácito la muerte de su tío y la huida de la gente. Comparó la nube con un pino.",
+     "date": {
+      "start": {
+       "year": 61
+      },
+      "end": {
+       "year": 112
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "display": "c. 61–112"
+     },
+     "fields": {
+      "location": "Roma y bahía de Nápoles",
+      "significance": "Es el relato de un testigo más importante que tenemos de la erupción."
+     },
+     "examples": [
+      {
+       "text": "Las erupciones de ese tipo se llaman hoy «plinianas»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Plinio el Joven y dónde actuó?",
+       "a": "C. 61–112. Roma y bahía de Nápoles."
+      },
+      {
+       "q": "¿A quién escribió sus cartas sobre la erupción?",
+       "a": "Al historiador Tácito."
+      },
+      {
+       "q": "¿Con qué comparó la nube del volcán?",
+       "a": "Con un pino."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Plinio el Joven",
+       "url": "https://es.wikipedia.org/wiki/Plinio_el_Joven",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Erupción del Vesubio en 79",
+       "url": "https://es.wikipedia.org/wiki/Erupción_del_Vesubio_en_79",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-03-pompeii-04",
+     "type": "event",
+     "title": "Primeras excavaciones de Pompeya",
+     "definition": "Se empezó a desenterrar la ciudad por orden del rey Carlos de Nápoles, el futuro Carlos III de España.",
+     "explanation": "El ingeniero español Roque Joaquín de Alcubierre había empezado diez años antes en Herculano.",
+     "date": {
+      "start": {
+       "year": 1748
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1748"
+     },
+     "fields": {
+      "location": "Reino de Nápoles",
+      "significance": "Los hallazgos pusieron de moda la Antigüedad y alimentaron el arte neoclásico."
+     },
+     "examples": [
+      {
+       "text": "Al principio se buscaban sobre todo objetos valiosos para la colección del rey."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Primeras excavaciones de Pompeya?",
+       "a": "1748. Reino de Nápoles."
+      },
+      {
+       "q": "¿Qué futuro rey de España impulsó las excavaciones?",
+       "a": "Carlos III, entonces rey de Nápoles."
+      },
+      {
+       "q": "¿Qué ciudad se había empezado a excavar antes?",
+       "a": "Herculano."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Pompeya",
+       "url": "https://es.wikipedia.org/wiki/Pompeya",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Roque Joaquín de Alcubierre",
+       "url": "https://es.wikipedia.org/wiki/Roque_Joaquín_de_Alcubierre",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-03-pompeii-05",
+     "type": "person",
+     "title": "Giuseppe Fiorelli",
+     "definition": "Arqueólogo italiano que ordenó la excavación de Pompeya.",
+     "explanation": "Dividió la ciudad en regiones y manzanas y hacía excavar las casas de arriba abajo, anotando cada hallazgo.",
+     "date": {
+      "start": {
+       "year": 1823
+      },
+      "end": {
+       "year": 1896
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1823–1896"
+     },
+     "fields": {
+      "location": "Nápoles",
+      "significance": "Convirtió la búsqueda de tesoros en arqueología."
+     },
+     "examples": [
+      {
+       "text": "Llenó de yeso los huecos que dejaron los cuerpos en la ceniza y recuperó así su forma."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Giuseppe Fiorelli y dónde actuó?",
+       "a": "1823–1896. Nápoles."
+      },
+      {
+       "q": "¿Cómo se hicieron los moldes de los cuerpos?",
+       "a": "Vertiendo yeso en los huecos que dejaron en la ceniza."
+      },
+      {
+       "q": "¿Qué cambió en la forma de excavar?",
+       "a": "Se excavaba de arriba abajo, anotando cada hallazgo y su lugar."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Giuseppe Fiorelli",
+       "url": "https://es.wikipedia.org/wiki/Giuseppe_Fiorelli",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-03-pompeii-06",
+     "type": "concept",
+     "title": "Villa de los Papiros",
+     "definition": "Casa de lujo de Herculano donde apareció una biblioteca carbonizada.",
+     "explanation": "El calor quemó los rollos y a la vez los conservó. Muchos son textos de filosofía epicúrea, en especial de Filodemo.",
+     "date": {
+      "start": {
+       "year": -50
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "display": "s. I a. C."
+     },
+     "fields": {
+      "location": "Herculano",
+      "significance": "Es la única biblioteca de la Antigüedad clásica que ha sobrevivido."
+     },
+     "examples": [
+      {
+       "text": "Algunos rollos se desenrollaron. Los que siguen cerrados se intentan leer con escáneres, sin abrirlos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Villa de los Papiros?",
+       "a": "S. I a. C. Herculano."
+      },
+      {
+       "q": "¿Qué se encontró en ella?",
+       "a": "Una biblioteca de rollos de papiro carbonizados."
+      },
+      {
+       "q": "¿De qué tratan muchos de los textos?",
+       "a": "De filosofía epicúrea."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Villa de los Papiros",
+       "url": "https://es.wikipedia.org/wiki/Villa_de_los_Papiros",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
    "key": "hi-03-hispania",
-   "order": 14,
+   "order": 16,
    "title": "Roma · Hispania romana",
    "era": "Roma",
    "description": "Dos siglos de conquista y una huella duradera.",
@@ -3617,7 +4288,7 @@
   },
   {
    "key": "hi-04-10",
-   "order": 15,
+   "order": 17,
    "title": "Alta Edad Media · Reinos germánicos y Carlomagno",
    "era": "Alta Edad Media",
    "description": "Del fin de Roma a los nuevos reinos.",
@@ -3829,7 +4500,7 @@
   },
   {
    "key": "hi-04-11",
-   "order": 16,
+   "order": 18,
    "title": "Alta Edad Media · Bizancio",
    "era": "Alta Edad Media",
    "description": "El Imperio romano de Oriente.",
@@ -4045,7 +4716,7 @@
   },
   {
    "key": "hi-04-12",
-   "order": 17,
+   "order": 19,
    "title": "Alta Edad Media · Islam y al-Ándalus",
    "era": "Alta Edad Media",
    "description": "La expansión del islam y la península.",
@@ -4256,7 +4927,7 @@
   },
   {
    "key": "hi-04-vikings",
-   "order": 18,
+   "order": 20,
    "title": "Alta Edad Media · Vikingos y nuevos reinos",
    "era": "Alta Edad Media",
    "description": "Navegantes, colonos y conquistadores.",
@@ -4581,7 +5252,7 @@
   },
   {
    "key": "hi-04-visigoths",
-   "order": 19,
+   "order": 21,
    "title": "Alta Edad Media · Hispania visigoda y al-Ándalus",
    "era": "Alta Edad Media",
    "description": "De Toledo a Córdoba.",
@@ -4914,7 +5585,7 @@
   },
   {
    "key": "hi-05-13",
-   "order": 20,
+   "order": 22,
    "title": "Plena y Baja Edad Media · Feudalismo y cruzadas",
    "era": "Plena y Baja Edad Media",
    "description": "Señores, vasallos y cruzadas.",
@@ -5129,7 +5800,7 @@
   },
   {
    "key": "hi-05-14",
-   "order": 21,
+   "order": 23,
    "title": "Plena y Baja Edad Media · Reinos cristianos peninsulares",
    "era": "Plena y Baja Edad Media",
    "description": "De las taifas a la unión de Castilla y Aragón.",
@@ -5342,7 +6013,7 @@
   },
   {
    "key": "hi-05-15",
-   "order": 22,
+   "order": 24,
    "title": "Plena y Baja Edad Media · La crisis del siglo XIV",
    "era": "Plena y Baja Edad Media",
    "description": "Peste, guerra y cisma.",
@@ -5565,7 +6236,7 @@
   },
   {
    "key": "hi-05-cities",
-   "order": 23,
+   "order": 25,
    "title": "Plena y Baja Edad Media · Ciudades, universidades y catedrales",
    "era": "Plena y Baja Edad Media",
    "description": "La Europa que despierta.",
@@ -5903,8 +6574,353 @@
    ]
   },
   {
+   "key": "hi-05-cathedrals",
+   "order": 26,
+   "title": "Plena y Baja Edad Media · Del románico al gótico",
+   "era": "Plena y Baja Edad Media",
+   "description": "Cómo se levantaban las catedrales y quién las pagaba.",
+   "affinity": [
+    "medieval",
+    "european",
+    "spanish",
+    "intellectual"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "05 · Plena y Baja Edad Media",
+    "Del románico al gótico"
+   ],
+   "cards": [
+    {
+     "uid": "hi-05-cathedrals-01",
+     "type": "concept",
+     "title": "Arte románico",
+     "definition": "Estilo de iglesias de muros gruesos, arcos de medio punto y bóvedas de piedra.",
+     "explanation": "Se extendió por Europa con los monasterios y los caminos de peregrinación. Los capiteles y las portadas enseñaban escenas de la Biblia.",
+     "date": {
+      "start": {
+       "year": 1001
+      },
+      "end": {
+       "year": 1200
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "display": "s. XI–XII"
+     },
+     "fields": {
+      "location": "Europa occidental",
+      "significance": "Fue el primer gran estilo común de la Europa cristiana medieval."
+     },
+     "examples": [
+      {
+       "text": "Las iglesias del valle de Boí, en Lérida, son Patrimonio de la Humanidad."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Arte románico?",
+       "a": "S. XI–XII. Europa occidental."
+      },
+      {
+       "q": "¿Qué forma tiene el arco románico?",
+       "a": "De medio punto: un semicírculo."
+      },
+      {
+       "q": "¿Cómo se difundió el estilo?",
+       "a": "Con los monasterios y las rutas de peregrinación."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Arquitectura románica",
+       "url": "https://es.wikipedia.org/wiki/Arquitectura_románica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Iglesias románicas del Valle de Bohí",
+       "url": "https://es.wikipedia.org/wiki/Iglesias_románicas_del_Valle_de_Bohí",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-05-cathedrals-02",
+     "type": "person",
+     "title": "Suger",
+     "definition": "Abad de Saint-Denis que reformó su iglesia y abrió el camino al gótico.",
+     "explanation": "Fue consejero de los reyes Luis VI y Luis VII. Quería una iglesia llena de luz, porque veía en ella un camino hacia Dios.",
+     "date": {
+      "start": {
+       "year": 1081
+      },
+      "end": {
+       "year": 1151
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "display": "c. 1081–1151"
+     },
+     "fields": {
+      "location": "Saint-Denis, cerca de París",
+      "significance": "La cabecera de Saint-Denis se considera el inicio de la arquitectura gótica."
+     },
+     "examples": [
+      {
+       "text": "La nueva cabecera se consagró en 1144."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Suger y dónde actuó?",
+       "a": "C. 1081–1151. Saint-Denis, cerca de París."
+      },
+      {
+       "q": "¿Qué iglesia reformó?",
+       "a": "La abadía de Saint-Denis."
+      },
+      {
+       "q": "¿Por qué daba tanta importancia a la luz?",
+       "a": "Porque la entendía como un camino hacia Dios."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Suger",
+       "url": "https://es.wikipedia.org/wiki/Suger",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Basílica de Saint-Denis",
+       "url": "https://es.wikipedia.org/wiki/Basílica_de_Saint-Denis",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-05-cathedrals-03",
+     "type": "concept",
+     "title": "Arbotante",
+     "definition": "Arco exterior que lleva el empuje de la bóveda hasta un contrafuerte separado del muro.",
+     "explanation": "Con él, la pared ya no tiene que resistir ese empuje y puede abrirse en grandes ventanales.",
+     "date": {
+      "start": {
+       "year": 1150
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "display": "s. XII"
+     },
+     "fields": {
+      "location": "Francia",
+      "significance": "Hizo posibles los muros de vidrio de las catedrales góticas."
+     },
+     "examples": [
+      {
+       "text": "En Notre Dame de París se ven alrededor de la cabecera."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Arbotante?",
+       "a": "S. XII. Francia."
+      },
+      {
+       "q": "¿Qué hace un arbotante?",
+       "a": "Lleva el empuje de la bóveda a un contrafuerte exterior."
+      },
+      {
+       "q": "¿Qué permite dentro del edificio?",
+       "a": "Abrir grandes ventanales, porque el muro ya no tiene que resistir el empuje."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Arbotante",
+       "url": "https://es.wikipedia.org/wiki/Arbotante",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-05-cathedrals-04",
+     "type": "event",
+     "title": "Construcción de Notre Dame de París",
+     "definition": "Catedral gótica levantada en la isla de la Cité.",
+     "explanation": "La impulsó el obispo Maurice de Sully y las obras duraron casi dos siglos.",
+     "date": {
+      "start": {
+       "year": 1163
+      },
+      "end": {
+       "year": 1345
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1163–1345"
+     },
+     "fields": {
+      "location": "París",
+      "significance": "Es uno de los edificios góticos más conocidos y símbolo de París."
+     },
+     "examples": [
+      {
+       "text": "Un incendio destruyó su aguja y gran parte del tejado en 2019. Reabrió en diciembre de 2024."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Construcción de Notre Dame de París?",
+       "a": "1163–1345. París."
+      },
+      {
+       "q": "¿Cuánto se tardó en construirla?",
+       "a": "Casi dos siglos, de 1163 a 1345."
+      },
+      {
+       "q": "¿Qué ocurrió en 2019?",
+       "a": "Un incendio destruyó la aguja y gran parte del tejado."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Catedral de Notre Dame de París",
+       "url": "https://es.wikipedia.org/wiki/Catedral_de_Notre_Dame_de_París",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-05-cathedrals-05",
+     "type": "event",
+     "title": "Pórtico de la Gloria",
+     "definition": "Portada esculpida por el maestro Mateo en la catedral de Santiago de Compostela.",
+     "explanation": "Muestra a Cristo rodeado de apóstoles, profetas y ancianos músicos, con rostros muy expresivos.",
+     "date": {
+      "start": {
+       "year": 1168
+      },
+      "end": {
+       "year": 1188
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1168–1188"
+     },
+     "fields": {
+      "location": "Santiago de Compostela",
+      "significance": "Es una de las cumbres de la escultura románica y anuncia ya el gótico."
+     },
+     "examples": [
+      {
+       "text": "El profeta Daniel aparece sonriendo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Pórtico de la Gloria?",
+       "a": "1168–1188. Santiago de Compostela."
+      },
+      {
+       "q": "¿Quién lo hizo?",
+       "a": "El maestro Mateo y su taller."
+      },
+      {
+       "q": "¿En qué catedral está?",
+       "a": "En la de Santiago de Compostela."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Pórtico de la Gloria",
+       "url": "https://es.wikipedia.org/wiki/Pórtico_de_la_Gloria",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-05-cathedrals-06",
+     "type": "event",
+     "title": "Primera piedra de la catedral de Burgos",
+     "definition": "Comienzo de la catedral de Burgos, de estilo gótico francés.",
+     "explanation": "La impulsaron el rey Fernando III y el obispo Mauricio, que había viajado por Europa.",
+     "date": {
+      "start": {
+       "year": 1221
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1221"
+     },
+     "fields": {
+      "location": "Castilla",
+      "significance": "Junto con Toledo y León, trajo a la Corona de Castilla el gótico de las grandes catedrales francesas."
+     },
+     "examples": [
+      {
+       "text": "Las agujas de la fachada son del siglo XV, obra de Juan de Colonia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Primera piedra de la catedral de Burgos?",
+       "a": "1221. Castilla."
+      },
+      {
+       "q": "¿Qué rey y qué obispo la impulsaron?",
+       "a": "Fernando III y el obispo Mauricio."
+      },
+      {
+       "q": "¿De dónde venía el modelo?",
+       "a": "De las catedrales góticas francesas."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Catedral de Burgos",
+       "url": "https://es.wikipedia.org/wiki/Catedral_de_Burgos",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
    "key": "hi-05-mongols",
-   "order": 24,
+   "order": 27,
    "title": "Plena y Baja Edad Media · Mongoles y grandes viajeros",
    "era": "Plena y Baja Edad Media",
    "description": "Cuando Asia y Europa se conectaron.",
@@ -6240,7 +7256,7 @@
   },
   {
    "key": "hi-06-16",
-   "order": 25,
+   "order": 28,
    "title": "Edad Moderna (1450–1600) · Renacimiento e imprenta",
    "era": "Edad Moderna (1450–1600)",
    "description": "Humanismo, arte e imprenta.",
@@ -6453,7 +7469,7 @@
   },
   {
    "key": "hi-06-17",
-   "order": 26,
+   "order": 29,
    "title": "Edad Moderna (1450–1600) · Reforma y Contrarreforma",
    "era": "Edad Moderna (1450–1600)",
    "description": "La ruptura religiosa de Europa.",
@@ -6662,7 +7678,7 @@
   },
   {
    "key": "hi-06-18",
-   "order": 27,
+   "order": 30,
    "title": "Edad Moderna (1450–1600) · Descubrimientos y Monarquía Hispánica",
    "era": "Edad Moderna (1450–1600)",
    "description": "Colón, Tordesillas y el imperio de Carlos V.",
@@ -6881,7 +7897,7 @@
   },
   {
    "key": "hi-06-conquest",
-   "order": 28,
+   "order": 31,
    "title": "Edad Moderna (1450–1600) · Conquista de América",
    "era": "Edad Moderna (1450–1600)",
    "description": "Dos imperios que caen y un debate que empieza.",
@@ -7215,7 +8231,7 @@
   },
   {
    "key": "hi-06-ottomans",
-   "order": 29,
+   "order": 32,
    "title": "Edad Moderna (1450–1600) · Otomanos, Mediterráneo y Felipe II",
    "era": "Edad Moderna (1450–1600)",
    "description": "Dos imperios frente a frente.",
@@ -7550,7 +8566,7 @@
   },
   {
    "key": "hi-07-19",
-   "order": 30,
+   "order": 33,
    "title": "Edad Moderna (1600–1789) · Guerra de los Treinta Años y Westfalia",
    "era": "Edad Moderna (1600–1789)",
    "description": "La gran guerra europea del siglo XVII.",
@@ -7762,7 +8778,7 @@
   },
   {
    "key": "hi-07-20",
-   "order": 31,
+   "order": 34,
    "title": "Edad Moderna (1600–1789) · Revolución científica",
    "era": "Edad Moderna (1600–1789)",
    "description": "Copérnico, Kepler, Galileo y Newton.",
@@ -7972,7 +8988,7 @@
   },
   {
    "key": "hi-07-21",
-   "order": 32,
+   "order": 35,
    "title": "Edad Moderna (1600–1789) · Ilustración y absolutismo",
    "era": "Edad Moderna (1600–1789)",
    "description": "El Rey Sol, los Borbones y la razón.",
@@ -8190,7 +9206,7 @@
   },
   {
    "key": "hi-07-golden",
-   "order": 33,
+   "order": 36,
    "title": "Edad Moderna (1600–1789) · Siglo de Oro español",
    "era": "Edad Moderna (1600–1789)",
    "description": "Genio en las letras y crisis en el imperio.",
@@ -8523,7 +9539,7 @@
   },
   {
    "key": "hi-07-trade",
-   "order": 34,
+   "order": 37,
    "title": "Edad Moderna (1600–1789) · Comercio, esclavitud e imperios",
    "era": "Edad Moderna (1600–1789)",
    "description": "Compañías, burbujas y personas vendidas.",
@@ -8857,7 +9873,7 @@
   },
   {
    "key": "hi-08-22",
-   "order": 35,
+   "order": 38,
    "title": "Era de las revoluciones · Independencia de Estados Unidos",
    "era": "Era de las revoluciones",
    "description": "Las trece colonias se independizan.",
@@ -9072,7 +10088,7 @@
   },
   {
    "key": "hi-08-23",
-   "order": 36,
+   "order": 39,
    "title": "Era de las revoluciones · Revolución francesa y Napoleón",
    "era": "Era de las revoluciones",
    "description": "Del fin del Antiguo Régimen a Waterloo.",
@@ -9286,7 +10302,7 @@
   },
   {
    "key": "hi-08-24",
-   "order": 37,
+   "order": 40,
    "title": "Era de las revoluciones · España, Hispanoamérica y liberalismo",
    "era": "Era de las revoluciones",
    "description": "Cádiz, las independencias y 1848.",
@@ -9498,7 +10514,7 @@
   },
   {
    "key": "hi-08-haiti",
-   "order": 38,
+   "order": 41,
    "title": "Era de las revoluciones · Esclavitud, abolición y derechos",
    "era": "Era de las revoluciones",
    "description": "La libertad que no incluía a todos.",
@@ -9840,7 +10856,7 @@
   },
   {
    "key": "hi-08-culture",
-   "order": 39,
+   "order": 42,
    "title": "Era de las revoluciones · Ideas y arte en tiempos de cambio",
    "era": "Era de las revoluciones",
    "description": "Economía, romanticismo y pinceles.",
@@ -10182,7 +11198,7 @@
   },
   {
    "key": "hi-09-25",
-   "order": 40,
+   "order": 43,
    "title": "Siglo XIX · Revolución industrial",
    "era": "Siglo XIX",
    "description": "Vapor, fábricas y movimiento obrero.",
@@ -10389,7 +11405,7 @@
   },
   {
    "key": "hi-09-26",
-   "order": 41,
+   "order": 44,
    "title": "Siglo XIX · Nacionalismos y unificaciones",
    "era": "Siglo XIX",
    "description": "Nacen Italia y Alemania.",
@@ -10604,7 +11620,7 @@
   },
   {
    "key": "hi-09-27",
-   "order": 42,
+   "order": 45,
    "title": "Siglo XIX · Imperialismo",
    "era": "Siglo XIX",
    "description": "El reparto del mundo.",
@@ -10817,7 +11833,7 @@
   },
   {
    "key": "hi-09-science",
-   "order": 43,
+   "order": 46,
    "title": "Siglo XIX · Ciencia y técnica",
    "era": "Siglo XIX",
    "description": "Los inventos que encogieron el mundo.",
@@ -11156,7 +12172,7 @@
   },
   {
    "key": "hi-09-usa",
-   "order": 44,
+   "order": 47,
    "title": "Siglo XIX · Estados Unidos: expansión y guerra",
    "era": "Siglo XIX",
    "description": "Un país que crece y se parte.",
@@ -11489,7 +12505,7 @@
   },
   {
    "key": "hi-09-spain",
-   "order": 45,
+   "order": 48,
    "title": "Siglo XIX · España en el siglo XIX",
    "era": "Siglo XIX",
    "description": "Guerras civiles, repúblicas y el fin del imperio.",
@@ -11823,7 +12839,7 @@
   },
   {
    "key": "hi-10-28",
-   "order": 46,
+   "order": 49,
    "title": "Siglo XX (1914–1945) · Primera Guerra Mundial",
    "era": "Siglo XX (1914–1945)",
    "description": "La Gran Guerra.",
@@ -12039,7 +13055,7 @@
   },
   {
    "key": "hi-10-29",
-   "order": 47,
+   "order": 50,
    "title": "Siglo XX (1914–1945) · Entreguerras",
    "era": "Siglo XX (1914–1945)",
    "description": "Revoluciones, fascismos y crisis.",
@@ -12267,7 +13283,7 @@
   },
   {
    "key": "hi-10-30",
-   "order": 48,
+   "order": 51,
    "title": "Siglo XX (1914–1945) · Segunda Guerra Mundial",
    "era": "Siglo XX (1914–1945)",
    "description": "La guerra total.",
@@ -12484,8 +13500,347 @@
    ]
   },
   {
+   "key": "hi-10-atomic",
+   "order": 52,
+   "title": "Siglo XX (1914–1945) · La bomba atómica",
+   "era": "Siglo XX (1914–1945)",
+   "description": "De una carta de Einstein al miedo nuclear.",
+   "affinity": [
+    "contemporary",
+    "military",
+    "intellectual",
+    "world"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "10 · Siglo XX (1914–1945)",
+    "La bomba atómica"
+   ],
+   "cards": [
+    {
+     "uid": "hi-10-atomic-01",
+     "type": "event",
+     "title": "Carta de Einstein a Roosevelt",
+     "definition": "Aviso al presidente de Estados Unidos de que Alemania podía fabricar una bomba de uranio.",
+     "explanation": "La escribió sobre todo el físico Leó Szilárd, que pidió a Einstein su firma para que la tomaran en serio.",
+     "date": {
+      "start": {
+       "year": 1939,
+       "month": 8,
+       "day": 2
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "2 de agosto de 1939"
+     },
+     "fields": {
+      "location": "Estados Unidos",
+      "significance": "Llevó al gobierno a crear un comité del uranio, el primer paso hacia la bomba."
+     },
+     "examples": [
+      {
+       "text": "Einstein no participó después en el proyecto."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Carta de Einstein a Roosevelt?",
+       "a": "2 de agosto de 1939. Estados Unidos."
+      },
+      {
+       "q": "¿Quién redactó la carta?",
+       "a": "Leó Szilárd, con otros físicos."
+      },
+      {
+       "q": "¿De qué avisaba?",
+       "a": "De que la Alemania nazi podía desarrollar una bomba atómica."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Carta Einstein-Szilárd",
+       "url": "https://es.wikipedia.org/wiki/Carta_Einstein-Szilárd",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-10-atomic-02",
+     "type": "event",
+     "title": "Proyecto Manhattan",
+     "definition": "Programa secreto de Estados Unidos, con apoyo británico y canadiense, para fabricar la bomba atómica.",
+     "explanation": "Lo dirigió el general Leslie Groves. Tuvo tres sedes principales: Los Álamos, Oak Ridge y Hanford.",
+     "date": {
+      "start": {
+       "year": 1942
+      },
+      "end": {
+       "year": 1946
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1942–1946"
+     },
+     "fields": {
+      "location": "Estados Unidos",
+      "significance": "Unió ciencia, industria y ejército a una escala nunca vista."
+     },
+     "examples": [
+      {
+       "text": "Llegó a tener más de 130.000 empleados."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Proyecto Manhattan?",
+       "a": "1942–1946. Estados Unidos."
+      },
+      {
+       "q": "¿Quién lo dirigía por parte del ejército?",
+       "a": "El general Leslie Groves."
+      },
+      {
+       "q": "¿En qué laboratorio se diseñó la bomba?",
+       "a": "En Los Álamos, en Nuevo México."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Proyecto Manhattan",
+       "url": "https://es.wikipedia.org/wiki/Proyecto_Manhattan",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-10-atomic-03",
+     "type": "person",
+     "title": "Robert Oppenheimer",
+     "definition": "Físico estadounidense que dirigió el laboratorio de Los Álamos.",
+     "explanation": "Después de la guerra pidió control internacional de la energía nuclear y se opuso a la bomba de hidrógeno. En 1954 le retiraron el acceso a los secretos oficiales.",
+     "date": {
+      "start": {
+       "year": 1904
+      },
+      "end": {
+       "year": 1967
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1904–1967"
+     },
+     "fields": {
+      "location": "Estados Unidos",
+      "significance": "Representa la pregunta de qué responsabilidad tiene un científico sobre lo que crea."
+     },
+     "examples": [
+      {
+       "text": "Contó que, al ver la primera explosión, recordó un verso del «Bhagavad-gītā»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Robert Oppenheimer y dónde actuó?",
+       "a": "1904–1967. Estados Unidos."
+      },
+      {
+       "q": "¿Qué laboratorio dirigió?",
+       "a": "El de Los Álamos."
+      },
+      {
+       "q": "¿Qué le pasó en 1954?",
+       "a": "Le retiraron la acreditación de seguridad por sus posturas y relaciones."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Robert Oppenheimer",
+       "url": "https://es.wikipedia.org/wiki/Robert_Oppenheimer",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-10-atomic-04",
+     "type": "event",
+     "title": "Prueba Trinity",
+     "definition": "Primera explosión de una bomba nuclear de la historia.",
+     "explanation": "Se probó una bomba de plutonio, del mismo tipo que la lanzada sobre Nagasaki tres semanas después.",
+     "date": {
+      "start": {
+       "year": 1945,
+       "month": 7,
+       "day": 16
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "16 de julio de 1945"
+     },
+     "fields": {
+      "location": "Desierto de Nuevo México",
+      "significance": "Marca el comienzo de la era nuclear."
+     },
+     "examples": [
+      {
+       "text": "El calor fundió la arena y formó un vidrio verdoso llamado trinitita."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Prueba Trinity?",
+       "a": "16 de julio de 1945. Desierto de Nuevo México."
+      },
+      {
+       "q": "¿Qué tipo de bomba se probó?",
+       "a": "Una de plutonio, como la de Nagasaki."
+      },
+      {
+       "q": "¿Qué es la trinitita?",
+       "a": "El vidrio que se formó al fundirse la arena del desierto."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Prueba Trinity",
+       "url": "https://es.wikipedia.org/wiki/Prueba_Trinity",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-10-atomic-05",
+     "type": "concept",
+     "title": "Hibakusha",
+     "definition": "Nombre japonés de los supervivientes de las bombas atómicas.",
+     "explanation": "Muchos sufrieron cáncer y otras enfermedades por la radiación, y también rechazo social, porque mucha gente no entendía qué les pasaba.",
+     "date": {
+      "start": {
+       "year": 1945
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1945"
+     },
+     "fields": {
+      "location": "Hiroshima y Nagasaki",
+      "significance": "Su testimonio impulsó el movimiento contra las armas nucleares."
+     },
+     "examples": [
+      {
+       "text": "Nihon Hidankyo, la asociación que los reúne, ganó el Nobel de la Paz en 2024."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Hibakusha?",
+       "a": "1945. Hiroshima y Nagasaki."
+      },
+      {
+       "q": "¿A quiénes se llama hibakusha?",
+       "a": "A los supervivientes de Hiroshima y Nagasaki."
+      },
+      {
+       "q": "Además de la enfermedad, ¿qué sufrieron?",
+       "a": "Discriminación, por miedo y desconocimiento sobre la radiación."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Hibakusha",
+       "url": "https://es.wikipedia.org/wiki/Hibakusha",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Nihon Hidankyo",
+       "url": "https://es.wikipedia.org/wiki/Nihon_Hidankyo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-10-atomic-06",
+     "type": "event",
+     "title": "Tratado de No Proliferación Nuclear",
+     "definition": "Acuerdo para que no haya más países con armas nucleares.",
+     "explanation": "Solo reconoce como potencias nucleares a cinco Estados, que se comprometen a negociar el desarme. Entró en vigor en 1970.",
+     "date": {
+      "start": {
+       "year": 1968,
+       "month": 7,
+       "day": 1
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "1 de julio de 1968"
+     },
+     "fields": {
+      "location": "Firmado en Londres, Moscú y Washington",
+      "significance": "Es la base del control de las armas nucleares hasta hoy."
+     },
+     "examples": [
+      {
+       "text": "La India, Pakistán e Israel no lo han firmado, y Corea del Norte se retiró."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Tratado de No Proliferación Nuclear?",
+       "a": "1 de julio de 1968. Firmado en Londres, Moscú y Washington."
+      },
+      {
+       "q": "¿Cuántas potencias nucleares reconoce?",
+       "a": "Cinco: Estados Unidos, Rusia, Reino Unido, Francia y China."
+      },
+      {
+       "q": "¿Qué se comprometen a hacer?",
+       "a": "A negociar el desarme y no extender esas armas a otros países."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Tratado de No Proliferación Nuclear",
+       "url": "https://es.wikipedia.org/wiki/Tratado_de_No_Proliferación_Nuclear",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
    "key": "hi-10-civil-war",
-   "order": 49,
+   "order": 53,
    "title": "Siglo XX (1914–1945) · República y guerra civil española",
    "era": "Siglo XX (1914–1945)",
    "description": "De la esperanza de 1931 a la dictadura.",
@@ -12822,7 +14177,7 @@
   },
   {
    "key": "hi-10-holocaust",
-   "order": 50,
+   "order": 54,
    "title": "Siglo XX (1914–1945) · Nazismo y Holocausto",
    "era": "Siglo XX (1914–1945)",
    "description": "Cómo una democracia llegó al genocidio.",
@@ -13159,8 +14514,350 @@
    ]
   },
   {
+   "key": "hi-10-camps",
+   "order": 55,
+   "title": "Siglo XX (1914–1945) · Los campos nazis",
+   "era": "Siglo XX (1914–1945)",
+   "description": "Quiénes estuvieron en ellos, también los republicanos españoles.",
+   "affinity": [
+    "contemporary",
+    "political",
+    "spanish",
+    "european"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "10 · Siglo XX (1914–1945)",
+    "Los campos nazis"
+   ],
+   "cards": [
+    {
+     "uid": "hi-10-camps-01",
+     "type": "concept",
+     "title": "Auschwitz",
+     "definition": "El mayor complejo de campos de concentración y exterminio nazi, en la Polonia ocupada.",
+     "explanation": "Reunía un campo de concentración, uno de exterminio en Birkenau y uno de trabajo en Monowitz. Fue liberado por el Ejército Rojo el 27 de enero de 1945.",
+     "date": {
+      "start": {
+       "year": 1940
+      },
+      "end": {
+       "year": 1945
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1940–1945"
+     },
+     "fields": {
+      "location": "Polonia ocupada",
+      "significance": "Murieron allí más de un millón de personas, la gran mayoría judías."
+     },
+     "examples": [
+      {
+       "text": "En la entrada se leía «Arbeit macht frei», «el trabajo libera»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Auschwitz?",
+       "a": "1940–1945. Polonia ocupada."
+      },
+      {
+       "q": "¿Qué parte del complejo era el campo de exterminio?",
+       "a": "Auschwitz II-Birkenau."
+      },
+      {
+       "q": "¿Quién lo liberó y cuándo?",
+       "a": "El Ejército Rojo, el 27 de enero de 1945."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Campo de concentración de Auschwitz",
+       "url": "https://es.wikipedia.org/wiki/Campo_de_concentración_de_Auschwitz",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-10-camps-02",
+     "type": "concept",
+     "title": "Mauthausen",
+     "definition": "Campo de concentración nazi en Austria donde se deportó a la mayoría de los republicanos españoles.",
+     "explanation": "Los presos trabajaban en una cantera de granito y la subían por una escalera de 186 peldaños.",
+     "date": {
+      "start": {
+       "year": 1938
+      },
+      "end": {
+       "year": 1945
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1938–1945"
+     },
+     "fields": {
+      "location": "Austria",
+      "significance": "Es el lugar central de la memoria de la deportación española."
+     },
+     "examples": [
+      {
+       "text": "Allí y en sus subcampos, como Gusen, murieron más de 4.000 españoles."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Mauthausen?",
+       "a": "1938–1945. Austria."
+      },
+      {
+       "q": "¿Por qué es importante para la historia de España?",
+       "a": "Porque allí enviaron a la mayoría de los republicanos deportados."
+      },
+      {
+       "q": "¿En qué trabajaban los presos?",
+       "a": "En una cantera de granito."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Campo de concentración de Mauthausen-Gusen",
+       "url": "https://es.wikipedia.org/wiki/Campo_de_concentración_de_Mauthausen-Gusen",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-10-camps-03",
+     "type": "concept",
+     "title": "Ravensbrück",
+     "definition": "Campo de concentración nazi construido para mujeres, a 90 kilómetros de Berlín.",
+     "explanation": "Hubo presas de toda Europa, la mayoría políticas. Las obligaban a trabajar para empresas como Siemens y se hicieron experimentos médicos con prisioneras.",
+     "date": {
+      "start": {
+       "year": 1939
+      },
+      "end": {
+       "year": 1945
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1939–1945"
+     },
+     "fields": {
+      "location": "Norte de Berlín",
+      "significance": "Recuerda que la persecución y la resistencia también fueron de mujeres."
+     },
+     "examples": [
+      {
+       "text": "La catalana Neus Català sobrevivió y dedicó su vida a contarlo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Ravensbrück?",
+       "a": "1939–1945. Norte de Berlín."
+      },
+      {
+       "q": "¿Para quiénes se construyó?",
+       "a": "Para mujeres."
+      },
+      {
+       "q": "¿Qué superviviente catalana dio testimonio?",
+       "a": "Neus Català."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Campo de concentración de Ravensbrück",
+       "url": "https://es.wikipedia.org/wiki/Campo_de_concentración_de_Ravensbrück",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Neus Català",
+       "url": "https://es.wikipedia.org/wiki/Neus_Català",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-10-camps-04",
+     "type": "concept",
+     "title": "Porraimos",
+     "definition": "Persecución y asesinato del pueblo gitano por el régimen nazi.",
+     "explanation": "También se le llama Samudaripen. No hay una cifra segura: muchas estimaciones van de 220.000 a 500.000 víctimas.",
+     "date": {
+      "start": {
+       "year": 1935
+      },
+      "end": {
+       "year": 1945
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1935–1945"
+     },
+     "fields": {
+      "location": "Europa ocupada",
+      "significance": "Quedó al margen de la memoria del Holocausto durante décadas."
+     },
+     "examples": [
+      {
+       "text": "En 2015 el Parlamento Europeo eligió el 2 de agosto como día de su recuerdo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Porraimos?",
+       "a": "1935–1945. Europa ocupada."
+      },
+      {
+       "q": "¿A qué pueblo se refiere?",
+       "a": "Al pueblo gitano."
+      },
+      {
+       "q": "¿Qué día se recuerda en Europa?",
+       "a": "El 2 de agosto."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Porraimos",
+       "url": "https://es.wikipedia.org/wiki/Porraimos",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-10-camps-05",
+     "type": "person",
+     "title": "Francesc Boix",
+     "definition": "Fotógrafo catalán, preso en Mauthausen, que salvó pruebas de los crímenes nazis.",
+     "explanation": "Trabajaba en el laboratorio de fotos del campo. Allí consiguió ocultar un gran número de negativos.",
+     "date": {
+      "start": {
+       "year": 1920
+      },
+      "end": {
+       "year": 1951
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1920–1951"
+     },
+     "fields": {
+      "location": "Barcelona, Mauthausen y París",
+      "significance": "Declaró como testigo en los juicios de Núremberg y en los de Dachau."
+     },
+     "examples": [
+      {
+       "text": "Sus fotos demostraron que altos cargos nazis habían visitado el campo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Francesc Boix y dónde actuó?",
+       "a": "1920–1951. Barcelona, Mauthausen y París."
+      },
+      {
+       "q": "¿Qué salvó del campo?",
+       "a": "Negativos de fotos que probaban lo que ocurría allí."
+      },
+      {
+       "q": "¿Dónde declaró como testigo?",
+       "a": "En los juicios de Núremberg."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Francisco Boix",
+       "url": "https://es.wikipedia.org/wiki/Francisco_Boix",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-10-camps-06",
+     "type": "event",
+     "title": "Juicio de Adolf Eichmann",
+     "definition": "Proceso en Jerusalén a uno de los organizadores de la deportación de los judíos.",
+     "explanation": "Agentes israelíes lo habían capturado en Argentina en 1960. Fue condenado y ejecutado en 1962.",
+     "date": {
+      "start": {
+       "year": 1961
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1961"
+     },
+     "fields": {
+      "location": "Jerusalén",
+      "significance": "Los testimonios de los supervivientes llevaron el Holocausto al centro de la opinión pública."
+     },
+     "examples": [
+      {
+       "text": "Hannah Arendt escribió a partir del juicio sobre «la banalidad del mal»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Juicio de Adolf Eichmann?",
+       "a": "1961. Jerusalén."
+      },
+      {
+       "q": "¿Dónde lo capturaron?",
+       "a": "En Argentina, en 1960."
+      },
+      {
+       "q": "¿Qué idea acuñó Hannah Arendt a partir del juicio?",
+       "a": "La banalidad del mal."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Adolf Eichmann",
+       "url": "https://es.wikipedia.org/wiki/Adolf_Eichmann",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
    "key": "hi-10-women",
-   "order": 51,
+   "order": 56,
    "title": "Siglo XX (1914–1945) · El voto y la vida de las mujeres",
    "era": "Siglo XX (1914–1945)",
    "description": "De pedirlo a conseguirlo.",
@@ -13497,7 +15194,7 @@
   },
   {
    "key": "hi-11-31",
-   "order": 52,
+   "order": 57,
    "title": "Siglo XX (1945–1991) · Guerra Fría",
    "era": "Siglo XX (1945–1991)",
    "description": "El mundo bipolar.",
@@ -13709,8 +15406,682 @@
    ]
   },
   {
+   "key": "hi-11-berlin",
+   "order": 58,
+   "title": "Siglo XX (1945–1991) · El Muro y las dos Alemanias",
+   "era": "Siglo XX (1945–1991)",
+   "description": "Vivir vigilado al este del Muro y volver a ser un país.",
+   "affinity": [
+    "contemporary",
+    "european",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "11 · Siglo XX (1945–1991)",
+    "El Muro y las dos Alemanias"
+   ],
+   "cards": [
+    {
+     "uid": "hi-11-berlin-01",
+     "type": "event",
+     "title": "Creación de la RDA",
+     "definition": "Nace la República Democrática Alemana en la zona ocupada por la Unión Soviética.",
+     "explanation": "Unos meses antes se había fundado al oeste la República Federal. Durante cuarenta años hubo dos Estados alemanes.",
+     "date": {
+      "start": {
+       "year": 1949,
+       "month": 10,
+       "day": 7
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "7 de octubre de 1949"
+     },
+     "fields": {
+      "location": "Alemania oriental",
+      "significance": "Convirtió la división de la posguerra en una frontera entre dos sistemas."
+     },
+     "examples": [
+      {
+       "text": "Su capital era Berlín Este."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Creación de la RDA?",
+       "a": "7 de octubre de 1949. Alemania oriental."
+      },
+      {
+       "q": "¿En la zona de qué potencia nació?",
+       "a": "De la Unión Soviética."
+      },
+      {
+       "q": "¿Qué Estado alemán se fundó ese mismo año?",
+       "a": "La República Federal de Alemania."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): República Democrática Alemana",
+       "url": "https://es.wikipedia.org/wiki/República_Democrática_Alemana",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-berlin-02",
+     "type": "event",
+     "title": "Sublevación de 1953 en la RDA",
+     "definition": "Protesta de obreros que se extendió por toda la RDA y fue aplastada con tanques soviéticos.",
+     "explanation": "Empezó en Berlín Este contra el aumento de las cuotas de trabajo y acabó pidiendo la dimisión del gobierno.",
+     "date": {
+      "start": {
+       "year": 1953,
+       "month": 6,
+       "day": 17
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "17 de junio de 1953"
+     },
+     "fields": {
+      "location": "República Democrática Alemana",
+      "significance": "Mostró que el régimen dependía de los tanques soviéticos para mantenerse."
+     },
+     "examples": [
+      {
+       "text": "La empezaron el día anterior unos obreros de la construcción de Berlín Este."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Sublevación de 1953 en la RDA?",
+       "a": "17 de junio de 1953. República Democrática Alemana."
+      },
+      {
+       "q": "¿Qué medida encendió la protesta?",
+       "a": "El aumento de las cuotas de trabajo sin subir el sueldo."
+      },
+      {
+       "q": "¿Cómo terminó?",
+       "a": "La aplastaron tropas y tanques soviéticos."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Sublevación en Alemania Oriental de 1953",
+       "url": "https://es.wikipedia.org/wiki/Sublevación_en_Alemania_Oriental_de_1953",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-berlin-03",
+     "type": "concept",
+     "title": "Stasi",
+     "definition": "Policía política y servicio secreto de la RDA.",
+     "explanation": "Vigilaba a la población con unos 91.000 empleados y entre 174.000 y 180.000 informantes en 1989. Cualquiera podía serlo: un vecino, un compañero o un amigo.",
+     "date": {
+      "start": {
+       "year": 1950
+      },
+      "end": {
+       "year": 1990
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1950–1990"
+     },
+     "fields": {
+      "location": "República Democrática Alemana",
+      "significance": "Muestra hasta dónde puede llegar un Estado para controlar la vida privada."
+     },
+     "examples": [
+      {
+       "text": "En enero de 1990 los ciudadanos ocuparon su sede en Berlín, y hoy cada persona puede pedir su expediente."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Stasi?",
+       "a": "1950–1990. República Democrática Alemana."
+      },
+      {
+       "q": "¿Cómo sabía tanto de la gente?",
+       "a": "Por una red enorme de informantes entre la propia gente."
+      },
+      {
+       "q": "¿Qué pueden hacer hoy los ciudadanos con sus archivos?",
+       "a": "Pedir su propio expediente y leerlo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Stasi",
+       "url": "https://es.wikipedia.org/wiki/Stasi",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-berlin-04",
+     "type": "event",
+     "title": "Discurso «Ich bin ein Berliner»",
+     "definition": "Kennedy muestra en Berlín Oeste su apoyo a la ciudad, dos años después del Muro.",
+     "explanation": "Dijo en alemán «soy berlinés» ante una gran multitud, frente al ayuntamiento de Schöneberg.",
+     "date": {
+      "start": {
+       "year": 1963,
+       "month": 6,
+       "day": 26
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "26 de junio de 1963"
+     },
+     "fields": {
+      "location": "Berlín Oeste",
+      "significance": "Dejó claro que Estados Unidos no abandonaría la ciudad."
+     },
+     "examples": [
+      {
+       "text": "La historia de que se llamó a sí mismo «un bollo» es una leyenda: la frase era correcta."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Discurso «Ich bin ein Berliner»?",
+       "a": "26 de junio de 1963. Berlín Oeste."
+      },
+      {
+       "q": "¿Qué significa «Ich bin ein Berliner»?",
+       "a": "«Soy berlinés»."
+      },
+      {
+       "q": "¿Es verdad que cometió un error gracioso?",
+       "a": "No, es una leyenda: los berlineses lo entendieron bien."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Ich bin ein Berliner",
+       "url": "https://es.wikipedia.org/wiki/Ich_bin_ein_Berliner",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-berlin-05",
+     "type": "concept",
+     "title": "Checkpoint Charlie",
+     "definition": "Paso fronterizo más famoso del Muro, para extranjeros, diplomáticos y militares aliados.",
+     "explanation": "En octubre de 1961 tanques estadounidenses y soviéticos se pusieron allí frente a frente, con munición de verdad.",
+     "date": {
+      "start": {
+       "year": 1961
+      },
+      "end": {
+       "year": 1990
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1961–1990"
+     },
+     "fields": {
+      "location": "Berlín",
+      "significance": "Es el símbolo de lo cerca que estuvo la Guerra Fría de una guerra de verdad."
+     },
+     "examples": [
+      {
+       "text": "Lo de «Charlie» viene de la letra C en el alfabeto por radio."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Checkpoint Charlie?",
+       "a": "1961–1990. Berlín."
+      },
+      {
+       "q": "¿Qué pasó allí en octubre de 1961?",
+       "a": "Tanques de Estados Unidos y la URSS se enfrentaron sin disparar."
+      },
+      {
+       "q": "¿Por qué se llama Charlie?",
+       "a": "Por la letra C del alfabeto fonético."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Punto de control Charlie",
+       "url": "https://es.wikipedia.org/wiki/Punto_de_control_Charlie",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-berlin-06",
+     "type": "event",
+     "title": "Reunificación alemana",
+     "definition": "La RDA se incorpora a la República Federal y Alemania vuelve a ser un solo Estado.",
+     "explanation": "El canciller Helmut Kohl la impulsó tras la caída del Muro, con el acuerdo de las cuatro potencias vencedoras de la guerra.",
+     "date": {
+      "start": {
+       "year": 1990,
+       "month": 10,
+       "day": 3
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "3 de octubre de 1990"
+     },
+     "fields": {
+      "location": "Alemania",
+      "significance": "Cambió el mapa de Europa y el equilibrio de la Comunidad Europea."
+     },
+     "examples": [
+      {
+       "text": "El 3 de octubre es la fiesta nacional de Alemania."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Reunificación alemana?",
+       "a": "3 de octubre de 1990. Alemania."
+      },
+      {
+       "q": "¿Qué canciller la impulsó?",
+       "a": "Helmut Kohl."
+      },
+      {
+       "q": "¿De quién hacía falta el acuerdo?",
+       "a": "De Estados Unidos, la Unión Soviética, el Reino Unido y Francia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Reunificación alemana",
+       "url": "https://es.wikipedia.org/wiki/Reunificación_alemana",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-11-chernobyl",
+   "order": 59,
+   "title": "Siglo XX (1945–1991) · Chernóbil",
+   "era": "Siglo XX (1945–1991)",
+   "description": "Un accidente nuclear y el secreto que lo rodeó.",
+   "affinity": [
+    "contemporary",
+    "intellectual",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "11 · Siglo XX (1945–1991)",
+    "Chernóbil"
+   ],
+   "cards": [
+    {
+     "uid": "hi-11-chernobyl-01",
+     "type": "event",
+     "title": "Accidente de Chernóbil",
+     "definition": "Explosión del reactor 4 de la central durante una prueba de seguridad.",
+     "explanation": "Se juntaron errores de los operadores y un defecto de diseño del reactor. El material radiactivo llegó a buena parte de Europa.",
+     "date": {
+      "start": {
+       "year": 1986,
+       "month": 4,
+       "day": 26
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "26 de abril de 1986"
+     },
+     "fields": {
+      "location": "Ucrania soviética",
+      "significance": "Se considera el peor accidente nuclear de la historia. Solo el de Fukushima, en 2011, comparte su nivel, el 7."
+     },
+     "examples": [
+      {
+       "text": "El primer aviso en Occidente llegó de una central sueca, a unos 1.100 kilómetros, antes de que Moscú contara nada."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Accidente de Chernóbil?",
+       "a": "26 de abril de 1986. Ucrania soviética."
+      },
+      {
+       "q": "¿Qué estaban haciendo cuando explotó?",
+       "a": "Una prueba de seguridad."
+      },
+      {
+       "q": "¿Cómo se enteró el resto de Europa?",
+       "a": "Por la radiación detectada en Suecia."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Accidente de Chernóbil",
+       "url": "https://es.wikipedia.org/wiki/Accidente_de_Chernóbil",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-chernobyl-02",
+     "type": "event",
+     "title": "Evacuación de Prípiat",
+     "definition": "Salida de los casi 50.000 habitantes de la ciudad de los trabajadores de la central.",
+     "explanation": "Empezó unas 36 horas después de la explosión. Les dijeron que volverían en tres días y nunca volvieron a vivir allí.",
+     "date": {
+      "start": {
+       "year": 1986,
+       "month": 4,
+       "day": 27
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "27 de abril de 1986"
+     },
+     "fields": {
+      "location": "Prípiat, Ucrania soviética",
+      "significance": "El retraso expuso a miles de personas a la radiación."
+     },
+     "examples": [
+      {
+       "text": "Su parque de atracciones iba a inaugurarse el 1 de mayo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Evacuación de Prípiat?",
+       "a": "27 de abril de 1986. Prípiat, Ucrania soviética."
+      },
+      {
+       "q": "¿Cuánto tardaron en evacuarla?",
+       "a": "Unas 36 horas."
+      },
+      {
+       "q": "¿Qué se les dijo a los vecinos?",
+       "a": "Que se irían solo unos días."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Prípiat",
+       "url": "https://es.wikipedia.org/wiki/Prípiat",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-chernobyl-03",
+     "type": "concept",
+     "title": "Liquidadores",
+     "definition": "Las personas enviadas a contener el desastre y limpiar la zona.",
+     "explanation": "Se calcula que fueron unos 600.000 en varios años: bomberos, soldados, mineros y científicos. Muchos trabajaron sin la protección adecuada.",
+     "date": {
+      "start": {
+       "year": 1986
+      },
+      "end": {
+       "year": 1990
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1986–1990"
+     },
+     "fields": {
+      "location": "Chernóbil",
+      "significance": "Evitaron una catástrofe mayor y muchos pagaron con su salud."
+     },
+     "examples": [
+      {
+       "text": "En el tejado solo podían estar unos 90 segundos, por la radiación."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Liquidadores?",
+       "a": "1986–1990. Chernóbil."
+      },
+      {
+       "q": "¿Quiénes eran?",
+       "a": "Bomberos, soldados, mineros y científicos que contuvieron el desastre."
+      },
+      {
+       "q": "¿Por qué los turnos del tejado eran tan cortos?",
+       "a": "Porque la radiación era altísima."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Liquidador (Chernóbil)",
+       "url": "https://es.wikipedia.org/wiki/Liquidador_(Chernóbil)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-chernobyl-04",
+     "type": "event",
+     "title": "Sarcófago de Chernóbil",
+     "definition": "Cubierta de hormigón y acero que encerró el reactor destruido.",
+     "explanation": "Se levantó en pocos meses para frenar la radiación. Como se deterioraba, en 2016 se colocó encima una estructura nueva con forma de arco.",
+     "date": {
+      "start": {
+       "year": 1986,
+       "month": 11
+      },
+      "precision": "month",
+      "certainty": "certain",
+      "display": "noviembre de 1986"
+     },
+     "fields": {
+      "location": "Chernóbil",
+      "significance": "Es una solución provisional para un problema que durará siglos."
+     },
+     "examples": [
+      {
+       "text": "La nueva cubierta se construyó a 180 metros y se movió sobre raíles."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Sarcófago de Chernóbil?",
+       "a": "Noviembre de 1986. Chernóbil."
+      },
+      {
+       "q": "¿Para qué se construyó?",
+       "a": "Para encerrar el reactor y frenar la radiación."
+      },
+      {
+       "q": "¿Qué se hizo en 2016?",
+       "a": "Se cubrió con una estructura nueva en forma de arco."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Sarcófago de Chernóbil",
+       "url": "https://es.wikipedia.org/wiki/Sarcófago_de_Chernóbil",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Nuevo sarcófago de Chernóbil",
+       "url": "https://es.wikipedia.org/wiki/Nuevo_sarcófago_de_Chernóbil",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-chernobyl-05",
+     "type": "person",
+     "title": "Valeri Legásov",
+     "definition": "Químico soviético, miembro clave de la comisión que investigó el accidente de Chernóbil.",
+     "explanation": "En agosto de 1986 presentó en Viena el informe soviético, que antes habían suavizado. Se quitó la vida en 1988.",
+     "date": {
+      "start": {
+       "year": 1936
+      },
+      "end": {
+       "year": 1988
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1936–1988"
+     },
+     "fields": {
+      "location": "Unión Soviética",
+      "significance": "Su caso enseña lo difícil que es contar toda la verdad en un sistema que la oculta."
+     },
+     "examples": [
+      {
+       "text": "Dejó grabadas unas cintas con su versión de lo ocurrido."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Valeri Legásov y dónde actuó?",
+       "a": "1936–1988. Unión Soviética."
+      },
+      {
+       "q": "¿Dónde presentó su informe?",
+       "a": "En Viena, ante el Organismo Internacional de Energía Atómica."
+      },
+      {
+       "q": "¿Qué dejó grabado?",
+       "a": "Unas cintas con su versión del accidente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Valeri Legásov",
+       "url": "https://es.wikipedia.org/wiki/Valeri_Legásov",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-chernobyl-06",
+     "type": "concept",
+     "title": "Glásnost",
+     "definition": "Política de apertura informativa de Mijaíl Gorbachov.",
+     "explanation": "Permitió criticar al gobierno y hablar de temas prohibidos. Fue de la mano de la perestroika, la reforma económica.",
+     "date": {
+      "start": {
+       "year": 1985
+      },
+      "end": {
+       "year": 1991
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1985–1991"
+     },
+     "fields": {
+      "location": "Unión Soviética",
+      "significance": "La apertura dio voz a protestas y nacionalismos que aceleraron el final de la URSS."
+     },
+     "examples": [
+      {
+       "text": "El secreto sobre Chernóbil empujó a Gorbachov a ir más lejos."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Glásnost?",
+       "a": "1985–1991. Unión Soviética."
+      },
+      {
+       "q": "¿Qué significa «glásnost»?",
+       "a": "Apertura o transparencia."
+      },
+      {
+       "q": "¿En qué se diferencia de la perestroika?",
+       "a": "La glásnost abre la información; la perestroika reforma la economía."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Glásnost",
+       "url": "https://es.wikipedia.org/wiki/Glásnost",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
    "key": "hi-11-32",
-   "order": 53,
+   "order": 60,
    "title": "Siglo XX (1945–1991) · Descolonización",
    "era": "Siglo XX (1945–1991)",
    "description": "El fin de los imperios coloniales.",
@@ -13919,8 +16290,685 @@
    ]
   },
   {
+   "key": "hi-11-franco",
+   "order": 61,
+   "title": "Siglo XX (1945–1991) · España bajo Franco",
+   "era": "Siglo XX (1945–1991)",
+   "description": "Exilio, propaganda y desarrollo en casi cuarenta años de dictadura.",
+   "affinity": [
+    "contemporary",
+    "spanish",
+    "political",
+    "economic"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "11 · Siglo XX (1945–1991)",
+    "España bajo Franco"
+   ],
+   "cards": [
+    {
+     "uid": "hi-11-franco-01",
+     "type": "event",
+     "title": "La Nueve entra en París",
+     "definition": "Una compañía formada en su mayoría por republicanos españoles llega la primera al centro de París ocupado.",
+     "explanation": "Era la novena compañía de la división del general Leclerc, a las órdenes del capitán Raymond Dronne.",
+     "date": {
+      "start": {
+       "year": 1944,
+       "month": 8,
+       "day": 24
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "24 de agosto de 1944"
+     },
+     "fields": {
+      "location": "París",
+      "significance": "Los exiliados siguieron luchando contra el fascismo, y durante décadas apenas se contó."
+     },
+     "examples": [
+      {
+       "text": "Sus vehículos llevaban nombres de batallas de la guerra civil, como «Guadalajara», «Teruel» o «Ebro»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: La Nueve entra en París?",
+       "a": "24 de agosto de 1944. París."
+      },
+      {
+       "q": "¿Quiénes formaban La Nueve?",
+       "a": "Sobre todo republicanos españoles exiliados."
+      },
+      {
+       "q": "¿A qué división pertenecía?",
+       "a": "A la segunda división blindada del general Leclerc."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): La Nueve",
+       "url": "https://es.wikipedia.org/wiki/La_Nueve",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-franco-02",
+     "type": "concept",
+     "title": "NO-DO",
+     "definition": "Noticiario del franquismo que los cines estaban obligados a proyectar.",
+     "explanation": "Mostraba inauguraciones, deportes y curiosidades, y callaba los problemas del país.",
+     "date": {
+      "start": {
+       "year": 1943
+      },
+      "end": {
+       "year": 1981
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1943–1981"
+     },
+     "fields": {
+      "location": "España",
+      "significance": "Durante años fue la única imagen filmada de la actualidad que veían los españoles."
+     },
+     "examples": [
+      {
+       "text": "Fue obligatorio hasta 1975."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: NO-DO?",
+       "a": "1943–1981. España."
+      },
+      {
+       "q": "¿Dónde se veía el NO-DO?",
+       "a": "En todos los cines, antes de la película."
+      },
+      {
+       "q": "¿Qué función cumplía?",
+       "a": "Propaganda: enseñaba el país como quería el régimen."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): NO-DO",
+       "url": "https://es.wikipedia.org/wiki/NO-DO",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-franco-03",
+     "type": "event",
+     "title": "Inauguración del Valle de los Caídos",
+     "definition": "Franco inaugura el gran monumento levantado en la sierra de Guadarrama.",
+     "explanation": "En su construcción trabajaron presos políticos, que reducían así su condena. Se llevaron allí restos de decenas de miles de muertos de la guerra, muchos sin permiso de sus familias.",
+     "date": {
+      "start": {
+       "year": 1959,
+       "month": 4,
+       "day": 1
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "1 de abril de 1959"
+     },
+     "fields": {
+      "location": "Sierra de Guadarrama, Madrid",
+      "significance": "Sigue en el centro del debate sobre la memoria de la guerra y la dictadura."
+     },
+     "examples": [
+      {
+       "text": "Los restos de Franco estuvieron allí hasta el 24 de octubre de 2019."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Inauguración del Valle de los Caídos?",
+       "a": "1 de abril de 1959. Sierra de Guadarrama, Madrid."
+      },
+      {
+       "q": "¿Quiénes trabajaron en su construcción, además de obreros libres?",
+       "a": "Presos políticos que reducían condena."
+      },
+      {
+       "q": "¿Qué ocurrió en 2019?",
+       "a": "Se sacaron de allí los restos de Franco."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Valle de los Caídos",
+       "url": "https://es.wikipedia.org/wiki/Valle_de_los_Caídos",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-franco-04",
+     "type": "event",
+     "title": "Plan de Estabilización",
+     "definition": "Reforma que abrió la economía española y terminó con la autarquía.",
+     "explanation": "La impulsaron ministros del Opus Dei, como Ullastres y Navarro Rubio, con economistas como Juan Sardá y Enrique Fuentes Quintana. Devaluó la peseta y recortó el gasto.",
+     "date": {
+      "start": {
+       "year": 1959
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1959"
+     },
+     "fields": {
+      "location": "España",
+      "significance": "Dio paso al rápido crecimiento de los sesenta, con turismo, industria y emigración."
+     },
+     "examples": [
+      {
+       "text": "Se fijó el cambio en 60 pesetas por dólar."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Plan de Estabilización?",
+       "a": "1959. España."
+      },
+      {
+       "q": "¿Con qué política económica acabó?",
+       "a": "Con la autarquía, el intento de vivir sin depender del exterior."
+      },
+      {
+       "q": "¿Qué etapa abrió?",
+       "a": "El desarrollismo de los años sesenta."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Plan de Estabilización de 1959",
+       "url": "https://es.wikipedia.org/wiki/Plan_de_Estabilización_de_1959",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-franco-05",
+     "type": "event",
+     "title": "Ley de Prensa de 1966",
+     "definition": "Ley de Manuel Fraga que quitó la censura previa y mantuvo los castigos.",
+     "explanation": "Los periódicos ya no tenían que enseñar cada página antes de publicar, pero podían recibir multas, secuestros y cierres después.",
+     "date": {
+      "start": {
+       "year": 1966,
+       "month": 3,
+       "day": 18
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "18 de marzo de 1966"
+     },
+     "fields": {
+      "location": "España",
+      "significance": "Abrió una rendija y a la vez obligó a los periodistas a censurarse solos."
+     },
+     "examples": [
+      {
+       "text": "El diario «Madrid» fue cerrado en 1971."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Ley de Prensa de 1966?",
+       "a": "18 de marzo de 1966. España."
+      },
+      {
+       "q": "¿Qué quitó la ley?",
+       "a": "La censura previa."
+      },
+      {
+       "q": "¿Qué riesgo seguía corriendo un periódico?",
+       "a": "Multas, secuestro de la edición o cierre."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Leyes españolas de prensa#Ley 14/1966, de 18 de marzo, de prensa e imprenta",
+       "url": "https://es.wikipedia.org/wiki/Leyes_españolas_de_prensa#Ley_14/1966,_de_18_de_marzo,_de_prensa_e_imprenta",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Madrid (diario)",
+       "url": "https://es.wikipedia.org/wiki/Madrid_(diario)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-franco-06",
+     "type": "event",
+     "title": "Ejecución de Salvador Puig Antich",
+     "definition": "Muerte por garrote vil de un joven anarquista catalán en la cárcel Modelo de Barcelona.",
+     "explanation": "Un tribunal militar lo condenó por la muerte de un policía durante su detención, en un juicio muy criticado. Hubo protestas y peticiones de indulto en varios países.",
+     "date": {
+      "start": {
+       "year": 1974,
+       "month": 3,
+       "day": 2
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "2 de marzo de 1974"
+     },
+     "fields": {
+      "location": "Barcelona",
+      "significance": "Mostró que la dictadura seguía matando poco antes de terminar."
+     },
+     "examples": [
+      {
+       "text": "El mismo día ejecutaron en Tarragona a otro preso, conocido como Heinz Chez."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Ejecución de Salvador Puig Antich?",
+       "a": "2 de marzo de 1974. Barcelona."
+      },
+      {
+       "q": "¿A qué grupo pertenecía?",
+       "a": "Al Movimiento Ibérico de Liberación (MIL)."
+      },
+      {
+       "q": "¿Cómo lo ejecutaron?",
+       "a": "Con el garrote vil."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Salvador Puig Antich",
+       "url": "https://es.wikipedia.org/wiki/Salvador_Puig_Antich",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-11-transition",
+   "order": 62,
+   "title": "Siglo XX (1945–1991) · La Transición española",
+   "era": "Siglo XX (1945–1991)",
+   "description": "De la dictadura a la democracia, con pactos, violencia y un golpe fallido.",
+   "affinity": [
+    "contemporary",
+    "spanish",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "11 · Siglo XX (1945–1991)",
+    "La Transición española"
+   ],
+   "cards": [
+    {
+     "uid": "hi-11-transition-01",
+     "type": "person",
+     "title": "Adolfo Suárez",
+     "definition": "Primer presidente de la democracia española tras la dictadura.",
+     "explanation": "Venía del régimen: había dirigido Televisión Española y el Movimiento. El rey lo nombró en julio de 1976 y él pilotó el cambio de ley a ley.",
+     "date": {
+      "start": {
+       "year": 1932
+      },
+      "end": {
+       "year": 2014
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1932–2014"
+     },
+     "fields": {
+      "location": "España",
+      "significance": "Desmontó la dictadura desde dentro de sus propias instituciones."
+     },
+     "examples": [
+      {
+       "text": "Legalizó el Partido Comunista el 9 de abril de 1977, dos meses antes de las elecciones."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Adolfo Suárez y dónde actuó?",
+       "a": "1932–2014. España."
+      },
+      {
+       "q": "¿Quién lo nombró presidente?",
+       "a": "El rey Juan Carlos I, en 1976."
+      },
+      {
+       "q": "¿Qué decisión arriesgada tomó en abril de 1977?",
+       "a": "Legalizar el Partido Comunista."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Adolfo Suárez",
+       "url": "https://es.wikipedia.org/wiki/Adolfo_Suárez",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Partido Comunista de España",
+       "url": "https://es.wikipedia.org/wiki/Partido_Comunista_de_España",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-transition-02",
+     "type": "event",
+     "title": "Ley para la Reforma Política",
+     "definition": "Ley con la que las Cortes franquistas aceptaron ser sustituidas por unas elegidas.",
+     "explanation": "Se aprobó en las Cortes en noviembre de 1976 y en referéndum en diciembre, con más del 94 % de votos a favor.",
+     "date": {
+      "start": {
+       "year": 1976,
+       "month": 12,
+       "day": 15
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "15 de diciembre de 1976"
+     },
+     "fields": {
+      "location": "España",
+      "significance": "Permitió pasar de la dictadura a la democracia sin romper la legalidad."
+     },
+     "examples": [
+      {
+       "text": "Se suele llamar «harakiri» de las Cortes franquistas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Ley para la Reforma Política?",
+       "a": "15 de diciembre de 1976. España."
+      },
+      {
+       "q": "¿Qué aceptaron las Cortes franquistas al aprobarla?",
+       "a": "Desaparecer y dejar paso a unas Cortes elegidas."
+      },
+      {
+       "q": "¿Cómo la respaldó la gente?",
+       "a": "En un referéndum, con más del 94 % de síes."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Ley para la Reforma Política",
+       "url": "https://es.wikipedia.org/wiki/Ley_para_la_Reforma_Política",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-transition-03",
+     "type": "event",
+     "title": "Matanza de Atocha",
+     "definition": "Pistoleros de extrema derecha asesinan a cinco personas en un despacho de abogados laboralistas de Madrid.",
+     "explanation": "Eran del Partido Comunista y de Comisiones Obreras. El entierro reunió a una multitud en silencio.",
+     "date": {
+      "start": {
+       "year": 1977,
+       "month": 1,
+       "day": 24
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "24 de enero de 1977"
+     },
+     "fields": {
+      "location": "Madrid",
+      "significance": "La respuesta pacífica ayudó a que el Partido Comunista fuera legalizado."
+     },
+     "examples": [
+      {
+       "text": "La escultura «El abrazo», de Juan Genovés, los recuerda en la plaza de Antón Martín."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Matanza de Atocha?",
+       "a": "24 de enero de 1977. Madrid."
+      },
+      {
+       "q": "¿A quién atacaron?",
+       "a": "A abogados laboralistas vinculados a Comisiones Obreras y al Partido Comunista."
+      },
+      {
+       "q": "¿Qué efecto tuvo la reacción serena del entierro?",
+       "a": "Facilitó la legalización del Partido Comunista."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Matanza de Atocha de 1977",
+       "url": "https://es.wikipedia.org/wiki/Matanza_de_Atocha_de_1977",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-transition-04",
+     "type": "event",
+     "title": "Elecciones generales de 1977",
+     "definition": "Primeras elecciones libres en España desde 1936.",
+     "explanation": "Ganó la UCD de Adolfo Suárez y el PSOE de Felipe González quedó segundo. De ellas salieron las Cortes que escribieron la Constitución.",
+     "date": {
+      "start": {
+       "year": 1977,
+       "month": 6,
+       "day": 15
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "15 de junio de 1977"
+     },
+     "fields": {
+      "location": "España",
+      "significance": "Fueron el paso que dio legitimidad democrática al cambio."
+     },
+     "examples": [
+      {
+       "text": "Votó casi el 79 % del censo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Elecciones generales de 1977?",
+       "a": "15 de junio de 1977. España."
+      },
+      {
+       "q": "¿Desde cuándo no había elecciones libres?",
+       "a": "Desde febrero de 1936."
+      },
+      {
+       "q": "¿Quién ganó?",
+       "a": "La Unión de Centro Democrático de Adolfo Suárez."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Elecciones generales de España de 1977",
+       "url": "https://es.wikipedia.org/wiki/Elecciones_generales_de_España_de_1977",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-transition-05",
+     "type": "event",
+     "title": "Pactos de la Moncloa",
+     "definition": "Acuerdo entre el gobierno y los partidos para frenar la crisis económica y asentar la democracia.",
+     "explanation": "Los precios subían más de un 25 % al año. Se limitaron los salarios a cambio de reformas fiscales y sociales.",
+     "date": {
+      "start": {
+       "year": 1977,
+       "month": 10,
+       "day": 25
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "25 de octubre de 1977"
+     },
+     "fields": {
+      "location": "Madrid",
+      "significance": "Se pone como ejemplo de consenso entre rivales políticos."
+     },
+     "examples": [
+      {
+       "text": "Los firmaron desde la UCD hasta el comunista Santiago Carrillo. Manuel Fraga solo aceptó la parte económica."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Pactos de la Moncloa?",
+       "a": "25 de octubre de 1977. Madrid."
+      },
+      {
+       "q": "¿Qué problema económico urgía?",
+       "a": "La inflación, que superaba el 25 %."
+      },
+      {
+       "q": "¿Por qué se citan tanto hoy?",
+       "a": "Como ejemplo de acuerdo entre partidos muy distintos."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Pactos de la Moncloa",
+       "url": "https://es.wikipedia.org/wiki/Pactos_de_la_Moncloa",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-transition-06",
+     "type": "event",
+     "title": "Golpe de Estado del 23-F",
+     "definition": "Intento de golpe en el que guardias civiles armados asaltaron el Congreso.",
+     "explanation": "Los dirigía el teniente coronel Antonio Tejero, durante la investidura de Calvo-Sotelo. En Valencia, el general Milans del Bosch sacó los tanques a la calle.",
+     "date": {
+      "start": {
+       "year": 1981,
+       "month": 2,
+       "day": 23
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "23 de febrero de 1981"
+     },
+     "fields": {
+      "location": "Madrid y Valencia",
+      "significance": "Su fracaso reforzó la democracia."
+     },
+     "examples": [
+      {
+       "text": "El rey salió en televisión de madrugada para ordenar respeto a la Constitución."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Golpe de Estado del 23-F?",
+       "a": "23 de febrero de 1981. Madrid y Valencia."
+      },
+      {
+       "q": "¿Qué se votaba en el Congreso en ese momento?",
+       "a": "La investidura de Leopoldo Calvo-Sotelo."
+      },
+      {
+       "q": "¿Qué militar sacó los tanques en Valencia?",
+       "a": "Jaime Milans del Bosch."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Golpe de Estado en España de 1981",
+       "url": "https://es.wikipedia.org/wiki/Golpe_de_Estado_en_España_de_1981",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
    "key": "hi-11-33",
-   "order": 54,
+   "order": 63,
    "title": "Siglo XX (1945–1991) · Fin del bloque soviético y Transición española",
    "era": "Siglo XX (1945–1991)",
    "description": "1975–1991: Transición y fin de la URSS.",
@@ -14133,7 +17181,7 @@
   },
   {
    "key": "hi-11-space",
-   "order": 55,
+   "order": 64,
    "title": "Siglo XX (1945–1991) · Carrera espacial y era digital",
    "era": "Siglo XX (1945–1991)",
    "description": "Cohetes, ordenadores y una red.",
@@ -14464,7 +17512,7 @@
   },
   {
    "key": "hi-11-rights",
-   "order": 56,
+   "order": 65,
    "title": "Siglo XX (1945–1991) · Derechos civiles y protesta",
    "era": "Siglo XX (1945–1991)",
    "description": "Gente corriente que cambió leyes.",
@@ -14804,7 +17852,7 @@
   },
   {
    "key": "hi-11-europe",
-   "order": 57,
+   "order": 66,
    "title": "Siglo XX (1945–1991) · Construcción de Europa",
    "era": "Siglo XX (1945–1991)",
    "description": "De enemigos a socios.",
@@ -15135,7 +18183,7 @@
   },
   {
    "key": "hi-11-latam",
-   "order": 58,
+   "order": 67,
    "title": "Siglo XX (1945–1991) · América Latina en la Guerra Fría",
    "era": "Siglo XX (1945–1991)",
    "description": "Revoluciones, golpes y memoria.",
@@ -15475,8 +18523,345 @@
    ]
   },
   {
+   "key": "hi-11-chile",
+   "order": 68,
+   "title": "Siglo XX (1945–1991) · Chile: de Allende al plebiscito",
+   "era": "Siglo XX (1945–1991)",
+   "description": "El golpe, la represión y un «no» que cambió el país.",
+   "affinity": [
+    "contemporary",
+    "political",
+    "biographies",
+    "world"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "11 · Siglo XX (1945–1991)",
+    "Chile: de Allende al plebiscito"
+   ],
+   "cards": [
+    {
+     "uid": "hi-11-chile-01",
+     "type": "person",
+     "title": "Salvador Allende",
+     "definition": "Presidente de Chile y primer presidente marxista del mundo elegido en unas elecciones generales en democracia.",
+     "explanation": "Ganó en 1970 al frente de la Unidad Popular. Nacionalizó el cobre y se enfrentó a una grave crisis económica y política.",
+     "date": {
+      "start": {
+       "year": 1908
+      },
+      "end": {
+       "year": 1973
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1908–1973"
+     },
+     "fields": {
+      "location": "Chile",
+      "significance": "Su caída marcó a la izquierda de todo el mundo."
+     },
+     "examples": [
+      {
+       "text": "Se despidió por Radio Magallanes mientras atacaban el palacio de La Moneda."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Salvador Allende y dónde actuó?",
+       "a": "1908–1973. Chile."
+      },
+      {
+       "q": "¿Cómo llegó al poder?",
+       "a": "Fue el más votado en 1970, sin mayoría absoluta, y el Congreso lo ratificó."
+      },
+      {
+       "q": "¿Qué gran industria nacionalizó?",
+       "a": "La del cobre."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Salvador Allende",
+       "url": "https://es.wikipedia.org/wiki/Salvador_Allende",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-chile-02",
+     "type": "person",
+     "title": "Víctor Jara",
+     "definition": "Cantautor y director de teatro chileno asesinado tras el golpe de Estado.",
+     "explanation": "Fue una de las voces de la Nueva Canción Chilena. Lo detuvieron en la universidad donde trabajaba y lo torturaron en el Estadio Chile.",
+     "date": {
+      "start": {
+       "year": 1932
+      },
+      "end": {
+       "year": 1973
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1932–1973"
+     },
+     "fields": {
+      "location": "Chile",
+      "significance": "Es símbolo de la represión contra la cultura."
+     },
+     "examples": [
+      {
+       "text": "El estadio donde lo mataron lleva hoy su nombre."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Víctor Jara y dónde actuó?",
+       "a": "1932–1973. Chile."
+      },
+      {
+       "q": "¿A qué movimiento musical pertenecía?",
+       "a": "A la Nueva Canción Chilena."
+      },
+      {
+       "q": "¿Dónde lo mataron?",
+       "a": "En el Estadio Chile, que hoy se llama Estadio Víctor Jara."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Víctor Jara",
+       "url": "https://es.wikipedia.org/wiki/Víctor_Jara",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-chile-03",
+     "type": "concept",
+     "title": "DINA",
+     "definition": "Policía secreta de los primeros años de la dictadura de Pinochet.",
+     "explanation": "La dirigía Manuel Contreras. Secuestró, torturó e hizo desaparecer a opositores, también fuera de Chile.",
+     "date": {
+      "start": {
+       "year": 1974
+      },
+      "end": {
+       "year": 1977
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1974–1977"
+     },
+     "fields": {
+      "location": "Chile",
+      "significance": "Ayuda a entender cómo se organizó la represión."
+     },
+     "examples": [
+      {
+       "text": "En 1976 mató en Washington, con un coche bomba, al exministro Orlando Letelier."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: DINA?",
+       "a": "1974–1977. Chile."
+      },
+      {
+       "q": "¿Quién la dirigía?",
+       "a": "Manuel Contreras."
+      },
+      {
+       "q": "¿Qué atentado cometió en Washington?",
+       "a": "El asesinato de Orlando Letelier, en 1976."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Dirección de Inteligencia Nacional",
+       "url": "https://es.wikipedia.org/wiki/Dirección_de_Inteligencia_Nacional",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-chile-04",
+     "type": "concept",
+     "title": "Chicago Boys",
+     "definition": "Economistas chilenos formados en la Universidad de Chicago que reformaron la economía durante la dictadura.",
+     "explanation": "Seguían ideas de Milton Friedman y Arnold Harberger: privatizar, abrir el comercio y reducir el papel del Estado.",
+     "date": {
+      "start": {
+       "year": 1975
+      },
+      "end": {
+       "year": 1990
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1975–1990"
+     },
+     "fields": {
+      "location": "Chile",
+      "significance": "Convirtieron a Chile en uno de los primeros laboratorios del neoliberalismo."
+     },
+     "examples": [
+      {
+       "text": "En esa época se crearon las pensiones privadas de capitalización individual."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Chicago Boys?",
+       "a": "1975–1990. Chile."
+      },
+      {
+       "q": "¿De dónde viene su nombre?",
+       "a": "De la Universidad de Chicago, donde estudiaron."
+      },
+      {
+       "q": "¿Qué defendían?",
+       "a": "Privatizar, abrir el comercio y reducir el Estado."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Chicago Boys",
+       "url": "https://es.wikipedia.org/wiki/Chicago_Boys",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-chile-05",
+     "type": "event",
+     "title": "Plebiscito de 1988",
+     "definition": "Votación en la que los chilenos dijeron «No» a ocho años más de Pinochet.",
+     "explanation": "El «No» ganó con cerca del 56 %. Al año siguiente hubo elecciones y en 1990 volvió la democracia.",
+     "date": {
+      "start": {
+       "year": 1988,
+       "month": 10,
+       "day": 5
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "5 de octubre de 1988"
+     },
+     "fields": {
+      "location": "Chile",
+      "significance": "Una dictadura terminó por las reglas que ella misma había fijado."
+     },
+     "examples": [
+      {
+       "text": "La campaña del «No» usó un arcoíris y el lema «Chile, la alegría ya viene»."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Plebiscito de 1988?",
+       "a": "5 de octubre de 1988. Chile."
+      },
+      {
+       "q": "¿Qué se decidía?",
+       "a": "Si Pinochet seguía ocho años más."
+      },
+      {
+       "q": "¿Qué tono eligió la campaña del «No»?",
+       "a": "Uno alegre: «La alegría ya viene»."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Plebiscito nacional de Chile de 1988",
+       "url": "https://es.wikipedia.org/wiki/Plebiscito_nacional_de_Chile_de_1988",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-11-chile-06",
+     "type": "event",
+     "title": "Detención de Pinochet en Londres",
+     "definition": "Arresto del exdictador por orden del juez español Baltasar Garzón.",
+     "explanation": "Estuvo 503 días retenido. El gobierno británico lo dejó volver a Chile en 2000 por motivos de salud.",
+     "date": {
+      "start": {
+       "year": 1998,
+       "month": 10,
+       "day": 16
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "16 de octubre de 1998"
+     },
+     "fields": {
+      "location": "Londres",
+      "significance": "Mostró que un antiguo jefe de Estado podía ser perseguido fuera de su país por crímenes contra la humanidad."
+     },
+     "examples": [
+      {
+       "text": "Había viajado a Londres para operarse de la espalda."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Detención de Pinochet en Londres?",
+       "a": "16 de octubre de 1998. Londres."
+      },
+      {
+       "q": "¿Qué juez pidió su detención?",
+       "a": "Baltasar Garzón."
+      },
+      {
+       "q": "¿Por qué volvió a Chile sin juicio?",
+       "a": "Porque el gobierno británico alegó motivos de salud."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Arresto de Augusto Pinochet",
+       "url": "https://es.wikipedia.org/wiki/Arresto_de_Augusto_Pinochet",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
    "key": "hi-12-nineties",
-   "order": 59,
+   "order": 69,
    "title": "Desde 1991 · Los noventa: Europa y genocidios",
    "era": "Desde 1991",
    "description": "El optimismo y sus límites.",
@@ -15813,8 +19198,368 @@
    ]
   },
   {
+   "key": "hi-12-bosnia",
+   "order": 70,
+   "title": "Desde 1991 · Bosnia y el final de Yugoslavia",
+   "era": "Desde 1991",
+   "description": "Cómo se rompió un país y quién respondió por ello.",
+   "affinity": [
+    "contemporary",
+    "european",
+    "military",
+    "political"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "Desde 1991",
+    "Bosnia y el final de Yugoslavia"
+   ],
+   "cards": [
+    {
+     "uid": "hi-12-bosnia-01",
+     "type": "person",
+     "title": "Josip Broz Tito",
+     "definition": "Líder de la Yugoslavia comunista desde el final de la guerra hasta su muerte.",
+     "explanation": "Dirigió a los partisanos contra los nazis. En 1948 rompió con Stalin y buscó un camino propio.",
+     "date": {
+      "start": {
+       "year": 1892
+      },
+      "end": {
+       "year": 1980
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1892–1980"
+     },
+     "fields": {
+      "location": "Yugoslavia",
+      "significance": "Mantuvo unidas seis repúblicas que empezaron a separarse una década después de su muerte."
+     },
+     "examples": [
+      {
+       "text": "Fue uno de los fundadores del Movimiento de Países No Alineados."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Josip Broz Tito y dónde actuó?",
+       "a": "1892–1980. Yugoslavia."
+      },
+      {
+       "q": "¿Con quién rompió en 1948?",
+       "a": "Con Stalin."
+      },
+      {
+       "q": "¿Qué movimiento internacional ayudó a fundar?",
+       "a": "El de los Países No Alineados."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Josip Broz Tito",
+       "url": "https://es.wikipedia.org/wiki/Josip_Broz_Tito",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-12-bosnia-02",
+     "type": "person",
+     "title": "Slobodan Milošević",
+     "definition": "Presidente de Serbia y después de Yugoslavia durante las guerras de los noventa.",
+     "explanation": "Subió al poder alentando el nacionalismo serbio. Cayó en octubre de 2000 tras unas protestas masivas.",
+     "date": {
+      "start": {
+       "year": 1941
+      },
+      "end": {
+       "year": 2006
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1941–2006"
+     },
+     "fields": {
+      "location": "Serbia",
+      "significance": "Fue el primer jefe de Estado en ejercicio acusado por un tribunal internacional de crímenes de guerra."
+     },
+     "examples": [
+      {
+       "text": "Murió en su celda de La Haya antes de la sentencia."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Slobodan Milošević y dónde actuó?",
+       "a": "1941–2006. Serbia."
+      },
+      {
+       "q": "¿Qué usó para llegar al poder?",
+       "a": "El nacionalismo serbio."
+      },
+      {
+       "q": "¿Por qué no hubo sentencia?",
+       "a": "Porque murió durante el juicio."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Slobodan Milošević",
+       "url": "https://es.wikipedia.org/wiki/Slobodan_Milošević",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-12-bosnia-03",
+     "type": "event",
+     "title": "Sitio de Sarajevo",
+     "definition": "Cerco de la capital bosnia por fuerzas serbobosnias durante casi cuatro años.",
+     "explanation": "Los habitantes vivían bajo los francotiradores y los proyectiles, casi sin agua ni luz. Murieron miles de civiles.",
+     "date": {
+      "start": {
+       "year": 1992,
+       "month": 4,
+       "day": 5
+      },
+      "end": {
+       "year": 1996,
+       "month": 2,
+       "day": 29
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "5 de abril de 1992–29 de febrero de 1996"
+     },
+     "fields": {
+      "location": "Sarajevo",
+      "significance": "Fue el asedio más largo a una ciudad en la guerra moderna."
+     },
+     "examples": [
+      {
+       "text": "Un túnel bajo el aeropuerto permitía meter comida y armas."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Sitio de Sarajevo?",
+       "a": "5 de abril de 1992–29 de febrero de 1996. Sarajevo."
+      },
+      {
+       "q": "¿Cuánto duró?",
+       "a": "Casi cuatro años."
+      },
+      {
+       "q": "¿Cómo entraban suministros?",
+       "a": "Por un túnel excavado bajo el aeropuerto."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Sitio de Sarajevo",
+       "url": "https://es.wikipedia.org/wiki/Sitio_de_Sarajevo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-12-bosnia-04",
+     "type": "event",
+     "title": "Acuerdos de Dayton",
+     "definition": "Pacto que acabó con la guerra de Bosnia.",
+     "explanation": "Se negoció en una base militar de Ohio y se firmó en París en diciembre. Bosnia siguió siendo un solo país, dividido en dos entidades.",
+     "date": {
+      "start": {
+       "year": 1995,
+       "month": 11,
+       "day": 21
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "21 de noviembre de 1995"
+     },
+     "fields": {
+      "location": "Dayton, Estados Unidos",
+      "significance": "Trajo la paz con un sistema político complicado que sigue vigente."
+     },
+     "examples": [
+      {
+       "text": "Los negociaron Izetbegović, Tuđman y Milošević."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Acuerdos de Dayton?",
+       "a": "21 de noviembre de 1995. Dayton, Estados Unidos."
+      },
+      {
+       "q": "¿Qué guerra terminó?",
+       "a": "La de Bosnia."
+      },
+      {
+       "q": "¿Cómo quedó organizado el país?",
+       "a": "En dos entidades: la Federación de Bosnia y Herzegovina y la República Srpska."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Acuerdos de Dayton",
+       "url": "https://es.wikipedia.org/wiki/Acuerdos_de_Dayton",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-12-bosnia-05",
+     "type": "concept",
+     "title": "Tribunal Penal Internacional para la ex-Yugoslavia",
+     "definition": "Tribunal de la ONU que juzgó los crímenes de guerra cometidos en la antigua Yugoslavia.",
+     "explanation": "Se creó en 1993, en plena guerra, con sede en La Haya, y juzgó a políticos y militares durante más de veinte años.",
+     "date": {
+      "start": {
+       "year": 1993
+      },
+      "end": {
+       "year": 2017
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1993–2017"
+     },
+     "fields": {
+      "location": "La Haya",
+      "significance": "Fue el primer tribunal internacional de crímenes de guerra desde Núremberg y Tokio."
+     },
+     "examples": [
+      {
+       "text": "Condenó a Radovan Karadžić y a Ratko Mladić por el genocidio de Srebrenica."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Tribunal Penal Internacional para la ex-Yugoslavia?",
+       "a": "1993–2017. La Haya."
+      },
+      {
+       "q": "¿Quién lo creó?",
+       "a": "El Consejo de Seguridad de la ONU."
+      },
+      {
+       "q": "¿A quién condenó por Srebrenica?",
+       "a": "Entre otros, a Radovan Karadžić y Ratko Mladić."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Tribunal Penal Internacional para la antigua Yugoslavia",
+       "url": "https://es.wikipedia.org/wiki/Tribunal_Penal_Internacional_para_la_antigua_Yugoslavia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Radovan Karadžić",
+       "url": "https://es.wikipedia.org/wiki/Radovan_Karadžić",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Ratko Mladić",
+       "url": "https://es.wikipedia.org/wiki/Ratko_Mladić",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-12-bosnia-06",
+     "type": "event",
+     "title": "Guerra de Kosovo",
+     "definition": "Guerra entre fuerzas yugoslavas y la guerrilla albanokosovar, con bombardeos de la OTAN.",
+     "explanation": "La OTAN bombardeó Yugoslavia durante 78 días sin permiso del Consejo de Seguridad.",
+     "date": {
+      "start": {
+       "year": 1998
+      },
+      "end": {
+       "year": 1999
+      },
+      "precision": "year",
+      "certainty": "certain",
+      "display": "1998–1999"
+     },
+     "fields": {
+      "location": "Kosovo",
+      "significance": "Abrió el debate sobre las guerras «humanitarias»."
+     },
+     "examples": [
+      {
+       "text": "Kosovo se declaró independiente en 2008, y España es uno de los países que no lo reconocen."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Guerra de Kosovo?",
+       "a": "1998–1999. Kosovo."
+      },
+      {
+       "q": "¿Por qué fue polémica la intervención de la OTAN?",
+       "a": "Porque no tenía autorización del Consejo de Seguridad."
+      },
+      {
+       "q": "¿Qué hizo Kosovo en 2008?",
+       "a": "Declararse independiente."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Guerra de Kosovo",
+       "url": "https://es.wikipedia.org/wiki/Guerra_de_Kosovo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Bombardeo de la OTAN sobre Yugoslavia",
+       "url": "https://es.wikipedia.org/wiki/Bombardeo_de_la_OTAN_sobre_Yugoslavia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
    "key": "hi-12-global",
-   "order": 60,
+   "order": 71,
    "title": "Desde 1991 · Terror, euro y crisis",
    "era": "Desde 1991",
    "description": "El mundo de los años 2000.",
@@ -16149,7 +19894,7 @@
   },
   {
    "key": "hi-12-recent",
-   "order": 61,
+   "order": 72,
    "title": "Desde 1991 · Historia muy reciente",
    "era": "Desde 1991",
    "description": "Hechos que todavía se están escribiendo.",
@@ -16494,7 +20239,7 @@
   },
   {
    "key": "hi-13-china",
-   "order": 62,
+   "order": 73,
    "title": "Asia, África y América · China imperial",
    "era": "Asia, África y América",
    "description": "Dos mil años de emperadores.",
@@ -16832,7 +20577,7 @@
   },
   {
    "key": "hi-13-japan",
-   "order": 63,
+   "order": 74,
    "title": "Asia, África y América · Japón",
    "era": "Asia, África y América",
    "description": "De los samuráis a la modernización.",
@@ -17166,7 +20911,7 @@
   },
   {
    "key": "hi-13-africa",
-   "order": 64,
+   "order": 75,
    "title": "Asia, África y América · Reinos de África",
    "era": "Asia, África y América",
    "description": "Oro, sal y piedra.",
@@ -17510,7 +21255,7 @@
   },
   {
    "key": "hi-13-india",
-   "order": 65,
+   "order": 76,
    "title": "Asia, África y América · India y sus imperios",
    "era": "Asia, África y América",
    "description": "Budas, reyes y mausoleos.",
@@ -17846,7 +21591,7 @@
   },
   {
    "key": "hi-13-america",
-   "order": 66,
+   "order": 77,
    "title": "Asia, África y América · América antes de 1492",
    "era": "Asia, África y América",
    "description": "Civilizaciones sin contacto con Eurasia.",
@@ -18171,6 +21916,341 @@
       {
        "title": "Wikipedia (es): Líneas de Nazca",
        "url": "https://es.wikipedia.org/wiki/Líneas_de_Nazca",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "hi-13-incas",
+   "order": 78,
+   "title": "Asia, África y América · Los incas",
+   "era": "Asia, África y América",
+   "description": "Cómo se gobernaba un imperio de montañas sin rueda ni escritura.",
+   "affinity": [
+    "world",
+    "ancient",
+    "medieval",
+    "economic"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Historia",
+    "Asia, África y América",
+    "Los incas"
+   ],
+   "cards": [
+    {
+     "uid": "hi-13-incas-01",
+     "type": "person",
+     "title": "Pachacútec",
+     "definition": "Gobernante que convirtió el señorío del Cuzco en un imperio.",
+     "explanation": "Venció a los chancas y reorganizó la ciudad y el Estado. Suele fecharse su gobierno entre 1438 y 1471.",
+     "date": {
+      "start": {
+       "year": 1418
+      },
+      "end": {
+       "year": 1471
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "display": "c. 1418–1471"
+     },
+     "fields": {
+      "location": "Cuzco",
+      "significance": "Con él empieza la gran expansión inca."
+     },
+     "examples": [
+      {
+       "text": "Muchos historiadores creen que mandó construir Machu Picchu."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo vivió Pachacútec y dónde actuó?",
+       "a": "C. 1418–1471. Cuzco."
+      },
+      {
+       "q": "¿Qué victoria le abrió el camino al poder?",
+       "a": "La que logró sobre los chancas."
+      },
+      {
+       "q": "¿Qué transformó?",
+       "a": "El señorío del Cuzco en un gran imperio."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Pachacútec",
+       "url": "https://es.wikipedia.org/wiki/Pachacútec",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-13-incas-02",
+     "type": "concept",
+     "title": "Machu Picchu",
+     "definition": "Ciudad inca construida entre montañas a más de 2.400 metros de altura.",
+     "explanation": "Suele interpretarse como residencia de descanso y santuario de Pachacútec. Fue quedando despoblada en el siglo XVI, tras la conquista.",
+     "date": {
+      "start": {
+       "year": 1450
+      },
+      "precision": "year",
+      "certainty": "approximate",
+      "display": "c. 1450"
+     },
+     "fields": {
+      "location": "Andes peruanos",
+      "significance": "Es la mejor muestra de la arquitectura inca de piedra encajada sin argamasa."
+     },
+     "examples": [
+      {
+       "text": "Hiram Bingham la dio a conocer al mundo en 1911, pero en 1902 Agustín Lizárraga ya había dejado su nombre escrito en un templo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Machu Picchu?",
+       "a": "C. 1450. Andes peruanos."
+      },
+      {
+       "q": "¿Quién la dio a conocer en 1911?",
+       "a": "Hiram Bingham."
+      },
+      {
+       "q": "¿Era una ciudad perdida para todos?",
+       "a": "No: Agustín Lizárraga, por ejemplo, la visitó antes que Bingham."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Machu Picchu",
+       "url": "https://es.wikipedia.org/wiki/Machu_Picchu",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-13-incas-03",
+     "type": "concept",
+     "title": "Quipu",
+     "definition": "Conjunto de cuerdas con nudos que servía para registrar información.",
+     "explanation": "El tipo de nudo y su posición indicaban números; el color, probablemente, qué se contaba. Los interpretaban funcionarios llamados quipucamayoc.",
+     "date": {
+      "start": {
+       "year": -2500
+      },
+      "end": {
+       "year": 1600
+      },
+      "precision": "century",
+      "certainty": "disputed",
+      "display": "desde mucho antes de los incas; apogeo en los s. XV–XVI"
+     },
+     "fields": {
+      "location": "Andes",
+      "significance": "Permitía administrar un imperio sin escritura alfabética."
+     },
+     "examples": [
+      {
+       "text": "Se usaban para llevar la cuenta de personas, tributos y almacenes."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Quipu?",
+       "a": "Desde mucho antes de los incas; apogeo en los s. XV–XVI. Andes."
+      },
+      {
+       "q": "¿Quiénes leían los quipus?",
+       "a": "Los quipucamayoc."
+      },
+      {
+       "q": "¿Qué registraban sobre todo?",
+       "a": "Cuentas: población, tributos y almacenes."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Quipu",
+       "url": "https://es.wikipedia.org/wiki/Quipu",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-13-incas-04",
+     "type": "concept",
+     "title": "Qhapaq Ñan",
+     "definition": "Red de caminos que unía el Imperio inca.",
+     "explanation": "Tenía más de 30.000 kilómetros con puentes colgantes, posadas y almacenes. Los chasquis llevaban por él mensajes a la carrera, por relevos.",
+     "date": {
+      "start": {
+       "year": 1450
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "display": "s. XV"
+     },
+     "fields": {
+      "location": "De Colombia a Chile y Argentina",
+      "significance": "Sin ella no se podía gobernar ni abastecer un territorio tan largo."
+     },
+     "examples": [
+      {
+       "text": "Es Patrimonio de la Humanidad desde 2014."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Qhapaq Ñan?",
+       "a": "S. XV. De Colombia a Chile y Argentina."
+      },
+      {
+       "q": "¿Quiénes eran los chasquis?",
+       "a": "Corredores que llevaban mensajes por relevos."
+      },
+      {
+       "q": "¿Para qué servían los edificios junto al camino?",
+       "a": "Para alojarse y guardar provisiones."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Red vial del Tahuantinsuyo",
+       "url": "https://es.wikipedia.org/wiki/Red_vial_del_Tahuantinsuyo",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Chasqui",
+       "url": "https://es.wikipedia.org/wiki/Chasqui",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-13-incas-05",
+     "type": "concept",
+     "title": "Mita",
+     "definition": "Trabajo por turnos que cada comunidad debía al Estado inca.",
+     "explanation": "Servía para construir caminos, cultivar tierras o combatir. Se basaba en la reciprocidad: quien trabajaba recibía algo a cambio.",
+     "date": {
+      "start": {
+       "year": 1450
+      },
+      "precision": "century",
+      "certainty": "approximate",
+      "display": "s. XV"
+     },
+     "fields": {
+      "location": "Imperio inca",
+      "significance": "Los españoles la aprovecharon después para llevar mano de obra forzada a las minas de Potosí."
+     },
+     "examples": [
+      {
+       "text": "En lugar de impuestos en dinero, se pagaba con trabajo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿A qué época y lugar pertenece: Mita?",
+       "a": "S. XV. Imperio inca."
+      },
+      {
+       "q": "¿Cómo se pagaban los impuestos en el Imperio inca?",
+       "a": "Con trabajo por turnos."
+      },
+      {
+       "q": "¿Qué hicieron los españoles con la mita?",
+       "a": "La usaron para forzar a trabajar en las minas."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Mita",
+       "url": "https://es.wikipedia.org/wiki/Mita",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "tags": [
+      "historia",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "hi-13-incas-06",
+     "type": "event",
+     "title": "Ejecución de Túpac Amaru I",
+     "definition": "Muerte del último inca de Vilcabamba por orden del virrey Francisco de Toledo.",
+     "explanation": "Los incas habían resistido en Vilcabamba casi cuarenta años después de la caída del Cuzco.",
+     "date": {
+      "start": {
+       "year": 1572,
+       "month": 9,
+       "day": 24
+      },
+      "precision": "day",
+      "certainty": "certain",
+      "display": "24 de septiembre de 1572"
+     },
+     "fields": {
+      "location": "Cuzco",
+      "significance": "Marca el final de la resistencia inca."
+     },
+     "examples": [
+      {
+       "text": "Dos siglos después, José Gabriel Condorcanqui tomó el nombre de Túpac Amaru II para su rebelión."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cuándo y dónde ocurrió: Ejecución de Túpac Amaru I?",
+       "a": "24 de septiembre de 1572. Cuzco."
+      },
+      {
+       "q": "¿Dónde resistieron los últimos incas?",
+       "a": "En Vilcabamba."
+      },
+      {
+       "q": "¿Quién ordenó su muerte?",
+       "a": "El virrey Francisco de Toledo."
+      }
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Túpac Amaru I",
+       "url": "https://es.wikipedia.org/wiki/Túpac_Amaru_I",
        "kind": "website",
        "publisher": "Wikipedia"
       }

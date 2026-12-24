@@ -24,6 +24,7 @@ pub enum DocumentaryKind {
     Documentary,
     Lecture,
     Talk,
+    Lesson,
 }
 
 /// Where it can be watched for free, on the site of whoever made or broadcasts it.
@@ -119,6 +120,15 @@ pub fn offered_on(c: &Catalog, today: &str) -> Catalog {
     c.items
         .retain(|d| d.watch.is_some() || d.filmaffinity.is_some());
     c
+}
+
+/// FilmAffinity page of a documentary of the catalog, by its key.
+pub fn page_of<'a>(c: &'a Catalog, key: &str) -> Option<&'a str> {
+    c.items
+        .iter()
+        .find(|d| d.key == key)
+        .and_then(|d| d.filmaffinity.as_ref())
+        .map(|f| f.url.as_str())
 }
 
 /// Module keys of every bundled pack, by domain.

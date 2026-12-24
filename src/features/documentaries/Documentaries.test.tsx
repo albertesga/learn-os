@@ -39,12 +39,12 @@ const path = fakePath([
   },
 ]);
 
-function setup(documentaries = [pompeya]) {
+function setup(documentaries = [pompeya], starter = path) {
   const vs = videoSessionsHandler();
   const pages: unknown[] = [];
   const backend = installSourcesBackend((cmd, args) => {
     if (cmd === 'documentary_open_page') return (pages.push(args.key), null);
-    return cmd === 'starter_path_get' || cmd === 'documentaries_list' ? lessonAnswer(cmd, { path, documentaries }) : vs.handler(cmd, args);
+    return cmd === 'starter_path_get' || cmd === 'documentaries_list' ? lessonAnswer(cmd, { path: starter, documentaries }) : vs.handler(cmd, args);
   });
   vs.bind(backend.src.candidates);
   render(<App />);
@@ -98,6 +98,16 @@ describe('documentales incluidos', () => {
     expect(await watch()).toBeInTheDocument();
   });
 
+  it('solo un documental sin ficha dice que no la tiene: una charla no lleva nota', async () => {
+    setup([
+      { ...pompeya, filmaffinity: null },
+      { ...pompeya, key: 'charla', kind: 'talk', title: 'Charla sobre Pompeya', filmaffinity: null, watch: { ...pompeya.watch!, url: 'https://example.org/charla' } },
+    ]);
+    await openTopic(/Pompeya/);
+    expect(await screen.findByText('Charla sobre Pompeya')).toBeInTheDocument();
+    expect(screen.getAllByText(/Sin ficha encontrada en FilmAffinity/)).toHaveLength(1);
+  });
+
   it('un tema sin documental no muestra la sección', async () => {
     setup();
     await openTopic(/^Otro/);
@@ -144,5 +154,20 @@ describe('documentales incluidos', () => {
     await userEvent.clear(screen.getByLabelText('Buscar documentales'));
     await userEvent.type(screen.getByLabelText('Buscar documentales'), 'vikingos');
     expect(await screen.findByText('Ningún documental habla de «vikingos».')).toBeInTheDocument();
+  });
+
+  it('abre por el área con más vídeos, con un bloque abierto, y cada uno dice su tema', async () => {
+    const two = fakePath([
+      { ...path.domains[0]!, domainId: 'english', name: 'Inglés', modules: [fakeModule({ key: 'en-1', title: 'Viajar', era: 'Primeros pasos' })] },
+      { ...path.domains[0]!, modules: [...path.domains[0]!.modules, fakeModule({ key: 'hi-muro', order: 3, title: 'Siglo XX · El Muro', era: 'Siglo XX' })] },
+    ]);
+    setup([{ ...pompeya, key: 'travel', domainId: 'english', title: 'Travelling', modules: ['en-1'] }, pompeya, { ...roma, key: 'muro', title: 'La ciudad partida', modules: ['hi-muro'] }], two);
+    await openScreen('Biblioteca', 'Vídeos');
+    const card = await screen.findByRole('article', { name: 'Las últimas horas de Pompeya' });
+    expect(within(card).getByText('Pompeya')).toBeInTheDocument();
+    expect(screen.queryByText('Travelling')).not.toBeInTheDocument();
+    expect(screen.queryByText('La ciudad partida')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /Siglo XX.*1 vídeo, ninguno gratis/ }));
+    expect(screen.getByText('La ciudad partida')).toBeInTheDocument();
   });
 });

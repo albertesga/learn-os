@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: English level floor
-Los módulos de Inglés cuyo nivel orientativo queda por debajo del nivel actual declarado en el perfil SHALL mostrarse como "repaso opcional" y SHALL NOT recomendarse; seguirán siendo importables. Si el perfil declara un objetivo superior al nivel actual, SHALL tratarse igual a los módulos cuyo tramo no pasa del nivel actual, aunque estén empezados.
+Los módulos de Inglés cuyo nivel orientativo queda por debajo del nivel actual declarado en el perfil SHALL mostrarse como "repaso opcional" y SHALL NOT recomendarse; seguirán siendo importables. Si el perfil declara nivel actual B1 o superior y un objetivo más alto, SHALL tratarse igual a los módulos cuyo tramo no pasa del nivel actual, aunque estén empezados.
 
 #### Scenario: Nivel B1 de inglés
 - **WHEN** el perfil declara nivel actual B1 en Inglés y ningún objetivo superior
@@ -16,7 +16,7 @@ Los módulos de Inglés cuyo nivel orientativo queda por debajo del nivel actual
 - **THEN** se recomienda un módulo que lleva a B2 y los repasos del módulo empezado siguen saliendo cuando vencen
 
 ### Requirement: Profile affinity
-Cada módulo SHALL declarar las opciones del dominio con las que es afín y si es un módulo base. El siguiente módulo recomendado SHALL elegirse de forma determinista en este orden: módulo empezado con tarjetas pendientes, módulos añadidos sin empezar y, si no hay, módulos sin añadir; dentro de cada grupo, módulos base, nivel de Inglés, importancia de las opciones afines en el perfil y orden de la ruta. Con un objetivo de Inglés superior al nivel actual, los módulos que llevan a él SHALL competir en un solo grupo, estén o no añadidos. SHALL mostrar su motivo con los datos del perfil que lo causan.
+Cada módulo SHALL declarar sus opciones afines y si es base. El siguiente módulo SHALL elegirse de forma determinista en este orden: módulo empezado con tarjetas pendientes, módulos añadidos sin empezar y, si no hay, módulos sin añadir; dentro de cada grupo, módulos base, nivel de Inglés, importancia de sus opciones y orden de la ruta. Desde B1 con un objetivo más alto, los que llevan a él SHALL competir juntos, estén o no añadidos. SHALL mostrar el motivo.
 
 #### Scenario: Interés en Roma
 - **WHEN** el perfil marca "Civilización romana" con importancia 5 y "Edad Media" con 2, y ya está importado el módulo base de Historia

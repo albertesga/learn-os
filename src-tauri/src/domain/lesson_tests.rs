@@ -114,13 +114,13 @@ fn at_most_two_different_questions_per_card() {
 #[test]
 fn free_practice_asks_known_cards_once_and_fits() {
     let known: Vec<Ask> = (0..40).map(|i| ask(i, i / 2, MeaningRecall)).collect();
-    let s = free_practice(5, &known, 3);
+    let s = free_practice(5, &known, false, 3);
     assert!(s.unscored && s.fresh.is_empty() && s.reviews == 0);
     assert_eq!(s.asks.len(), ((5 * 60 - USE_SECS) / 20) as usize);
     let items: BTreeSet<i64> = s.asks.iter().map(|a| a.item_id).collect();
     assert_eq!(items.len(), s.asks.len());
-    assert_eq!(s, free_practice(5, &known, 3));
-    assert!(free_practice(5, &[], 3).asks.is_empty());
+    assert_eq!(s, free_practice(5, &known, false, 3));
+    assert!(free_practice(5, &[], false, 3).asks.is_empty());
 }
 
 #[test]
@@ -269,5 +269,32 @@ fn the_minute_uses_what_the_session_taught() {
     for seed in 0..6 {
         let s = minute_step(&[], &pool, &yes, &mut Rng::new(seed));
         assert_eq!(s.item_ids, vec![2]);
+    }
+}
+
+#[test]
+fn speaking_takes_its_time_from_the_questions() {
+    let due: Vec<Ask> = (0..60).map(|i| ask(i, i, MeaningRecall)).collect();
+    for minutes in [5, 12, 20] {
+        let asks = |speaks| {
+            let a = Available {
+                due: due.clone(),
+                speaks,
+                ..room(0)
+            };
+            select(minutes, &a).asks
+        };
+        assert!(asks(true).len() < asks(false).len(), "{minutes}");
+        assert!(!asks(true).is_empty());
+    }
+    assert_eq!([5, 12, 20].map(speaking_seconds), [45, 75, 90]);
+}
+
+#[test]
+fn from_b1_whole_sentences_are_said_and_not_ordered() {
+    for audio in [true, false] {
+        let formats = warm_ups("english", audio, true);
+        assert!(formats.contains(&Format::Say) && !formats.contains(&Format::OrderWords));
+        assert!(warm_ups("english", audio, false).contains(&Format::OrderWords));
     }
 }

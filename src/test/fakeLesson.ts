@@ -25,6 +25,7 @@ export const fakeStep = (s: Partial<Step> = {}): Step => ({
   seconds: null,
   minResponses: 0,
   criteria: [],
+  task: null,
   record: { kind: 'none' },
   ...s,
 });

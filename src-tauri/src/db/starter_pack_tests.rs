@@ -90,7 +90,7 @@ fn core_pack_covers_the_module_map() {
     assert_eq!(
         shape,
         [
-            ("english".to_string(), 46, 460),
+            ("english".to_string(), 70, 700),
             ("history".into(), 78, 402),
             ("rhetoric".into(), 24, 192),
             ("humor".into(), 21, 159)
@@ -136,7 +136,22 @@ fn core_pack_covers_the_module_map() {
 
 #[test]
 fn published_modules_and_cards_keep_their_identity() {
-    let published = include_str!("../../starter-pack/published/2026.12.2.txt");
+    for (published, cards) in [
+        (
+            include_str!("../../starter-pack/published/2026.12.2.txt"),
+            1115,
+        ),
+        (
+            include_str!("../../starter-pack/published/2026.12.3.txt"),
+            1213,
+        ),
+    ] {
+        assert_eq!(kept_identities(published), cards);
+    }
+}
+
+/// Cards of a published version, after checking that they are still where they were.
+fn kept_identities(published: &str) -> usize {
     let mut checked = 0;
     for line in published.lines() {
         let mut parts = line.split(' ');
@@ -153,7 +168,7 @@ fn published_modules_and_cards_keep_their_identity() {
         checked += before.len();
         assert_eq!(uids, before, "{key}");
     }
-    assert_eq!(checked, 1115);
+    checked
 }
 
 #[test]
@@ -328,7 +343,7 @@ fn profile_affinity_picks_rome_after_the_base_module() {
 fn english_level_marks_lower_modules_as_optional() {
     let conn = fresh();
     conn.execute(
-        "INSERT INTO learning_goal (domain_id, skill_key, framework, current_level, target_level) VALUES ('english', NULL, 'cefr', 'B1', 'B2')",
+        "INSERT INTO learning_goal (domain_id, skill_key, framework, current_level, target_level) VALUES ('english', NULL, 'cefr', 'B1', NULL)",
         [],
     )
     .unwrap();
@@ -366,6 +381,64 @@ fn english_level_marks_lower_modules_as_optional() {
         "{}",
         next.reason
     );
+}
+
+#[test]
+fn from_b1_to_b2_the_programme_goes_before_the_old_topics() {
+    let mut conn = fresh();
+    // The library of the previous version, with a lower topic half done.
+    let published = include_str!("../../starter-pack/published/2026.12.3.txt");
+    let old: Vec<&str> = published
+        .lines()
+        .filter_map(|l| l.strip_prefix("english ")?.split(' ').next())
+        .collect();
+    assert_eq!(old.len(), 46);
+    import(&mut conn, &module_sel("english", &old));
+    let first: i64 = conn
+        .query_row(
+            "SELECT min(item_id) FROM starter_pack_item WHERE module_key = 'en-05-phrasal-1'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap();
+    study(&mut conn, &[first]);
+    let next = |conn: &Connection| {
+        let path = get_path(conn).unwrap();
+        domain(&path, "english").next.clone().unwrap()
+    };
+    assert_eq!(next(&conn).key, "en-05-phrasal-1");
+    conn.execute(
+        "INSERT INTO learning_goal (domain_id, skill_key, framework, current_level, target_level) VALUES ('english', NULL, 'cefr', 'B1', 'B2')",
+        [],
+    )
+    .unwrap();
+    let n = next(&conn);
+    assert_eq!(n.key, "en-47-buying-time");
+    assert!(n.reason.contains("tu objetivo, B2"), "{}", n.reason);
+    let path = get_path(&conn).unwrap();
+    let en = domain(&path, "english");
+    assert!(en.modules.iter().filter(|m| m.below_level).all(|m| !m
+        .level
+        .as_deref()
+        .unwrap()
+        .contains("B2")));
+    assert!(en
+        .modules
+        .iter()
+        .any(|m| m.below_level && m.level.as_deref() == Some("B1")));
+    // New cards of the topics that lead to B2 go before the started one that does not.
+    let ids = crate::db::focus::domain_item_ids(&conn, "english").unwrap();
+    let at = |key: &str| {
+        let id: i64 = conn
+            .query_row(
+                "SELECT max(item_id) FROM starter_pack_item WHERE module_key = ?1",
+                [key],
+                |r| r.get(0),
+            )
+            .unwrap();
+        ids.iter().position(|x| *x == id).unwrap()
+    };
+    assert!(at("en-09-storytelling") < at("en-05-phrasal-1"));
 }
 
 #[test]
@@ -492,7 +565,7 @@ fn new_cards_follow_the_order_of_the_current_pack_and_leave_lower_levels_for_las
         ["en-02-core-verbs", "en-03-present-past", "en-05-phrasal-1"]
     );
     conn.execute(
-        "INSERT INTO learning_goal (domain_id, skill_key, framework, current_level, target_level) VALUES ('english', NULL, 'cefr', 'B1', 'B2')",
+        "INSERT INTO learning_goal (domain_id, skill_key, framework, current_level, target_level) VALUES ('english', NULL, 'cefr', 'B1', NULL)",
         [],
     )
     .unwrap();

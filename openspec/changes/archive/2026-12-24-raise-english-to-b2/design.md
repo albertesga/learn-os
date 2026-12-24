@@ -13,12 +13,12 @@ Las tarjetas publicadas conservan clave y uid, y una versión nueva del paquete 
 | B2 · Trabajo y vida adulta | intervenir en reuniones; quejarse y resolver; explicar un proyecto; conversación profesional |
 
 - **Tarjetas**: frases enteras o moldes que sirven para hablar, con un ejemplo de 4 a 13 palabras y su traducción. La segunda pregunta pide decir la frase completa.
-- **Tareas de hablar** (`starter-pack/speaking.json`, leído por `domain/speaking.rs`): `key`, `module`, `prompt` en inglés, `situation` en español, tres `points`, `followUp`, `useful` (2 a 4 expresiones del tema) y `model` de 70 a 130 palabras que usa al menos dos de ellas. Es contenido del binario: no hay tabla nueva.
+- **Tareas de hablar** (`starter-pack/speaking.json`, leído por `domain/speaking.rs`): `key`, `module`, `prompt` en inglés, `situation` en español, tres `points`, `followUp`, `useful` (2 a 4 expresiones del tema) y `model` de 90 a 150 palabras que usa al menos dos de ellas. Es contenido del binario: no hay tabla nueva.
 - **Qué tarea sale**: una del tema de las tarjetas nuevas de la sesión; si no la hay, una de los temas de sus repasos; si tampoco y el nivel declarado es B1 o más, cualquiera. Sin nivel declarado y sin tarea del tema, la sesión acaba con las dos frases escritas, como hasta ahora.
 - **Tiempos** (convención): 30 s para preparar; hablar 45, 75 o 90 s según la sesión sea de 5, 12 o 20 min; repetición opcional con un tercio menos. Repetir la tarea es la metodología `en_task_repetition` ya registrada; su metaanálisis oral está en "solo metadatos" [ABDI-TABARI-2025], así que la app no promete ninguna mejora concreta.
-- **Evidencia**: intento de `en_speaking` con su rúbrica oral, sobre las tarjetas de la sesión que ese método acepta (3 como mucho). Si la primera tiene pregunta de producción oral, se registra con ella. Sin tarjetas válidas, el intento se guarda sin tarjeta.
+- **Evidencia**: intento de `en_speaking` con su rúbrica oral, sobre una tarjeta de la sesión que ese método acepta, mejor si es del tema de la tarea (el método pide una tarjeta por intento). Si tiene pregunta de producción oral, se registra con ella. Sin tarjeta válida, el intento se guarda sin tarjeta.
 - **"Dilo en inglés"** es un calentamiento sin evidencia, como "Ordena la frase": el usuario compara y sigue. Pide producir la frase entera, no reconocerla.
-- **Recomendación con objetivo**: si el objetivo supera al nivel actual, un tema está "por debajo" cuando su tramo no pasa del nivel actual, y "encaja" cuando empieza en él o antes y lo supera. Entre los que encajan no importa si ya están añadidos. Sin objetivo superior, todo sigue igual.
+- **Recomendación con objetivo**: desde B1, si el objetivo supera al nivel actual, un tema está "por debajo" cuando su tramo no pasa del nivel actual, y "encaja" cuando empieza en él o antes y lo supera. Entre los que encajan no importa si ya están añadidos. Sin objetivo superior, todo sigue igual.
 - **Un tema empezado que queda por debajo** deja de proponerse, pero sus repasos vencidos siguen saliendo.
 
 ## Supuestos

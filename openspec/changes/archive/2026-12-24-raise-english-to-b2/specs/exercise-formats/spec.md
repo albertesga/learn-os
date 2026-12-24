@@ -18,7 +18,7 @@ La app SHALL ofrecer dieciséis formatos: los catorce iniciales, "Dilo en inglé
 
 #### Scenario: Hacer la tarea
 - **WHEN** el usuario termina de hablar
-- **THEN** ve la respuesta modelo, los criterios para revisarse y el botón para repetirla más corta
+- **THEN** ve la respuesta modelo y el botón para repetirla más corta, y al seguir, los criterios para revisarse
 
 #### Scenario: Modelo oculto
 - **WHEN** el usuario todavía está preparando o hablando

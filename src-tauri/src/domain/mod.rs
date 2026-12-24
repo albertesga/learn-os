@@ -29,6 +29,7 @@ pub mod review;
 pub mod review_queue;
 pub mod skill_schedule;
 pub mod source;
+pub mod speaking;
 pub mod starter_pack;
 pub mod transcript;
 pub mod video;

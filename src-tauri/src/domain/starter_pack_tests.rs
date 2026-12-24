@@ -142,6 +142,7 @@ fn profile(opts: &[(&str, &str, u8)], level: Option<&str>) -> ProfileAffinity {
             .map(|(k, l, i)| (k.to_string(), (l.to_string(), *i)))
             .collect(),
         current_level: level.map(String::from),
+        target_level: None,
     }
 }
 
@@ -286,6 +287,69 @@ fn english_level_floor_and_lowest_band() {
     // B2 professional is more important, but B1 comes first: lowest band not below the level.
     assert_eq!(r.index, 3);
     assert!(r.reason.contains("Inglés social"));
+}
+
+#[test]
+fn a_higher_target_recommends_what_leads_to_it() {
+    let ms = modules(&[
+        ("a2-b1", true, &[], Some("A2–B1")),
+        ("b1", false, &["speaking"], Some("B1")),
+        ("sounds", false, &[], None),
+        ("b1-b2", false, &[], Some("B1–B2")),
+        ("b1-b2-talk", false, &["speaking"], Some("B1–B2")),
+        ("b2", false, &["speaking"], Some("B2")),
+    ]);
+    let climbing = |opts: &[(&str, &str, u8)]| ProfileAffinity {
+        target_level: Some("B2".into()),
+        ..profile(opts, Some("B1"))
+    };
+    let p = climbing(&[]);
+    let below: Vec<bool> = ms.iter().map(|m| below_level(m, &p)).collect();
+    assert_eq!(below, [true, true, false, false, false, false]);
+    let started = ModuleProgress {
+        imported: true,
+        started: true,
+        pending_new: 5,
+    };
+    let waiting = ModuleProgress {
+        started: false,
+        ..started
+    };
+    let missing = ModuleProgress::default();
+    // A started topic that stays at B1 is dropped, and one still to be added can be chosen.
+    let progress = [started, waiting, waiting, missing, missing, waiting];
+    let r = next_module(&ms, &progress, &p).unwrap();
+    assert_eq!((r.index, r.rule.as_str()), (3, "order"));
+    assert!(r.reason.contains("B1 y tu objetivo, B2"), "{}", r.reason);
+    let r = next_module(&ms, &progress, &climbing(&[("speaking", "Speaking", 5)])).unwrap();
+    assert_eq!((r.index, r.rule.as_str()), (4, "affinity"));
+    // One of the programme already started goes on.
+    let mut going = progress;
+    going[4] = started;
+    assert_eq!(next_module(&ms, &going, &p).unwrap().index, 4);
+    // Once they are done, what is waiting above the level.
+    let done = ModuleProgress {
+        pending_new: 0,
+        ..started
+    };
+    let r = next_module(&ms, &[started, waiting, done, done, done, waiting], &p).unwrap();
+    assert_eq!(r.index, 5);
+    // A beginner with the same target keeps the first topics.
+    let beginner = ProfileAffinity {
+        target_level: Some("B2".into()),
+        ..profile(&[], Some("A2"))
+    };
+    assert!(!below_level(&ms[0], &beginner));
+    assert_eq!(next_module(&ms, &progress, &beginner).unwrap().index, 0);
+    // The same level as target changes nothing.
+    let same = ProfileAffinity {
+        target_level: Some("B1".into()),
+        ..profile(&[], Some("B1"))
+    };
+    assert_eq!(
+        next_module(&ms, &progress, &same).unwrap().rule,
+        "in_progress"
+    );
 }
 
 #[test]

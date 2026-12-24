@@ -457,7 +457,9 @@ fn every_format_of_the_gallery_works_with_the_starter_cards() {
     let mut c = fresh_db();
     let empty = list_formats(&c).unwrap();
     assert!(
-        empty.iter().all(|f| f.available == (f.key == "minute")),
+        empty
+            .iter()
+            .all(|f| f.available == ["minute", "speak"].contains(&f.key.as_str())),
         "{empty:?}"
     );
     add_all_modules(&mut c).unwrap();
@@ -520,7 +522,7 @@ fn consistent(s: &Step) {
     let reveals = s.question.to_lowercase().contains(&s.answer.to_lowercase());
     if matches!(
         s.format,
-        Format::Device | Format::Technique | Format::Translate
+        Format::Device | Format::Technique | Format::Translate | Format::Say
     ) {
         assert!(!reveals, "the question gives the answer away: {s:?}");
     }
@@ -1033,4 +1035,275 @@ fn a_card_without_own_questions_gets_the_generic_one() {
         .collect();
     assert!(!asked.is_empty());
     assert!(asked.iter().all(|p| prompts[p].from_template));
+}
+
+fn level(c: &Connection, current: &str, target: Option<&str>) {
+    c.execute(
+        "INSERT INTO learning_goal (domain_id, skill_key, framework, current_level, target_level) VALUES ('english', NULL, 'cefr', ?1, ?2)",
+        params![current, target],
+    )
+    .unwrap();
+}
+
+#[test]
+fn an_english_session_of_the_programme_ends_speaking() {
+    let mut c = fresh_db();
+    level(&c, "B1", Some("B2"));
+    let run = start(&mut c, &input("english", 12)).unwrap();
+    assert_eq!(
+        (run.title.as_str(), run.added_cards),
+        ("Ganar tiempo y seguir hablando", 10)
+    );
+    let last = run.steps.last().unwrap();
+    assert_eq!((last.format, last.seconds), (Format::Speak, Some(75)));
+    assert_eq!(
+        run.steps.iter().filter(|s| s.phase == Phase::Use).count(),
+        1
+    );
+    let guide = last.task.as_ref().unwrap();
+    assert_eq!((guide.points.len(), guide.repeat_seconds), (3, 50));
+    let of_topic: Vec<&str> = speaking::tasks("english")
+        .iter()
+        .filter(|t| t.module == "en-47-buying-time")
+        .map(|t| t.prompt.as_str())
+        .collect();
+    assert!(of_topic.contains(&last.question.as_str()));
+    assert!(!last.criteria.is_empty());
+    // It counts for a card met in the session, which is the first one to use.
+    let [card] = last.item_ids[..] else {
+        panic!("{last:?}")
+    };
+    let met = run
+        .steps
+        .iter()
+        .find(|s| s.format == Format::Card && s.item_ids == [card]);
+    assert_eq!(met.map(|s| &s.question), Some(&guide.useful[0]));
+    let formats: Vec<Format> = run.steps.iter().map(|s| s.format).collect();
+    assert!(formats.contains(&Format::Say) && !formats.contains(&Format::OrderWords));
+
+    // The attempt is saved as spoken production of that card.
+    let Record::Practice {
+        method_key,
+        item_ids,
+        prompt_id,
+    } = last.record.clone()
+    else {
+        panic!("{last:?}")
+    };
+    let rubric: serde_json::Map<String, serde_json::Value> = last
+        .criteria
+        .iter()
+        .map(|x| (x.key.clone(), json!(true)))
+        .collect();
+    let attempt: AttemptInput = serde_json::from_value(json!({
+        "domainId": "english", "methodKey": method_key, "itemIds": item_ids, "seed": 0,
+        "answer": {"text": "", "rubric": rubric}, "durationSeconds": 90,
+        "focusSessionId": run.session_id, "stagePosition": 0
+    }))
+    .unwrap();
+    let saved = submit_attempt(&mut c, &attempt).unwrap();
+    assert_eq!(saved.attempt.item_ids, [card]);
+    // A sentence mould has no spoken question of its own.
+    assert_eq!(prompt_id, None);
+}
+
+#[test]
+fn a_long_english_session_writes_and_then_speaks() {
+    let mut c = fresh_db();
+    level(&c, "B1", Some("B2"));
+    let run = start(&mut c, &input("english", 20)).unwrap();
+    let used: Vec<(Format, Option<u32>)> = run
+        .steps
+        .iter()
+        .filter(|s| s.phase == Phase::Use)
+        .map(|s| (s.format, s.seconds))
+        .collect();
+    assert_eq!(used, [(Format::Sentence, None), (Format::Speak, Some(90))]);
+}
+
+#[test]
+fn without_a_level_a_first_topic_still_ends_writing() {
+    let mut c = fresh_db();
+    let run = start(&mut c, &input("english", 12)).unwrap();
+    assert_eq!(run.steps.last().unwrap().format, Format::Sentence);
+    assert!(run.steps.iter().all(|s| s.format != Format::Say));
+    // From B1, any topic does: the task is not about it, but it can use its cards.
+    let mut c = fresh_db();
+    level(&c, "B1", None);
+    let run = start(
+        &mut c,
+        &LessonInput {
+            module_key: Some("en-07-social".into()),
+            ..input("english", 5)
+        },
+    )
+    .unwrap();
+    let last = run.steps.last().unwrap();
+    assert_eq!((last.format, last.seconds), (Format::Speak, Some(45)));
+}
+
+#[test]
+fn a_whole_old_library_does_not_hide_the_programme() {
+    let mut c = fresh_db();
+    let old = include_str!("../../starter-pack/published/2026.12.3.txt");
+    let keys: Vec<String> = old
+        .lines()
+        .filter_map(|l| l.strip_prefix("english ")?.split(' ').next())
+        .map(String::from)
+        .collect();
+    let pending = sp::prepare_many(&c, &[("english".into(), keys)])
+        .unwrap()
+        .unwrap();
+    sp::commit(&mut c, &pending, &[]).unwrap();
+    level(&c, "B1", Some("B2"));
+    let t = today(&c, Some(0)).unwrap();
+    let en = t.domains.iter().find(|d| d.domain_id == "english").unwrap();
+    assert_eq!(
+        (en.module_key.as_deref(), en.adds_cards),
+        (Some("en-47-buying-time"), 10)
+    );
+    let run = start(&mut c, &input("english", 12)).unwrap();
+    assert_eq!(run.added_cards, 10);
+    // The next one goes on with the same topic.
+    finish(&mut c, run.session_id, Some(0)).unwrap();
+    let t = today(&c, Some(0)).unwrap();
+    let en = t.domains.iter().find(|d| d.domain_id == "english").unwrap();
+    assert_eq!(
+        (en.module_key.as_deref(), en.adds_cards),
+        (Some("en-47-buying-time"), 0)
+    );
+}
+
+#[test]
+fn speaking_about_a_phrasal_verb_answers_its_spoken_question() {
+    let mut c = fresh_db();
+    level(&c, "B1", Some("B2"));
+    let run = start(
+        &mut c,
+        &LessonInput {
+            module_key: Some("en-64-conversation-phrasals".into()),
+            ..input("english", 12)
+        },
+    )
+    .unwrap();
+    let last = run.steps.last().unwrap();
+    let Record::Practice {
+        method_key,
+        item_ids,
+        prompt_id: Some(prompt),
+    } = last.record.clone()
+    else {
+        panic!("{last:?}")
+    };
+    let rubric: serde_json::Map<String, serde_json::Value> = last
+        .criteria
+        .iter()
+        .map(|x| (x.key.clone(), json!(true)))
+        .collect();
+    let attempt: AttemptInput = serde_json::from_value(json!({
+        "domainId": "english", "methodKey": method_key, "itemIds": item_ids, "seed": 0,
+        "answer": {"text": "", "rubric": rubric}, "durationSeconds": 90,
+        "focusSessionId": run.session_id, "stagePosition": 0
+    }))
+    .unwrap();
+    let saved = submit_attempt(&mut c, &attempt).unwrap();
+    crate::db::skill_practice::log_prompt_practice(&mut c, prompt, saved.attempt.id).unwrap();
+}
+
+/// Saves the last step of a run, a speaking task, as the interface does.
+fn save_speaking(c: &mut Connection, step: &Step, session: Option<i64>) -> Vec<i64> {
+    let Record::Practice {
+        method_key,
+        item_ids,
+        ..
+    } = &step.record
+    else {
+        panic!("{step:?}")
+    };
+    let rubric: serde_json::Map<String, serde_json::Value> = step
+        .criteria
+        .iter()
+        .map(|x| (x.key.clone(), json!(true)))
+        .collect();
+    let attempt: AttemptInput = serde_json::from_value(json!({
+        "domainId": "english", "methodKey": method_key, "itemIds": item_ids, "seed": 0,
+        "answer": {"text": "", "rubric": rubric}, "durationSeconds": 90,
+        "focusSessionId": session, "stagePosition": session.map(|_| 0)
+    }))
+    .unwrap();
+    submit_attempt(c, &attempt).unwrap().attempt.item_ids
+}
+
+#[test]
+fn a_speaking_task_without_a_suitable_card_is_saved_without_one() {
+    let mut c = fresh_db();
+    level(&c, "B1", Some("B2"));
+    // The library has cards that the method accepts, but none of them is in the session.
+    add_all_modules(&mut c).unwrap();
+    let run = start(
+        &mut c,
+        &LessonInput {
+            module_key: Some("en-62-b1-errors".into()),
+            ..input("english", 5)
+        },
+    )
+    .unwrap();
+    let last = run.steps.last().unwrap();
+    assert_eq!((last.format, last.item_ids.len()), (Format::Speak, 0));
+    assert!(save_speaking(&mut c, last, Some(run.session_id)).is_empty());
+}
+
+#[test]
+fn speaking_rounds_change_and_can_be_saved_with_nothing_studied() {
+    let mut c = fresh_db();
+    add_all_modules(&mut c).unwrap();
+    let mut asked = HashSet::new();
+    for seed in 1..6 {
+        let r = compose_round(
+            &c,
+            &RoundInput {
+                format: "speak".into(),
+                domain_id: "english".into(),
+                count: None,
+                seed,
+            },
+        )
+        .unwrap();
+        asked.insert(r.steps[0].question.clone());
+        assert!(save_speaking(&mut c, &r.steps[0], None).is_empty());
+    }
+    assert!(asked.len() > 1);
+}
+
+#[test]
+fn a_topic_left_behind_by_the_target_is_still_reviewed() {
+    let mut c = fresh_db();
+    let run = start(
+        &mut c,
+        &LessonInput {
+            module_key: Some("en-05-phrasal-1".into()),
+            ..input("english", 12)
+        },
+    )
+    .unwrap();
+    answer_all(&mut c, &run, 0);
+    finish(&mut c, run.session_id, Some(0)).unwrap();
+    level(&c, "B1", Some("B2"));
+    c.execute(
+        "UPDATE review_schedule SET due_at = '2020-01-01T00:00:00.000Z'",
+        [],
+    )
+    .unwrap();
+    let run = start(&mut c, &input("english", 12)).unwrap();
+    let old: HashSet<i64> = module_items(&c, "english")
+        .unwrap()
+        .into_iter()
+        .filter(|(_, k)| k == "en-05-phrasal-1")
+        .map(|(id, _)| id)
+        .collect();
+    let reviewed = run
+        .steps
+        .iter()
+        .any(|s| s.phase == Phase::Recall && s.item_ids.iter().any(|i| old.contains(i)));
+    assert!(reviewed, "{:?}", run.steps);
 }

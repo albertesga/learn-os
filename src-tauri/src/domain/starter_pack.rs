@@ -462,6 +462,8 @@ pub struct ProfileAffinity {
     pub options: HashMap<String, (String, u8)>,
     /// Current CEFR level declared for the domain (English), e.g. "B1".
     pub current_level: Option<String>,
+    /// Target CEFR level declared for the domain (English).
+    pub target_level: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -490,13 +492,37 @@ pub fn level_band(level: &str) -> Option<(u8, u8)> {
     }
 }
 
-/// English module whose band ends below the declared current level ("repaso opcional").
+impl ProfileAffinity {
+    fn current(&self) -> Option<u8> {
+        self.current_level.as_deref().and_then(cefr_rank)
+    }
+
+    /// The declared current level, from B1, when the target is above it. Below B1 the first
+    /// topics are still the way up.
+    fn climbing_from(&self) -> Option<u8> {
+        let target = self.target_level.as_deref().and_then(cefr_rank)?;
+        self.current()
+            .filter(|c| self.is_independent() && *c < target)
+    }
+
+    pub fn is_climbing(&self) -> bool {
+        self.climbing_from().is_some()
+    }
+
+    /// Whether the declared level is at least B1: enough to work with whole sentences aloud.
+    pub fn is_independent(&self) -> bool {
+        self.current() >= cefr_rank("B1")
+    }
+}
+
+/// English module that ends below the declared level or, with a higher target, that does not go
+/// beyond it ("repaso opcional").
 pub fn below_level(module: &Module, profile: &ProfileAffinity) -> bool {
     match (
         module.level.as_deref().and_then(level_band),
-        profile.current_level.as_deref().and_then(cefr_rank),
+        profile.current(),
     ) {
-        (Some((_, max)), Some(cur)) => max < cur,
+        (Some((_, max)), Some(cur)) => max < cur || (profile.is_climbing() && max == cur),
         _ => false,
     }
 }
@@ -519,6 +545,9 @@ pub fn matched_options(module: &Module, profile: &ProfileAffinity) -> Vec<(Strin
 /// 3. then (English) the modules whose band contains the declared level, or else the lowest band left;
 /// 4. then the highest importance among the module's matched profile options;
 /// 5. then path order.
+///
+/// With an English target above the current level, the modules that start at the current level or
+/// before and go beyond it come first in steps 1 to 3, whether they have been added or not.
 pub fn next_module(
     modules: &[Module],
     progress: &[ModuleProgress],
@@ -526,7 +555,9 @@ pub fn next_module(
 ) -> Option<Recommendation> {
     let at = |i: usize| progress.get(i).cloned().unwrap_or_default();
     let pending = |i: &usize| at(*i).imported && at(*i).pending_new > 0;
-    if let Some(i) = (0..modules.len()).find(|i| at(*i).started && pending(i)) {
+    let climbing = profile.climbing_from();
+    let dropped = |i: usize| climbing.is_some() && below_level(&modules[i], profile);
+    if let Some(i) = (0..modules.len()).find(|i| at(*i).started && pending(i) && !dropped(*i)) {
         return Some(Recommendation {
             index: i,
             rule: "in_progress".into(),
@@ -541,7 +572,19 @@ pub fn next_module(
             .filter(|i| keep(i) && !below_level(&modules[*i], profile))
             .collect()
     };
+    let band = |i: &usize| modules[*i].level.as_deref().and_then(level_band);
+    let cur = profile.current();
+    let at_level = |i: &usize| match (cur, band(i)) {
+        (Some(c), Some((lo, hi))) => lo <= c && if climbing.is_some() { c < hi } else { c <= hi },
+        _ => false,
+    };
     let mut open = fits(&pending);
+    if climbing.is_some() {
+        let both = fits(&|i| pending(i) || !at(*i).imported);
+        if both.iter().any(at_level) {
+            open = both;
+        }
+    }
     if open.is_empty() {
         open = fits(&|i| !at(*i).imported);
     }
@@ -554,10 +597,6 @@ pub fn next_module(
     }
     // Level step (English): with a declared level, the modules whose band contains it;
     // otherwise (or if none does) the lowest band left. Modules without a level are always eligible.
-    let band = |i: &usize| modules[*i].level.as_deref().and_then(level_band);
-    let cur = profile.current_level.as_deref().and_then(cefr_rank);
-    let at_level =
-        |i: &usize| matches!((cur, band(i)), (Some(c), Some((lo, hi))) if lo <= c && c <= hi);
     let lowest = open.iter().filter_map(band).map(|b| b.0).min();
     let use_current = open.iter().any(at_level);
     let band_ok = |i: &usize| match band(i) {
@@ -580,7 +619,13 @@ pub fn next_module(
     let i = best.0;
     let matched = matched_options(&modules[i], profile);
     let level_note = match (&profile.current_level, &modules[i].level) {
-        (Some(cur), Some(l)) => format!(" Nivel orientativo {l}; tu nivel declarado es {cur}."),
+        (Some(cur), Some(l)) => {
+            let target = match (&profile.target_level, climbing) {
+                (Some(t), Some(_)) => format!(" y tu objetivo, {t}"),
+                _ => String::new(),
+            };
+            format!(" Nivel orientativo {l}; tu nivel declarado es {cur}{target}.")
+        }
         _ => String::new(),
     };
     Some(match matched.first() {

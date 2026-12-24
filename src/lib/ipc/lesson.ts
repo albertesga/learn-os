@@ -5,6 +5,7 @@ import { localOffsetMinutes } from './review';
 export const formatSchema = z.enum([
   'card', 'match', 'listen', 'dictation', 'order_words', 'translate', 'century', 'who', 'before', 'timeline',
   'device', 'true_false', 'minute', 'technique', 'punchlines', 'choice', 'gap', 'fix', 'recall', 'sentence',
+  'say', 'speak',
 ]);
 export type Format = z.infer<typeof formatSchema>;
 
@@ -38,6 +39,16 @@ export const stepSchema = z.object({
   seconds: z.number().int().nullable(),
   minResponses: z.number().int(),
   criteria: z.array(z.object({ key: z.string(), label: z.string() })),
+  /** Speaking task: the situation goes in `detail` and the model answer in `answer`. */
+  task: z
+    .object({
+      points: z.array(z.string()),
+      useful: z.array(z.string()),
+      followUp: z.string(),
+      prepareSeconds: z.number().int(),
+      repeatSeconds: z.number().int(),
+    })
+    .nullable(),
   record: recordSchema,
 });
 export type Step = z.infer<typeof stepSchema>;

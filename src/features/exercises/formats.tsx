@@ -36,6 +36,16 @@ export const FORMAT_INFO: Partial<Record<Format, FormatInfo>> = {
     description: 'Se corrige sola y admite erratas leves.',
     picture: <><rect x="18" y="18" width="204" height="48" rx="12" strokeWidth="6" /><path d="M40 32v20M56 42h60" strokeWidth="7" /></>,
   },
+  say: {
+    name: 'Dilo en inglés',
+    description: 'Di la frase entera antes de verla.',
+    picture: <><path d="M24 12h112v42H66L44 72V54H24z" {...fill} /><path d="M160 24q14 18 0 36M182 14q22 28 0 56" strokeWidth="7" /></>,
+  },
+  speak: {
+    name: 'Tarea oral',
+    description: 'Prepárate, habla y compara con un modelo.',
+    picture: <><rect x="58" y="6" width="28" height="44" rx="14" {...fill} /><path d="M44 36q0 26 28 26t28-26M72 62v16" strokeWidth="6" /><path d="M132 22h84M132 42h84M132 62h50" strokeWidth="7" /></>,
+  },
   timeline: {
     name: 'Línea del tiempo',
     description: 'Coloca los hechos en orden.',

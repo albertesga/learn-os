@@ -29,7 +29,7 @@ interface TilesProps {
 /** The domains of the library as big buttons with their colour and their cards remembered, in progress and not started. */
 export function AreaTiles({ areas, label = 'Áreas', value, onChange }: TilesProps) {
   return (
-    <div role="group" aria-label={label} className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3">
+    <div role="group" aria-label={label} className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3">
       {areas.map((a) => {
         const on = a.domainId === value;
         return (

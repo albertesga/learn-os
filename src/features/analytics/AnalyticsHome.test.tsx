@@ -75,6 +75,9 @@ describe('AnalyticsHome', () => {
   it('opens on the domain it is asked for and says both periods in plain words', async () => {
     setup('english');
     expect(await screen.findByText(/Bien 4 de 5\. Periodo anterior: 1 de 5 \(20 %\)/)).toBeInTheDocument();
+    const bar = screen.getAllByTestId('rate-bar')[0]!;
+    expect(bar.firstElementChild).toHaveStyle({ width: '80%' });
+    expect(bar.lastElementChild).toHaveStyle({ left: '20%' });
     expect(document.body).not.toHaveTextContent(/n =|\bpp\b/);
   });
 
@@ -87,7 +90,7 @@ describe('AnalyticsHome', () => {
   it('shows no data as such, captured cards as consumption and the rubric disclaimer without a total', async () => {
     setup();
     await userEvent.click(await screen.findByRole('button', { name: 'Inglés' }));
-    expect(await screen.findByText('Sin datos en este periodo: recuerdo de forma.')).toBeInTheDocument();
+    expect(await screen.findByText('Nada en este periodo: recuerdo de forma.')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Consumo' })).toBeInTheDocument();
     expect(screen.getByText(/no es una medida validada externamente/)).toBeInTheDocument();
     expect(screen.queryByText(/puntuación total|nivel de inglés/i)).not.toBeInTheDocument();

@@ -7,4 +7,4 @@
 - [x] 2.3 Sesión a medida corta con "Personalizar", con tests
 
 ## 3. Comprobación
-- [ ] 3.1 Revisión en navegador en claro, oscuro y ventana mínima
+- [x] 3.1 Revisión en navegador en claro, oscuro y ventana mínima

@@ -1,12 +1,12 @@
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import type { CrossDomain, Indicator } from '@/lib/ipc/analytics';
-import { IndicatorList } from './IndicatorView';
+import { amount, IndicatorList } from './IndicatorView';
 
 function summary(i: Indicator | undefined): string {
   if (!i) return 'Sin datos';
   const v = i.value;
   if (v.type === 'no_data') return 'Sin datos';
-  if (v.type === 'count') return `${v.current} ${i.unit}`;
+  if (v.type === 'count') return amount(v.current, i.unit);
   const c = v.comparison;
   return c.currentRate === null ? 'Sin datos' : `${Math.round(c.currentRate * 100)} % (${c.currentSuccesses} de ${c.currentN})`;
 }
@@ -47,7 +47,7 @@ export function CrossPanel({ data }: { data: CrossDomain }) {
         </div>
       </Card>
       <Card>
-        <CardTitle>De todo a la vez</CardTitle>
+        <CardTitle>En toda la app</CardTitle>
         <IndicatorList indicators={data.shared} />
         <p className="mt-2 text-sm">
           Planificado: {data.plannedVsCompleted.planned} · Completado: {data.plannedVsCompleted.completed} · Omitido o

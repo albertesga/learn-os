@@ -50,7 +50,7 @@ export function Summary({ data, catalog, onEdit }: SummaryProps) {
   return (
     <div className="grid gap-4">
       <Section title="Perfil" step={STEP.profile} onEdit={onEdit}>
-        <p>{joined(p.nickname, LABELS.language[p.uiLanguage] ?? p.uiLanguage)}</p>
+        <p>{joined(p.nickname, `Idioma de la app: ${LABELS.language[p.uiLanguage] ?? p.uiLanguage}`)}</p>
         {p.preferredTimeSlots.length > 0 && <p>Franjas preferidas: {p.preferredTimeSlots.map((s) => LABELS.timeSlot[s]).join(', ')}</p>}
       </Section>
 

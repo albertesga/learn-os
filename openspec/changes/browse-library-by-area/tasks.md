@@ -8,4 +8,4 @@
 
 ## 3. Vacíos y comprobación
 - [x] 3.1 Pantallas vacías con salida en Biblioteca, con tests
-- [ ] 3.2 Revisión en navegador en claro, oscuro y ventana mínima
+- [x] 3.2 Revisión en navegador en claro, oscuro y ventana mínima

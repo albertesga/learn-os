@@ -1,9 +1,14 @@
 import { KIND_LABELS, TREND_LABELS, type Comparison, type Indicator } from '@/lib/ipc/analytics';
+import { counted } from '@/lib/plural';
 import { cn } from '@/lib/utils';
 
 export const percent = (v: number) => `${Math.round(v * 100)} %`;
 const signed = (v: number) => `${v > 0 ? '+' : ''}${v}`;
 const points = (v: number) => signed(Math.round(v * 100));
+
+/** Units come in the plural. */
+const SINGULAR: Record<string, string> = { tarjetas: 'tarjeta', repasos: 'repaso', aplicaciones: 'aplicación', sesiones: 'sesión', días: 'día', relaciones: 'relación' };
+export const amount = (n: number, unit: string) => counted(n, SINGULAR[unit] ?? unit, unit);
 
 /** Trend text. A direction is only shown when the comparison has enough comparable observations. */
 export function TrendBadge({ c }: { c: Comparison }) {
@@ -18,9 +23,9 @@ export function TrendBadge({ c }: { c: Comparison }) {
 /** Share of the period as a bar, with a thin mark where the previous period was. The figures always go next to it as text. */
 function RateBar({ current, previous }: { current: number; previous: number | null }) {
   return (
-    <span aria-hidden className="relative block h-2.5 rounded-full bg-muted">
-      <span className="block h-full rounded-full bg-primary" style={{ width: percent(current) }} />
-      {previous !== null && <span className="absolute -inset-y-1 w-0.5 -translate-x-1/2 bg-foreground" style={{ left: percent(previous) }} />}
+    <span aria-hidden data-testid="rate-bar" className="relative block h-2.5 rounded-full bg-muted">
+      <span className="block h-full rounded-full bg-primary" style={{ width: `${current * 100}%` }} />
+      {previous !== null && <span className="absolute -inset-y-1 w-0.5 -translate-x-1/2 bg-foreground ring-1 ring-card" style={{ left: `${previous * 100}%` }} />}
     </span>
   );
 }
@@ -58,7 +63,7 @@ export function IndicatorView({ i }: { i: Indicator }) {
           {i.label}
         </span>
         <span className="font-semibold tabular-nums">
-          {v.type === 'count' && `${v.current.toLocaleString('es')} ${i.unit}`}
+          {v.type === 'count' && amount(v.current, i.unit)}
           {v.type === 'proportion' && (v.comparison.currentRate === null ? 'Sin datos' : percent(v.comparison.currentRate))}
           {v.type === 'no_data' && <span className="font-normal text-muted-foreground">Sin datos</span>}
         </span>
@@ -75,17 +80,20 @@ export function IndicatorView({ i }: { i: Indicator }) {
   );
 }
 
-/** Indicators of a group. Those without data share one line instead of a row each. */
+const isEmpty = ({ value: v }: Indicator) => v.type === 'no_data' || (v.type === 'count' && v.current === 0 && !v.previous);
+
+/** Indicators of a group. Those with nothing to tell share one line instead of a row each. */
 export function IndicatorList({ indicators }: { indicators: Indicator[] }) {
-  const empty = indicators.filter((i) => i.value.type === 'no_data');
+  const empty = indicators.filter(isEmpty);
+  const full = indicators.filter((i) => !isEmpty(i));
   return (
     <>
       <ul className="divide-y">
-        {indicators.filter((i) => i.value.type !== 'no_data').map((i) => (
+        {full.map((i) => (
           <IndicatorView key={i.key} i={i} />
         ))}
       </ul>
-      {empty.length > 0 && <p className="py-3 text-sm text-muted-foreground">Sin datos en este periodo: {empty.map((i) => i.label.toLowerCase()).join(', ')}.</p>}
+      {empty.length > 0 && <p className="py-3 text-sm text-muted-foreground">Nada en este periodo: {empty.map((i) => i.label.toLowerCase()).join(', ')}.</p>}
     </>
   );
 }

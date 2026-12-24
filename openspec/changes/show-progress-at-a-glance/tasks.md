@@ -8,4 +8,4 @@
 - [x] 2.3 Textos de perfil, informes, camino y calendario, con tests
 
 ## 3. Comprobación
-- [ ] 3.1 Revisión en navegador en claro, oscuro y ventana mínima
+- [x] 3.1 Revisión en navegador en claro, oscuro y ventana mínima

@@ -58,7 +58,7 @@ export function AnalyticsHome({ initialDomainId }: { initialDomainId?: string })
 
       <nav className="flex flex-wrap gap-2" aria-label="Vistas de progreso">
         <Button variant={view === 'dashboard' ? 'default' : 'outline'} size="sm" onClick={() => setView('dashboard')}>
-          Hoy
+          Pendiente hoy
         </Button>
         {domains.map((d) => (
           <Button key={d.id} variant={view === `domain:${d.id}` ? 'default' : 'outline'} size="sm" onClick={() => setView(`domain:${d.id}`)}>

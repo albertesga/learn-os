@@ -68,6 +68,16 @@ fn spent_by_day(
     Ok(out)
 }
 
+/// Minutes studied today in completed sessions.
+pub fn spent_today(conn: &Connection, o: Option<i32>) -> AppResult<i64> {
+    let (today_s, today_day, off) = today_string(conn, o)?;
+    Ok(spent_by_day(conn, off, today_day)?
+        .iter()
+        .filter(|s| s.0 == today_s)
+        .map(|s| s.2)
+        .sum())
+}
+
 pub fn get_plan(
     conn: &Connection,
     date: Option<&str>,

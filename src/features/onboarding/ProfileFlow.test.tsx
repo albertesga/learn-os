@@ -12,19 +12,15 @@ const renderFlow = () => render(<Providers><ProfileFlow /></Providers>);
 const next = () => userEvent.click(screen.getByRole('button', { name: /Siguiente/ }));
 
 describe('onboarding', () => {
-  it('no avanza sin nombre y guarda el paso al avanzar', async () => {
+  it('el nombre es opcional y guarda el paso al avanzar', async () => {
     const backend = installFakeBackend();
     renderFlow();
     await screen.findByRole('heading', { name: 'Perfil' });
-    await next();
-    expect(await screen.findByRole('alert')).toHaveTextContent('El nombre o apodo es obligatorio');
-    expect(backend.saves).toHaveLength(0);
-
-    await userEvent.type(screen.getByLabelText('Nombre o apodo'), 'Tito');
+    expect(screen.getByLabelText('Nombre o apodo (opcional)')).toHaveValue('');
     await userEvent.click(screen.getByRole('button', { name: 'Mañana' }));
     await next();
     expect(await screen.findByRole('heading', { name: 'Áreas' })).toBeInTheDocument();
-    expect(backend.saves[0]).toMatchObject({ completedStep: 1, data: { profile: { nickname: 'Tito', preferredTimeSlots: ['morning'] } } });
+    expect(backend.saves[0]).toMatchObject({ completedStep: 1, data: { profile: { nickname: '', preferredTimeSlots: ['morning'] } } });
   });
 
   it('exige un área, permite ordenar y añadir áreas propias', async () => {
@@ -97,7 +93,7 @@ describe('onboarding', () => {
     const backend = installFakeBackend({ data, onboardingStep: 3 });
     renderFlow();
     await screen.findByRole('heading', { name: 'Formatos' });
-    const focus = screen.getByLabelText('Focus');
+    const focus = screen.getByLabelText('Estudio');
     const options = within(within(focus).getByLabelText('Duración por defecto')).getAllByRole('option');
     expect(options.map((o) => o.textContent)).toEqual(['15 min', '25 min', '45 min', '60 min']);
     const walk = screen.getByLabelText('Walk & Talk');

@@ -14,7 +14,7 @@ export function ProfileStep({ data, onChange, errors }: StepProps) {
     });
   return (
     <div className="space-y-6">
-      <Field label="Nombre o apodo" error={errors['profile.nickname']}>
+      <Field label="Nombre o apodo (opcional)" error={errors['profile.nickname']}>
         {(id, describedBy) => (
           <Input
             id={id}

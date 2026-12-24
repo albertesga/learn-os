@@ -38,7 +38,7 @@ export function AnalyticsHome() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="page-title">Progreso</h1>
+          <h1 className="page-title">Evolución</h1>
           <p className="text-sm text-muted-foreground">
             Qué has capturado, recordado y aplicado. Sin puntuación global: cada dominio y cada indicador van por separado.
           </p>

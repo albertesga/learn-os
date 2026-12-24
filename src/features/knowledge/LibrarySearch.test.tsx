@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { emptyItem } from '@/lib/ipc/knowledge';
 import { installKnowledgeBackend } from '@/test/fakeKnowledge';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => clearMocks());
 
@@ -27,7 +28,8 @@ describe('búsqueda y organización', () => {
     const backend = installKnowledgeBackend();
     await seed(backend);
     render(<App />);
-    await screen.findByRole('heading', { name: 'Biblioteca' });
+    await openScreen('Biblioteca');
+    await screen.findByRole('heading', { name: 'Tus tarjetas' });
     await userEvent.type(screen.getByLabelText('Buscar en la biblioteca'), 'maraton');
     await waitFor(async () => expect(within(await results()).queryByText('Break the ice')).toBeNull());
     expect(within(await results()).getByRole('button', { name: /Batalla de Maratón/ })).toBeInTheDocument();
@@ -42,8 +44,9 @@ describe('búsqueda y organización', () => {
     const backend = installKnowledgeBackend();
     await seed(backend);
     render(<App />);
-    await screen.findByRole('heading', { name: 'Biblioteca' });
-    await userEvent.click(screen.getByText('Filtros'));
+    await openScreen('Biblioteca');
+    await screen.findByRole('heading', { name: 'Tus tarjetas' });
+    await userEvent.click(screen.getByText('Filtrar'));
     await userEvent.selectOptions(await screen.findByLabelText('Etiqueta'), 'grecia');
     await waitFor(async () => expect(within(await results()).queryByText('Break the ice')).toBeNull());
     expect(backend.calls.at(-1)!.args).toMatchObject({ query: { tags: ['grecia'] } });
@@ -62,7 +65,9 @@ describe('búsqueda y organización', () => {
     const backend = installKnowledgeBackend();
     await seed(backend);
     render(<App />);
-    await userEvent.click(await screen.findByRole('button', { name: /Organizar/ }));
+    await openScreen('Biblioteca');
+    await userEvent.click(await screen.findByRole('button', { name: 'Gestionar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Temas y colecciones' }));
     const topics = await screen.findByRole('region', { name: 'Temas' });
     await userEvent.type(within(topics).getByLabelText('Nuevo tema'), 'Grecia');
     await userEvent.click(within(topics).getByRole('button', { name: 'Crear tema' }));
@@ -85,7 +90,9 @@ describe('búsqueda y organización', () => {
     const backend = installKnowledgeBackend();
     await seed(backend);
     render(<App />);
-    await userEvent.click(await screen.findByRole('button', { name: /Organizar/ }));
+    await openScreen('Biblioteca');
+    await userEvent.click(await screen.findByRole('button', { name: 'Gestionar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Temas y colecciones' }));
     const tags = await screen.findByRole('region', { name: 'Etiquetas' });
     await within(tags).findByText('grecia (1)');
     await userEvent.selectOptions(within(tags).getByLabelText('Etiqueta'), 'grecia');

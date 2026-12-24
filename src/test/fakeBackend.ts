@@ -1,4 +1,5 @@
 import { mockIPC } from '@tauri-apps/api/mocks';
+import { lessonAnswer } from './fakeLesson';
 import type { LearningDomain, LearningProfile, ProfileData, SaveProfileInput } from '@/lib/ipc/profile';
 
 const opt = (id: number, groupKey: string, key: string, label: string) => ({ id, groupKey, key, label, isBuiltin: true });
@@ -107,8 +108,11 @@ export function installFakeBackend(initial?: Partial<LearningProfile>, extra?: E
         domain?.options.push(option);
         return option;
       }
+      case 'list_goals':
+      case 'list_goal_templates':
+        return [];
       default:
-        return undefined;
+        return lessonAnswer(cmd);
     }
   });
   return state;

@@ -279,6 +279,22 @@ pub fn check_transition(
     }
 }
 
+/// Highest status the evidence supports. The caller leaves out the retrievals that had the answer
+/// in view, so without any success left the card is not above "practised".
+pub fn highest_supported(f: &EvidenceFacts, rules: &StatusRules) -> KnowledgeStatus {
+    let recalled = f.summary().successful_retrievals > 0;
+    KnowledgeStatus::ALL
+        .into_iter()
+        .filter(|s| {
+            // "Needs organizing" is the user's own mark, not something evidence proves.
+            *s != KnowledgeStatus::NeedsOrganization
+                && (recalled || *s < KnowledgeStatus::Retrieved)
+                && missing_for(*s, f, rules).is_empty()
+        })
+        .max()
+        .unwrap_or(KnowledgeStatus::Captured)
+}
+
 /// Product convention: a failed retrieval on a consolidated card sends it back to "consolidating".
 pub fn regression_after_retrieval(
     current: KnowledgeStatus,
@@ -388,6 +404,26 @@ mod tests {
         assert!(missing_for(S::Practiced, &f, &rules()).is_empty());
         assert!(missing_for(S::Applied, &f, &rules()).is_empty());
         assert!(!missing_for(S::Retrieved, &f, &rules()).is_empty()); // partial is not success
+    }
+
+    #[test]
+    fn highest_supported_needs_a_success_from_memory() {
+        let practised = EvidenceFacts {
+            practices: 1,
+            applications: 1,
+            ..Default::default()
+        };
+        assert_eq!(highest_supported(&practised, &rules()), S::Practiced);
+        let recalled = EvidenceFacts {
+            retrievals: vec![r("2026-01-01", RetrievalOutcome::Success)],
+            applications: 0,
+            ..practised
+        };
+        assert_eq!(highest_supported(&recalled, &rules()), S::Retrieved);
+        assert_eq!(
+            highest_supported(&EvidenceFacts::default(), &rules()),
+            S::Captured
+        );
     }
 
     #[test]

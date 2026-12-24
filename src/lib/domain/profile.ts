@@ -20,7 +20,7 @@ export const STEP = { profile: 1, domains: 2, domainConfig: 3, formats: 4, budge
 
 export const LABELS = {
   timeSlot: { morning: 'Mañana', midday: 'Mediodía', afternoon: 'Tarde', night: 'Noche' } as Record<string, string>,
-  session: { focus: 'Focus', video: 'Vídeo', walk_talk: 'Walk & Talk' } as Record<SessionType, string>,
+  session: { focus: 'Estudio', video: 'Vídeo', walk_talk: 'Walk & Talk' } as Record<SessionType, string>,
   source: {
     documentaries: 'Documentales',
     youtube: 'YouTube',
@@ -120,6 +120,23 @@ export function setCefrGoal(
   return { ...data, goals };
 }
 
+/**
+ * Sets the daily time and spreads the week evenly over the chosen domains, in 5-minute blocks.
+ * Used by the welcome: every value can be changed later in Settings.
+ */
+export function applyDailyMinutes(data: ProfileData, dailyMinutes: number): ProfileData {
+  const chosen = selectedDomains(data);
+  const studyDays = data.availability.filter((d) => d.isStudyDay).length || 1;
+  const weeklyMinutes = dailyMinutes * studyDays;
+  const share = Math.floor(weeklyMinutes / Math.max(1, chosen.length) / 5) * 5;
+  return {
+    ...data,
+    availability: data.availability.map((d) => (d.isStudyDay ? { ...d, availableMinutes: dailyMinutes } : d)),
+    budget: { ...data.budget, dailyMinutes, weeklyMinutes, sessionsPerWeek: studyDays },
+    domainConfigs: data.domainConfigs.map((c) => ({ ...c, weeklyMinutes: c.isSelected ? share : 0 })),
+  };
+}
+
 export const weeklyAvailability = (data: ProfileData) =>
   data.availability.filter((d) => d.isStudyDay).reduce((s, d) => s + d.availableMinutes, 0);
 
@@ -140,7 +157,6 @@ export function checkStep(step: number, data: ProfileData): StepCheck {
   const warnings: string[] = [];
   if (step === STEP.profile) {
     const n = data.profile.nickname.trim().length;
-    if (n === 0) errors['profile.nickname'] = 'El nombre o apodo es obligatorio';
     if (n > 60) errors['profile.nickname'] = 'Máximo 60 caracteres';
   }
   if (step === STEP.domains && !data.domainConfigs.some((c) => c.isSelected)) {

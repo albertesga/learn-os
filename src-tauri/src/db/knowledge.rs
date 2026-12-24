@@ -1,6 +1,6 @@
 //! Repository for knowledge cards. Every create/edit is atomic and writes an immutable version
 //! snapshot; history tables are append-only (enforced by triggers in migration 0004).
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use rusqlite::{params, Connection, OptionalExtension, Transaction};
 use serde::{Deserialize, Serialize};
@@ -1319,16 +1319,16 @@ fn item_status(tx: &Connection, id: i64) -> AppResult<KnowledgeStatus> {
 }
 
 pub(crate) fn current_facts(conn: &Connection, id: i64) -> AppResult<EvidenceFacts> {
+    facts_from(conn, id, &evidence(conn, id)?)
+}
+
+fn facts_from(conn: &Connection, id: i64, ev: &[Evidence]) -> AppResult<EvidenceFacts> {
     let own: String = conn.query_row(
         "SELECT own_explanation FROM knowledge_item WHERE id = ?1",
         [id],
         |r| r.get(0),
     )?;
-    let mut f = facts(
-        !own.trim().is_empty(),
-        &evidence(conn, id)?,
-        &applications(conn, id)?,
-    );
+    let mut f = facts(!own.trim().is_empty(), ev, &applications(conn, id)?);
     f.state_policy = super::review::policy_facts(conn, id)?;
     Ok(f)
 }
@@ -1384,6 +1384,60 @@ pub(crate) fn record_evidence_tx(
                 Some(&f),
             )?;
         }
+    }
+    Ok(())
+}
+
+/// The facts of a card without the retrievals that had the answer in view: recognising a meaning or
+/// ordering facts that are on screen does not show that the card is remembered.
+fn recall_facts(conn: &Connection, id: i64) -> AppResult<EvidenceFacts> {
+    let in_view: HashSet<i64> = conn
+        .prepare(
+            "SELECT e.id FROM knowledge_evidence e
+             WHERE e.item_id = ?1 AND e.kind = 'retrieval' AND (
+               EXISTS (SELECT 1 FROM review_log l WHERE l.evidence_id = e.id
+                         AND (l.knowledge_state = 'recognition' OR l.question_type = 'timeline_reconstruction'))
+               OR EXISTS (SELECT 1 FROM practice_attempt a JOIN practice_method m ON m.key = a.method_key
+                          WHERE a.occurred_at = e.occurred_at AND e.notes = 'Práctica: ' || m.label
+                            AND m.interaction IN ('choice', 'ordering')
+                            AND EXISTS (SELECT 1 FROM json_each(a.item_ids_json) j WHERE j.value = ?1)))",
+        )?
+        .query_map([id], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
+    let mut ev = evidence(conn, id)?;
+    ev.retain(|e| !in_view.contains(&e.id));
+    facts_from(conn, id, &ev)
+}
+
+/// Raises the card to the highest status its evidence supports, after a success. It never lowers a
+/// status, and leaves alone a card that was last lowered: only the user raises it again.
+pub(crate) fn advance_status_tx(tx: &Transaction, id: i64) -> AppResult<()> {
+    let from = item_status(tx, id)?;
+    let before: Option<Option<String>> = tx
+        .query_row(
+            "SELECT from_status FROM knowledge_status_history WHERE item_id = ?1 ORDER BY id DESC LIMIT 1",
+            [id],
+            |r| r.get(0),
+        )
+        .optional()?;
+    let lowered = before
+        .flatten()
+        .and_then(|s| KnowledgeStatus::parse(&s))
+        .is_some_and(|s| s > from);
+    if lowered {
+        return Ok(());
+    }
+    let f = recall_facts(tx, id)?;
+    let to = rules::highest_supported(&f, &StatusRules::default());
+    if to > from {
+        insert_status_change(
+            tx,
+            id,
+            Some(from),
+            to,
+            "Automático: lo respalda la evidencia registrada",
+            Some(&f),
+        )?;
     }
     Ok(())
 }

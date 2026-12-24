@@ -13,10 +13,10 @@ export const MEASURE_LABELS: Record<MeasureKind, string> = {
 };
 
 export const GOAL_STATUS_LABELS = {
-  active: 'Activa',
-  paused: 'Pausada',
-  achieved: 'Lograda',
-  abandoned: 'Abandonada',
+  active: 'Activo',
+  paused: 'En pausa',
+  achieved: 'Logrado',
+  abandoned: 'Abandonado',
 } as const;
 export type GoalStatus = keyof typeof GOAL_STATUS_LABELS;
 
@@ -90,6 +90,9 @@ export const goalTemplateSchema = z.object({
   cardTypeKey: z.string().nullable(),
   minStatus: z.string().nullable(),
   skillKey: z.string().nullable(),
+  methodKey: z.string().nullable(),
+  topicId: z.number().int().nullable(),
+  activeGoalId: z.number().int().nullable(),
 });
 export type GoalTemplate = z.infer<typeof goalTemplateSchema>;
 

@@ -1,25 +1,21 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardDescription, CardTitle } from '@/components/ui/card';
-import { Field, Input, Select } from '@/components/ui/field';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/field';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
-import { GOAL_STATUS_LABELS, MEASURE_LABELS, PRIORITY_LABELS, type Goal, type GoalStatus } from '@/lib/ipc/goals';
+import { GOAL_STATUS_LABELS, MEASURE_LABELS, PRIORITY_LABELS, type Goal, type GoalStatus, type GoalTemplate } from '@/lib/ipc/goals';
 import { GoalForm } from './GoalForm';
-import {
-  useAddCheck,
-  useGoalHistory,
-  useGoals,
-  useGoalStatus,
-  useMilestoneDone,
-  useVoidCheck,
-} from './useGoals';
+import { GoalRing } from './GoalRing';
+import { TemplateGallery } from './TemplateGallery';
+import { WeekBars } from './WeekBars';
+import { useAddCheck, useGoalHistory, useGoals, useGoalStatus, useMilestoneDone, useVoidCheck } from './useGoals';
 
 function deadlineText(g: Goal): string | null {
   switch (g.deadline.state) {
     case 'pace':
       return `Para llegar a la fecha (${g.deadlineOn}) hacen falta unas ${g.deadline.perWeek} ${g.unit || 'unidades'} por semana. Es solo orientativo.`;
     case 'passed':
-      return `La fecha límite (${g.deadlineOn}) ya pasó. Puedes ampliarla, marcar la meta como lograda o abandonarla.`;
+      return `La fecha límite (${g.deadlineOn}) ya pasó. Puedes ampliarla, dar el objetivo por logrado o abandonarlo.`;
     default:
       return null;
   }
@@ -28,57 +24,53 @@ function deadlineText(g: Goal): string | null {
 /** Learning goals. Each goal is measured on its own: there is no overall score. */
 export function GoalsHome() {
   const profile = useLearningProfile();
-  const [domainId, setDomainId] = useState<string>('');
-  const goals = useGoals(domainId || null);
-  const [editing, setEditing] = useState<Goal | 'new' | null>(null);
+  const goals = useGoals();
+  const [editing, setEditing] = useState<Goal | 'new' | GoalTemplate | null>(null);
+  const [closed, setClosed] = useState(false);
   const domains = profile.data?.catalog ?? [];
 
   if (profile.isPending || goals.isPending) return <p className="text-muted-foreground">Cargando…</p>;
   if (goals.isError) return <p role="alert" className="text-destructive">{goals.error.message}</p>;
+  const name = (id: string) => domains.find((d) => d.id === id)?.name ?? id;
+  const current = goals.data.filter((g) => g.status === 'active' || g.status === 'paused');
+  const past = goals.data.filter((g) => g.status === 'achieved' || g.status === 'abandoned');
+  const isTemplate = (x: Goal | GoalTemplate): x is GoalTemplate => 'key' in x;
 
+  if (editing) {
+    const template = editing !== 'new' && isTemplate(editing) ? editing : undefined;
+    const goal = editing !== 'new' && !isTemplate(editing) ? editing : null;
+    return <GoalForm goal={goal} template={template} domains={domains} defaultDomain={domains[0]?.id ?? 'english'} onDone={() => setEditing(null)} />;
+  }
   return (
-    <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="page-title">Metas</h1>
-          <p className="text-sm text-muted-foreground">
-            Cada meta se mide por sí sola con datos de tu biblioteca y tu práctica. No hay una puntuación global.
-          </p>
+    <div className="grid gap-12">
+      <WeekBars domains={domains} />
+      <section aria-label="Tus objetivos" className="grid gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-2xl font-bold">Tus objetivos</h2>
+          <Button variant="outline" onClick={() => setEditing('new')}>Crear uno a medida</Button>
         </div>
-        <div className="flex items-end gap-2">
-          <Field label="Dominio">
-            {(id) => (
-              <Select id={id} value={domainId} onChange={(e) => setDomainId(e.target.value)}>
-                <option value="">Todos</option>
-                {domains.map((d) => (
-                  <option key={d.id} value={d.id}>{d.name}</option>
+        {current.length === 0 && <p className="text-muted-foreground">Aún no tienes ninguno. Añade uno de los de abajo con una pulsación.</p>}
+        <ul className="grid gap-4 lg:grid-cols-2">
+          {current.map((g) => (
+            <GoalCard key={g.id} goal={g} domainName={name(g.domainId)} onEdit={() => setEditing(g)} />
+          ))}
+        </ul>
+        {past.length > 0 && (
+          <div>
+            <Button variant="ghost" size="sm" aria-expanded={closed} onClick={() => setClosed((c) => !c)}>
+              {closed ? 'Ocultar los cerrados' : `Ver los cerrados (${past.length})`}
+            </Button>
+            {closed && (
+              <ul className="mt-3 grid gap-4 lg:grid-cols-2">
+                {past.map((g) => (
+                  <GoalCard key={g.id} goal={g} domainName={name(g.domainId)} onEdit={() => setEditing(g)} />
                 ))}
-              </Select>
+              </ul>
             )}
-          </Field>
-          <Button onClick={() => setEditing('new')}>Nueva meta</Button>
-        </div>
-      </header>
-      {editing && (
-        <GoalForm
-          key={editing === 'new' ? 'new' : editing.id}
-          goal={editing === 'new' ? null : editing}
-          domains={domains}
-          defaultDomain={domainId || domains[0]?.id || 'english'}
-          onDone={() => setEditing(null)}
-        />
-      )}
-      {goals.data.length === 0 && !editing && (
-        <Card>
-          <CardTitle>Aún no tienes metas</CardTitle>
-          <CardDescription>Crea una desde una plantilla (p. ej. «Aprender 100 expresiones») o desde cero.</CardDescription>
-        </Card>
-      )}
-      <ul className="space-y-4">
-        {goals.data.map((g) => (
-          <GoalCard key={g.id} goal={g} domainName={domains.find((d) => d.id === g.domainId)?.name ?? g.domainId} onEdit={() => setEditing(g)} />
-        ))}
-      </ul>
+          </div>
+        )}
+      </section>
+      <TemplateGallery domains={domains} onCustomise={setEditing} />
     </div>
   );
 }
@@ -89,103 +81,104 @@ function GoalCard({ goal: g, domainName, onEdit }: { goal: Goal; domainName: str
   const addCheck = useAddCheck();
   const voidCheck = useVoidCheck();
   const [note, setNote] = useState('');
+  const [open, setOpen] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const history = useGoalHistory(showHistory ? g.id : null);
-  const pct = Math.min(100, Math.round((g.progress.current / g.progress.target) * 100));
   const setStatus = (s: GoalStatus) => status.mutate({ id: g.id, status: s });
-  const note2 = deadlineText(g);
+  const deadline = deadlineText(g);
+  const reached = g.progress.current >= g.progress.target;
 
   return (
     <li>
-      <Card className="space-y-3">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <CardTitle>{g.title}</CardTitle>
-            <CardDescription>
-              {domainName} · prioridad {PRIORITY_LABELS[g.priority as 1 | 2 | 3]} · {GOAL_STATUS_LABELS[g.status]} · {MEASURE_LABELS[g.measureKind]}
-              {g.startLevel && ` · inicio: ${g.startLevel}`}
-            </CardDescription>
-          </div>
-          <div className="flex flex-wrap gap-1">
-            <Button size="sm" variant="outline" onClick={onEdit}>Editar</Button>
-            {g.status === 'active' && <Button size="sm" variant="outline" onClick={() => setStatus('paused')}>Pausar</Button>}
-            {g.status === 'paused' && <Button size="sm" variant="outline" onClick={() => setStatus('active')}>Reanudar</Button>}
-            {(g.status === 'active' || g.status === 'paused') && (
-              <>
-                <Button size="sm" variant="outline" onClick={() => setStatus('achieved')}>Marcar lograda</Button>
-                <Button size="sm" variant="ghost" onClick={() => setStatus('abandoned')}>Abandonar</Button>
-              </>
-            )}
-            {(g.status === 'achieved' || g.status === 'abandoned') && (
-              <Button size="sm" variant="outline" onClick={() => setStatus('active')}>Reabrir</Button>
-            )}
-          </div>
-        </div>
-        <div>
-          <div className="flex justify-between text-sm">
-            <span>
-              {g.progress.current} de {g.progress.target} {g.unit}
-            </span>
-            <span>{pct}%</span>
-          </div>
-          <div role="progressbar" aria-label={`Progreso de ${g.title}`} aria-valuenow={g.progress.current} aria-valuemin={0} aria-valuemax={g.progress.target} className="mt-1 h-2 rounded bg-muted">
-            <div className="h-2 rounded bg-primary" style={{ width: `${pct}%` }} />
-          </div>
-          <p className="mt-1 text-xs text-muted-foreground">Cómo se calcula: {g.progress.explanation}</p>
-        </div>
-        {note2 && <p className="rounded-md bg-muted p-2 text-sm">{note2}</p>}
-        {g.milestones.length > 0 && (
-          <ul className="space-y-1 text-sm">
-            {g.milestones.map((m) => (
-              <li key={m.id}>
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" checked={m.reached} disabled={m.reached && !m.doneAt} onChange={(e) => milestone.mutate({ id: m.id, done: e.target.checked })} />
-                  {m.title}
-                  {m.targetValue !== null && <span className="text-xs text-muted-foreground">({m.targetValue})</span>}
-                  {m.reached && !m.doneAt && <span className="text-xs text-muted-foreground">alcanzado por el progreso medido</span>}
-                </label>
-              </li>
-            ))}
-          </ul>
-        )}
-        {g.measureKind === 'manual_checks' && (
-          <div className="space-y-2">
-            <form
-              className="flex gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (note.trim()) addCheck.mutate({ goalId: g.id, note }, { onSuccess: () => setNote('') });
-              }}
-            >
-              <Input aria-label="Nueva comprobación" placeholder="Qué hiciste (p. ej. «Expliqué la caída de Roma, 5 min»)" value={note} onChange={(e) => setNote(e.target.value)} />
-              <Button type="submit" size="sm">Registrar</Button>
-            </form>
-            <ul className="space-y-1 text-sm">
-              {g.checks.filter((c) => c.voidsId === null).map((c) => (
-                <li key={c.id} className={c.voided ? 'text-muted-foreground line-through' : ''}>
-                  {c.occurredOn} · {c.note}
-                  {!c.voided && (
-                    <Button size="sm" variant="ghost" onClick={() => voidCheck.mutate(c.id)}>Anular</Button>
-                  )}
-                </li>
-              ))}
-            </ul>
+      <Card className="grid gap-4">
+        <GoalRing goal={g} domainName={domainName} />
+        {deadline && <p className="rounded-xl bg-muted px-4 py-3 text-sm">{deadline}</p>}
+        {reached && g.status === 'active' && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-success-soft px-4 py-3 text-success-foreground">
+            <p className="font-medium">Has llegado al objetivo.</p>
+            <Button size="sm" onClick={() => setStatus('achieved')}>Darlo por logrado</Button>
           </div>
         )}
+        {g.measureKind === 'manual_checks' && g.status === 'active' && (
+          <form
+            className="flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (note.trim()) addCheck.mutate({ goalId: g.id, note }, { onSuccess: () => setNote('') });
+            }}
+          >
+            <Input aria-label="Nueva comprobación" placeholder="Qué hiciste (p. ej. «Expliqué la caída de Roma, 5 min»)" value={note} onChange={(e) => setNote(e.target.value)} />
+            <Button type="submit" variant="outline">Registrar</Button>
+          </form>
+        )}
         <div>
-          <Button size="sm" variant="ghost" onClick={() => setShowHistory((v) => !v)}>
-            {showHistory ? 'Ocultar historial' : 'Ver historial'}
+          <Button size="sm" variant="ghost" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            {open ? 'Menos' : 'Detalles y cambios'}
           </Button>
-          {showHistory && (
-            <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-              {history.data?.map((h) => (
-                <li key={h.id}>
-                  {h.createdAt.slice(0, 10)} · objetivo {String(h.snapshot.targetValue)} · {String(h.snapshot.title)} · {String(h.snapshot.status)}
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
+        {open && (
+          <div className="grid gap-4 border-t-2 pt-4 text-sm">
+            <p>
+              Cómo se calcula: {g.progress.explanation}{' '}
+              <span className="text-muted-foreground">
+                {MEASURE_LABELS[g.measureKind]}. Prioridad {PRIORITY_LABELS[g.priority as 1 | 2 | 3].toLowerCase()}. {GOAL_STATUS_LABELS[g.status]}.
+                {g.startLevel && ` Punto de partida: ${g.startLevel}.`}
+              </span>
+            </p>
+            {g.milestones.length > 0 && (
+              <ul className="grid gap-1">
+                {g.milestones.map((m) => (
+                  <li key={m.id}>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" checked={m.reached} disabled={m.reached && !m.doneAt} onChange={(e) => milestone.mutate({ id: m.id, done: e.target.checked })} />
+                      {m.title}
+                      {m.targetValue !== null && <span className="text-muted-foreground">({m.targetValue})</span>}
+                      {m.reached && !m.doneAt && <span className="text-muted-foreground">alcanzado por el progreso medido</span>}
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {g.checks.length > 0 && (
+              <ul className="grid gap-1">
+                {g.checks.filter((c) => c.voidsId === null).map((c) => (
+                  <li key={c.id} className={c.voided ? 'text-muted-foreground line-through' : ''}>
+                    {c.occurredOn}, {c.note}
+                    {!c.voided && (
+                      <Button size="sm" variant="ghost" onClick={() => voidCheck.mutate(c.id)}>Anular</Button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" variant="outline" onClick={onEdit}>Editar</Button>
+              {g.status === 'active' && <Button size="sm" variant="outline" onClick={() => setStatus('paused')}>Pausar</Button>}
+              {g.status === 'paused' && <Button size="sm" variant="outline" onClick={() => setStatus('active')}>Reanudar</Button>}
+              {(g.status === 'active' || g.status === 'paused') && (
+                <>
+                  <Button size="sm" variant="outline" onClick={() => setStatus('achieved')}>Marcar logrado</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setStatus('abandoned')}>Abandonar</Button>
+                </>
+              )}
+              {(g.status === 'achieved' || g.status === 'abandoned') && (
+                <Button size="sm" variant="outline" onClick={() => setStatus('active')}>Reabrir</Button>
+              )}
+              <Button size="sm" variant="ghost" aria-expanded={showHistory} onClick={() => setShowHistory((v) => !v)}>
+                {showHistory ? 'Ocultar historial' : 'Ver historial'}
+              </Button>
+            </div>
+            {showHistory && (
+              <ul className="grid gap-1 text-muted-foreground">
+                {history.data?.map((h) => (
+                  <li key={h.id}>
+                    {h.createdAt.slice(0, 10)}: {String(h.snapshot.title)}, {String(h.snapshot.targetValue)}, {GOAL_STATUS_LABELS[h.snapshot.status as GoalStatus] ?? ''}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
       </Card>
     </li>
   );

@@ -58,7 +58,7 @@ export function CrossPanel({ data }: { data: CrossDomain }) {
           aplazado: {data.plannedVsCompleted.skippedOrDeferred}
         </p>
         <p className="text-sm">
-          Metas: {data.goals.active} activas · {data.goals.achieved} logradas · {data.goals.paused} pausadas
+          Objetivos: {data.goals.active} activos, {data.goals.achieved} logrados, {data.goals.paused} en pausa
         </p>
       </Card>
     </div>

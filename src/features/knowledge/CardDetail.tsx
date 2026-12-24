@@ -98,7 +98,7 @@ export function CardDetail({
           </Button>
           {onStartFocus && (
             <Button variant="outline" size="sm" onClick={onStartFocus} disabled={!!item.archivedAt}>
-              <Timer /> Sesión Focus
+              <Timer /> Estudiar en una sesión
             </Button>
           )}
           <Button size="sm" onClick={onEdit} disabled={!!item.archivedAt}>

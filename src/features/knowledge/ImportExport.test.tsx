@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import type { ImportPreview } from '@/lib/ipc/import';
 import { installKnowledgeBackend } from '@/test/fakeKnowledge';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => clearMocks());
 
@@ -50,8 +51,10 @@ const PREVIEW: ImportPreview = {
 
 async function openImport() {
   render(<App />);
-  await screen.findByRole('heading', { name: 'Biblioteca' });
-  await userEvent.click(screen.getByRole('button', { name: /Importar \/ Exportar/ }));
+  await openScreen('Biblioteca');
+  await screen.findByRole('heading', { name: 'Tus tarjetas' });
+  await userEvent.click(screen.getByRole('button', { name: 'Gestionar' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Importar y exportar' }));
   return screen.findByRole('heading', { name: 'Importar y exportar' });
 }
 

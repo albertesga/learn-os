@@ -6,6 +6,8 @@ import { emptyCapture, type CaptureInput } from '@/lib/ipc/capture';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { CaptureFields } from './CaptureFields';
 import { useCreateCapture } from './useCapture';
+import { cn } from '@/lib/utils';
+import { RAIL_BUTTON } from '@/components/ui/rail';
 
 const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
@@ -14,7 +16,7 @@ export function isCaptureShortcut(e: { key: string; metaKey: boolean; ctrlKey: b
   return e.shiftKey && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
 }
 
-/** Header button + window shortcut that open the quick capture dialog. Saving never leaves the current section. */
+/** Rail button + window shortcut that open the quick capture dialog. Saving never leaves the current section. */
 export function QuickCapture() {
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -35,12 +37,18 @@ export function QuickCapture() {
   }, [saved]);
   return (
     <>
-      <Button size="sm" variant="accent" onClick={() => setOpen(true)} aria-keyshortcuts={isMac() ? 'Meta+Shift+K' : 'Control+Shift+K'}>
-        <Zap /> Capturar
-      </Button>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-keyshortcuts={isMac() ? 'Meta+Shift+K' : 'Control+Shift+K'}
+        className={cn(RAIL_BUTTON, 'bg-accent text-accent-foreground hover:bg-accent/85')}
+      >
+        <Zap aria-hidden className="size-6" />
+        Capturar
+      </button>
       {saved && (
-        <span role="status" className="flex items-center gap-1 text-xs text-muted-foreground">
-          <Inbox aria-hidden className="size-3.5" /> Guardado en la bandeja
+        <span role="status" className="fixed bottom-5 left-30 z-40 flex items-center gap-2 rounded-xl bg-primary px-4 py-3 font-medium text-primary-foreground">
+          <Inbox aria-hidden className="size-5" /> Guardado en Biblioteca, Por ordenar
         </span>
       )}
       {open && (
@@ -89,11 +97,11 @@ function QuickCaptureDialog({ onClose, onSaved }: { onClose: () => void; onSaved
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/30 p-4 pt-[10vh]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-label="Captura rápida" className="w-full max-w-xl rounded-lg border bg-card p-5 shadow-lg" onKeyDown={onKeyDown}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-[10vh]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div role="dialog" aria-modal="true" aria-label="Captura rápida" className="w-full max-w-xl rounded-3xl bg-card p-6" onKeyDown={onKeyDown}>
         <form ref={formRef} onSubmit={submit} className="space-y-4" noValidate>
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Captura rápida</h2>
+            <h2 className="text-2xl font-bold">Captura rápida</h2>
             <span className="text-xs text-muted-foreground">{isMac() ? '⌘↵' : 'Ctrl+↵'} guardar · Esc cerrar</span>
           </div>
           <CaptureFields value={draft} onChange={setDraft} domains={profile.data?.catalog ?? []} errors={errors} expanded={more} autoFocus />
@@ -111,7 +119,7 @@ function QuickCaptureDialog({ onClose, onSaved }: { onClose: () => void; onSaved
                 Cancelar
               </Button>
               <Button type="submit" disabled={create.isPending}>
-                Guardar en la bandeja
+                Guardar
               </Button>
             </div>
           </div>

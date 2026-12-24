@@ -205,13 +205,15 @@ pub fn explain(kind: MeasureKind, m: &Measure, started_on: &str, linked: usize) 
     };
     match kind {
         MeasureKind::CardsCreated => format!("Tarjetas creadas desde {started_on} ({scope})."),
-        MeasureKind::CardsStatus => format!(
-            "Tarjetas con estado «{}» o superior ({scope}).",
-            m.min_status
-                .as_deref()
-                .and_then(KnowledgeStatus::parse)
-                .map_or("?", KnowledgeStatus::as_str)
-        ),
+        MeasureKind::CardsStatus => match m.min_status.as_deref().and_then(KnowledgeStatus::parse) {
+            Some(KnowledgeStatus::Applied) => format!(
+                "Tarjetas con al menos un uso real anotado en su ficha, en «Registrar aplicación» ({scope})."
+            ),
+            s => format!(
+                "Tarjetas con estado «{}» o superior ({scope}).",
+                s.map_or("?", KnowledgeStatus::label)
+            ),
+        },
         MeasureKind::PracticeSuccesses => format!(
             "Intentos de práctica con resultado correcto desde {started_on} (método o habilidad vinculada: {}).",
             m.method_key.as_deref().unwrap_or("habilidades vinculadas")
@@ -267,187 +269,6 @@ pub fn deadline_state(
     Deadline::Pace {
         per_week,
         days_left: left,
-    }
-}
-
-/// Plantillas de ejemplo (solo rellenan el formulario; no crean nada).
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Template {
-    pub key: &'static str,
-    pub domain_id: &'static str,
-    pub title: &'static str,
-    pub unit: &'static str,
-    pub target_value: i64,
-    pub measure_kind: MeasureKind,
-    pub card_type_key: Option<&'static str>,
-    pub min_status: Option<&'static str>,
-    pub skill_key: Option<&'static str>,
-}
-
-pub fn templates(domain_id: Option<&str>) -> Vec<Template> {
-    use MeasureKind::*;
-    let all = [
-        t(
-            "en_100_expressions",
-            "english",
-            "Aprender 100 expresiones",
-            "expresiones",
-            100,
-            CardsStatus,
-            Some("expression"),
-            Some("consolidated"),
-            None,
-        ),
-        t(
-            "en_explain_5min",
-            "english",
-            "Dar una explicación de 5 minutos en inglés",
-            "explicaciones",
-            1,
-            ManualChecks,
-            None,
-            None,
-            None,
-        ),
-        t(
-            "en_fluency_task",
-            "english",
-            "Mejorar la fluidez oral en una tarea elegida",
-            "prácticas correctas",
-            5,
-            PracticeSuccesses,
-            None,
-            None,
-            Some("speaking"),
-        ),
-        t(
-            "hi_roman_republic",
-            "history",
-            "Entender la República romana",
-            "conceptos consolidados",
-            20,
-            CardsStatus,
-            Some("concept"),
-            Some("consolidated"),
-            None,
-        ),
-        t(
-            "hi_20_events",
-            "history",
-            "Explicar 20 acontecimientos históricos",
-            "acontecimientos",
-            20,
-            CardsStatus,
-            Some("event"),
-            Some("applied"),
-            None,
-        ),
-        t(
-            "hi_timeline",
-            "history",
-            "Construir una cronología de un periodo",
-            "cronologías",
-            1,
-            ManualChecks,
-            None,
-            None,
-            None,
-        ),
-        t(
-            "rh_3min_argument",
-            "rhetoric",
-            "Pronunciar un argumento de 3 minutos",
-            "argumentos",
-            1,
-            ManualChecks,
-            None,
-            None,
-            None,
-        ),
-        t(
-            "rh_5_speeches",
-            "rhetoric",
-            "Analizar cinco discursos",
-            "discursos",
-            5,
-            CardsStatus,
-            Some("speech"),
-            Some("understanding"),
-            None,
-        ),
-        t(
-            "rh_structured_arg",
-            "rhetoric",
-            "Construir un argumento estructurado",
-            "prácticas correctas",
-            3,
-            PracticeSuccesses,
-            None,
-            None,
-            Some("argument_building"),
-        ),
-        t(
-            "hu_30_observations",
-            "humor",
-            "Crear 30 observaciones originales",
-            "observaciones",
-            30,
-            CardsCreated,
-            Some("observation"),
-            None,
-            None,
-        ),
-        t(
-            "hu_10_premises",
-            "humor",
-            "Desarrollar diez premisas originales",
-            "premisas",
-            10,
-            CardsCreated,
-            Some("premise"),
-            None,
-            None,
-        ),
-        t(
-            "hu_notebook",
-            "humor",
-            "Montar un cuaderno de comedia personal",
-            "entradas",
-            20,
-            CardsCreated,
-            None,
-            None,
-            None,
-        ),
-    ];
-    all.into_iter()
-        .filter(|x| domain_id.is_none_or(|d| x.domain_id == d))
-        .collect()
-}
-
-#[allow(clippy::too_many_arguments)]
-fn t(
-    key: &'static str,
-    domain_id: &'static str,
-    title: &'static str,
-    unit: &'static str,
-    target_value: i64,
-    measure_kind: MeasureKind,
-    card_type_key: Option<&'static str>,
-    min_status: Option<&'static str>,
-    skill_key: Option<&'static str>,
-) -> Template {
-    Template {
-        key,
-        domain_id,
-        title,
-        unit,
-        target_value,
-        measure_kind,
-        card_type_key,
-        min_status,
-        skill_key,
     }
 }
 
@@ -560,7 +381,12 @@ mod tests {
     fn explanation_states_method_scope_and_start() {
         let i = input();
         let e = explain(i.measure_kind, &i.measure, "2026-12-01", 0);
-        assert!(e.contains("consolidated") && e.contains("expression"));
+        assert!(e.contains(KnowledgeStatus::Consolidated.label()) && e.contains("expression"));
+        let used = Measure {
+            min_status: Some("applied".into()),
+            ..i.measure
+        };
+        assert!(explain(i.measure_kind, &used, "2026-12-01", 0).contains("Registrar aplicación"));
         let e = explain(
             MeasureKind::CardsCreated,
             &Measure::default(),
@@ -568,13 +394,5 @@ mod tests {
             0,
         );
         assert!(e.contains("2026-12-01"));
-    }
-
-    #[test]
-    fn templates_cover_each_domain() {
-        for d in ["english", "history", "rhetoric", "humor"] {
-            assert!(templates(Some(d)).len() >= 3, "{d}");
-        }
-        assert_eq!(templates(None).len(), 12);
     }
 }

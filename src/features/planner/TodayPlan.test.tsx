@@ -4,12 +4,13 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fakePlan, fakeRec, fakeRecs } from '@/test/fakePlanning';
-import { PlannerHome } from './PlannerHome';
+import { Recommendations } from './Recommendations';
+import { TodayPlan } from './TodayPlan';
 
 afterEach(() => clearMocks());
 
 const kinds = [
-  { key: 'focus', label: 'Sesión Focus', launchScreen: 'focus', launchable: true },
+  { key: 'focus', label: 'Sesión de estudio', launchScreen: 'focus', launchable: true },
   { key: 'practice', label: 'Práctica', launchScreen: 'practice', launchable: true },
 ];
 
@@ -34,13 +35,14 @@ function setup(handlers: Record<string, (args: Record<string, unknown>) => unkno
   });
   render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-      <PlannerHome onOpenRecommendation={onOpen} />
+      <TodayPlan />
+      <Recommendations onOpen={onOpen} />
     </QueryClientProvider>,
   );
   return { calls, onOpen };
 }
 
-describe('pestaña Hoy', () => {
+describe('plan completo de Hoy', () => {
   it('muestra los bloques con sus motivos visibles y el tiempo propuesto', async () => {
     setup();
     expect(await screen.findByText('Repasar 14 tarjetas de Inglés')).toBeInTheDocument();
@@ -119,10 +121,10 @@ describe('sugerencias', () => {
   });
 
   it('con más de 7 ofrece Ver más', async () => {
-    const { calls } = setup({ get_recommendations: (a) => (a.showAll ? fakeRecs([fakeRec(), fakeRec({ ruleKey: 'goal_pace', subjectId: '1', title: 'Meta «X»: ritmo semanal' })]) : fakeRecs([fakeRec()], 1)) });
+    const { calls } = setup({ get_recommendations: (a) => (a.showAll ? fakeRecs([fakeRec(), fakeRec({ ruleKey: 'goal_pace', subjectId: '1', title: 'Objetivo «X»: ritmo semanal' })]) : fakeRecs([fakeRec()], 1)) });
     const user = userEvent.setup();
     await user.click(await screen.findByRole('button', { name: /Ver más \(1\)/ }));
-    expect(await screen.findByText(/Meta «X»/)).toBeInTheDocument();
+    expect(await screen.findByText(/Objetivo «X»/)).toBeInTheDocument();
     expect(calls.filter((c) => c.cmd === 'get_recommendations').some((c) => c.args.showAll === true)).toBe(true);
   });
 

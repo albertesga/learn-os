@@ -298,9 +298,10 @@ struct ResolvedStart {
 }
 
 /// Starter-path cards first, in path order (module, position), then the rest by age.
-const PATH_JOIN: &str = "LEFT JOIN (SELECT item_id, min(module_order * 100000 + card_order) AS pos
+pub(crate) const PATH_JOIN: &str =
+    "LEFT JOIN (SELECT item_id, min(module_order * 100000 + card_order) AS pos
                           FROM starter_pack_item GROUP BY item_id) sp ON sp.item_id = i.id";
-const PATH_ORDER: &str = "sp.pos IS NULL, sp.pos, i.id";
+pub(crate) const PATH_ORDER: &str = "sp.pos IS NULL, sp.pos, i.id";
 
 pub(crate) fn domain_item_ids(conn: &Connection, domain_id: &str) -> AppResult<Vec<i64>> {
     Ok(conn
@@ -447,7 +448,7 @@ pub fn preview_plan(
         .collect())
 }
 
-fn open_session_id(conn: &Connection) -> AppResult<Option<i64>> {
+pub(crate) fn open_session_id(conn: &Connection) -> AppResult<Option<i64>> {
     Ok(conn
         .query_row(
             "SELECT id FROM focus_session WHERE status IN ('active', 'paused')",
@@ -477,7 +478,7 @@ pub fn start_session(
 ) -> AppResult<FocusSessionDetail> {
     if open_session_id(conn)?.is_some() {
         return Err(AppError::Conflict(
-            "Ya tienes una sesión Focus abierta: reanúdala o termínala antes de empezar otra"
+            "Ya tienes una sesión de estudio abierta: reanúdala o termínala antes de empezar otra"
                 .into(),
         ));
     }
@@ -915,16 +916,29 @@ fn recover_if_idle(conn: &mut Connection, id: i64) -> AppResult<bool> {
     }
     let n = stage_count(conn, id)?;
     let events = load_events(conn, id)?;
-    let last_attempt: Option<String> = conn.query_row(
-        "SELECT max(a.occurred_at) FROM practice_attempt a JOIN focus_session_attempt fa ON fa.attempt_id = a.id WHERE fa.session_id = ?1",
-        [id],
-        |r| r.get(0),
-    )?;
-    let last_activity = last_attempt.as_deref().and_then(iso_seconds);
+    let last_activity = last_activity(conn, id)?;
     let now_s = secs(&now(conn)?)?;
     let Some(at) = recovery_pause_at(&events, n, s.planned_minutes, last_activity, now_s) else {
         return Ok(false);
     };
+    pause_at(conn, id, at)?;
+    Ok(true)
+}
+
+/// Last answer or card of a session, if there is any.
+fn last_activity(conn: &Connection, id: i64) -> AppResult<Option<i64>> {
+    let at: Option<String> = conn.query_row(
+        "SELECT max(at) FROM (
+           SELECT a.occurred_at AS at FROM practice_attempt a JOIN focus_session_attempt fa ON fa.attempt_id = a.id WHERE fa.session_id = ?1
+           UNION ALL SELECT reviewed_at FROM review_log WHERE focus_session_id = ?1
+           UNION ALL SELECT at FROM focus_session_item WHERE session_id = ?1)",
+        [id],
+        |r| r.get(0),
+    )?;
+    Ok(at.as_deref().and_then(iso_seconds))
+}
+
+fn pause_at(conn: &mut Connection, id: i64, at: i64) -> AppResult<()> {
     let tx = conn.transaction()?;
     let at = iso_from_secs(&tx, at)?;
     insert_event(&tx, id, EventKind::AutoPause, None, &at)?;
@@ -933,7 +947,21 @@ fn recover_if_idle(conn: &mut Connection, id: i64) -> AppResult<bool> {
         [id],
     )?;
     tx.commit()?;
-    Ok(true)
+    Ok(())
+}
+
+/// Stops the clock of a session nobody is in any more at its last answer.
+pub(crate) fn pause_at_last_activity(conn: &mut Connection, id: i64) -> AppResult<()> {
+    let s = load_row(conn, id)?;
+    if s.status != "active" {
+        return Ok(());
+    }
+    let last_event = load_events(conn, id)?.iter().map(|e| e.at).max();
+    let at = last_event.max(last_activity(conn, id)?);
+    match at {
+        Some(at) => pause_at(conn, id, at),
+        None => Ok(()),
+    }
 }
 
 /// The open session, if any. An interrupted session is paused first.

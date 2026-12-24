@@ -1,13 +1,14 @@
 //! Repository of learning goals: CRUD with immutable history, links, manual checks and the
 //! deterministic measurement queries. Nothing is deleted; there is no aggregate across goals.
+use std::collections::HashMap;
+
 use rusqlite::{params, params_from_iter, Connection, OptionalExtension, Transaction};
 use serde::Serialize;
 
 use super::knowledge::json;
 use super::review::{db_now, get_settings as review_settings, remember_offset};
-use crate::domain::goals::{
-    self as g, Deadline, GoalInput, Measure, MeasureKind, Progress, Template,
-};
+use crate::domain::goal_templates::{self, Template};
+use crate::domain::goals::{self as g, Deadline, GoalInput, Measure, MeasureKind, Progress};
 use crate::domain::historical_date::iso_day_number;
 use crate::domain::knowledge::KnowledgeStatus;
 use crate::domain::review::{local_date_string, local_day};
@@ -81,8 +82,8 @@ fn today(conn: &Connection, offset: Option<i32>) -> AppResult<(i64, String)> {
 
 // ---------- measurement ----------
 
-fn status_set(min: &str) -> Vec<&'static str> {
-    let Some(m) = KnowledgeStatus::parse(min) else {
+fn status_set(min: Option<KnowledgeStatus>) -> Vec<&'static str> {
+    let Some(m) = min else {
         return vec![];
     };
     KnowledgeStatus::ALL
@@ -111,12 +112,13 @@ fn skill_methods(conn: &Connection, keys: &[String]) -> AppResult<Vec<String>> {
     Ok(out)
 }
 
-fn measure_current(
+/// Progress of a goal. With `since`, only what it gained from that instant on.
+fn gained(
     conn: &Connection,
     id: i64,
     goal: &GoalRow,
-    cards: &[i64],
     skills: &[String],
+    since: Option<&str>,
 ) -> AppResult<i64> {
     let m = &goal.measure;
     match goal.kind {
@@ -132,6 +134,10 @@ fn measure_current(
                     args.len() + 1
                 ));
                 args.push(goal.started_on.clone().into());
+                if let Some(s) = since {
+                    sql.push_str(&format!(" AND i.created_at >= ?{}", args.len() + 1));
+                    args.push(s.to_string().into());
+                }
             }
             if m.linked_cards {
                 sql.push_str(&format!(
@@ -146,24 +152,42 @@ fn measure_current(
             }
             if let Some(t) = m.topic_id {
                 sql.push_str(&format!(
-                    " AND i.id IN (SELECT item_id FROM knowledge_item_topic WHERE topic_id = ?{})",
+                    " AND i.id IN (SELECT item_id FROM knowledge_item_topic WHERE topic_id IN (
+                         WITH RECURSIVE sub(id) AS (
+                           SELECT ?{} UNION SELECT kt.id FROM knowledge_topic kt JOIN sub ON kt.parent_id = sub.id)
+                         SELECT id FROM sub))",
                     args.len() + 1
                 ));
                 args.push(t.into());
             }
             if goal.kind == MeasureKind::CardsStatus {
-                let set = status_set(m.min_status.as_deref().unwrap_or(""));
-                if set.is_empty() {
-                    return Ok(0);
+                let min = m.min_status.as_deref().and_then(KnowledgeStatus::parse);
+                let from = args.len() + 1;
+                args.push(since.unwrap_or("").to_string().into());
+                if min == Some(KnowledgeStatus::Applied) {
+                    // Using a card is a fact of its own: a card remembered on several days has a
+                    // higher status without having been used.
+                    sql.push_str(&format!(
+                        " AND EXISTS (SELECT 1 FROM knowledge_application a WHERE a.item_id = i.id AND a.created_at >= ?{from}
+                           AND NOT EXISTS (SELECT 1 FROM knowledge_application c WHERE c.corrects_id = a.id))"
+                    ));
+                } else {
+                    let set = status_set(min);
+                    if set.is_empty() {
+                        return Ok(0);
+                    }
+                    let ph = (0..set.len())
+                        .map(|n| format!("?{}", from + n + 1))
+                        .collect::<Vec<_>>()
+                        .join(",");
+                    sql.push_str(&format!(
+                        " AND i.status IN ({ph}) AND (?{from} = '' OR EXISTS (
+                           SELECT 1 FROM knowledge_status_history h WHERE h.item_id = i.id AND h.created_at >= ?{from}
+                             AND h.to_status IN ({ph}) AND ifnull(h.from_status, '') NOT IN ({ph})))"
+                    ));
+                    args.extend(set.into_iter().map(|s| s.to_string().into()));
                 }
-                let ph = (0..set.len())
-                    .map(|n| format!("?{}", args.len() + n + 1))
-                    .collect::<Vec<_>>()
-                    .join(",");
-                sql.push_str(&format!(" AND i.status IN ({ph})"));
-                args.extend(set.into_iter().map(|s| s.to_string().into()));
             }
-            let _ = cards;
             Ok(conn.query_row(&sql, params_from_iter(args), |r| r.get(0))?)
         }
         MeasureKind::PracticeSuccesses => {
@@ -175,28 +199,40 @@ fn measure_current(
                 return Ok(0);
             }
             let ph = (0..methods.len())
-                .map(|n| format!("?{}", n + 3))
+                .map(|n| format!("?{}", n + 4))
                 .collect::<Vec<_>>()
                 .join(",");
             let sql = format!(
                 "SELECT count(*) FROM practice_attempt WHERE domain_id = ?1 AND outcome = 'success'
-                   AND substr(occurred_at, 1, 10) >= ?2 AND method_key IN ({ph})"
+                   AND substr(occurred_at, 1, 10) >= ?2 AND occurred_at >= ?3 AND method_key IN ({ph})"
             );
             let mut args: Vec<rusqlite::types::Value> = vec![
                 goal.domain_id.clone().into(),
                 goal.started_on.clone().into(),
+                since.unwrap_or("").to_string().into(),
             ];
             args.extend(methods.into_iter().map(Into::into));
             Ok(conn.query_row(&sql, params_from_iter(args), |r| r.get(0))?)
         }
         MeasureKind::ManualChecks => Ok(conn.query_row(
             "SELECT count(*) FROM study_goal_check c WHERE c.goal_id = ?1 AND c.voids_id IS NULL
-               AND c.occurred_on >= ?2
+               AND c.occurred_on >= ?2 AND c.created_at >= ?3
                AND c.id NOT IN (SELECT voids_id FROM study_goal_check WHERE voids_id IS NOT NULL)",
-            params![id, goal.started_on],
+            params![id, goal.started_on, since.unwrap_or("")],
             |r| r.get(0),
         )?),
     }
+}
+
+/// Whether a goal gained something from that instant on (e.g. during a session).
+pub(crate) fn gained_since(conn: &Connection, goal: &Goal, since: &str) -> AppResult<bool> {
+    let row = GoalRow {
+        domain_id: goal.domain_id.clone(),
+        kind: goal.measure_kind,
+        measure: goal.measure.clone(),
+        started_on: goal.started_on.clone(),
+    };
+    Ok(gained(conn, goal.id, &row, &goal.skill_keys, Some(since))? > 0)
 }
 
 // ---------- loading ----------
@@ -225,7 +261,7 @@ fn load_goal(conn: &Connection, id: i64, today_day: i64) -> AppResult<Goal> {
             },
         )
         .optional()?
-        .ok_or_else(|| AppError::NotFound("La meta no existe".into()))?;
+        .ok_or_else(|| AppError::NotFound("El objetivo no existe".into()))?;
     let kind = MeasureKind::parse(&row.9)
         .ok_or_else(|| AppError::Internal("método de medición desconocido".into()))?;
     let measure: Measure = json(row.10)?;
@@ -249,7 +285,7 @@ fn load_goal(conn: &Connection, id: i64, today_day: i64) -> AppResult<Goal> {
         measure: measure.clone(),
         started_on: row.11.clone(),
     };
-    let current = measure_current(conn, id, &grow, &card_ids, &skill_keys)?;
+    let current = gained(conn, id, &grow, &skill_keys, None)?;
     let milestones = {
         let mut st = conn.prepare("SELECT id, title, target_value, done_at FROM study_goal_milestone WHERE goal_id = ?1 ORDER BY sort_order, id")?;
         let v = st
@@ -438,7 +474,7 @@ pub fn save_goal(
                         i.measure_kind.as_str(), measure, started],
             )?;
             if n == 0 {
-                return Err(AppError::NotFound("La meta no existe".into()));
+                return Err(AppError::NotFound("El objetivo no existe".into()));
             }
             id
         }
@@ -496,7 +532,7 @@ pub fn set_status(
     let tx = conn.transaction()?;
     let n = tx.execute("UPDATE study_goal SET status = ?2, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?1", params![id, status])?;
     if n == 0 {
-        return Err(AppError::NotFound("La meta no existe".into()));
+        return Err(AppError::NotFound("El objetivo no existe".into()));
     }
     snapshot(&tx, id, day)?;
     let goal = load_goal(&tx, id, day)?;
@@ -557,11 +593,11 @@ pub fn add_check(
             |r| r.get(0),
         )
         .optional()?
-        .ok_or_else(|| AppError::NotFound("La meta no existe".into()))?;
+        .ok_or_else(|| AppError::NotFound("El objetivo no existe".into()))?;
     if kind != "manual_checks" {
         return Err(invalid(
             "goalId",
-            "Esta meta no se mide con comprobaciones manuales",
+            "Este objetivo no se mide con comprobaciones manuales",
         ));
     }
     tx.execute("INSERT INTO study_goal_check (goal_id, occurred_on, note, rubric_ratio) VALUES (?1,?2,?3,?4)", params![goal_id, on, note.trim(), rubric_ratio])?;
@@ -622,8 +658,48 @@ pub fn history(conn: &Connection, goal_id: i64) -> AppResult<Vec<HistoryEntry>> 
         .collect()
 }
 
-pub fn templates(domain_id: Option<&str>) -> Vec<Template> {
-    g::templates(domain_id)
+/// The fixed templates plus one per topic of the path that is in the library (and per period in
+/// history), each marked when the user already has that goal active.
+pub fn templates(conn: &Connection, domain_id: Option<&str>) -> AppResult<Vec<Template>> {
+    let mut out = goal_templates::templates(domain_id);
+    // Topics of the path with cards: the second level is a period in history and a topic elsewhere.
+    let rows: Vec<(String, i64, String, i64, i64)> = conn
+        .prepare(
+            "WITH RECURSIVE
+               linked AS (SELECT DISTINCT s.item_id, i.domain_id FROM starter_pack_item s
+                          JOIN knowledge_item i ON i.id = s.item_id WHERE i.archived_at IS NULL),
+               up(item_id, domain_id, id, parent_id, name) AS (
+                 SELECT l.item_id, l.domain_id, t.id, t.parent_id, t.name FROM linked l
+                 JOIN knowledge_item_topic it ON it.item_id = l.item_id JOIN knowledge_topic t ON t.id = it.topic_id
+                 UNION
+                 SELECT up.item_id, up.domain_id, t.id, t.parent_id, t.name FROM up JOIN knowledge_topic t ON t.id = up.parent_id)
+             SELECT up.domain_id, up.id, up.name, count(DISTINCT up.item_id),
+                    EXISTS (SELECT 1 FROM knowledge_topic c WHERE c.parent_id = up.id)
+             FROM up JOIN knowledge_topic root ON root.id = up.parent_id OR root.id = (SELECT parent_id FROM knowledge_topic WHERE id = up.parent_id)
+             WHERE root.parent_id IS NULL AND root.name LIKE 'Ruta de inicio · %' AND (?1 IS NULL OR up.domain_id = ?1)
+             GROUP BY up.domain_id, up.id ORDER BY up.domain_id, up.name",
+        )?
+        .query_map([domain_id], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
+        })?
+        .collect::<Result<_, _>>()?;
+    out.extend(rows.into_iter().map(|(domain, id, name, cards, parent)| {
+        goal_templates::topic_template(&domain, id, &name, cards, parent != 0)
+    }));
+    let mut active: HashMap<(String, String), i64> = HashMap::new();
+    for row in conn
+        .prepare(
+            "SELECT domain_id, title, id FROM study_goal WHERE status = 'active' ORDER BY id DESC",
+        )?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
+    {
+        let (domain, title, id) = row?;
+        active.insert((domain, title), id);
+    }
+    for t in &mut out {
+        t.active_goal_id = active.get(&(t.domain_id.clone(), t.title.clone())).copied();
+    }
+    Ok(out)
 }
 
 /// Active goals with their deadline day, for the calendar and the daily plan.

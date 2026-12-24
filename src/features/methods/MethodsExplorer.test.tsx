@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { fixtureCatalog, installFakeBackend, NOT_HANDLED } from '@/test/fakeBackend';
 import { englishRegistry, genericRegistry } from '@/test/fakeRegistry';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => clearMocks());
 
@@ -18,7 +19,7 @@ function install() {
 
 async function openMethods() {
   render(<App />);
-  await userEvent.click(await screen.findByRole('button', { name: 'Métodos' }));
+  await openScreen('Ajustes', 'Métodos');
   await screen.findByRole('heading', { name: 'Métodos' });
 }
 

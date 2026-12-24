@@ -123,13 +123,27 @@ pub fn set_session_max(conn: &Connection, minutes: u32) -> AppResult<u32> {
     Ok(minutes)
 }
 
+/// Name of the study session, wherever it is listed.
+pub(crate) const STUDY_SESSION: &str = "Sesión de estudio";
+
+/// Label of an entry kind. The registry calls the study session "Sesión Focus", a name the screens no
+/// longer use; the stored row is left alone.
+pub(crate) fn kind_label(key: &str, stored: String) -> String {
+    if key == "focus" {
+        STUDY_SESSION.into()
+    } else {
+        stored
+    }
+}
+
 pub fn list_kinds(conn: &Connection) -> AppResult<Vec<EntryKind>> {
     let mut st = conn.prepare("SELECT key, label, launch_screen, launchable FROM calendar_entry_kind ORDER BY sort_order, key")?;
     let v = st
         .query_map([], |r| {
+            let key: String = r.get(0)?;
             Ok(EntryKind {
-                key: r.get(0)?,
-                label: r.get(1)?,
+                label: kind_label(&key, r.get(1)?),
+                key,
                 launch_screen: r.get(2)?,
                 launchable: r.get::<_, i64>(3)? == 1,
             })
@@ -545,10 +559,10 @@ pub fn get_calendar(
             format!("f{id}"),
             "done",
             "focus",
-            "Sesión Focus",
+            STUDY_SESSION,
             &date,
             if obj.trim().is_empty() {
-                "Sesión Focus".into()
+                STUDY_SESSION.into()
             } else {
                 obj
             },
@@ -712,7 +726,7 @@ pub fn get_calendar(
             format!("g{id}"),
             "derived",
             "goal_deadline",
-            "Fecha de meta",
+            "Fecha de objetivo",
             &due,
             title,
             "due",

@@ -2,10 +2,9 @@ import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import type { StarterPath } from '@/lib/ipc/starterPack';
 import { StarterPathHome } from './StarterPathHome';
-import { StarterPrompt } from './StarterPrompt';
 
 afterEach(() => clearMocks());
 
@@ -22,6 +21,7 @@ const mod = (over: Partial<StarterPath['domains'][number]['modules'][number]>) =
   topicId: null,
   statusCounts: {},
   pendingNew: 0,
+  remembered: 0,
   affinity: [],
   belowLevel: false,
   ...over,
@@ -168,34 +168,5 @@ describe('Ruta de inicio', () => {
     expect(calls.find((c) => c.cmd === 'starter_pack_preview')?.args).toEqual({ selection: { domainId: null, moduleKeys: [] } });
     await userEvent.click(await screen.findByRole('button', { name: 'Cancelar' }));
     expect(calls.some((c) => c.cmd === 'starter_pack_cancel' && c.args.previewId === 'p1')).toBe(true);
-  });
-});
-
-describe('Aviso en Hoy', () => {
-  it('con la biblioteca vacía invita a empezar y abre la ruta', async () => {
-    const { client } = setup();
-    const onOpen = vi.fn();
-    render(
-      <QueryClientProvider client={client}>
-        <StarterPrompt onOpen={onOpen} />
-      </QueryClientProvider>,
-    );
-    expect(await screen.findByText(/Aún no tienes tarjetas/)).toBeInTheDocument();
-    expect(screen.getByText(/Phrasal verbs I/)).toBeInTheDocument();
-    // A module in progress is already in the daily plan: not repeated here.
-    expect(screen.queryByText(/Roma: República/)).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Abrir la ruta de inicio' }));
-    expect(onOpen).toHaveBeenCalled();
-  });
-
-  it('no aparece si no hay nada que proponer', async () => {
-    const { client } = setup({ ...path, libraryEmpty: false, domains: path.domains.map((d) => ({ ...d, next: null, completed: true })) });
-    const { container } = render(
-      <QueryClientProvider client={client}>
-        <StarterPrompt onOpen={vi.fn()} />
-      </QueryClientProvider>,
-    );
-    await new Promise((r) => setTimeout(r, 20));
-    expect(container).toBeEmptyDOMElement();
   });
 });

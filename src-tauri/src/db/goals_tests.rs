@@ -298,3 +298,119 @@ fn invalid_input_writes_nothing() {
     assert!(save_goal(&mut c, None, &i, None).is_err());
     assert_eq!(count(&c, "SELECT count(*) FROM study_goal"), 0);
 }
+
+#[test]
+fn every_template_uses_types_skills_and_methods_that_exist() {
+    let conn = fresh();
+    let all = templates(&conn, None).unwrap();
+    assert_eq!(
+        all.len(),
+        28,
+        "no topic templates without cards of the path"
+    );
+    for t in all {
+        if let Some(k) = &t.card_type_key {
+            type_id(&conn, &t.domain_id, k);
+        }
+        for (table, key) in [
+            ("practice_skill", &t.skill_key),
+            ("practice_method", &t.method_key),
+        ] {
+            if let Some(k) = key {
+                let n: i64 = conn
+                    .query_row(
+                        &format!("SELECT count(*) FROM {table} WHERE key = ?1"),
+                        [k],
+                        |r| r.get(0),
+                    )
+                    .unwrap();
+                assert_eq!(n, 1, "{} {k}", t.key);
+            }
+        }
+    }
+}
+
+#[test]
+fn topic_templates_count_the_whole_period_once() {
+    let mut conn = fresh();
+    for m in ["hi-03-07", "hi-03-08"] {
+        crate::db::lesson::add_module(&mut conn, "history", m).unwrap();
+    }
+    let all = templates(&conn, Some("history")).unwrap();
+    let find = |title: &str| {
+        all.iter()
+            .find(|t| t.title == title)
+            .unwrap_or_else(|| panic!("{all:#?}"))
+    };
+    let era = find("Recordar toda la época «Roma»");
+    let stage = find("Recordar todo el tema «Crisis de la República»");
+    assert_eq!((era.target_value, stage.target_value), (8, 4));
+    let goal = |t: &Template| GoalInput {
+        domain_id: "history".into(),
+        title: t.title.clone(),
+        target_value: t.target_value,
+        measure: Measure {
+            topic_id: t.topic_id,
+            min_status: t.min_status.clone(),
+            ..Default::default()
+        },
+        ..base(MeasureKind::CardsStatus)
+    };
+    let g = save_goal(&mut conn, None, &goal(era), None).unwrap();
+    assert_eq!(g.progress.current, 0);
+    let ids: Vec<i64> = conn
+        .prepare("SELECT item_id FROM starter_pack_item WHERE module_key = 'hi-03-08'")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .collect::<Result<_, _>>()
+        .unwrap();
+    set_status_sql(&conn, ids[0], "retrieved");
+    set_status_sql(&conn, ids[1], "applied");
+    assert_eq!(get_goal(&conn, g.id, None).unwrap().progress.current, 2);
+    let again = templates(&conn, Some("history")).unwrap();
+    assert_eq!(
+        again
+            .iter()
+            .find(|t| t.key == era.key)
+            .unwrap()
+            .active_goal_id,
+        Some(g.id)
+    );
+}
+
+#[test]
+fn goals_about_using_count_real_uses_not_a_higher_status() {
+    let mut conn = fresh();
+    let a = card(&mut conn, "english", "idiom", "break the ice");
+    let b = card(&mut conn, "english", "idiom", "piece of cake");
+    let mut g = base(MeasureKind::CardsStatus);
+    g.measure = Measure {
+        card_type_key: Some("idiom".into()),
+        min_status: Some("applied".into()),
+        ..Measure::default()
+    };
+    let goal = save_goal(&mut conn, None, &g, None).unwrap();
+    // Remembered on several days, never used.
+    set_status_sql(&conn, a, "consolidating");
+    assert_eq!(get_goal(&conn, goal.id, None).unwrap().progress.current, 0);
+    let use_it = |conn: &mut Connection, corrects_id: Option<i64>| {
+        kn::record_application(
+            conn,
+            &kn::ApplicationInput {
+                item_id: b,
+                kind: "speaking".into(),
+                description: "En una reunión".into(),
+                occurred_on: "2026-12-20".into(),
+                corrects_id,
+            },
+        )
+        .unwrap()
+    };
+    use_it(&mut conn, None);
+    use_it(&mut conn, None);
+    let goal = get_goal(&conn, goal.id, None).unwrap();
+    assert_eq!(goal.progress.current, 1, "each card counts once");
+    assert!(gained_since(&conn, &goal, "2026-01-01T00:00:00.000Z").unwrap());
+    assert!(!gained_since(&conn, &goal, "9999-01-01T00:00:00.000Z").unwrap());
+}

@@ -79,16 +79,16 @@ export function InboxHome({ onOpenItem, onOpenSource }: Props) {
   ];
   return (
     <section className="space-y-4">
-      <h1 className="page-title">Bandeja</h1>
+      <h1 className="page-title">Por ordenar</h1>
       <p className="text-sm text-muted-foreground">
         Lo que capturas espera aquí, separado de tus tarjetas, hasta que lo organices. Nada de esto se practica todavía.
       </p>
       {view === 'pending' && <DuplicatesBanner onMerge={setMerging} />}
       {merging && <MergeDialog ids={merging} onClose={() => setMerging(null)} onDone={(id) => (setMerging(null), setSelected(id))} />}
-      <Tabs label="Vistas de la bandeja" tabs={tabs} value={view} onChange={setView} />
+      <Tabs label="Vistas de lo pendiente" tabs={tabs} value={view} onChange={setView} />
       {list.isError && <p role="alert" className="text-destructive">{list.error.message}</p>}
       {list.data?.items.length === 0 && (
-        <p className="text-sm text-muted-foreground">{view === 'pending' ? 'Bandeja vacía. Pulsa «Capturar» o ⌘⇧K para guardar algo.' : 'Nada por aquí.'}</p>
+        <p className="text-sm text-muted-foreground">{view === 'pending' ? 'No hay nada por ordenar. Pulsa «Capturar» o ⌘⇧K para guardar algo.' : 'Nada por aquí.'}</p>
       )}
       <ul className="space-y-2" aria-label="Capturas">
         {list.data?.items.map((c) => (
@@ -263,7 +263,7 @@ function CaptureEditor({
     <section className="space-y-5">
       <div>
         <Button variant="ghost" size="sm" onClick={onBack}>
-          <ArrowLeft /> Bandeja
+          <ArrowLeft /> Por ordenar
         </Button>
         <h1 className="page-title mt-1">{c.title || firstLine(c.content)}</h1>
         <p className="text-sm text-muted-foreground">
@@ -282,7 +282,7 @@ function CaptureEditor({
       </div>
       {error && <p role="alert" className="text-sm text-destructive">{error.message}</p>}
       {detail.duplicateIds.length > 0 && (
-        <p className="text-sm text-warning-foreground">Posible duplicado de {detail.duplicateIds.length} captura(s). Revísalo desde la bandeja.</p>
+        <p className="text-sm text-warning-foreground">Posible duplicado de {detail.duplicateIds.length} captura(s). Revísalo en Por ordenar.</p>
       )}
 
       {!merged && (

@@ -6,6 +6,7 @@ import { App } from '@/app/App';
 import { installFakeBackend, NOT_HANDLED } from '@/test/fakeBackend';
 import { attemptRecord, dimension, recallExercise, recallFeedback } from '@/test/fakePractice';
 import { englishRegistry } from '@/test/fakeRegistry';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => clearMocks());
 
@@ -38,8 +39,8 @@ function install() {
 
 async function openPractice() {
   render(<App />);
-  await userEvent.click(await screen.findByRole('button', { name: 'Practicar' }));
-  await screen.findByRole('heading', { name: 'Practicar' });
+  await openScreen('Practicar', 'Por metodología');
+  await screen.findByRole('heading', { name: 'Por metodología' });
 }
 
 describe('práctica', () => {

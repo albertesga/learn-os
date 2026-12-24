@@ -48,7 +48,7 @@ export function GraphHome({ onOpenItem }: { onOpenItem?: (id: number) => void })
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="page-title">Grafo de conocimiento</h1>
+        <h1 className="page-title">Mapa de conexiones</h1>
         <p className="text-sm text-muted-foreground">
           Solo ves relaciones que creaste tú o que se derivan de datos que ya existen (tema, fuente citada, vínculo «relacionada»). Las derivadas van con línea discontinua y no se editan aquí.
         </p>
@@ -90,7 +90,7 @@ export function GraphHome({ onOpenItem }: { onOpenItem?: (id: number) => void })
         <label className="flex items-center gap-2 pb-2 text-sm"><input type="checkbox" checked={cross} onChange={(e) => setCross(e.target.checked)} /> Solo entre dominios</label>
         <label className="flex items-center gap-2 pb-2 text-sm"><input type="checkbox" checked={isolated} onChange={(e) => setIsolated(e.target.checked)} disabled={!!center} /> Incluir tarjetas sin relaciones</label>
         <div className="ml-auto flex gap-1" role="group" aria-label="Vista">
-          <Button size="sm" variant={view === 'graph' ? 'default' : 'outline'} aria-pressed={view === 'graph'} onClick={() => setView('graph')}>Grafo</Button>
+          <Button size="sm" variant={view === 'graph' ? 'default' : 'outline'} aria-pressed={view === 'graph'} onClick={() => setView('graph')}>Mapa</Button>
           <Button size="sm" variant={view === 'list' ? 'default' : 'outline'} aria-pressed={view === 'list'} onClick={() => setView('list')}>Lista</Button>
         </div>
       </div>
@@ -108,7 +108,7 @@ export function GraphHome({ onOpenItem }: { onOpenItem?: (id: number) => void })
       {g?.truncated && (
         <Card>
           <CardTitle>Demasiados nodos ({g.totalNodes})</CardTitle>
-          <CardDescription>Para mantener el grafo legible, acota por dominio, tipo, relación o elige un nodo para ver su vecindad.</CardDescription>
+          <CardDescription>Para mantener el mapa legible, acota por dominio, tipo, relación o elige un nodo para ver su vecindad.</CardDescription>
         </Card>
       )}
       {g && !g.truncated && g.nodes.length === 0 && (

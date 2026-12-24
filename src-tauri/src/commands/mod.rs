@@ -8,6 +8,7 @@ pub mod goals;
 pub mod graph;
 pub mod import;
 pub mod knowledge;
+pub mod lesson;
 pub mod methodology;
 pub mod organization;
 pub mod planning;

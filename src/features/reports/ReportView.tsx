@@ -70,7 +70,7 @@ export function ReportView({ report, domainName }: { report: Report; domainName:
         <p className="text-sm">Planificado: {a.planned} · Completado: {a.completed} · Omitido o aplazado: {a.skippedOrDeferred}</p>
         <p className="text-sm">
           Consumo: {a.captured} tarjetas capturadas, {a.videoSessions} sesiones de vídeo · Recuerdo: {a.reviews} repasos ·
-          Aplicación: {a.applications} aplicaciones · Sesiones Focus: {a.focusSessions}
+          Aplicación: {a.applications} aplicaciones · Sesiones de estudio: {a.focusSessions}
         </p>
       </Section>
       <Section n={2} title="Tiempo por dominio">
@@ -122,7 +122,7 @@ export function ReportView({ report, domainName }: { report: Report; domainName:
           </ul>
         )}
       </Section>
-      <Section n={8} title="Progreso hacia metas">
+      <Section n={8} title="Progreso hacia tus objetivos">
         <p className="text-sm">{report.goals.active} activas · {report.goals.achieved} logradas · {report.goals.paused} pausadas</p>
         {report.goals.achievedInPeriod.map((g) => (
           <p key={g.id} className="text-sm">Lograda en el periodo: {g.title} ({domainName(g.domainId)})</p>

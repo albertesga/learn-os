@@ -555,7 +555,7 @@ pub fn timeline(
             Ok(ev(
                 &at.unwrap_or_default(),
                 "derived",
-                format!("Meta lograda: {}", r.get::<_, String>(1)?),
+                format!("Objetivo logrado: {}", r.get::<_, String>(1)?),
                 Some(r.get(0)?),
                 String::new(),
                 None,
@@ -563,7 +563,7 @@ pub fn timeline(
         },
     )?;
     collect(
-        "SELECT NULL, 'Primera sesión Focus completada', MIN(ended_at) FROM focus_session WHERE status = 'completed' HAVING COUNT(*) > 0",
+        "SELECT NULL, 'Primera sesión de estudio completada', MIN(ended_at) FROM focus_session WHERE status = 'completed' HAVING COUNT(*) > 0",
         &|r| Ok(ev(&r.get::<_, String>(2)?, "derived", r.get(1)?, None, String::new(), None)),
     )?;
     collect(

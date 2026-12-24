@@ -6,19 +6,17 @@ import { useLearningProfile } from '@/features/onboarding/useProfile';
 import type { ReviewQueue } from '@/lib/ipc/review';
 import { SkillsPanel } from './SkillsPanel';
 import { ReviewSession } from './ReviewSession';
-import { ReviewSettingsPanel } from './ReviewSettingsPanel';
 import { usePostpone, useReviewQueue } from './useReview';
 
-type Tab = 'today' | 'skills' | 'deferred' | 'settings';
+type Tab = 'today' | 'skills' | 'deferred';
 const TABS = [
   { id: 'today', label: 'Hoy' },
   { id: 'skills', label: 'Habilidades' },
   { id: 'deferred', label: 'Aplazados' },
-  { id: 'settings', label: 'Ajustes' },
 ] as const;
 
 /** Daily review: what is due within the limits, what was left for later and why. */
-export function ReviewHome() {
+export function ReviewHome({ onOpenSettings }: { onOpenSettings?: () => void } = {}) {
   const profile = useLearningProfile();
   const [domainId, setDomainId] = useState<string>('');
   const [tab, setTab] = useState<Tab>('today');
@@ -34,7 +32,7 @@ export function ReviewHome() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="page-title">Repaso</h1>
+          <h1 className="page-title">Repasar</h1>
           <p className="text-sm text-muted-foreground">Intenta recordar antes de ver la respuesta. Cada pregunta tiene su propio calendario.</p>
         </div>
         <label className="text-sm">
@@ -50,21 +48,20 @@ export function ReviewHome() {
         </label>
       </div>
       <Tabs label="Secciones del repaso" tabs={TABS} value={tab} onChange={setTab} />
-      {tab === 'settings' && <ReviewSettingsPanel />}
       {tab === 'skills' && <SkillsPanel domainId={domainId} />}
-      {tab !== 'settings' && tab !== 'skills' && queue.isPending && <p className="text-muted-foreground">Cargando…</p>}
-      {tab !== 'settings' && tab !== 'skills' && queue.isError && (
+      {tab !== 'skills' && queue.isPending && <p className="text-muted-foreground">Cargando…</p>}
+      {tab !== 'skills' && queue.isError && (
         <p role="alert" className="text-destructive">
           {queue.error.message}
         </p>
       )}
-      {tab === 'today' && queue.data && <Today queue={queue.data} domainId={domainId} onStart={() => setRunning(true)} />}
+      {tab === 'today' && queue.data && <Today queue={queue.data} domainId={domainId} onStart={() => setRunning(true)} onOpenSettings={onOpenSettings} />}
       {tab === 'deferred' && queue.data && <Deferred queue={queue.data} />}
     </div>
   );
 }
 
-function Today({ queue: q, domainId, onStart }: { queue: ReviewQueue; domainId: string; onStart: () => void }) {
+function Today({ queue: q, domainId, onStart, onOpenSettings }: { queue: ReviewQueue; domainId: string; onStart: () => void; onOpenSettings?: () => void }) {
   const postpone = usePostpone();
   const news = q.items.filter((i) => i.isNew).length;
   return (
@@ -99,6 +96,11 @@ function Today({ queue: q, domainId, onStart }: { queue: ReviewQueue; domainId: 
           >
             Aplazar lo de hoy a mañana
           </Button>
+          {onOpenSettings && (
+            <Button variant="ghost" onClick={onOpenSettings}>
+              Cambiar límites
+            </Button>
+          )}
         </div>
         {q.items.length === 0 && <p className="text-sm text-muted-foreground">No hay nada que repasar ahora.</p>}
         {postpone.isSuccess && <p className="text-sm text-muted-foreground">Aplazadas {postpone.data.postponed}. Aplazar no cuenta como repasar.</p>}

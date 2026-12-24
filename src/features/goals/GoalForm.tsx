@@ -15,24 +15,31 @@ const errorText = (e: unknown) =>
 
 interface Props {
   goal: Goal | null;
+  /** Prefills a new goal ("Personalizar"). */
+  template?: GoalTemplate;
   domains: LearningDomain[];
   defaultDomain: string;
   onDone: () => void;
 }
 
 /** Create or edit a goal. Templates only prefill the form: nothing is saved until the user confirms. */
-export function GoalForm({ goal, domains, defaultDomain, onDone }: Props) {
-  const [domainId, setDomainId] = useState(goal?.domainId ?? defaultDomain);
-  const [title, setTitle] = useState(goal?.title ?? '');
+export function GoalForm({ goal, template: tpl, domains, defaultDomain, onDone }: Props) {
+  const [domainId, setDomainId] = useState(goal?.domainId ?? tpl?.domainId ?? defaultDomain);
+  const [title, setTitle] = useState(goal?.title ?? tpl?.title ?? '');
   const [startLevel, setStartLevel] = useState(goal?.startLevel ?? '');
-  const [target, setTarget] = useState(String(goal?.targetValue ?? 10));
-  const [unit, setUnit] = useState(goal?.unit ?? '');
+  const [target, setTarget] = useState(String(goal?.targetValue ?? tpl?.targetValue ?? 10));
+  const [unit, setUnit] = useState(goal?.unit ?? tpl?.unit ?? '');
   const [deadline, setDeadline] = useState(goal?.deadlineOn ?? '');
   const [priority, setPriority] = useState(goal?.priority ?? 2);
-  const [kind, setKind] = useState<MeasureKind>(goal?.measureKind ?? 'cards_created');
-  const [typeKey, setTypeKey] = useState(goal?.measure.cardTypeKey ?? '');
-  const [minStatus, setMinStatus] = useState<string>(goal?.measure.minStatus ?? 'consolidated');
-  const [skillKey, setSkillKey] = useState(goal?.skillKeys[0] ?? '');
+  const [kind, setKind] = useState<MeasureKind>(goal?.measureKind ?? tpl?.measureKind ?? 'cards_created');
+  const [typeKey, setTypeKey] = useState(goal?.measure.cardTypeKey ?? tpl?.cardTypeKey ?? '');
+  const [minStatus, setMinStatus] = useState<string>(goal?.measure.minStatus ?? tpl?.minStatus ?? 'consolidated');
+  const [skillKey, setSkillKey] = useState(goal?.skillKeys[0] ?? tpl?.skillKey ?? '');
+  // Not editable here, but never lost: a goal of one topic stays a goal of that topic.
+  const [scope, setScope] = useState<{ topicId: number | null; methodKey: string | null }>({
+    topicId: goal?.measure.topicId ?? tpl?.topicId ?? null,
+    methodKey: goal?.measure.methodKey ?? tpl?.methodKey ?? null,
+  });
   const [linked, setLinked] = useState(goal?.measure.linkedCards ?? false);
   const [milestones, setMilestones] = useState<{ id?: number; title: string; targetValue: number | null }[]>(
     goal?.milestones.map((m) => ({ id: m.id, title: m.title, targetValue: m.targetValue })) ?? [],
@@ -53,6 +60,7 @@ export function GoalForm({ goal, domains, defaultDomain, onDone }: Props) {
     setTypeKey(t.cardTypeKey ?? '');
     setMinStatus(t.minStatus ?? 'consolidated');
     setSkillKey(t.skillKey ?? '');
+    setScope({ topicId: t.topicId, methodKey: t.methodKey });
   };
 
   const submit = (e: FormEvent) => {
@@ -71,6 +79,8 @@ export function GoalForm({ goal, domains, defaultDomain, onDone }: Props) {
         cardTypeKey: kind === 'cards_created' || kind === 'cards_status' ? typeKey || null : null,
         minStatus: kind === 'cards_status' ? minStatus : null,
         linkedCards: kind === 'cards_status' && linked,
+        topicId: kind === 'cards_created' || kind === 'cards_status' ? scope.topicId : null,
+        methodKey: kind === 'practice_successes' ? scope.methodKey : null,
       },
       milestones: milestones.filter((m) => m.title.trim()),
       cardIds: goal?.cardIds ?? [],
@@ -81,9 +91,9 @@ export function GoalForm({ goal, domains, defaultDomain, onDone }: Props) {
 
   return (
     <Card className="space-y-4">
-      <CardTitle>{goal ? 'Editar meta' : 'Nueva meta'}</CardTitle>
+      <CardTitle>{goal ? 'Editar objetivo' : 'Nuevo objetivo'}</CardTitle>
       <form onSubmit={submit} className="space-y-4">
-        {!goal && templates.data && templates.data.length > 0 && (
+        {!goal && !tpl && templates.data && templates.data.length > 0 && (
           <Field label="Empezar desde una plantilla" hint="Solo rellena el formulario; no se guarda nada hasta que confirmes.">
             {(id) => (
               <Select id={id} defaultValue="" onChange={(e) => applyTemplate(e.target.value)}>
@@ -98,7 +108,14 @@ export function GoalForm({ goal, domains, defaultDomain, onDone }: Props) {
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Dominio">
             {(id) => (
-              <Select id={id} value={domainId} onChange={(e) => setDomainId(e.target.value)}>
+              <Select
+                id={id}
+                value={domainId}
+                onChange={(e) => {
+                  setDomainId(e.target.value);
+                  setScope({ topicId: null, methodKey: null });
+                }}
+              >
                 {domains.map((d) => (
                   <option key={d.id} value={d.id}>{d.name}</option>
                 ))}
@@ -163,10 +180,12 @@ export function GoalForm({ goal, domains, defaultDomain, onDone }: Props) {
         {kind === 'cards_status' && (
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={linked} onChange={(e) => setLinked(e.target.checked)} disabled={(goal?.cardIds.length ?? 0) === 0} />
-            Contar solo las tarjetas vinculadas a la meta ({goal?.cardIds.length ?? 0})
+            Contar solo las tarjetas vinculadas al objetivo ({goal?.cardIds.length ?? 0})
           </label>
         )}
-        {kind === 'practice_successes' && (
+        {kind === 'cards_status' && scope.topicId !== null && <p className="text-sm text-muted-foreground">Cuenta solo las tarjetas de ese tema.</p>}
+        {kind === 'practice_successes' && scope.methodKey !== null && <p className="text-sm text-muted-foreground">Cuenta los aciertos de ese ejercicio.</p>}
+        {kind === 'practice_successes' && scope.methodKey === null && (
           <Field label="Habilidad">
             {(id) => (
               <Select id={id} value={skillKey} onChange={(e) => setSkillKey(e.target.value)}>

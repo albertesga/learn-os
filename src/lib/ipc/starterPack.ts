@@ -15,6 +15,7 @@ export const moduleStatusSchema = z.object({
   topicId: z.number().int().nullable(),
   statusCounts: z.record(z.string(), z.number().int()),
   pendingNew: z.number().int(),
+  remembered: z.number().int(),
   affinity: z.array(z.object({ label: z.string(), importance: z.number().int() })),
   belowLevel: z.boolean(),
 });

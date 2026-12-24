@@ -4,13 +4,13 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { installSourcesBackend } from '@/test/fakeSources';
+import { openScreen } from '@/test/openScreen';
 
 afterEach(() => clearMocks());
 
 async function documentary(concepts: string) {
   render(<App />);
-  await screen.findByRole('heading', { name: 'Biblioteca' });
-  await userEvent.click(screen.getByRole('button', { name: 'Fuentes' }));
+  await openScreen('Biblioteca', 'Fuentes');
   await userEvent.click(await screen.findByRole('button', { name: /Nueva fuente/ }));
   await userEvent.selectOptions(screen.getByLabelText('Tipo de fuente'), 'video');
   await userEvent.type(screen.getByLabelText('Título'), 'El Imperio romano');

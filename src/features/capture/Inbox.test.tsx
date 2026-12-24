@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { installCaptureBackend } from '@/test/fakeCapture';
+import { openScreen } from '@/test/openScreen';
 import { isCaptureShortcut } from './QuickCapture';
 
 afterEach(() => clearMocks());
@@ -11,7 +12,8 @@ afterEach(() => clearMocks());
 async function start() {
   const backend = installCaptureBackend();
   render(<App />);
-  await screen.findByRole('heading', { name: 'Biblioteca' });
+  await openScreen('Biblioteca');
+  await screen.findByRole('heading', { name: 'Tus tarjetas' });
   return backend;
 }
 
@@ -27,8 +29,8 @@ async function quickCapture(content: string, opts: { kind?: RegExp; url?: string
 }
 
 const openInbox = async () => {
-  await userEvent.click(screen.getByRole('button', { name: /^Bandeja/ }));
-  return screen.findByRole('heading', { level: 1, name: 'Bandeja' });
+  await openScreen('Biblioteca', 'Por ordenar');
+  return screen.findByRole('heading', { level: 1, name: 'Por ordenar' });
 };
 
 describe('captura rápida y bandeja', () => {
@@ -42,9 +44,10 @@ describe('captura rápida y bandeja', () => {
     const backend = await start();
     await userEvent.click(screen.getByRole('button', { name: 'Practicar' }));
     await quickCapture('serendipity');
-    expect(await screen.findByText('Guardado en la bandeja')).toBeInTheDocument();
+    expect(await screen.findByText('Guardado en Biblioteca, Por ordenar')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Practicar' })).toHaveAttribute('aria-current', 'page');
     expect(backend.calls.find((c) => c.cmd === 'create_capture')!.args.input).toMatchObject({ content: 'serendipity', kind: 'text', domainId: null });
+    await openScreen('Biblioteca');
     expect(await screen.findByLabelText('1 pendientes')).toBeInTheDocument();
   });
 
@@ -52,7 +55,7 @@ describe('captura rápida y bandeja', () => {
     const backend = await start();
     await userEvent.click(screen.getByRole('button', { name: 'Capturar' }));
     const dialog = await screen.findByRole('dialog', { name: 'Captura rápida' });
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Guardar en la bandeja' }));
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Guardar' }));
     expect(within(dialog).getByText('Escribe el contenido de la captura')).toBeInTheDocument();
     expect(backend.calls.some((c) => c.cmd === 'create_capture')).toBe(false);
   });
@@ -126,7 +129,7 @@ describe('captura rápida y bandeja', () => {
     await userEvent.click(await screen.findByRole('button', { name: /Restaurar/ }));
     await userEvent.click(await screen.findByRole('button', { name: /Eliminar/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Sí, eliminar' }));
-    await screen.findByRole('heading', { level: 1, name: 'Bandeja' });
+    await screen.findByRole('heading', { level: 1, name: 'Por ordenar' });
     expect(backend.cap.captures.size).toBe(0);
   });
 

@@ -17,7 +17,7 @@ export const GOALS_KEY = ['goals'] as const;
 export const useGoals = (domainId?: string | null) =>
   useQuery({ queryKey: [...GOALS_KEY, 'list', domainId ?? null], queryFn: () => listGoals(domainId), staleTime: 0 });
 export const useGoalTemplates = (domainId?: string | null) =>
-  useQuery({ queryKey: [...GOALS_KEY, 'templates', domainId ?? null], queryFn: () => listGoalTemplates(domainId), staleTime: Infinity });
+  useQuery({ queryKey: [...GOALS_KEY, 'templates', domainId ?? null], queryFn: () => listGoalTemplates(domainId), staleTime: 0 });
 export const useGoalHistory = (goalId: number | null) =>
   useQuery({ queryKey: [...GOALS_KEY, 'history', goalId], queryFn: () => getGoalHistory(goalId as number), enabled: goalId !== null });
 

@@ -1,9 +1,11 @@
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
+import { defaultData } from '@/test/fakeBackend';
+import { fakeCalendar } from '@/test/fakeCalendar';
 import { fakeGoal } from '@/test/fakeGoals';
+import { renderWithQuery } from '@/test/renderWithQuery';
 import { GoalsHome } from './GoalsHome';
 
 afterEach(() => clearMocks());
@@ -13,44 +15,49 @@ const catalog = [
   { id: 'humor', name: 'Humor', isBuiltin: true, options: [] },
 ];
 
-function setup(goals = [fakeGoal()]) {
+function setup(goals = [fakeGoal()], alreadyActive: number | null = null) {
+  let activeGoalId = alreadyActive;
   const calls: { cmd: string; args: Record<string, unknown> }[] = [];
   mockIPC((cmd, args) => {
     calls.push({ cmd, args: (args ?? {}) as Record<string, unknown> });
     switch (cmd) {
       case 'get_learning_profile':
-        return { catalog, onboardingCompletedAt: '2026-12-01T00:00:00Z', domains: [], goals: [], preferences: {}, availability: [], sessions: [], budget: null, nickname: '', uiLanguage: 'es', onboardingStep: 6 };
+        return { data: defaultData(), catalog, onboardingStep: 6, onboardingCompletedAt: '2026-12-01T00:00:00Z' };
+      case 'get_calendar':
+        return fakeCalendar([]);
       case 'list_goals':
         return goals;
       case 'list_goal_templates':
-        return [{ key: 'hu_30_observations', domainId: 'humor', title: 'Crear 30 observaciones originales', unit: 'observaciones', targetValue: 30, measureKind: 'cards_created', cardTypeKey: 'observation', minStatus: null, skillKey: null }];
+        return [{ key: 'hu_30_observations', domainId: 'humor', title: 'Crear 30 observaciones originales', unit: 'observaciones', targetValue: 30, measureKind: 'cards_created', cardTypeKey: 'observation', minStatus: null, skillKey: null, topicId: null, methodKey: null, activeGoalId }];
       case 'list_card_types':
         return [{ id: 1, domainId: 'humor', key: 'observation', label: 'Observación', fields: [], isBuiltin: true, archived: false }];
       case 'list_practice_skills':
         return [];
-      case 'set_milestone_done':
-      case 'set_goal_status':
       case 'save_goal':
+        activeGoalId = 9;
+        return fakeGoal({ id: 9 });
+      case 'set_goal_status':
+        activeGoalId = null;
+        return fakeGoal();
+      case 'set_milestone_done':
         return goals[0];
       default:
         return null;
     }
   });
-  render(
-    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-      <GoalsHome />
-    </QueryClientProvider>,
-  );
+  renderWithQuery(<GoalsHome />);
   return calls;
 }
 
-describe('metas', () => {
-  it('muestra el progreso de cada meta y cómo se calcula, sin puntuación global', async () => {
+const details = async () => userEvent.click(await screen.findByRole('button', { name: 'Detalles y cambios' }));
+
+describe('objetivos', () => {
+  it('muestra el progreso de cada objetivo y cómo se calcula, sin puntuación global', async () => {
     setup();
-    expect(await screen.findByText('37 de 100 expresiones')).toBeInTheDocument();
+    expect(await screen.findByText('Inglés, 37 de 100')).toBeInTheDocument();
+    await details();
     expect(screen.getByText(/Cómo se calcula: Tarjetas con estado/)).toBeInTheDocument();
     expect(screen.queryByText(/puntuación total|nivel global/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/No hay una puntuación global/)).toBeInTheDocument();
   });
 
   it('una fecha pasada se muestra en tono neutral con opciones, sin contador de retraso', async () => {
@@ -64,24 +71,48 @@ describe('metas', () => {
     expect(await screen.findByText(/unas 17.5 expresiones por semana/)).toBeInTheDocument();
   });
 
-  it('una plantilla rellena el formulario pero no guarda hasta confirmar', async () => {
+  it('una plantilla se añade con una pulsación y se puede deshacer', async () => {
     const calls = setup([]);
-    const user = userEvent.setup();
-    await user.click(await screen.findByRole('button', { name: 'Nueva meta' }));
-    const select = await screen.findByLabelText('Empezar desde una plantilla');
-    await user.selectOptions(select, 'hu_30_observations');
+    await userEvent.click(await screen.findByRole('button', { name: 'Añadir «Crear 30 observaciones originales»' }));
+    expect(calls.find((c) => c.cmd === 'save_goal')?.args).toMatchObject({
+      id: null,
+      input: { domainId: 'humor', title: 'Crear 30 observaciones originales', targetValue: 30, measureKind: 'cards_created', measure: { cardTypeKey: 'observation' } },
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Deshacer' }));
+    expect(calls.find((c) => c.cmd === 'set_goal_status')?.args).toMatchObject({ id: 9, status: 'abandoned' });
+    expect(await screen.findByRole('button', { name: 'Añadir «Crear 30 observaciones originales»' })).toBeInTheDocument();
+  });
+
+  it('cada plantilla enseña la cantidad que va a crear', async () => {
+    setup();
+    expect(await screen.findByText('Objetivo: 30 observaciones')).toBeInTheDocument();
+  });
+
+  it('una plantilla ya activa se marca como añadida y no se duplica', async () => {
+    setup([fakeGoal()], 1);
+    expect(await screen.findByText('Añadido')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Añadir «/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Deshacer' })).not.toBeInTheDocument();
+  });
+
+  it('personalizar rellena el formulario y no guarda hasta confirmar', async () => {
+    const calls = setup([]);
+    await userEvent.click(await screen.findByRole('button', { name: 'Personalizar «Crear 30 observaciones originales»' }));
     expect(screen.getByLabelText('Título')).toHaveValue('Crear 30 observaciones originales');
-    expect(screen.getByLabelText('Objetivo (número)')).toHaveValue(30);
+    const target = screen.getByLabelText('Objetivo (número)');
+    expect(target).toHaveValue(30);
+    await userEvent.clear(target);
+    await userEvent.type(target, '12');
     expect(calls.some((c) => c.cmd === 'save_goal')).toBe(false);
-    await user.click(screen.getByRole('button', { name: 'Guardar' }));
-    expect(calls.find((c) => c.cmd === 'save_goal')?.args).toMatchObject({ input: { title: 'Crear 30 observaciones originales', targetValue: 30, measureKind: 'cards_created' } });
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar' }));
+    expect(calls.find((c) => c.cmd === 'save_goal')?.args).toMatchObject({ input: { targetValue: 12, measureKind: 'cards_created' } });
   });
 
   it('un hito alcanzado por el progreso se indica y los estados cambian con un botón', async () => {
     const calls = setup();
-    const user = userEvent.setup();
-    expect(await screen.findByText(/alcanzado por el progreso medido/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Marcar lograda' }));
+    await details();
+    expect(screen.getByText(/alcanzado por el progreso medido/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Marcar logrado' }));
     expect(calls.find((c) => c.cmd === 'set_goal_status')?.args).toMatchObject({ id: 1, status: 'achieved' });
   });
 });

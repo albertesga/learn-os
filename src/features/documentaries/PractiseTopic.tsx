@@ -2,12 +2,13 @@ import { Button } from '@/components/ui/button';
 import { shortTitle } from '@/features/path/topic';
 import { useStarterPath } from '@/features/starter/useStarter';
 import { domainClass } from '@/lib/domainTheme';
+import { linkOf } from './documentary';
 import { useDocumentaries, useSavedVideoSources } from './useDocumentaries';
 
 /** After a bundled documentary: the topic it goes with, to recall it. Nothing for the user's own videos. */
 export function PractiseTopic({ sourceId, onOpenTopic }: { sourceId: number; onOpenTopic: (domainId: string, moduleKey: string) => void }) {
   const url = useSavedVideoSources().data?.find((s) => s.id === sourceId)?.url;
-  const d = useDocumentaries().data?.items.find((i) => i.url === url);
+  const d = useDocumentaries().data?.items.find((i) => linkOf(i) === url);
   const topic = useStarterPath()
     .data?.domains.find((x) => x.domainId === d?.domainId)
     ?.modules.find((m) => m.key === d?.modules[0]);

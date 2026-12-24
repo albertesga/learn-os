@@ -2,12 +2,11 @@ import { useState } from 'react';
 import { Input } from '@/components/ui/field';
 import { useStarterPath } from '@/features/starter/useStarter';
 import { domainClass } from '@/lib/domainTheme';
+import { longDay } from '@/lib/text';
 import { cn } from '@/lib/utils';
 import { shelves } from './documentary';
 import { DocumentaryList, type Watching } from './DocumentaryList';
 import { useDocumentaries } from './useDocumentaries';
-
-const day = (s: string) => new Date(`${s}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** The bundled documentaries by area and block of the path. */
 export function DocumentaryGallery({ onWatch }: { onWatch: (w: Watching) => void }) {
@@ -15,11 +14,13 @@ export function DocumentaryGallery({ onWatch }: { onWatch: (w: Watching) => void
   const path = useStarterPath();
   const [chosen, setChosen] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [free, setFree] = useState(false);
   if (catalog.isPending || path.isPending) return <p className="text-muted-foreground">Cargando…</p>;
   const error = catalog.error ?? path.error;
   if (error) return <p role="alert" className="text-destructive">{error.message}</p>;
-  const { items, checkedOn } = catalog.data!;
-  const domains = path.data!.domains.filter((d) => items.some((i) => i.domainId === d.domainId));
+  const { items: all, checkedOn } = catalog.data!;
+  const items = free ? all.filter((i) => i.watch) : all;
+  const domains = path.data!.domains.filter((d) => all.some((i) => i.domainId === d.domainId));
   const current = domains.find((d) => d.domainId === chosen) ?? domains[0];
   if (!current) return null;
   const searching = query.trim() !== '';
@@ -48,11 +49,19 @@ export function DocumentaryGallery({ onWatch }: { onWatch: (w: Watching) => void
           })}
         </div>
         <Input aria-label="Buscar documentales" placeholder="Buscar: Pompeya, Guerra Fría…" className="max-w-72" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <button
+          type="button"
+          aria-pressed={free}
+          onClick={() => setFree(!free)}
+          className={cn('min-h-11 rounded-xl border-2 px-4 text-[15px] font-semibold', free ? 'border-foreground bg-foreground text-background' : 'border-border hover:border-foreground')}
+        >
+          Solo los gratis
+        </button>
       </div>
-      {found.length === 0 && <p className="text-muted-foreground">Ningún documental habla de «{query.trim()}».</p>}
+      {found.length === 0 && <p className="text-muted-foreground">{searching ? `Ningún documental habla de «${query.trim()}».` : 'Ningún documental gratis en esta área.'}</p>}
       <DocumentaryList groups={found} offerResume={false} onWatch={onWatch} />
       <p className="text-sm text-muted-foreground">
-        Los vídeos están en la web de su autor y se comprobaron el {day(checkedOn)}. Si uno ya no está disponible, prueba otro del mismo tema.
+        Los vídeos gratuitos están en la web de quien los publica. Enlaces, notas y votos de FilmAffinity se leyeron el {longDay(checkedOn)}: la nota puede haber cambiado desde entonces.
       </p>
     </section>
   );

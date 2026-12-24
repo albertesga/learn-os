@@ -42,6 +42,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             commands::app::app_info,
             commands::documentaries::documentaries_list,
+            commands::documentaries::documentary_open_page,
             commands::starter_pack::starter_path_get,
             commands::starter_pack::starter_module_cards,
             commands::starter_pack::starter_pack_preview,

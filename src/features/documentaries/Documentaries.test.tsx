@@ -17,14 +17,18 @@ const pompeya: Documentary = {
   domainId: 'history',
   kind: 'documentary',
   title: 'Las últimas horas de Pompeya',
-  channel: 'Museo de Arqueología',
-  url: 'https://www.youtube.com/watch?v=abc123DEF45',
-  language: 'es',
+  by: null,
+  year: 2021,
   minutes: 52,
+  episodes: null,
+  watch: { channel: 'Museo de Arqueología', url: 'https://www.youtube.com/watch?v=abc123DEF45', language: 'ca', until: '2027-03-30' },
+  filmaffinity: { url: 'https://www.filmaffinity.com/es/film1.html', rating: 7, votes: 1220 },
   about: 'Cómo vivía la ciudad cuando el Vesubio entró en erupción.',
   questions: ['¿Qué hacían los vecinos?', '¿Qué los mató?'],
   modules: ['hi-pompeya'],
 };
+/** Without a free video: only its page. */
+const roma: Documentary = { ...pompeya, key: 'roma', title: 'Roma imperial', by: 'Ana Ruiz', watch: null, filmaffinity: { url: 'https://www.filmaffinity.com/es/film2.html', rating: null, votes: null } };
 const path = fakePath([
   {
     domainId: 'history',
@@ -35,12 +39,16 @@ const path = fakePath([
   },
 ]);
 
-function setup() {
+function setup(documentaries = [pompeya]) {
   const vs = videoSessionsHandler();
-  const backend = installSourcesBackend((cmd, args) => (cmd === 'starter_path_get' || cmd === 'documentaries_list' ? lessonAnswer(cmd, { path, documentaries: [pompeya] }) : vs.handler(cmd, args)));
+  const pages: unknown[] = [];
+  const backend = installSourcesBackend((cmd, args) => {
+    if (cmd === 'documentary_open_page') return (pages.push(args.key), null);
+    return cmd === 'starter_path_get' || cmd === 'documentaries_list' ? lessonAnswer(cmd, { path, documentaries }) : vs.handler(cmd, args);
+  });
   vs.bind(backend.src.candidates);
   render(<App />);
-  return { created: () => backend.src.videoCalls.filter((c) => c.cmd === 'create_video_source'), started: () => vs.calls.filter((c) => c.cmd === 'start_video_session') };
+  return { pages, created: () => backend.src.videoCalls.filter((c) => c.cmd === 'create_video_source'), started: () => vs.calls.filter((c) => c.cmd === 'start_video_session') };
 }
 
 async function openTopic(name: RegExp) {
@@ -61,8 +69,33 @@ describe('documentales incluidos', () => {
 
     const panel = await screen.findByRole('region', { name: 'Sesión de vídeo' });
     expect(within(panel).getByText('¿Qué hacían los vecinos?')).toBeInTheDocument();
-    expect(created()[0]!.args).toMatchObject({ input: { url: pompeya.url, author: 'Museo de Arqueología' }, video: { videoKind: 'documentary', duration: '3120' } });
+    expect(created()[0]!.args).toMatchObject({ input: { url: pompeya.watch!.url, author: 'Museo de Arqueología' }, video: { videoKind: 'documentary', duration: '3120' } });
     expect(started()[0]!.args.input).toMatchObject({ domainId: 'history', objective: '¿Qué hacían los vecinos?\n¿Qué los mató?', pauseIntervalMinutes: 10, activityKeys: ['pause_recall', 'predict'] });
+  });
+
+  it('enseña la nota, los votos, el idioma y hasta cuándo está, y abre su ficha', async () => {
+    const { pages } = setup();
+    await openTopic(/^Pompeya/);
+    const card = await screen.findByRole('article', { name: pompeya.title });
+    expect(card).toHaveTextContent('7,0 en FilmAffinity, 1220 votos');
+    expect(card).toHaveTextContent('En catalán');
+    expect(card).toHaveTextContent('Gratis en Museo de Arqueología, hasta el 30 de marzo de 2027.');
+    await userEvent.click(within(card).getByRole('button', { name: `Ver la ficha de ${pompeya.title}` }));
+    expect(pages).toEqual(['pompeya']);
+  });
+
+  it('si no se ve gratis lo dice, ofrece su ficha y se puede quitar de la lista', async () => {
+    const { pages } = setup([pompeya, roma]);
+    await openScreen('Biblioteca', 'Vídeos');
+    const card = await screen.findByRole('article', { name: 'Roma imperial' });
+    expect(card).toHaveTextContent('Documental de Ana Ruiz, 2021');
+    expect(card).toHaveTextContent('Aún sin nota en FilmAffinity');
+    expect(card).toHaveTextContent('Sin enlace gratuito conocido');
+    await userEvent.click(within(card).getByRole('button', { name: 'Ver la ficha de Roma imperial' }));
+    expect(pages).toEqual(['roma']);
+    await userEvent.click(screen.getByRole('button', { name: 'Solo los gratis' }));
+    expect(screen.queryByRole('article', { name: 'Roma imperial' })).not.toBeInTheDocument();
+    expect(await watch()).toBeInTheDocument();
   });
 
   it('un tema sin documental no muestra la sección', async () => {
@@ -102,10 +135,10 @@ describe('documentales incluidos', () => {
     expect(await screen.findByRole('region', { name: 'Sesión de vídeo' })).toBeInTheDocument();
   });
 
-  it('el catálogo se busca sin tildes y dice cuándo se comprobaron los enlaces', async () => {
+  it('el catálogo se busca sin tildes y dice cuándo se leyeron enlaces y notas', async () => {
     setup();
     await openScreen('Biblioteca', 'Vídeos');
-    expect(await screen.findByText(/se comprobaron el 24 de diciembre de 2026/)).toBeInTheDocument();
+    expect(await screen.findByText(/se leyeron el 24 de diciembre de 2026/)).toBeInTheDocument();
     await userEvent.type(screen.getByLabelText('Buscar documentales'), 'arqueologia');
     expect(await watch()).toBeInTheDocument();
     await userEvent.clear(screen.getByLabelText('Buscar documentales'));

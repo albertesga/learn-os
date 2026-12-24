@@ -14,7 +14,9 @@ const BUNDLED_CATALOG: &str = include_str!("../../starter-pack/documentaries.jso
 
 /// The guiding questions become the objective of the session, which has this limit.
 const MAX_QUESTIONS_CHARS: usize = 450;
-const MAX_MINUTES: u32 = 240;
+/// Shoah, the longest one, lasts nine hours and a half.
+const MAX_MINUTES: u32 = 600;
+const FILMAFFINITY: &str = "https://www.filmaffinity.com/es/film";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -24,19 +26,52 @@ pub enum DocumentaryKind {
     Talk,
 }
 
+/// Where it can be watched for free, on the site of whoever made or broadcasts it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Watch {
+    /// Channel or institution that publishes it.
+    pub channel: String,
+    pub url: String,
+    /// `es`, `ca` or `en`.
+    pub language: String,
+    /// Last day (`YYYY-MM-DD`) it is announced to be available.
+    #[serde(default)]
+    pub until: Option<String>,
+}
+
+/// Its page in FilmAffinity. Rating and votes are missing while it has too few votes.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct FilmAffinity {
+    pub url: String,
+    #[serde(default)]
+    pub rating: Option<f64>,
+    #[serde(default)]
+    pub votes: Option<u32>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Documentary {
     pub key: String,
     pub domain_id: String,
     pub kind: DocumentaryKind,
     pub title: String,
-    /// Channel or institution that published it.
-    pub channel: String,
-    pub url: String,
-    /// `es` or `en`.
-    pub language: String,
-    pub minutes: u32,
+    /// Director, creator or speaker.
+    #[serde(default)]
+    pub by: Option<String>,
+    #[serde(default)]
+    pub year: Option<u32>,
+    /// Of the whole film, or of each episode of a series.
+    #[serde(default)]
+    pub minutes: Option<u32>,
+    #[serde(default)]
+    pub episodes: Option<u32>,
+    #[serde(default)]
+    pub watch: Option<Watch>,
+    #[serde(default)]
+    pub filmaffinity: Option<FilmAffinity>,
     /// What it tells, in one sentence.
     pub about: String,
     /// What to look for while watching.
@@ -45,12 +80,12 @@ pub struct Documentary {
     pub modules: Vec<String>,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Catalog {
     pub format: String,
     pub version: u32,
-    /// Day (`YYYY-MM-DD`) when every link was opened for the last time.
+    /// Day (`YYYY-MM-DD`) when links, ratings and votes were read for the last time.
     pub checked_on: String,
     pub items: Vec<Documentary>,
 }
@@ -70,6 +105,20 @@ pub fn parse(text: &str) -> Result<Catalog, String> {
         return Err("Formato o versión del catálogo no soportados".into());
     }
     Ok(c)
+}
+
+/// What can be offered on a day: a video whose time is over leaves its page, and without one, goes.
+pub fn offered_on(c: &Catalog, today: &str) -> Catalog {
+    let mut c = c.clone();
+    for d in &mut c.items {
+        d.watch = d
+            .watch
+            .take()
+            .filter(|w| w.until.as_deref().is_none_or(|u| u >= today));
+    }
+    c.items
+        .retain(|d| d.watch.is_some() || d.filmaffinity.is_some());
+    c
 }
 
 /// Module keys of every bundled pack, by domain.
@@ -98,6 +147,12 @@ fn is_day(s: &str) -> bool {
         })
 }
 
+fn is_film_page(url: &str) -> bool {
+    url.strip_prefix(FILMAFFINITY)
+        .and_then(|rest| rest.strip_suffix(".html"))
+        .is_some_and(|id| !id.is_empty() && id.bytes().all(|b| b.is_ascii_digit()))
+}
+
 /// Problems of a catalog, each with the key of its entry. Empty = valid.
 pub fn validate(c: &Catalog, modules: &HashMap<String, HashSet<String>>) -> Vec<String> {
     let mut out = vec![];
@@ -111,26 +166,47 @@ pub fn validate(c: &Catalog, modules: &HashMap<String, HashSet<String>>) -> Vec<
         if !is_key(&d.key) || !keys.insert(d.key.as_str()) {
             bad("clave no válida o repetida".into());
         }
-        if let Some(other) = urls.insert(d.url.as_str(), &d.key) {
-            bad(format!("mismo enlace que «{other}»"));
-        }
-        if !d.url.starts_with("https://") || !validate_web_url(&d.url) {
-            bad("el enlace no es https".into());
-        }
-        for (name, text) in [
-            ("título", &d.title),
-            ("canal", &d.channel),
-            ("descripción", &d.about),
-        ] {
+        for (name, text) in [("título", &d.title), ("descripción", &d.about)] {
             if text.trim().is_empty() || text.contains("TODO") {
                 bad(format!("falta {name}"));
             }
         }
-        if !["es", "en"].contains(&d.language.as_str()) {
-            bad(format!("idioma «{}» no admitido", d.language));
+        if let Some(w) = &d.watch {
+            if let Some(other) = urls.insert(w.url.as_str(), &d.key) {
+                bad(format!("mismo enlace que «{other}»"));
+            }
+            if !w.url.starts_with("https://") || !validate_web_url(&w.url) {
+                bad("el enlace no es https".into());
+            }
+            if w.channel.trim().is_empty() {
+                bad("falta canal".into());
+            }
+            if !["es", "ca", "en"].contains(&w.language.as_str()) {
+                bad(format!("idioma «{}» no admitido", w.language));
+            }
+            if w.until.as_deref().is_some_and(|u| !is_day(u)) {
+                bad("el último día no es una fecha".into());
+            }
+            if d.minutes.is_none() {
+                bad("falta la duración".into());
+            }
         }
-        if !(1..=MAX_MINUTES).contains(&d.minutes) {
-            bad(format!("duración de {} min no válida", d.minutes));
+        if let Some(f) = &d.filmaffinity {
+            if !is_film_page(&f.url) {
+                bad("la ficha no es de FilmAffinity".into());
+            }
+            if f.rating.is_some() != f.votes.is_some()
+                || f.rating.is_some_and(|r| !(1.0..=10.0).contains(&r))
+                || f.votes == Some(0)
+            {
+                bad("nota o votos no válidos".into());
+            }
+        }
+        if d.watch.is_none() && (d.filmaffinity.is_none() || d.by.is_none() || d.year.is_none()) {
+            bad("sin enlace para verlo, necesita ficha, autoría y año".into());
+        }
+        if d.minutes.is_some_and(|m| !(1..=MAX_MINUTES).contains(&m)) || d.episodes == Some(0) {
+            bad("duración no válida".into());
         }
         let chars: usize = d.questions.iter().map(|q| q.chars().count() + 1).sum();
         if !(2..=3).contains(&d.questions.len())

@@ -6,10 +6,16 @@ export const documentarySchema = z.object({
   domainId: z.string(),
   kind: z.enum(['documentary', 'lecture', 'talk']),
   title: z.string(),
-  channel: z.string(),
-  url: z.string(),
-  language: z.enum(['es', 'en']),
-  minutes: z.number().int(),
+  /** Director, creator or speaker. */
+  by: z.string().nullable(),
+  year: z.number().int().nullable(),
+  /** Of the whole film, or of each episode of a series. */
+  minutes: z.number().int().nullable(),
+  episodes: z.number().int().nullable(),
+  /** Where it can be watched for free; null when it cannot. */
+  watch: z.object({ channel: z.string(), url: z.string(), language: z.enum(['es', 'ca', 'en']), until: z.string().nullable() }).nullable(),
+  /** Its page in FilmAffinity; no rating while it has too few votes. */
+  filmaffinity: z.object({ url: z.string(), rating: z.number().nullable(), votes: z.number().int().nullable() }).nullable(),
   about: z.string(),
   questions: z.array(z.string()),
   modules: z.array(z.string()),
@@ -20,3 +26,6 @@ export const documentaryCatalogSchema = z.object({ checkedOn: z.string(), items:
 export type DocumentaryCatalog = z.infer<typeof documentaryCatalogSchema>;
 
 export const listDocumentaries = () => call('documentaries_list', {}, documentaryCatalogSchema);
+
+/** Opens its FilmAffinity page in the system browser. */
+export const openDocumentaryPage = (key: string) => call('documentary_open_page', { key }, z.null());

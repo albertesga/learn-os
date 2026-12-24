@@ -2,15 +2,17 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { SOURCES_KEY, useLearningSources } from '@/features/sources/useSources';
 import { useVideoHistory } from '@/features/video/useConsolidation';
 import { VIDEO_SESSION_KEY } from '@/features/video/useVideoSessions';
-import { listDocumentaries, type Documentary } from '@/lib/ipc/documentaries';
+import { listDocumentaries, openDocumentaryPage, type Documentary } from '@/lib/ipc/documentaries';
 import { createVideoSource } from '@/lib/ipc/video';
 import { getVideoSetup, startVideoSession } from '@/lib/ipc/videoSessions';
-import { pauseMinutes, toSource } from './documentary';
+import { linkOf, pauseMinutes, toSource } from './documentary';
 
 export const useSavedVideoSources = () => useLearningSources({ kind: 'video', limit: 500 });
 const ACTIVITIES = ['pause_recall', 'predict'];
 
 export const useDocumentaries = () => useQuery({ queryKey: ['documentaries'], queryFn: listDocumentaries, staleTime: Infinity });
+
+export const useOpenPage = () => useMutation({ mutationFn: (d: Documentary) => openDocumentaryPage(d.key) });
 
 /** Links of the videos in the library and, of them, the ones already watched to the end of a session. */
 export function useSavedVideos() {
@@ -31,7 +33,7 @@ export function useWatchDocumentary() {
   return useMutation({
     mutationFn: async (d: Documentary) => {
       const { input, video } = toSource(d);
-      const sourceId = idByUrl.get(d.url) ?? (await createVideoSource(input, video)).source.id;
+      const sourceId = idByUrl.get(linkOf(d)) ?? (await createVideoSource(input, video)).source.id;
       const setup = await getVideoSetup(d.domainId);
       const session = await startVideoSession({
         sourceId,

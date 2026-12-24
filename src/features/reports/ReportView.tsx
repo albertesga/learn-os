@@ -23,7 +23,7 @@ const RULE_LABELS: Record<string, string> = {
 };
 /** Studies behind a suggestion (see the evidence register of the project). */
 const REFERENCES: Record<string, string> = {
-  'CEPEDA-2006': 'Cepeda y otros (2006)',
+  'CEPEDA-2006': 'Cepeda y otros (2006)', // Only in reports saved before the rule stopped citing it.
   'ROEDIGER-KARPICKE-2006': 'Roediger y Karpicke (2006)',
 };
 
@@ -101,8 +101,8 @@ export function ReportView({ report, domainName, skillName = (k) => k }: Props) 
       <Section n={2} title="Tiempo por dominio">
         <Indicators domains={report.domains} keys={['focus_minutes', 'video_minutes']} />
       </Section>
-      <Section n={3} title="Conceptos aprendidos">
-        <p className="text-sm text-muted-foreground">Añadir una tarjeta no es aprenderla: debajo están las que avanzaron con práctica.</p>
+      <Section n={3} title="Tarjetas añadidas y tarjetas que avanzaron">
+        <p className="text-sm text-muted-foreground">Añadir una tarjeta no es aprenderla. Debajo están las que subieron de estado porque las recordaste o las usaste.</p>
         <Indicators domains={report.domains} keys={['captured']} />
         {report.statusReached.length === 0 ? (
           <p className="text-sm text-muted-foreground">Ninguna tarjeta avanzó de estado en este periodo.</p>
@@ -162,7 +162,7 @@ export function ReportView({ report, domainName, skillName = (k) => k }: Props) 
 
       {report.yearly && (
         <>
-          <Section title="Crecimiento del conocimiento">
+          <Section title="Tarjetas añadidas y conexiones">
             {report.yearly.capturedByMonth.length === 0 ? (
               <p className="text-sm text-muted-foreground">Sin tarjetas capturadas este año.</p>
             ) : (
@@ -175,7 +175,7 @@ export function ReportView({ report, domainName, skillName = (k) => k }: Props) 
             <p className="text-sm">Conexiones creadas: {report.yearly.connectionsCreated}</p>
           </Section>
           <Section title="Mayores logros de retención">
-            <CardDescription>Mayor intervalo con recuerdo correcto en el año.</CardDescription>
+            <CardDescription>Más días desde el repaso anterior con una respuesta correcta de memoria.</CardDescription>
             {report.yearly.strongestRetention.length === 0 ? (
               <p className="text-sm text-muted-foreground">Sin repasos correctos este año.</p>
             ) : (

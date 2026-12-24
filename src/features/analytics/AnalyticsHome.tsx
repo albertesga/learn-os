@@ -66,7 +66,7 @@ export function AnalyticsHome({ initialDomainId }: { initialDomainId?: string })
           </Button>
         ))}
         <Button variant={view === 'cross' ? 'default' : 'outline'} size="sm" onClick={() => setView('cross')}>
-          Comparar áreas
+          Todas las áreas
         </Button>
       </nav>
 

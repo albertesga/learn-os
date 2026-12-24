@@ -20,7 +20,7 @@ const domain = {
   windows: { currentStart: 0, currentEnd: 1, previousStart: 0, previousEnd: 0, days: 30 },
   groups: [
     { kind: 'recall', title: 'Recuerdo', indicators: [
-      { key: 'recall_all', label: 'Recuerdo en repasos', kind: 'recall', unit: '% correcto', description: '', value: { type: 'proportion', comparison: comparison({}) } },
+      { key: 'recall_all', label: 'Recuerdo de un día para otro', kind: 'recall', unit: '% correcto', description: '', value: { type: 'proportion', comparison: comparison({}) } },
       { key: 'recall_form', label: 'Recuerdo de forma', kind: 'recall', unit: '% correcto', description: '', value: { type: 'no_data' } },
     ] },
     { kind: 'consumption', title: 'Consumo', indicators: [

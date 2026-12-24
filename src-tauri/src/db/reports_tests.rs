@@ -35,7 +35,8 @@ fn card(conn: &mut Connection, domain: &str, title: &str) -> i64 {
     kn::create_item(conn, &i).unwrap().id
 }
 
-fn review(conn: &Connection, item: i64, outcome: &str, interval: f64) {
+/// A review `elapsed` days after the one before, with the next one far away.
+fn review(conn: &Connection, item: i64, outcome: &str, elapsed: f64) {
     conn.execute(
         "INSERT INTO retrieval_prompt (item_id, knowledge_state, question_type, prompt, scheduler)
          VALUES (?1, 'meaning_recall', 'short_answer', 'q', 'fsrs')",
@@ -45,10 +46,10 @@ fn review(conn: &Connection, item: i64, outcome: &str, interval: f64) {
     let prompt = conn.last_insert_rowid();
     conn.execute(
         "INSERT INTO review_log (prompt_id, item_id, knowledge_state, question_type, attempt_no, rating, outcome,
-           reviewed_at, state_after_json, next_due_at, interval_days, algorithm, desired_retention)
+           reviewed_at, state_after_json, next_due_at, interval_days, elapsed_days, algorithm, desired_retention)
          VALUES (?1, ?2, 'meaning_recall', 'short_answer', 1, 3, ?3, strftime('%Y-%m-%dT%H:%M:%fZ','now'), '{}',
-           strftime('%Y-%m-%dT%H:%M:%fZ','now','+1 day'), ?4, 'fsrs-6', 0.9)",
-        params![prompt, item, outcome, interval],
+           strftime('%Y-%m-%dT%H:%M:%fZ','now','+1 day'), 999, ?4, 'fsrs-6', 0.9)",
+        params![prompt, item, outcome, elapsed],
     )
     .unwrap();
 }
@@ -313,6 +314,31 @@ fn yearly_report_shows_strongest_retention_from_successful_reviews() {
     let top = r.report["yearly"]["strongestRetention"].as_array().unwrap();
     assert_eq!(top[0]["title"], "Treaty of Westphalia");
     assert_eq!(top[1]["intervalDays"], 15.0);
+}
+
+#[test]
+fn only_cards_that_go_up_to_remembered_count_as_advanced() {
+    let mut conn = fresh();
+    let a = card(&mut conn, "history", "a");
+    let b = card(&mut conn, "history", "b");
+    for (item, from, to) in [
+        (a, Some("captured"), "practiced"),
+        (a, Some("practiced"), "retrieved"),
+        (b, Some("consolidated"), "consolidating"),
+    ] {
+        conn.execute(
+            "INSERT INTO knowledge_status_history (item_id, from_status, to_status) VALUES (?1, ?2, ?3)",
+            params![item, from, to],
+        )
+        .unwrap();
+    }
+    let r = monthly(&conn);
+    let up = r.report["statusReached"].as_array().unwrap();
+    assert_eq!(up.len(), 1, "{up:?}");
+    assert_eq!(
+        (&up[0]["status"], &up[0]["count"]),
+        (&"retrieved".into(), &1.into())
+    );
 }
 
 #[test]

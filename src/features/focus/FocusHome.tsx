@@ -9,7 +9,8 @@ import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { localDateTime } from '@/features/practice/format';
 import { domainClass } from '@/lib/domainTheme';
 import { IpcError } from '@/lib/ipc/core';
-import { ORIGIN_LABELS, type DailyPlan, type FocusOrigin, type FocusSetup, type FocusStartInput, type PlanPreviewStage } from '@/lib/ipc/focus';
+import { counted } from '@/lib/plural';
+import { ORIGIN_LABELS, type DailyPlan, type FocusOrigin, type FocusResults, type FocusSetup, type FocusStartInput, type PlanPreviewStage } from '@/lib/ipc/focus';
 import { cn } from '@/lib/utils';
 import { FocusSessionView } from './FocusSessionView';
 import { FocusSummaryView, minutesOf } from './FocusSummary';
@@ -94,6 +95,13 @@ function Home({ entry, onOpen, onSummary }: { entry?: FocusEntry; onOpen: (id: n
   );
 }
 
+/** What the session has to show, without figures that do not exist. */
+const demonstrated = (r: FocusResults) =>
+  [
+    r.reviewsCompleted > 0 && `${r.reviewsSuccess} de ${counted(r.reviewsCompleted, 'acierto', 'aciertos')}`,
+    r.productionsSuccess > 0 && counted(r.productionsSuccess, 'producción completa', 'producciones completas'),
+  ].filter((x) => x !== false);
+
 function History({ onSummary }: { onSummary: (id: number) => void }) {
   const history = useFocusHistory();
   const done = history.data?.filter((h) => h.status === 'completed') ?? [];
@@ -111,8 +119,7 @@ function History({ onSummary }: { onSummary: (id: number) => void }) {
                 {h.itemTitle ? `, «${h.itemTitle}»` : ''}
               </span>
               <span className="block text-[15px] text-muted-foreground">
-                {localDateTime(h.startedAt)}. Tiempo dedicado: {minutesOf(h.activeSeconds)} min. Demostrado: {h.results.reviewsSuccess} de {h.results.reviewsCompleted} aciertos y{' '}
-                {h.results.productionsSuccess} producciones completas.
+                {[localDateTime(h.startedAt), `${minutesOf(h.activeSeconds)} min`, ...demonstrated(h.results)].join('. ')}.
               </span>
             </button>
           </li>

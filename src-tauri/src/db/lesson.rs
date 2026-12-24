@@ -709,7 +709,7 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
 
 // ---------- finishing ----------
 
-fn is_guided(conn: &Connection, id: i64) -> AppResult<bool> {
+pub(crate) fn is_guided(conn: &Connection, id: i64) -> AppResult<bool> {
     Ok(conn
         .query_row(
             "SELECT objective LIKE ?2 || '%' FROM focus_session WHERE id = ?1",
@@ -1098,7 +1098,11 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
         } else {
             used.insert(m.card.id);
         }
-        record_round_step(def, m, &mut s, &mut rec, &prompts, &accepts);
+        let known = s
+            .item_ids
+            .iter()
+            .all(|id| pool.iter().any(|x| x.card.id == *id && x.met));
+        record_round_step(def, m, &mut s, known, &mut rec, &prompts, &accepts);
         steps.push(s);
     }
     if steps.is_empty() {
@@ -1116,11 +1120,12 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
 }
 
 /// Chooses how each step is saved: a review of the question of that state, a practice attempt of
-/// the equivalent method, or nothing (warm-up).
+/// the equivalent method, or nothing (warm-up). `known`: the user has already met all its cards.
 fn record_round_step(
     def: &FormatDef,
     m: &Material,
     s: &mut Step,
+    known: bool,
     rec: &mut Recordable,
     prompts: &HashMap<i64, PromptInfo>,
     accepts: &dyn Fn(&str, &str) -> bool,
@@ -1168,11 +1173,14 @@ fn record_round_step(
                 s.record = Record::Review { prompt_id };
                 return;
             }
-            s.record = Record::Practice {
-                method_key: "hi_timeline".into(),
-                item_ids: s.item_ids.clone(),
-                prompt_id: None,
-            };
+            // The attempt is evidence of every card on it: with one never studied it is a warm-up.
+            if known {
+                s.record = Record::Practice {
+                    method_key: "hi_timeline".into(),
+                    item_ids: s.item_ids.clone(),
+                    prompt_id: None,
+                };
+            }
         }
         _ => {}
     }

@@ -19,7 +19,7 @@ Los recuentos de tarjetas añadidas (Evolución, informes y "Tarjetas añadidas 
 - **THEN** Evolución muestra 1 tarjeta tuya añadida en Humor
 
 ### Requirement: Comparisons in plain language
-Las comparaciones entre periodos SHALL redactarse sin notación estadística, indicando cuántas respuestas hay en cada periodo. Cada proporción SHALL llevar una barra además de la cifra.
+Las comparaciones entre periodos SHALL redactarse sin abreviaturas estadísticas ("n =", "pp"), indicando cuántas respuestas hay en cada periodo. Cada proporción SHALL llevar una barra además de la cifra.
 
 #### Scenario: Pocos datos
 - **WHEN** un indicador tiene 4 respuestas y hacen falta 10

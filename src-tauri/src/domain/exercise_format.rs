@@ -483,10 +483,17 @@ pub fn match_board(
 ) -> Option<Step> {
     let mut chosen: Vec<&Material> = vec![];
     let (mut terms, mut taken) = (BTreeSet::new(), BTreeSet::new());
-    let others = targets
-        .first()
-        .map(|t| nearest(t, pool, |_| true, rng))
-        .unwrap_or_default();
+    // The same type first: a date next to a definition gives the pair away.
+    let others = targets.first().map_or_else(Vec::new, |t| {
+        let mut same = nearest(t, pool, |m| m.card.type_key == t.card.type_key, rng);
+        same.extend(nearest(
+            t,
+            pool,
+            |m| m.card.type_key != t.card.type_key,
+            rng,
+        ));
+        same
+    });
     for m in targets.iter().copied().chain(others) {
         if chosen.len() == PAIRS {
             break;

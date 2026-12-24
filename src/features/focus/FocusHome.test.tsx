@@ -6,7 +6,7 @@ import { App } from '@/app/App';
 import type { DailyPlan, FocusSession, ScopeItems } from '@/lib/ipc/focus';
 import { installFakeBackend, NOT_HANDLED } from '@/test/fakeBackend';
 import { installKnowledgeBackend } from '@/test/fakeKnowledge';
-import { focusSession, focusSetup, installFocusFake } from '@/test/fakeFocus';
+import { emptyResults, focusSession, focusSetup, installFocusFake } from '@/test/fakeFocus';
 import { attemptRecord, recallExercise, recallFeedback } from '@/test/fakePractice';
 import { englishRegistry } from '@/test/fakeRegistry';
 import { openScreen } from '@/test/openScreen';
@@ -190,6 +190,20 @@ describe('sesión Focus', () => {
 });
 
 describe('Focus desde una tarjeta', () => {
+  it('el historial solo da las cifras que existen', async () => {
+    const { focus } = install();
+    const done = { status: 'completed' as const, activeSeconds: 600 };
+    focus.state.history.push(
+      focusSession({ ...done, id: 1, results: emptyResults({ reviewsCompleted: 5, reviewsSuccess: 4, reviewsFail: 1 }) }),
+      focusSession({ ...done, id: 2, domainName: 'Humor' }),
+    );
+    await openFocus();
+    await userEvent.click(await screen.findByText('Sesiones anteriores (2)'));
+    expect(screen.getByText(/10 min\. 4 de 5 aciertos\.$/)).toBeInTheDocument();
+    expect(screen.getByText(/10 min\.$/)).toBeInTheDocument();
+    expect(screen.queryByText(/0 de 0/)).not.toBeInTheDocument();
+  });
+
   it('el botón de la ficha abre el inicio con origen tarjeta', async () => {
     const focus = installFocusFake();
     installKnowledgeBackend((cmd, args) => focus.handler(cmd, args));

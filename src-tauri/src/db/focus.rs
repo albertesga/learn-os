@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use rusqlite::{params, Connection, OptionalExtension, Transaction};
 use serde::{Deserialize, Serialize};
 
+use super::analytics::{FROM_MEMORY, STANDING};
 use super::knowledge::json;
 use super::methodology::{engine_for_domain, ensure_domain, load_valid_registry};
 use super::practice::{attempt_row, AttemptRecord, ATTEMPT_COLS};
@@ -1120,6 +1121,25 @@ fn briefs(reg: &Registry, attempts: &[SessionAttempt]) -> Vec<AttemptBrief> {
         .collect()
 }
 
+/// Guided sessions save their questions as reviews, not as practice attempts.
+fn add_guided_answers(conn: &Connection, id: i64, r: &mut FocusResults) -> AppResult<()> {
+    let sql = format!(
+        "SELECT count(*), ifnull(sum(l.outcome = 'success'), 0), ifnull(sum(l.outcome = 'partial'), 0),
+                ifnull(sum(l.outcome = 'fail'), 0),
+                ifnull(sum(l.outcome = 'success' AND l.elapsed_days >= 1 AND {FROM_MEMORY}), 0)
+         FROM review_log l WHERE l.focus_session_id = ?1 AND {STANDING}"
+    );
+    let n: [u32; 5] = conn.query_row(&sql, [id], |r| {
+        Ok([r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?])
+    })?;
+    r.reviews_completed += n[0];
+    r.reviews_success += n[1];
+    r.reviews_partial += n[2];
+    r.reviews_fail += n[3];
+    r.delayed_reviews_success += n[4];
+    Ok(())
+}
+
 pub fn get_session(conn: &Connection, id: i64) -> AppResult<FocusSessionDetail> {
     let sr = load_stage_registry(conn)?;
     session_detail(conn, &sr, id)
@@ -1153,6 +1173,10 @@ fn session_detail(conn: &Connection, sr: &StageRegistry, id: i64) -> AppResult<F
         .collect();
     let attempts = session_attempts(conn, id)?;
     let b = briefs(&sr.reg, &attempts);
+    let mut results = summarize(&b);
+    if super::lesson::is_guided(conn, id)? {
+        add_guided_answers(conn, id, &mut results)?;
+    }
     let studied_ids = session_items(conn, id, "studied")?;
     let created_ids = session_items(conn, id, "created")?;
     let touched = f::touched_items(&b, &studied_ids, &created_ids);
@@ -1190,7 +1214,7 @@ fn session_detail(conn: &Connection, sr: &StageRegistry, id: i64) -> AppResult<F
         current_position: t.current,
         stages,
         scope_count: s.scope.len() as u32,
-        results: summarize(&b),
+        results,
         attempts,
         studied: item_refs(conn, &studied_ids)?,
         created: item_refs(conn, &created_ids)?,

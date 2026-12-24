@@ -144,7 +144,7 @@ function Block({ group, number, here, open, onToggle, children }: { group: Topic
             <span className="font-display text-xl leading-tight font-bold">{group.era}</span>
             <span className="text-[15px]">
               {group.topics.length} {group.topics.length === 1 ? 'tema' : 'temas'}
-              {sum.level && `, nivel ${sum.level}`}
+              {sum.level && `, nivel orientativo ${sum.level}`}
               {here && ', vas por aquí'}
             </span>
           </span>

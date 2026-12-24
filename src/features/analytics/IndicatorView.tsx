@@ -47,7 +47,7 @@ export function ComparisonLine({ c }: { c: Comparison }) {
         {c.trend === 'insufficient'
           ? `: hacen falta al menos ${c.minObservations} respuestas en cada periodo para hablar de tendencia.`
           : c.absoluteChange !== null && iv
-            ? `: ${points(c.absoluteChange)} puntos. El intervalo del 95 % de la diferencia va de ${points(iv.low)} a ${points(iv.high)}.`
+            ? `: ${points(c.absoluteChange)} puntos. Con estas respuestas, el intervalo del 95 % va de ${points(iv.low)} a ${points(iv.high)}.`
             : ''}
       </p>
     </div>

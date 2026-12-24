@@ -429,9 +429,10 @@ fn use_step(sel: &Selection, pool: &[Material], ctx: &UseContext, rng: &mut Rng)
     };
     match ctx.domain_id {
         "history" => {
+            // Only facts the user already knows: the attempt counts as evidence of every one.
             let accepted: Vec<Material> = pool
                 .iter()
-                .filter(|m| (ctx.accepts)("hi_timeline", &m.card.type_key))
+                .filter(|m| m.met && (ctx.accepts)("hi_timeline", &m.card.type_key))
                 .cloned()
                 .collect();
             let anchor = accepted

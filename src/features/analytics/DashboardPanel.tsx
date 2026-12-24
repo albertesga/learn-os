@@ -74,9 +74,9 @@ export function DashboardPanel({ data, domainName }: { data: Dashboard; domainNa
           </Card>
 
           <Card>
-            <CardTitle>Tarjetas añadidas hace poco</CardTitle>
+            <CardTitle>Tarjetas tuyas más recientes</CardTitle>
             {data.recentCards.length === 0 ? (
-              <p className="mt-2 text-sm text-muted-foreground">Aún no hay tarjetas.</p>
+              <p className="mt-2 text-sm text-muted-foreground">Aún no has creado tarjetas propias.</p>
             ) : (
               byDomain(data.recentCards).map(([id, cards]) => (
                 <div key={id} className="mt-2">

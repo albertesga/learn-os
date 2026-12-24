@@ -350,6 +350,42 @@ fn a_chosen_topic_brings_its_own_cards() {
 }
 
 #[test]
+fn a_first_session_only_uses_the_cards_it_showed() {
+    let mut c = fresh_db();
+    for minutes in [5, 12, 20] {
+        let run = start(&mut c, &input("history", minutes)).unwrap();
+        let shown: HashSet<i64> = run
+            .steps
+            .iter()
+            .filter(|s| s.phase == Phase::Meet)
+            .flat_map(|s| s.item_ids.clone())
+            .collect();
+        let used: Vec<&Step> = run.steps.iter().filter(|s| s.phase == Phase::Use).collect();
+        assert!(!used.is_empty());
+        assert!(used
+            .iter()
+            .all(|s| s.item_ids.iter().all(|id| shown.contains(id))));
+        close_abandoned(&mut c).unwrap();
+    }
+}
+
+#[test]
+fn the_history_shows_the_answers_of_a_guided_session() {
+    let mut c = fresh_db();
+    let run = start(&mut c, &input("english", 12)).unwrap();
+    let now = db_now(&c).unwrap();
+    let prompts = review_prompts(&run.steps);
+    answer(&mut c, prompts[0], 3, run.session_id, now);
+    answer(&mut c, prompts[1], 1, run.session_id, now);
+    finish(&mut c, run.session_id, Some(0)).unwrap();
+    let r = &focus::list_sessions(&c, &Default::default()).unwrap()[0].results;
+    assert_eq!(
+        (r.reviews_completed, r.reviews_success, r.reviews_fail),
+        (2, 1, 1)
+    );
+}
+
+#[test]
 fn only_guided_sessions_are_closed_on_their_own() {
     let mut c = fresh_db();
     let run = start(&mut c, &input("humor", 5)).unwrap();
@@ -703,7 +739,8 @@ fn without_a_local_voice_nothing_has_to_be_heard() {
 fn warm_ups_leave_no_trace() {
     let mut c = fresh_db();
     topics(&mut c, "history");
-    for format in ["who", "before", "century", "true_false"] {
+    // Ordering facts never studied is one too: the attempt would be evidence of all of them.
+    for format in ["who", "before", "century", "true_false", "timeline"] {
         let r = compose_round(
             &c,
             &RoundInput {

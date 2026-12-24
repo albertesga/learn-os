@@ -37,3 +37,21 @@ Ninguna sección SHALL necesitar desplazamiento horizontal de página con la ven
 #### Scenario: Ventana mínima
 - **WHEN** la ventana mide 900 px de ancho
 - **THEN** la barra y el contenido caben sin desplazamiento horizontal
+
+### Requirement: Empty screens with a way out
+Una pantalla o pestaña sin contenido SHALL explicar en una frase qué aparecerá ahí y, si hay un paso que la llene, SHALL ofrecerlo como botón.
+
+#### Scenario: Vídeos sin fuentes
+- **WHEN** el usuario abre Vídeos sin ninguna fuente de vídeo
+- **THEN** ve qué hace esa pantalla y un botón para añadir un vídeo
+
+#### Scenario: Favoritas vacía
+- **WHEN** el usuario abre Favoritas sin haber marcado ninguna
+- **THEN** la pantalla explica que se marcan con la estrella de la ficha
+
+### Requirement: Plain visible text
+La interfaz SHALL omitir los datos sin valor en lugar de mostrar un guion o un separador suelto, y SHALL NOT mostrar términos internos ("módulo", "instantánea", "nodo", claves de dominio) en las pantallas de uso normal.
+
+#### Scenario: Perfil incompleto
+- **WHEN** el usuario no ha indicado nombre ni nivel percibido
+- **THEN** la ficha del perfil no muestra "· Español" ni "Nivel percibido —"

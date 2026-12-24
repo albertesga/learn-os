@@ -170,11 +170,19 @@ fn proportion_indicator(
     })
 }
 
+/// SQL condition: no correction replaces this row of `review_log l`, so each answer counts once.
+pub(crate) const STANDING: &str = "NOT EXISTS (SELECT 1 FROM review_log v WHERE v.voids_id = l.id)";
+
+/// SQL condition: the answer of `review_log l` was not in view. Choosing among options or ordering
+/// facts that are on screen is not recalling them.
+pub(crate) const FROM_MEMORY: &str =
+    "l.knowledge_state <> 'recognition' AND l.question_type <> 'timeline_reconstruction'";
+
 fn review_rate_sql(extra: &str) -> String {
     format!(
         "SELECT COALESCE(SUM(l.outcome = 'success'), 0), COUNT(*)
          FROM review_log l JOIN knowledge_item i ON i.id = l.item_id
-         WHERE {} AND (?3 IS NULL OR i.domain_id = ?3) {extra}",
+         WHERE {STANDING} AND {} AND (?3 IS NULL OR i.domain_id = ?3) {extra}",
         within("l.reviewed_at")
     )
 }
@@ -218,9 +226,11 @@ pub fn domain_analytics_in(
 
     let recall = vec![
         proportion_indicator(
-            conn, &w, d, "recall_all", "Recuerdo en repasos", Recall,
-            "Repasos con resultado correcto sobre el total de repasos del periodo.",
-            &review_rate_sql(""),
+            conn, &w, d, "recall_all", "Recuerdo de un día para otro", Recall,
+            "Respuestas correctas de memoria en un día posterior al del repaso anterior. Elegir entre opciones y ordenar no cuentan.",
+            &review_rate_sql(&format!(
+                "AND {FROM_MEMORY} AND date(julianday(l.reviewed_at) - l.elapsed_days, '{off} minutes') < date(l.reviewed_at, '{off} minutes')"
+            )),
         )?,
         proportion_indicator(
             conn, &w, d, "recall_meaning", "Recuerdo de significado", Recall,
@@ -234,13 +244,13 @@ pub fn domain_analytics_in(
         )?,
         proportion_indicator(
             conn, &w, d, "recall_long_term", "Recuerdo a largo plazo", Recall,
-            &format!("Repasos con al menos {LONG_TERM_DAYS} días desde el repaso anterior (convención del producto)."),
-            &review_rate_sql(&format!("AND l.elapsed_days >= {LONG_TERM_DAYS}")),
+            &format!("Respuestas de memoria con al menos {LONG_TERM_DAYS} días desde el repaso anterior (convención de la app)."),
+            &review_rate_sql(&format!("AND {FROM_MEMORY} AND l.elapsed_days >= {LONG_TERM_DAYS}")),
         )?,
         count_indicator(
             conn, &w, d, "reviews_done", "Repasos realizados", Recall, "repasos",
             "Número de repasos registrados.",
-            &format!("SELECT COUNT(*) FROM review_log l JOIN knowledge_item i ON i.id = l.item_id WHERE (?3 IS NULL OR i.domain_id = ?3) AND {}", within("l.reviewed_at")),
+            &format!("SELECT COUNT(*) FROM review_log l JOIN knowledge_item i ON i.id = l.item_id WHERE {STANDING} AND (?3 IS NULL OR i.domain_id = ?3) AND {}", within("l.reviewed_at")),
         )?,
     ];
 
@@ -298,6 +308,7 @@ pub fn domain_analytics_in(
     let rubrics = rubrics(conn, &w, domain_id)?;
     let mut limitations = vec![
         format!("Una tendencia solo se declara con al menos {MIN_OBSERVATIONS} respuestas en cada periodo y si el intervalo de la diferencia no incluye el cero (convención de la app)."),
+        "Muchos aciertos los valoras tú y varias respuestas pueden ser de la misma tarjeta: el intervalo es orientativo.".into(),
         "Los repasos se adaptan a ti: cambian los intervalos y la dificultad, así que dos periodos nunca son del todo comparables.".into(),
     ];
     if w.previous_start.is_none() {

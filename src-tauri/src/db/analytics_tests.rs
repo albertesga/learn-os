@@ -294,3 +294,54 @@ fn analytics_references_are_linked_to_methodologies() {
         .unwrap();
     assert_eq!(verification, "metadata_only");
 }
+
+#[test]
+fn recall_needs_memory_and_another_day() {
+    let mut conn = fresh();
+    let item = card(&mut conn, "english", "e");
+    let p = prompt(&conn, item, "meaning_recall");
+    let r = prompt(&conn, item, "recognition");
+    let recalled = |c: &Connection| match indicator(
+        &domain_analytics(c, "english", Period::D7, Some(0)).unwrap(),
+        "recall_all",
+    )
+    .value
+    .clone()
+    {
+        IndicatorValue::Proportion { comparison } => {
+            Some((comparison.current_successes, comparison.current_n))
+        }
+        _ => None,
+    };
+    reviews(&conn, p, item, "meaning_recall", 5, 5, 2, 0.0);
+    reviews(&conn, r, item, "recognition", 3, 3, 1, 1.0);
+    assert_eq!(recalled(&conn), None);
+    reviews(&conn, p, item, "meaning_recall", 4, 5, 1, 1.0);
+    assert_eq!(recalled(&conn), Some((4, 5)));
+}
+
+#[test]
+fn a_corrected_rating_counts_once() {
+    let mut conn = fresh();
+    let item = card(&mut conn, "english", "e");
+    let p = prompt(&conn, item, "meaning_recall");
+    reviews(&conn, p, item, "meaning_recall", 0, 1, 1, 2.0);
+    conn.execute_batch(
+        "INSERT INTO review_log (prompt_id, item_id, knowledge_state, question_type, attempt_no, rating, outcome,
+           reviewed_at, elapsed_days, state_after_json, next_due_at, algorithm, desired_retention, voids_id)
+         SELECT prompt_id, item_id, knowledge_state, question_type, attempt_no, 3, 'success',
+           reviewed_at, elapsed_days, state_after_json, next_due_at, algorithm, desired_retention, id FROM review_log",
+    )
+    .unwrap();
+    let a = domain_analytics(&conn, "english", Period::D7, Some(0)).unwrap();
+    match &indicator(&a, "recall_all").value {
+        IndicatorValue::Proportion { comparison } => {
+            assert_eq!((comparison.current_successes, comparison.current_n), (1, 1));
+        }
+        v => panic!("{v:?}"),
+    }
+    match &indicator(&a, "reviews_done").value {
+        IndicatorValue::Count { current, .. } => assert_eq!(*current, 1),
+        v => panic!("{v:?}"),
+    }
+}

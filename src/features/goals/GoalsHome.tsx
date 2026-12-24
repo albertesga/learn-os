@@ -92,7 +92,7 @@ function Areas({ onOpen }: { onOpen: (domainId: string) => void }) {
     <section aria-label="Tus áreas" className="grid gap-4">
       <div>
         <h2 className="text-2xl font-bold">Tus áreas</h2>
-        <p className="mt-1 text-muted-foreground">Una tarjeta cuenta como recordada cuando la has sacado de memoria, sin ver las opciones. Pulsa un área para ver el detalle.</p>
+        <p className="mt-1 text-muted-foreground">Una tarjeta cuenta como recordada si la has sacado de memoria alguna vez, sin ver las opciones. Pulsa un área para ver el detalle.</p>
       </div>
       <AreaTiles label="Tus áreas" areas={areas.data} onChange={onOpen} />
     </section>

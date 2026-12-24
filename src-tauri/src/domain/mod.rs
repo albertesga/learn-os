@@ -5,6 +5,7 @@ pub mod backup;
 pub mod calendar;
 pub mod capture;
 pub mod daily_plan;
+pub mod documentary;
 pub mod exercise;
 pub mod exercise_format;
 pub mod extraction;

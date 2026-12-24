@@ -20,15 +20,22 @@ import {
 
 const STATUS_LABEL = { pending: 'Pendiente', approved: 'Creada', rejected: 'Descartada' } as const;
 
+interface Props {
+  onBack: () => void;
+  onOpenItem?: (id: number) => void;
+  /** What to do next with this video, shown first. */
+  next?: (sourceId: number) => React.ReactNode;
+}
+
 /** After a video session: concepts, questions, notes, card proposals, verification and follow-up. */
-export function ConsolidationView({ sessionId, onBack, onOpenItem }: { sessionId: number; onBack: () => void; onOpenItem?: (id: number) => void }) {
+export function ConsolidationView({ sessionId, ...rest }: Props & { sessionId: number }) {
   const q = useConsolidation(sessionId);
   if (q.isPending) return <p className="text-muted-foreground">Cargando…</p>;
   if (q.isError) return <p role="alert" className="text-destructive">{q.error.message}</p>;
-  return <Loaded c={q.data} onBack={onBack} onOpenItem={onOpenItem} />;
+  return <Loaded c={q.data} {...rest} />;
 }
 
-function Loaded({ c, onBack, onOpenItem }: { c: Consolidation; onBack: () => void; onOpenItem?: (id: number) => void }) {
+function Loaded({ c, onBack, onOpenItem, next }: Props & { c: Consolidation }) {
   const s = c.session;
   const qc = useQueryClient();
   const profile = useLearningProfile();
@@ -63,6 +70,8 @@ function Loaded({ c, onBack, onOpenItem }: { c: Consolidation; onBack: () => voi
           Tiempo dedicado: {Math.round(s.activeSeconds / 60)} min. Todo lo que ves lo escribiste tú o está en la fuente; no se crea ninguna tarjeta sin tu aprobación.
         </p>
       </div>
+
+      {next?.(s.sourceId)}
 
       <Concepts c={c} />
 

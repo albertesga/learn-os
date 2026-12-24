@@ -3,6 +3,8 @@ import { useState, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Scene } from '@/components/scenes/Scene';
 import { Button } from '@/components/ui/button';
+import type { Watching } from '@/features/documentaries/DocumentaryList';
+import { TopicDocumentaries } from '@/features/documentaries/TopicDocumentaries';
 import { useStartLesson, useToday } from '@/features/session/useLesson';
 import { StarterPathHome } from '@/features/starter/StarterPathHome';
 import { useModuleCards, useStarterPath } from '@/features/starter/useStarter';
@@ -16,7 +18,10 @@ import { groupSummary, shortTitle, STATE_LABELS, topicGroups, topicState, type T
 
 interface Props {
   initialDomainId?: string;
+  /** Opens this topic instead of the whole path. */
+  initialModuleKey?: string;
   onStart: (run: LessonRun) => void;
+  onWatch: (w: Watching) => void;
 }
 
 type View = { kind: 'path' } | { kind: 'topic'; key: string } | { kind: 'import' };
@@ -25,11 +30,11 @@ const ROW = 184;
 const DOT_CENTRE = 48;
 
 /** The path of each domain, topic by topic. Any topic can be opened: the order is a suggestion. */
-export function PathHome({ initialDomainId, onStart }: Props) {
+export function PathHome({ initialDomainId, initialModuleKey, onStart, onWatch }: Props) {
   const path = useStarterPath();
   const today = useToday();
   const [chosen, setChosen] = useState<string | null>(initialDomainId ?? null);
-  const [view, setView] = useState<View>({ kind: 'path' });
+  const [view, setView] = useState<View>(initialModuleKey ? { kind: 'topic', key: initialModuleKey } : { kind: 'path' });
   if (path.isPending) return <p className="p-10 text-muted-foreground">Cargando…</p>;
   if (path.isError) return <p role="alert" className="p-10 text-destructive">{path.error.message}</p>;
   // The domains of the profile first, in its order; then the rest of the pack.
@@ -51,7 +56,7 @@ export function PathHome({ initialDomainId, onStart }: Props) {
     );
   }
   if (topic) {
-    return <Topic key={topic.key} path={current} module={topic} minutes={today.data?.defaultMinutes ?? 12} onBack={() => setView({ kind: 'path' })} onStart={onStart} />;
+    return <Topic key={topic.key} path={current} module={topic} minutes={today.data?.defaultMinutes ?? 12} onBack={() => setView({ kind: 'path' })} onStart={onStart} onWatch={onWatch} />;
   }
   const remembered = current.modules.reduce((n, m) => n + m.remembered, 0);
   const total = current.modules.reduce((n, m) => n + m.cardCount, 0);
@@ -219,7 +224,14 @@ function Stop({ module: m, title, next, onOpen }: { module: ModuleStatus; title:
   );
 }
 
-function Topic({ path, module: m, minutes, onBack, onStart }: { path: DomainPath; module: ModuleStatus; minutes: number; onBack: () => void; onStart: (run: LessonRun) => void }) {
+interface TopicProps extends Pick<Props, 'onStart' | 'onWatch'> {
+  path: DomainPath;
+  module: ModuleStatus;
+  minutes: number;
+  onBack: () => void;
+}
+
+function Topic({ path, module: m, minutes, onBack, onStart, onWatch }: TopicProps) {
   const qc = useQueryClient();
   const canSpeak = useCanSpeak();
   const cards = useModuleCards(path.domainId, m.key);
@@ -265,6 +277,7 @@ function Topic({ path, module: m, minutes, onBack, onStart }: { path: DomainPath
             </Button>
           )}
         </div>
+        <TopicDocumentaries moduleKey={m.key} onWatch={onWatch} />
         <h2 className="text-2xl font-bold">Lo que vas a aprender</h2>
         {cards.isPending && <p className="text-muted-foreground">Cargando…</p>}
         {cards.isError && <p role="alert" className="text-destructive">{cards.error.message}</p>}

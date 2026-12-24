@@ -2,7 +2,7 @@
  "format": "learn-os.starter-pack",
  "version": 1,
  "packId": "core",
- "packVersion": "2026.12.2",
+ "packVersion": "2026.12.3",
  "domainId": "humor",
  "title": "Humor: técnicas concretas",
  "notes": "Heurísticas prácticas del oficio cómico; no son evidencia de eficacia. Ejemplos redactados para el paquete o de dominio popular.",
@@ -5697,6 +5697,357 @@
        "publisher": "Wikipedia"
       }
      ]
+    }
+   ]
+  },
+  {
+   "key": "hu-21-silent",
+   "order": 21,
+   "title": "Cine mudo y gags",
+   "era": "Cultura del humor",
+   "description": "Lo que enseñan quienes hacían reír sin una sola palabra.",
+   "affinity": [
+    "comic_timing",
+    "situational",
+    "storytelling"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Humor",
+    "Cine mudo y gags"
+   ],
+   "cards": [
+    {
+     "uid": "hu-21-01",
+     "type": "note",
+     "title": "Buster Keaton",
+     "definition": "Cómico y director del cine mudo que nunca se reía en pantalla.",
+     "explanation": "Aprendió de niño en el espectáculo de sus padres. Hacía él mismo las caídas y los trucos, y filmaba de lejos para que se viera que eran reales.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "En «El héroe del río» se le cae encima la fachada de una casa y se salva porque está justo donde cae la ventana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quién fue Buster Keaton?",
+       "a": "Cómico y director del cine mudo que nunca se reía en pantalla."
+      },
+      {
+       "q": "¿Cómo se le llamaba por su cara seria?",
+       "a": "«Cara de piedra». En España, «Cara de Palo»."
+      },
+      {
+       "q": "¿Qué aprendes de él para contar algo gracioso?",
+       "a": "A no avisar de que es gracioso: la seriedad hace más grande el desastre."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Buster Keaton",
+       "url": "https://es.wikipedia.org/wiki/Buster_Keaton",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Steamboat Bill Jr.",
+       "url": "https://es.wikipedia.org/wiki/Steamboat_Bill_Jr.",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-21-02",
+     "type": "note",
+     "title": "Harold Lloyd",
+     "definition": "Cómico del cine mudo con gafas redondas y aspecto de chico corriente.",
+     "explanation": "Su personaje era un joven optimista que quería triunfar. La gracia venía del peligro: cuanto más alto subía, más risa y más vértigo.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "En «El hombre mosca» cuelga de las agujas de un reloj en lo alto de un edificio."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quién fue Harold Lloyd?",
+       "a": "Cómico del cine mudo con gafas redondas y aspecto de chico corriente."
+      },
+      {
+       "q": "¿Qué imagen lo hizo famoso?",
+       "a": "Él colgado del reloj de un edificio."
+      },
+      {
+       "q": "¿Qué mezcla de emociones usaba?",
+       "a": "La risa y el vértigo a la vez."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Harold Lloyd",
+       "url": "https://es.wikipedia.org/wiki/Harold_Lloyd",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): El hombre mosca",
+       "url": "https://es.wikipedia.org/wiki/El_hombre_mosca",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-21-03",
+     "type": "note",
+     "title": "Mack Sennett",
+     "definition": "Productor que convirtió la persecución y el porrazo en una fábrica de risas.",
+     "explanation": "Fundó los estudios Keystone en 1912. De allí salieron los policías torpes de los Keystone Cops y las primeras películas de Chaplin.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "Un ladrón corre, un policía corre detrás y al final corre toda la ciudad."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quién fue Mack Sennett?",
+       "a": "Productor que convirtió la persecución y el porrazo en una fábrica de risas."
+      },
+      {
+       "q": "¿Qué cómico famoso empezó en el cine con él?",
+       "a": "Charles Chaplin."
+      },
+      {
+       "q": "¿Quiénes eran los Keystone Cops?",
+       "a": "Unos policías torpes que lo destrozaban todo al perseguir a alguien."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Mack Sennett",
+       "url": "https://es.wikipedia.org/wiki/Mack_Sennett",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Keystone Cops",
+       "url": "https://es.wikipedia.org/wiki/Keystone_Cops",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-21-04",
+     "type": "note",
+     "title": "El Gordo y el Flaco",
+     "definition": "Pareja cómica formada por Stan Laurel y Oliver Hardy.",
+     "explanation": "Uno se cree listo y el otro no se entera, y los dos fracasan juntos. Pasaron del cine mudo al sonoro sin perder público.",
+     "fields": {},
+     "examples": [
+      {
+       "text": "En el corto «The Music Box», con el que ganaron un Óscar, intentan subir un piano por una escalera larguísima."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Quiénes fueron El Gordo y el Flaco?",
+       "a": "Pareja cómica formada por Stan Laurel y Oliver Hardy."
+      },
+      {
+       "q": "¿Qué hace funcionar a la pareja?",
+       "a": "El contraste: uno manda sin saber y el otro obedece sin enterarse."
+      },
+      {
+       "q": "¿Qué cambio del cine superaron bien?",
+       "a": "El paso del mudo al sonoro."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): El Gordo y el Flaco",
+       "url": "https://es.wikipedia.org/wiki/El_Gordo_y_el_Flaco",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "hu-21-05",
+     "type": "wordplay",
+     "title": "Gag",
+     "definition": "Situación o acción cómica breve que se entiende a la primera, muchas veces sin palabras.",
+     "explanation": "Una forma útil de construirlo es en tres pasos: algo normal, un fallo y una consecuencia que no esperabas.",
+     "fields": {
+      "technique": "Gag"
+     },
+     "examples": [
+      {
+       "text": "Un hombre se sienta con mucha dignidad. La silla no."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Gag» y cómo funciona?",
+       "a": "Situación o acción cómica breve que se entiende a la primera, muchas veces sin palabras."
+      },
+      {
+       "q": "¿En qué tres pasos puedes construir un gag visual?",
+       "a": "Una situación normal, un fallo y una consecuencia inesperada."
+      },
+      {
+       "q": "Ejercicio: Cuenta en una frase un gag con un paraguas.",
+       "a": "Por ejemplo: abre el paraguas dentro de casa para que se seque y no cabe por la puerta."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio",
+      "heurística práctica"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Gag",
+       "url": "https://es.wikipedia.org/wiki/Gag",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "notes": "Heurística práctica del oficio cómico: orientación para practicar, no evidencia de eficacia."
+    },
+    {
+     "uid": "hu-21-06",
+     "type": "technique",
+     "title": "Contar sin palabras",
+     "definition": "Explicar una situación solo con acciones, de modo que se entienda sin oír nada.",
+     "explanation": "Obliga a elegir gestos claros: qué quiere el personaje y qué se lo impide. Es buena prueba para cualquier historia.",
+     "fields": {
+      "technique": "Contar sin palabras"
+     },
+     "examples": [
+      {
+       "text": "Alguien mira el reloj, corre a la parada y el autobús se va. Vuelve a mirar el reloj, muy ofendido con el reloj."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Contar sin palabras» y cómo funciona?",
+       "a": "Explicar una situación solo con acciones, de modo que se entienda sin oír nada."
+      },
+      {
+       "q": "¿Qué dos cosas deben quedar claras sin texto?",
+       "a": "Qué quiere el personaje y qué se lo impide."
+      },
+      {
+       "q": "Ejercicio: Cuenta sin hablar que has perdido las llaves.",
+       "a": "Bolsillo, otro bolsillo, el primero otra vez, la puerta, el felpudo y otra vez el primer bolsillo."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio",
+      "heurística práctica"
+     ],
+     "sources": [],
+     "notes": "Heurística práctica del oficio cómico: orientación para practicar, no evidencia de eficacia."
+    },
+    {
+     "uid": "hu-21-07",
+     "type": "technique",
+     "title": "Persecución que crece",
+     "definition": "Una carrera que suma perseguidores y obstáculos en lugar de repetirse.",
+     "explanation": "Cada vuelta añade algo nuevo. Si solo dura más, cansa; si crece, sube la risa.",
+     "fields": {
+      "technique": "Persecución que crece"
+     },
+     "examples": [
+      {
+       "text": "Le persigue el dueño del perro. Luego el perro. Luego los demás perros."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Persecución que crece» y cómo funciona?",
+       "a": "Una carrera que suma perseguidores y obstáculos en lugar de repetirse."
+      },
+      {
+       "q": "¿Qué diferencia una persecución divertida de una larga?",
+       "a": "Que cada vuelta añade algo nuevo."
+      },
+      {
+       "q": "Ejercicio: Añade tres perseguidores a alguien que solo quería devolver una bufanda.",
+       "a": "Por ejemplo: la dueña, que cree que se la roba, un guardia y un grupo de turistas que cree que es la visita guiada."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio",
+      "heurística práctica"
+     ],
+     "sources": [],
+     "notes": "Heurística práctica del oficio cómico: orientación para practicar, no evidencia de eficacia."
+    },
+    {
+     "uid": "hu-21-08",
+     "type": "technique",
+     "title": "Guardar la sorpresa fuera de plano",
+     "definition": "Esconder al público un dato que cambia lo que está viendo.",
+     "explanation": "En el cine lo tapa el encuadre. Al contar una historia, lo tapas tú si lo dices al final.",
+     "fields": {
+      "technique": "Guardar la sorpresa fuera de plano"
+     },
+     "examples": [
+      {
+       "text": "En una película de 1921, Chaplin tiembla de espaldas y parece que llora. Se gira: está agitando una coctelera."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Guardar la sorpresa fuera de plano» y cómo funciona?",
+       "a": "Esconder al público un dato que cambia lo que está viendo."
+      },
+      {
+       "q": "¿Cómo se hace esto al hablar, sin cámara?",
+       "a": "Dejando para el final el dato que cambia la escena."
+      },
+      {
+       "q": "Ejercicio: Cuenta una escena que parezca triste y termine siendo ridícula.",
+       "a": "Por ejemplo: «Mi padre en silencio ante la caja, con la mano en el corazón. Le habían cambiado la receta de las croquetas»."
+      }
+     ],
+     "tags": [
+      "humor",
+      "ruta de inicio",
+      "heurística práctica"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): The Idle Class",
+       "url": "https://es.wikipedia.org/wiki/The_Idle_Class",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ],
+     "notes": "Heurística práctica del oficio cómico: orientación para practicar, no evidencia de eficacia."
     }
    ]
   }

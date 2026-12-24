@@ -2,7 +2,7 @@
  "format": "learn-os.starter-pack",
  "version": 1,
  "packId": "core",
- "packVersion": "2026.12.2",
+ "packVersion": "2026.12.3",
  "domainId": "rhetoric",
  "title": "Retórica: de los fundamentos al debate",
  "notes": "Definiciones con fuente de referencia; las técnicas marcadas «convención práctica» son heurísticas sin evidencia de eficacia.",
@@ -6225,8 +6225,392 @@
    ]
   },
   {
-   "key": "rh-07-applied",
+   "key": "rh-24-ancient",
    "order": 19,
+   "title": "La palabra en la Antigüedad",
+   "era": "Presentar y contar",
+   "description": "En Grecia y Roma, convencer se convirtió en un oficio: sus ideas y sus discursos.",
+   "affinity": [
+    "public_speaking",
+    "persuasion",
+    "argumentation"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Retórica",
+    "La palabra en la Antigüedad"
+   ],
+   "cards": [
+    {
+     "uid": "rh-24-01",
+     "type": "communication_principle",
+     "title": "Los tres géneros del discurso",
+     "definition": "Aristóteles divide los discursos según lo que tiene que hacer quien escucha: decidir, juzgar o admirar.",
+     "explanation": "El deliberativo mira al futuro y discute qué conviene. El judicial mira al pasado y discute qué es justo. El demostrativo, o epidíctico, elogia o critica en el presente.",
+     "fields": {
+      "purpose": "Elegir el tono y las pruebas según lo que se espera del público.",
+      "when_useful": "Antes de escribir, para saber qué debe hacer la gente al terminar.",
+      "when_inappropriate": "Muchos discursos mezclan los tres: es una guía, no una casilla."
+     },
+     "examples": [
+      {
+       "text": "Un pleno del ayuntamiento es deliberativo, un juicio es judicial y un brindis de boda es demostrativo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Los tres géneros del discurso»?",
+       "a": "Aristóteles divide los discursos según lo que tiene que hacer quien escucha: decidir, juzgar o admirar."
+      },
+      {
+       "q": "Tienes que convencer a tu equipo de cambiar de proveedor. ¿Qué género es?",
+       "a": "Deliberativo: se discute qué conviene hacer."
+      },
+      {
+       "q": "¿Qué género mira al pasado para decidir qué es justo?",
+       "a": "El judicial."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Retórica (Aristóteles)",
+       "url": "https://es.wikipedia.org/wiki/Retórica_(Aristóteles)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-24-02",
+     "type": "communication_principle",
+     "title": "Enseñar, deleitar y conmover",
+     "definition": "Las tres tareas del orador según Cicerón: probar lo que dice, agradar y mover a actuar.",
+     "explanation": "Si solo pruebas, aburres. Si solo agradas, se olvida. Si solo conmueves, parece manipulación. Un buen discurso reparte las tres.",
+     "fields": {
+      "purpose": "Comprobar que a un discurso no le falta una pata.",
+      "when_useful": "Al revisar un borrador: marca qué frases hacen cada cosa.",
+      "when_inappropriate": "En un informe técnico, conmover sobra."
+     },
+     "examples": [
+      {
+       "text": "Una charla sobre donar sangre da el dato, cuenta una anécdota con gracia y acaba con una persona que sigue viva."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Enseñar, deleitar y conmover»?",
+       "a": "Las tres tareas del orador según Cicerón: probar lo que dice, agradar y mover a actuar."
+      },
+      {
+       "q": "¿Qué le falta a una charla llena de datos correctos que nadie recuerda?",
+       "a": "Agradar y conmover."
+      },
+      {
+       "q": "¿Cuáles son las tres tareas del orador?",
+       "a": "Enseñar o probar, deleitar y conmover."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Orator (Cicero)",
+       "url": "https://en.wikipedia.org/wiki/Orator_(Cicero)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-24-03",
+     "type": "speech",
+     "title": "Las Filípicas de Demóstenes",
+     "definition": "Discursos del ateniense Demóstenes contra Filipo II de Macedonia, en el siglo IV a. C.",
+     "explanation": "Pedía a Atenas que dejara de esperar y actuara antes de que Filipo fuera demasiado fuerte. De ahí viene «filípica»: una reprimenda dura.",
+     "fields": {
+      "purpose": "Sacudir a un público cómodo ante un peligro que crece.",
+      "when_useful": "Para estudiar cómo se advierte de algo que aún no ha pasado.",
+      "when_inappropriate": "Si no hay urgencia real, el tono de alarma quema tu credibilidad."
+     },
+     "examples": [
+      {
+       "text": "Reprocha a los atenienses que siempre van por detrás de los movimientos de Filipo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Contra quién iban dirigidas?",
+       "a": "Contra Filipo II de Macedonia."
+      },
+      {
+       "q": "¿Qué significa hoy «echar una filípica»?",
+       "a": "Dar una reprimenda dura."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Filípica",
+       "url": "https://es.wikipedia.org/wiki/Filípica",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Demóstenes",
+       "url": "https://es.wikipedia.org/wiki/Demóstenes",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-24-04",
+     "type": "speech",
+     "title": "Defensa de Sócrates",
+     "definition": "Discurso de Sócrates ante el tribunal que lo juzgó en el 399 a. C., según Platón.",
+     "explanation": "No suplica ni halaga. Explica por qué pregunta a todo el mundo y dice que no dejará de hacerlo. Lo condenaron a muerte.",
+     "fields": {
+      "purpose": "Mantener la coherencia aunque cueste ganar.",
+      "when_useful": "Para pensar en la diferencia entre convencer y ser fiel a lo que uno cree.",
+      "when_inappropriate": "Como modelo para ganar un juicio: perdió."
+     },
+     "examples": [
+      {
+       "text": "«Una vida sin examen no merece la pena ser vivida.»"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Por qué no suplicó al jurado?",
+       "a": "Porque sería actuar contra lo que defendía."
+      },
+      {
+       "q": "¿Por quién conocemos sobre todo el discurso?",
+       "a": "Por Platón, su discípulo."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Apología de Sócrates",
+       "url": "https://es.wikipedia.org/wiki/Apología_de_Sócrates",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Sócrates",
+       "url": "https://es.wikipedia.org/wiki/Sócrates",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-24-05",
+     "type": "speech",
+     "title": "Marco Antonio en el funeral de César",
+     "definition": "Elogio fúnebre de Julio César que puso a Roma en contra de sus asesinos, en el 44 a. C.",
+     "explanation": "Enumeró lo que César dejaba al pueblo en su testamento. Plutarco cuenta que agitó en alto su ropa ensangrentada. La versión famosa es la que escribió Shakespeare siglos después.",
+     "fields": {
+      "purpose": "Cambiar el ánimo de una multitud sin atacar de frente.",
+      "when_useful": "Para estudiar la ironía repetida y el uso de un objeto como prueba.",
+      "when_inappropriate": "En la vida real, encender a una multitud puede acabar en violencia, como aquel día."
+     },
+     "examples": [
+      {
+       "text": "En Shakespeare repite que «Bruto es un hombre honrado» hasta que la frase significa lo contrario."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué objeto mostró, según Plutarco?",
+       "a": "La ropa ensangrentada de César."
+      },
+      {
+       "q": "¿Qué frase repetida en Shakespeare acaba siendo una acusación?",
+       "a": "«Bruto es un hombre honrado»."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Marco Antonio",
+       "url": "https://es.wikipedia.org/wiki/Marco_Antonio",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Julio César (Shakespeare)",
+       "url": "https://es.wikipedia.org/wiki/Julio_César_(Shakespeare)",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Life of Antony, 14",
+       "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html",
+       "kind": "website",
+       "publisher": "LacusCurtius",
+       "author": "Plutarco"
+      }
+     ]
+    },
+    {
+     "uid": "rh-24-06",
+     "type": "communication_principle",
+     "title": "Defender los dos lados",
+     "definition": "Ejercicio de los sofistas: defender una postura y después la contraria con la misma fuerza.",
+     "explanation": "Protágoras sostenía que sobre cada asunto hay dos discursos opuestos. Sirve para buscar los puntos débiles de tu propia posición.",
+     "fields": {
+      "purpose": "Entrenar la flexibilidad y preparar las respuestas al rival.",
+      "when_useful": "Antes de un debate o de una reunión difícil.",
+      "when_inappropriate": "No sirve para decidir qué es verdad: para eso hacen falta pruebas."
+     },
+     "examples": [
+      {
+       "text": "Defiende dos minutos que el colegio lleve uniforme. Después, dos minutos, que no lo lleve."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «Defender los dos lados»?",
+       "a": "Ejercicio de los sofistas: defender una postura y después la contraria con la misma fuerza."
+      },
+      {
+       "q": "¿Qué ganas defendiendo la postura contraria a la tuya?",
+       "a": "Descubrir los puntos débiles de la tuya y anticipar objeciones."
+      },
+      {
+       "q": "¿Qué sofista decía que sobre todo asunto hay dos discursos opuestos?",
+       "a": "Protágoras."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Protagoras",
+       "url": "https://plato.stanford.edu/archives/win2026/entries/protagoras/",
+       "kind": "website",
+       "publisher": "Stanford Encyclopedia of Philosophy"
+      },
+      {
+       "title": "Wikipedia (es): Sofista",
+       "url": "https://es.wikipedia.org/wiki/Sofista",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-24-07",
+     "type": "communication_principle",
+     "title": "El hombre bueno que habla bien",
+     "definition": "Ideal que Quintiliano toma de Catón: el orador perfecto tiene que ser, ante todo, una buena persona.",
+     "explanation": "La técnica sin honradez es peligrosa. Quintiliano escribió en doce libros cómo educar a un orador desde la infancia.",
+     "fields": {
+      "purpose": "Recordar que la reputación también argumenta.",
+      "when_useful": "Al decidir si usas un recurso que funciona pero engaña.",
+      "when_inappropriate": "No confundas bondad con razón: una buena persona también puede equivocarse."
+     },
+     "examples": [
+      {
+       "text": "Un abogado brillante que miente gana un juicio y pierde la confianza de todos para el siguiente."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué es «El hombre bueno que habla bien»?",
+       "a": "Ideal que Quintiliano toma de Catón: el orador perfecto tiene que ser, ante todo, una buena persona."
+      },
+      {
+       "q": "¿Qué condición pone Quintiliano al orador perfecto?",
+       "a": "Que sea una buena persona."
+      },
+      {
+       "q": "¿Qué obra escribió sobre la educación del orador?",
+       "a": "La «Institutio oratoria», en doce libros."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Quintiliano",
+       "url": "https://es.wikipedia.org/wiki/Quintiliano",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    },
+    {
+     "uid": "rh-24-08",
+     "type": "speech",
+     "title": "Séneca, consejero de Nerón",
+     "definition": "Discursos y tratados con los que Séneca intentó educar a un emperador en la clemencia.",
+     "explanation": "Fue su maestro y le escribía los discursos. Le dedicó «Sobre la clemencia», pero acabó obligado a suicidarse por orden del propio Nerón.",
+     "fields": {
+      "purpose": "Aconsejar a quien tiene mucho más poder que tú.",
+      "when_useful": "Para pensar cómo se corrige a un jefe elogiando lo que podría ser.",
+      "when_inappropriate": "Los límites del consejo son claros si quien manda no quiere oír."
+     },
+     "examples": [
+      {
+       "text": "En «Sobre la clemencia» le pone delante un espejo: así eres cuando gobiernas con bondad."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué recurso usa Séneca para corregir a Nerón sin ofenderlo?",
+       "a": "Elogiar al gobernante clemente que podría ser."
+      },
+      {
+       "q": "¿Cómo acabó Séneca?",
+       "a": "Obligado a suicidarse por orden de Nerón."
+      }
+     ],
+     "tags": [
+      "retórica",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Séneca",
+       "url": "https://es.wikipedia.org/wiki/Séneca",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      },
+      {
+       "title": "Wikipedia (es): Sobre la clemencia",
+       "url": "https://es.wikipedia.org/wiki/Sobre_la_clemencia",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rh-07-applied",
+   "order": 20,
    "title": "Persuasión aplicada",
    "era": "Persuadir, negociar y debatir",
    "description": "Recursos prácticos para presentaciones y propuestas.",
@@ -6542,7 +6926,7 @@
   },
   {
    "key": "rh-20-influence",
-   "order": 20,
+   "order": 21,
    "title": "Principios de influencia",
    "era": "Persuadir, negociar y debatir",
    "description": "Por qué decimos que sí y cómo usarlo sin manipular.",
@@ -6935,7 +7319,7 @@
   },
   {
    "key": "rh-17-negotiation",
-   "order": 21,
+   "order": 22,
    "title": "Negociar",
    "era": "Persuadir, negociar y debatir",
    "description": "Preparar, proponer y ceder sin perder de vista lo que buscas.",
@@ -7286,7 +7670,7 @@
   },
   {
    "key": "rh-08-debate",
-   "order": 22,
+   "order": 23,
    "title": "Debate y réplica",
    "era": "Persuadir, negociar y debatir",
    "description": "Técnicas para responder bien bajo presión.",
@@ -7601,7 +7985,7 @@
   },
   {
    "key": "rh-23-debate-topics",
-   "order": 23,
+   "order": 24,
    "title": "Temas para debatir",
    "era": "Persuadir, negociar y debatir",
    "description": "Ocho cuestiones con buenas razones a cada lado. Defiende las dos.",

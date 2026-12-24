@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink, FastForward, Pause, Play, Rewind, Timer } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ExternalLink, FastForward, Pause, Play, Rewind, Timer } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
@@ -15,6 +15,7 @@ import {
   type VideoPlayer,
 } from '@/lib/ipc/video';
 import { formatTimestamp, parseTimestamp } from '@/features/knowledge/format';
+import { cn } from '@/lib/utils';
 import { useAddMarker, useViewingClock, useVideoPlayer } from './useVideo';
 
 interface Props {
@@ -23,6 +24,8 @@ interface Props {
   onEdit?: () => void;
   /** Extra panels rendered under the player (transcripts, session tools). */
   extras?: React.ComponentType<PlayerContext>;
+  /** In a session its panel goes right under the player and the rest is folded. */
+  inSession?: boolean;
 }
 
 /** What other panels need to know about the running player. */
@@ -37,11 +40,11 @@ export interface PlayerContext {
 const issuesOf = (e: unknown) =>
   e instanceof IpcError ? Object.fromEntries(e.issues.map((i) => [i.path, i.message])) : ({} as Record<string, string>);
 
-export function VideoPlayerView({ sourceId, onBack, onEdit, extras }: Props) {
+export function VideoPlayerView({ sourceId, onBack, onEdit, extras, inSession }: Props) {
   const q = useVideoPlayer(sourceId);
   if (q.isPending) return <p className="text-muted-foreground">Cargando…</p>;
   if (q.isError) return <p role="alert" className="text-destructive">{q.error.message}</p>;
-  return <Loaded player={q.data} onBack={onBack} onEdit={onEdit} Extras={extras} />;
+  return <Loaded player={q.data} onBack={onBack} onEdit={onEdit} Extras={extras} inSession={inSession} />;
 }
 
 function Loaded({
@@ -49,12 +52,8 @@ function Loaded({
   onBack,
   onEdit,
   Extras,
-}: {
-  player: VideoPlayer;
-  onBack: () => void;
-  onEdit?: () => void;
-  Extras?: Props['extras'];
-}) {
+  inSession,
+}: Pick<Props, 'onBack' | 'onEdit' | 'inSession'> & { player: VideoPlayer; Extras?: Props['extras'] }) {
   const s = player.source;
   const v = player.video;
   const isLocal = v.location === 'local';
@@ -100,9 +99,24 @@ function Loaded({
 
   const openOutside = () => {
     setError(null);
-    const run = isLocal ? openLocalVideo(s.id).then(() => null) : openVideoAt(s.id, position).then((r) => r.seekHint);
-    run.then(setNotice).catch(fail);
+    if (isLocal) return void openLocalVideo(s.id).catch(fail);
+    openVideoAt(s.id, position)
+      .then((r) => {
+        setNotice(r.seekHint);
+        // The pauses follow this clock: it runs while the video does.
+        clock.start();
+      })
+      .catch(fail);
   };
+
+  const markForm = <MarkForm sourceId={s.id} position={position} />;
+  const details = (
+    <>
+      <Metadata player={player} />
+      <MarkerList title="Capítulos" markers={chapters} currentId={current?.id} onJump={seekTo} />
+      <MarkerList title="Marcas" markers={marks} onJump={seekTo} />
+    </>
+  );
 
   return (
     <section className="space-y-5">
@@ -114,9 +128,11 @@ function Loaded({
           <h1 className="page-title mt-1">{s.title}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" onClick={openOutside}>
-            <ExternalLink /> {isLocal ? 'Abrir con la app del sistema' : 'Abrir en el navegador'}
-          </Button>
+          {(isLocal || embed) && (
+            <Button variant="outline" size="sm" onClick={openOutside}>
+              <ExternalLink /> {isLocal ? 'Abrir con la app del sistema' : 'Abrir en el navegador'}
+            </Button>
+          )}
           {onEdit && (
             <Button variant="outline" size="sm" onClick={onEdit}>
               Editar
@@ -127,42 +143,46 @@ function Loaded({
       {error && <p role="alert" className="rounded-md border border-destructive/40 px-3 py-2 text-sm text-destructive">{error}</p>}
       {notice && <p role="status" className="rounded-md border bg-muted px-3 py-2 text-sm">{notice}</p>}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className={cn('grid gap-5', !inSession && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
         <div className="space-y-3">
           {localReady ? (
             <LocalPlayer sourceId={s.id} videoRef={videoEl} onPosition={setLocalPosition} onError={fail} />
           ) : isLocal ? (
             <MissingFile onEdit={onEdit} />
-          ) : player.youtubeId ? (
+          ) : embed ? (
             <div className="space-y-2">
-              {embed ? (
-                <iframe
-                  key={embedKey}
-                  title="Reproductor de YouTube"
-                  src={embed}
-                  className="aspect-video w-full rounded-md border"
-                  sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allow="encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                />
-              ) : (
-                <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-md border bg-muted p-4 text-center text-sm">
-                  <p>El reproductor de YouTube se carga solo cuando lo abres.</p>
-                  <Button onClick={() => void loadEmbed(position)}>
-                    <Play /> Ver en la app
-                  </Button>
-                </div>
-              )}
-              <p className="text-xs text-muted-foreground">
-                Si YouTube muestra un error en el reproductor, usa «Abrir en el navegador». La app no puede leer la posición del vídeo:
-                usa el reloj de visionado para marcar.
+              <iframe
+                key={embedKey}
+                title="Reproductor de YouTube"
+                src={embed}
+                className="aspect-video w-full rounded-2xl border"
+                sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+              <p className="text-sm text-muted-foreground">
+                Si YouTube muestra un error, usa «Abrir en el navegador». La app no puede leer por dónde vas: pon en marcha el reloj cuando empiece.
               </p>
             </div>
           ) : (
-            <p className="rounded-md border bg-muted p-4 text-sm">
-              Este vídeo no se reproduce dentro de la app. Ábrelo en el navegador y usa el reloj de visionado para marcar momentos.
-            </p>
+            <div className="grid justify-items-start gap-3 rounded-2xl bg-muted p-6">
+              <p className="text-lg">
+                {clock.running
+                  ? 'El vídeo está en tu navegador y el reloj va contando. Vuelve aquí cuando toque una pausa; si paras el vídeo, para también el reloj.'
+                  : 'El vídeo se abre en tu navegador. El reloj de visionado empieza a contar para avisarte de las pausas.'}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button onClick={openOutside}>
+                  <ExternalLink /> Abrir en el navegador
+                </Button>
+                {player.youtubeId && (
+                  <Button variant="outline" onClick={() => void loadEmbed(position)}>
+                    <Play /> Ver en la app
+                  </Button>
+                )}
+              </div>
+            </div>
           )}
 
           {localReady ? (
@@ -175,16 +195,23 @@ function Loaded({
             {' · '}
             {current ? <>Capítulo actual: <strong>{current.label}</strong></> : 'Sin capítulo actual'}
           </p>
-          <MarkForm sourceId={s.id} position={position} />
+          {!inSession && markForm}
         </div>
-
-        <aside className="space-y-4">
-          <Metadata player={player} />
-          <MarkerList title="Capítulos" markers={chapters} currentId={current?.id} onJump={seekTo} />
-          <MarkerList title="Marcas" markers={marks} onJump={seekTo} />
-        </aside>
+        {!inSession && <aside className="space-y-4">{details}</aside>}
       </div>
       {Extras && <Extras player={player} position={position} seekTo={seekTo} pause={pause} />}
+      {inSession && (
+        <details className="group rounded-2xl border-2">
+          <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 px-5 font-semibold">
+            Marcas, capítulos y datos del vídeo
+            <ChevronDown aria-hidden className="size-5 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="grid gap-5 px-5 pb-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            {markForm}
+            <div className="space-y-4">{details}</div>
+          </div>
+        </details>
+      )}
     </section>
   );
 }

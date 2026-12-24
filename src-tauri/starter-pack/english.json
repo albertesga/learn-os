@@ -2,7 +2,7 @@
  "format": "learn-os.starter-pack",
  "version": 1,
  "packId": "core",
- "packVersion": "2026.12.2",
+ "packVersion": "2026.12.3",
  "domainId": "english",
  "title": "Inglés: de supervivencia a matiz",
  "notes": "Niveles orientativos asignados por el paquete; el CEFR describe capacidades, no listas de palabras. No es un diagnóstico.",
@@ -15262,6 +15262,416 @@
      "tags": [
       "inglés",
       "ruta de inicio"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "en-46-history",
+   "order": 46,
+   "title": "De dónde viene el inglés",
+   "level": "B2",
+   "era": "Matiz y registro",
+   "description": "Vikingos, normandos y una ortografía que se quedó atrás.",
+   "affinity": [
+    "vocabulary",
+    "pronunciation",
+    "natural_expressions"
+   ],
+   "base": false,
+   "topicPath": [
+    "Ruta de inicio · Inglés",
+    "De dónde viene el inglés"
+   ],
+   "cards": [
+    {
+     "uid": "en-46-01",
+     "type": "word",
+     "title": "loanword",
+     "definition": "préstamo, palabra tomada de otra lengua",
+     "explanation": "El inglés tiene miles: «café», «kindergarten», «tsunami». La propia palabra se formó imitando el alemán «Lehnwort».",
+     "fields": {
+      "english_text": "loanword",
+      "spanish_meaning": "préstamo, palabra tomada de otra lengua",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "The word tsunami is a loanword from Japanese.",
+       "translation": "La palabra tsunami es un préstamo del japonés."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «préstamo, palabra tomada de otra lengua»?",
+       "a": "loanword"
+      },
+      {
+       "q": "Completa: «The word tsunami is a ___ from Japanese.» (La palabra tsunami es un préstamo del japonés.)",
+       "a": "The word tsunami is a loanword from Japanese."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Online Etymology Dictionary: loanword",
+       "url": "https://www.etymonline.com/word/loan-word",
+       "kind": "website",
+       "publisher": "Etymonline"
+      }
+     ]
+    },
+    {
+     "uid": "en-46-02",
+     "type": "collocation",
+     "title": "mother tongue",
+     "definition": "lengua materna (con «tongue»)",
+     "explanation": "También se dice «first language» o «native language», más neutros en un formulario.",
+     "fields": {
+      "english_text": "mother tongue",
+      "spanish_meaning": "lengua materna (con «tongue»)",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Spanish is my mother tongue.",
+       "translation": "El español es mi lengua materna."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «lengua materna (con «tongue»)»?",
+       "a": "mother tongue"
+      },
+      {
+       "q": "Completa: «Spanish is my ___.» (El español es mi lengua materna.)",
+       "a": "Spanish is my mother tongue."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio"
+     ]
+    },
+    {
+     "uid": "en-46-03",
+     "type": "word",
+     "title": "window",
+     "definition": "ventana",
+     "explanation": "Llegó con los vikingos: en nórdico antiguo, «vindauga» era «ojo del viento».",
+     "fields": {
+      "english_text": "window",
+      "spanish_meaning": "ventana",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Could you open the window, please?",
+       "translation": "¿Podrías abrir la ventana, por favor?"
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿De dónde viene la palabra «window»?",
+       "a": "Del nórdico antiguo «vindauga», «ojo del viento»."
+      },
+      {
+       "q": "Completa: «Could you open the ___, please?» (¿Podrías abrir la ventana, por favor?)",
+       "a": "Could you open the window, please?"
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Online Etymology Dictionary: window",
+       "url": "https://www.etymonline.com/word/windows",
+       "kind": "website",
+       "publisher": "Etymonline"
+      }
+     ]
+    },
+    {
+     "uid": "en-46-04",
+     "type": "word",
+     "title": "husband",
+     "definition": "marido",
+     "explanation": "Probablemente viene del nórdico antiguo «húsbóndi», el dueño de la casa.",
+     "fields": {
+      "english_text": "husband",
+      "spanish_meaning": "marido",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "Her husband works from home.",
+       "translation": "Su marido trabaja desde casa."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿De qué lengua viene probablemente «husband»?",
+       "a": "Del nórdico antiguo: «húsbóndi», el dueño de la casa."
+      },
+      {
+       "q": "Completa: «Her ___ works from home.» (Su marido trabaja desde casa.)",
+       "a": "Her husband works from home."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Online Etymology Dictionary: husband",
+       "url": "https://www.etymonline.com/word/husband",
+       "kind": "website",
+       "publisher": "Etymonline"
+      }
+     ]
+    },
+    {
+     "uid": "en-46-05",
+     "type": "word",
+     "title": "beef",
+     "definition": "carne de vaca",
+     "explanation": "«Beef» viene del francés antiguo «buef», y «cow», el animal, es germánica. Pasa lo mismo con «veal» y «calf».",
+     "fields": {
+      "english_text": "beef",
+      "spanish_meaning": "carne de vaca",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "I don't eat beef any more.",
+       "translation": "Ya no como carne de vaca."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Por qué el animal es «cow» y su carne «beef»?",
+       "a": "Porque «cow» es germánica y «beef» llegó del francés."
+      },
+      {
+       "q": "Completa: «I don't eat ___ any more.» (Ya no como carne de vaca.)",
+       "a": "I don't eat beef any more."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Online Etymology Dictionary: beef",
+       "url": "https://www.etymonline.com/word/beef",
+       "kind": "website",
+       "publisher": "Etymonline"
+      }
+     ]
+    },
+    {
+     "uid": "en-46-06",
+     "type": "word",
+     "title": "commence",
+     "definition": "dar comienzo (formal)",
+     "explanation": "Viene del francés y suena formal. En una conversación se dice «start» o «begin», que son germánicas.",
+     "fields": {
+      "english_text": "commence",
+      "spanish_meaning": "dar comienzo (formal)",
+      "register": "formal"
+     },
+     "examples": [
+      {
+       "text": "The ceremony will commence at noon.",
+       "translation": "La ceremonia dará comienzo a mediodía."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «dar comienzo (formal)»?",
+       "a": "commence"
+      },
+      {
+       "q": "Completa: «The ceremony will ___ at noon.» (La ceremonia dará comienzo a mediodía.)",
+       "a": "The ceremony will commence at noon."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Online Etymology Dictionary: commence",
+       "url": "https://www.etymonline.com/word/commence",
+       "kind": "website",
+       "publisher": "Etymonline"
+      }
+     ]
+    },
+    {
+     "uid": "en-46-07",
+     "type": "word",
+     "title": "enquire",
+     "definition": "pedir información (formal)",
+     "explanation": "«Ask» es germánica y cotidiana. «Enquire» viene del francés y suena más formal. En Estados Unidos se escribe «inquire».",
+     "fields": {
+      "english_text": "enquire",
+      "spanish_meaning": "pedir información (formal)",
+      "register": "formal"
+     },
+     "examples": [
+      {
+       "text": "I'm calling to enquire about the flat.",
+       "translation": "Llamo para solicitar información sobre el piso."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo se dice en inglés: «pedir información (formal)»?",
+       "a": "enquire"
+      },
+      {
+       "q": "Completa: «I'm calling to ___ about the flat.» (Llamo para solicitar información sobre el piso.)",
+       "a": "I'm calling to enquire about the flat."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Online Etymology Dictionary: enquire",
+       "url": "https://www.etymonline.com/word/enquire",
+       "kind": "website",
+       "publisher": "Etymonline"
+      }
+     ]
+    },
+    {
+     "uid": "en-46-08",
+     "type": "word",
+     "title": "awful",
+     "definition": "horrible, espantoso",
+     "explanation": "Antes significaba «que inspira asombro»: «awe» más «full». El sentido cambió; «awesome» conserva el lado bueno.",
+     "fields": {
+      "english_text": "awful",
+      "spanish_meaning": "horrible, espantoso",
+      "register": "neutral"
+     },
+     "examples": [
+      {
+       "text": "The weather was awful all week.",
+       "translation": "Hizo un tiempo horrible toda la semana."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué significaba «awful» en su origen?",
+       "a": "Que inspira asombro o temor."
+      },
+      {
+       "q": "Completa: «The weather was ___ all week.» (Hizo un tiempo horrible toda la semana.)",
+       "a": "The weather was awful all week."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Online Etymology Dictionary: awful",
+       "url": "https://www.etymonline.com/word/awful",
+       "kind": "website",
+       "publisher": "Etymonline"
+      }
+     ]
+    },
+    {
+     "uid": "en-46-09",
+     "type": "pronunciation_pattern",
+     "title": "kn- al principio: know, knee, knife",
+     "definition": "La k no se pronuncia: /nəʊ/, /niː/, /naɪf/",
+     "explanation": "En inglés antiguo sí se decía. El sonido desapareció y la letra se quedó.",
+     "fields": {
+      "english_text": "kn- al principio: know, knee, knife",
+      "spanish_meaning": "La k no se pronuncia: /nəʊ/, /niː/, /naɪf/"
+     },
+     "examples": [
+      {
+       "text": "I know he cut his knee with a knife.",
+       "translation": "Sé que se cortó la rodilla con un cuchillo."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Qué letra no suena en «knee»?",
+       "a": "La k: se dice /niː/."
+      },
+      {
+       "q": "¿Por qué se escribe esa letra?",
+       "a": "Porque antes se pronunciaba y la ortografía no cambió."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Online Etymology Dictionary: kn-",
+       "url": "https://www.etymonline.com/word/kn-",
+       "kind": "website",
+       "publisher": "Etymonline"
+      }
+     ]
+    },
+    {
+     "uid": "en-46-10",
+     "type": "pronunciation_pattern",
+     "title": "Vocales que no suenan como se escriben",
+     "definition": "«Time», «meet» y «boot» se dicen con /aɪ/, /iː/ y /uː/",
+     "explanation": "Entre los siglos XV y XVII cambiaron poco a poco las vocales largas: es el Gran Desplazamiento Vocálico. La ortografía no siguió el cambio.",
+     "fields": {
+      "english_text": "Vocales que no suenan como se escriben",
+      "spanish_meaning": "«Time», «meet» y «boot» se dicen con /aɪ/, /iː/ y /uː/"
+     },
+     "examples": [
+      {
+       "text": "I had no time to meet him.",
+       "translation": "No tuve tiempo de quedar con él."
+      }
+     ],
+     "questions": [
+      {
+       "q": "¿Cómo suena la i de «time»?",
+       "a": "/aɪ/, como en «bite» o «like»."
+      },
+      {
+       "q": "¿Qué cambio explica esa distancia entre letra y sonido?",
+       "a": "El Gran Desplazamiento Vocálico, entre los siglos XV y XVII."
+      }
+     ],
+     "tags": [
+      "inglés",
+      "ruta de inicio"
+     ],
+     "sources": [
+      {
+       "title": "Wikipedia (es): Gran desplazamiento vocálico",
+       "url": "https://es.wikipedia.org/wiki/Gran_desplazamiento_vocálico",
+       "kind": "website",
+       "publisher": "Wikipedia"
+      }
      ]
     }
    ]

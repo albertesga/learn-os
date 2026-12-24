@@ -44,7 +44,7 @@ function setup(initialDomainId?: string) {
     return NOT_HANDLED;
   });
   const onStart = vi.fn();
-  renderWithQuery(<PathHome initialDomainId={initialDomainId} onStart={onStart} />);
+  renderWithQuery(<PathHome initialDomainId={initialDomainId} onStart={onStart} onWatch={vi.fn()} />);
   return { calls, onStart };
 }
 

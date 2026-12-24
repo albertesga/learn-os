@@ -1,9 +1,12 @@
-import { Clapperboard } from 'lucide-react';
+import { ChevronDown, Clapperboard } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
+import { DocumentaryGallery } from '@/features/documentaries/DocumentaryGallery';
+import type { Watching } from '@/features/documentaries/DocumentaryList';
+import { PractiseTopic } from '@/features/documentaries/PractiseTopic';
 import { useLearningSources } from '@/features/sources/useSources';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { IpcError } from '@/lib/ipc/core';
@@ -24,6 +27,10 @@ type View =
 
 interface Props {
   initialSourceId?: number;
+  /** Session to go on watching, started from another screen. */
+  initialWatching?: Watching;
+  /** Opens a topic of the path, to practise what a documentary told. */
+  onOpenTopic?: (domainId: string, moduleKey: string) => void;
   onOpenItem?: (id: number) => void;
   onStartFocus?: (e: FocusEntry) => void;
   /** Opens the form of a new video source. */
@@ -31,17 +38,26 @@ interface Props {
 }
 
 /** Active video sessions: start one on a saved video, resume the open one, consolidate and follow up. */
-export function VideoSessionsHome({ initialSourceId, onOpenItem, onStartFocus, onAddVideo }: Props) {
-  const [view, setView] = useState<View>({ kind: 'home' });
+export function VideoSessionsHome({ initialSourceId, initialWatching, onOpenTopic, onOpenItem, onStartFocus, onAddVideo }: Props) {
+  const [view, setView] = useState<View>(initialWatching ? { kind: 'watch', ...initialWatching } : { kind: 'home' });
   const home = () => setView({ kind: 'home' });
   if (view.kind === 'watch') {
     return (
       <SessionIdContext.Provider value={{ id: view.sessionId, onFinished: (id) => setView({ kind: 'consolidation', sessionId: id }) }}>
-        <VideoPlayerView sourceId={view.sourceId} onBack={home} extras={SessionExtras} />
+        <VideoPlayerView sourceId={view.sourceId} onBack={home} extras={SessionExtras} inSession />
       </SessionIdContext.Provider>
     );
   }
-  if (view.kind === 'consolidation') return <ConsolidationView sessionId={view.sessionId} onBack={home} onOpenItem={onOpenItem} />;
+  if (view.kind === 'consolidation') {
+    return (
+      <ConsolidationView
+        sessionId={view.sessionId}
+        onBack={home}
+        onOpenItem={onOpenItem}
+        next={onOpenTopic && ((sourceId) => <PractiseTopic sourceId={sourceId} onOpenTopic={onOpenTopic} />)}
+      />
+    );
+  }
   if (view.kind === 'follow-up') return <FollowUpView id={view.id} onBack={home} onOpenItem={onOpenItem} onStartFocus={onStartFocus} />;
   return (
     <Home
@@ -72,12 +88,10 @@ function Home({
     <section className="space-y-6">
       <header>
         <h1 className="page-title">Vídeos</h1>
-        <p className="mt-2 text-lg text-muted-foreground">Predice, recuerda y anota mientras ves.</p>
+        <p className="mt-2 text-lg text-muted-foreground">Documentales y charlas sobre los temas del camino, con pausas para recordar lo que ves.</p>
       </header>
       <DueFollowUps onFollowUp={onFollowUp} />
-      {open.isPending ? (
-        <p className="text-muted-foreground">Cargando…</p>
-      ) : open.data ? (
+      {open.data && (
         <Card className="space-y-2 p-4">
           <CardTitle>Sesión abierta</CardTitle>
           <CardDescription>
@@ -85,8 +99,18 @@ function Home({
           </CardDescription>
           <Button onClick={() => onOpen(open.data!.id, open.data!.sourceId)}>Reanudar sesión</Button>
         </Card>
-      ) : (
-        <StartForm initialSourceId={initialSourceId} onAddVideo={onAddVideo} onStarted={onOpen} />
+      )}
+      <DocumentaryGallery onWatch={(w) => onOpen(w.sessionId, w.sourceId)} />
+      {open.isSuccess && !open.data && (
+        <details className="group rounded-2xl border-2" open={initialSourceId !== undefined}>
+          <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 px-5 text-lg font-semibold">
+            Ver un vídeo tuyo
+            <ChevronDown aria-hidden className="size-5 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="px-5 pb-5">
+            <StartForm initialSourceId={initialSourceId} onAddVideo={onAddVideo} onStarted={onOpen} />
+          </div>
+        </details>
       )}
       <PendingVerification />
       <History onConsolidate={onConsolidate} />

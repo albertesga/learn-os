@@ -3,6 +3,7 @@ pub mod app;
 pub mod calendar;
 pub mod capture;
 pub mod data;
+pub mod documentaries;
 pub mod focus;
 pub mod goals;
 pub mod graph;

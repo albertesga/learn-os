@@ -5,6 +5,7 @@ import { AnalyticsHome } from '@/features/analytics/AnalyticsHome';
 import { InboxHome } from '@/features/capture/InboxHome';
 import { useInboxCounts } from '@/features/capture/useCapture';
 import { DataHome } from '@/features/data/DataHome';
+import type { Watching } from '@/features/documentaries/DocumentaryList';
 import { ExercisesHome } from '@/features/exercises/ExercisesHome';
 import { FocusHome, type FocusEntry } from '@/features/focus/FocusHome';
 import { GoalsHome } from '@/features/goals/GoalsHome';
@@ -74,6 +75,10 @@ interface Jump {
   sourceId?: number;
   focus?: FocusEntry;
   domainId?: string;
+  /** Topic of the path of `domainId`. */
+  moduleKey?: string;
+  /** Video session to go on watching. */
+  watching?: Watching;
   /** New source of this kind. */
   newSource?: 'video';
 }
@@ -110,6 +115,8 @@ function Main({ profile }: { profile: LearningProfile }) {
   const openSource = (sourceId: number) => go({ section: 'library', tab: 'sources' }, { sourceId });
   const startFocus = (focus: FocusEntry) => go({ section: 'practice', tab: 'custom' }, { focus });
   const openPath = (domainId: string) => go({ section: 'learn' }, { domainId });
+  const openTopic = (domainId: string, moduleKey: string) => go({ section: 'learn' }, { domainId, moduleKey });
+  const watch = (watching: Watching) => go({ section: 'library', tab: 'videos' }, { watching });
   const startLesson = (run: LessonRun) => setPlaying({ kind: 'lesson', run });
 
   /** Opens the screen of a calendar item; custom sessions arrive with domain, minutes and card/title prefilled. */
@@ -154,7 +161,7 @@ function Main({ profile }: { profile: LearningProfile }) {
             onOpenRecommendation={openRecommendation}
           />
         )}
-        {section === 'learn' && <PathHome initialDomainId={jump.domainId} onStart={startLesson} />}
+        {section === 'learn' && <PathHome initialDomainId={jump.domainId} initialModuleKey={jump.moduleKey} onStart={startLesson} onWatch={watch} />}
         {place.section === 'practice' && (
           <TabbedSection label="Practicar" tabs={TABS.practice} value={place.tab} onChange={(tab) => go({ section: 'practice', tab })} bare={immersive} resetKey={jump.n}>
             {place.tab === 'exercises' && (
@@ -178,6 +185,8 @@ function Main({ profile }: { profile: LearningProfile }) {
             )}
             {place.tab === 'videos' && <VideoSessionsHome
                 initialSourceId={jump.sourceId}
+                initialWatching={jump.watching}
+                onOpenTopic={openTopic}
                 onOpenItem={openItem}
                 onStartFocus={startFocus}
                 onAddVideo={() => go({ section: 'library', tab: 'sources' }, { newSource: 'video' })}

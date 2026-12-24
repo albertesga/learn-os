@@ -1,4 +1,5 @@
 import type { DomainToday, FormatStatus, LessonRun, LessonSummary, Round, Step, Today } from '@/lib/ipc/lesson';
+import type { DocumentaryCatalog } from '@/lib/ipc/documentaries';
 import type { ModuleStatus, StarterPath } from '@/lib/ipc/starterPack';
 
 export const fakeStep = (s: Partial<Step> = {}): Step => ({
@@ -107,6 +108,7 @@ export interface LessonAnswers {
   summary?: LessonSummary;
   formats?: FormatStatus[];
   path?: StarterPath;
+  documentaries?: DocumentaryCatalog['items'];
 }
 
 /** Answers of the guided-session commands. `undefined` for the commands of other features. */
@@ -128,6 +130,8 @@ export function lessonAnswer(cmd: string, a: LessonAnswers = {}): unknown {
       return 'correct';
     case 'starter_path_get':
       return a.path ?? fakePath();
+    case 'documentaries_list':
+      return { checkedOn: '2026-12-24', items: a.documentaries ?? [] };
     default:
       return undefined;
   }

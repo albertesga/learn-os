@@ -44,7 +44,7 @@ describe('reproductor de vídeo', () => {
     const meta = within(screen.getByText('Metadatos de la fuente').parentElement!);
     expect(meta.getByText('Entrevista')).toBeInTheDocument();
     expect(meta.getByText('1:05:00')).toBeInTheDocument();
-    expect(screen.getByText(/no se reproduce dentro de la app/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Ver en la app/ })).not.toBeInTheDocument();
   });
 
   it('carga el iframe oficial de YouTube solo al pedirlo, con sandbox y marca de inicio', async () => {
@@ -74,6 +74,15 @@ describe('reproductor de vídeo', () => {
     await createWebVideo('https://www.youtube.com/watch?v=corto', 'youtube');
     expect(screen.queryByRole('button', { name: /Ver en la app/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Abrir en el navegador/ })).toBeInTheDocument();
+  });
+
+  it('abrir el vídeo en el navegador pone en marcha el reloj de visionado', async () => {
+    const backend = installSourcesBackend(extra);
+    await openSources();
+    await createWebVideo('https://www.youtube.com/watch?v=abc123DEF45', 'youtube');
+    await userEvent.click(screen.getByRole('button', { name: /Abrir en el navegador/ }));
+    expect(await screen.findByRole('button', { name: 'Pausar reloj' })).toBeInTheDocument();
+    expect(backend.src.videoCalls.some((c) => c.cmd === 'open_video_at')).toBe(true);
   });
 
   it('el reloj de visionado propone la posición actual al marcar', async () => {

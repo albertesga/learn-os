@@ -50,6 +50,22 @@ export function SessionExtras(ctx: PlayerContext) {
   );
 }
 
+/** One line is an objective; several are the questions of a documentary. */
+function Objective({ text }: { text: string }) {
+  const lines = text.split('\n').filter((l) => l.trim());
+  if (lines.length < 2) return lines[0] ? <p className="text-muted-foreground">Objetivo: {lines[0]}</p> : null;
+  return (
+    <div className="mt-1">
+      <p>Mientras lo ves, busca:</p>
+      <ul className="list-disc pl-5">
+        {lines.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 interface Running {
   type: ActivityType;
   windowStart?: number;
@@ -131,7 +147,7 @@ function SessionPanel({ sessionId, onFinished, position, pause }: PlayerContext 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold">Sesión de vídeo</h2>
-          {s.objective && <p className="text-sm text-muted-foreground">Objetivo: {s.objective}</p>}
+          <Objective text={s.objective} />
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span aria-live="polite">{s.status === 'active' ? 'En curso' : 'Pausada'} · {Math.floor(s.activeSeconds / 60)} min</span>

@@ -1,5 +1,5 @@
 ## Why
-El usuario está en un B1 medio-alto y su punto débil es hablar. La ruta de Inglés no le sirve para subir: la mitad de sus 46 temas son de A1 a B1, sus tarjetas piden traducir expresiones sueltas y la sesión de Inglés acaba siempre escribiendo dos frases, nunca hablando.
+La ruta de Inglés no sirve para pasar de un B1 medio-alto a B2, sobre todo al hablar: la mitad de sus 46 temas son de A1 a B1, sus tarjetas piden traducir expresiones sueltas y la sesión de Inglés acaba siempre escribiendo dos frases, nunca hablando.
 
 ## What Changes
 - **Programa "De B1+ a B2"**: 24 temas nuevos (240 tarjetas) en cinco bloques, delante de los actuales de nivel intermedio: hablar con soltura, contar y describir, opinar y argumentar, precisión, y trabajo y vida adulta.

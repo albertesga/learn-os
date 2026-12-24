@@ -15,6 +15,7 @@ fn mat(id: i64, ty: &str, title: &str, def: &str, fields: Value) -> Material {
             created_at: String::new(),
         },
         examples: vec![],
+        met: false,
     }
 }
 
@@ -382,4 +383,56 @@ fn a_joke_asks_for_its_technique_and_a_debate_topic_has_no_example_to_guess() {
         .collect();
     topics[0].examples = vec![("Caso útil.".into(), String::new())];
     assert!(build(Format::Device, &topics[0], &topics, &mut Rng::new(1)).is_none());
+}
+
+#[test]
+fn wrong_options_come_from_close_cards_of_the_path() {
+    let pool: Vec<Material> = (0..60)
+        .map(|i| {
+            mat(
+                i,
+                "event",
+                &format!("Hecho {i}"),
+                &format!("Definición {i}"),
+                year(1000 + i as i32),
+            )
+        })
+        .collect();
+    for seed in 0..10 {
+        let s = choose_meaning(&pool[50], &pool, Phase::Recognise, &mut Rng::new(seed)).unwrap();
+        assert!(
+            s.options
+                .iter()
+                .all(|o| o.id.parse::<i64>().unwrap() >= 50 - NEAR as i64),
+            "{:?}",
+            s.options
+        );
+        let b = match_board(&[&pool[5]], &pool, Phase::Recognise, &mut Rng::new(seed)).unwrap();
+        assert!(b.item_ids.iter().all(|id| *id <= 5 + NEAR as i64));
+    }
+}
+
+#[test]
+fn a_timeline_prefers_what_the_user_already_knows() {
+    let mut pool: Vec<Material> = (0..40)
+        .map(|i| {
+            mat(
+                i,
+                "event",
+                &format!("Hecho {i}"),
+                &format!("Definición {i}"),
+                year(1000 + 10 * i as i32),
+            )
+        })
+        .collect();
+    for i in [3, 9, 20, 31, 38] {
+        pool[i].met = true;
+    }
+    for seed in 0..10 {
+        let s = timeline(Some(&pool[9]), &pool, Phase::Use, &mut Rng::new(seed)).unwrap();
+        assert_eq!(s.item_ids.len(), PAIRS);
+        assert!(s.item_ids.iter().all(|id| pool[*id as usize].met));
+        let s = before(&pool[9], &pool, Phase::Recognise, &mut Rng::new(seed)).unwrap();
+        assert!(s.item_ids.iter().all(|id| pool[*id as usize].met));
+    }
 }

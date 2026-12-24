@@ -50,6 +50,7 @@ fn load_pool(conn: &Connection, domain_id: &str) -> AppResult<Vec<Material>> {
             r.map(|card| Material {
                 card,
                 examples: vec![],
+                met: false,
             })
         })
         .collect::<Result<_, _>>()?;
@@ -68,7 +69,12 @@ fn load_pool(conn: &Connection, domain_id: &str) -> AppResult<Vec<Material>> {
         let (id, text, translation) = row?;
         by_item.entry(id).or_default().push((text, translation));
     }
+    let met: HashSet<i64> = conn
+        .prepare("SELECT DISTINCT item_id FROM review_log")?
+        .query_map([], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
     for m in &mut pool {
+        m.met = met.contains(&m.card.id);
         m.examples = by_item.remove(&m.card.id).unwrap_or_default();
         m.card.examples = m.examples.iter().map(|e| e.0.clone()).collect();
     }
@@ -144,6 +150,24 @@ fn best<'a>(
         .min_by_key(|c| (!prompts[&c.prompt_id].from_template, c.prompt_id))
 }
 
+/// The questions the user (or the starter pack) wrote for a card, in order. Cards answered by
+/// typing English keep the translation, which corrects itself.
+fn own_questions<'a>(
+    m: &Material,
+    cands: impl Iterator<Item = &'a Candidate>,
+    prompts: &HashMap<i64, PromptInfo>,
+) -> Vec<&'a Candidate> {
+    if ef::utterance(&m.card).is_some() {
+        return vec![];
+    }
+    let mut out: Vec<&Candidate> = cands
+        .filter(|c| c.state == KnowledgeState::MeaningRecall)
+        .filter(|c| prompts.get(&c.prompt_id).is_some_and(|p| !p.from_template))
+        .collect();
+    out.sort_by_key(|c| c.prompt_id);
+    out
+}
+
 /// One question from memory of each card already studied, for practice that records nothing.
 fn known_asks(cands: &[Candidate], prompts: &HashMap<i64, PromptInfo>) -> Vec<Ask> {
     let mut by_item: BTreeMap<i64, Vec<&Candidate>> = BTreeMap::new();
@@ -177,34 +201,48 @@ fn available(
             let list = by_item.get(&m.card.id)?;
             let pick =
                 |s: KnowledgeState| best(list.iter().filter(|x| x.state == s), prompts).map(ask_of);
+            // A different one of its own questions for each card, so that four new cards are not
+            // asked the same thing.
+            let own = own_questions(m, list.iter(), prompts);
+            let own = (!own.is_empty()).then(|| ask_of(own[m.card.id as usize % own.len()]));
             let f = Fresh {
                 item_id: m.card.id,
                 recognition: pick(KnowledgeState::Recognition),
-                meaning: pick(KnowledgeState::MeaningRecall),
+                meaning: own.or_else(|| pick(KnowledgeState::MeaningRecall)),
             };
             (f.recognition.is_some() || f.meaning.is_some()).then_some(f)
         })
         .collect();
-    // One new question per state and card: the extra wordings of a card stay in "Repasar".
+    // One new question per state and card. The extra wordings of a card stay in "Repasar", except
+    // its own questions, which come one per session.
     let asked_states: HashSet<(i64, String)> = conn
         .prepare("SELECT DISTINCT item_id, knowledge_state FROM review_log")?
         .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?;
     let mut groups: BTreeMap<(i64, &str), Vec<&Candidate>> = BTreeMap::new();
     for x in &c.deeper {
-        if !asked_states.contains(&(x.item_id, x.state.as_str().to_string())) {
-            groups
-                .entry((x.item_id, x.state.as_str()))
-                .or_default()
-                .push(x);
-        }
+        groups
+            .entry((x.item_id, x.state.as_str()))
+            .or_default()
+            .push(x);
     }
-    let mut deeper: Vec<Ask> = groups
-        .into_values()
-        .filter_map(|g| best(g.into_iter(), prompts).map(ask_of))
+    let cards: HashMap<i64, &Material> = pool.iter().map(|m| (m.card.id, m)).collect();
+    let deeper: Vec<Ask> = groups
+        .into_iter()
+        .filter_map(|((id, state), g)| {
+            let own = cards
+                .get(&id)
+                .map_or_else(Vec::new, |m| own_questions(m, g.iter().copied(), prompts));
+            if let Some(first) = own.first() {
+                return Some(ask_of(first));
+            }
+            if asked_states.contains(&(id, state.to_string())) {
+                return None;
+            }
+            best(g.into_iter(), prompts).map(ask_of)
+        })
         .collect();
-    let order = |s: KnowledgeState| KnowledgeState::ALL.iter().position(|x| *x == s);
-    deeper.sort_by_key(|a| (order(a.state), a.item_id));
+    let deeper = lesson::take_turns(deeper);
     Ok(Available {
         known: known_asks(&c.known, prompts),
         due: c.due.iter().map(ask_of).collect(),
@@ -600,6 +638,11 @@ pub fn start(conn: &mut Connection, input: &LessonInput) -> AppResult<LessonRun>
             known = a.known.clone();
         }
         sel = lesson::free_practice(input.minutes, &known, input.seed);
+    }
+    // What this session presents counts as known in its own exercises.
+    let shown: HashSet<i64> = sel.fresh.iter().map(|f| f.item_id).collect();
+    for m in &mut pool {
+        m.met |= shown.contains(&m.card.id);
     }
     let reg = load_valid_registry(conn)?;
     let written = written_prompts(&prompts);
@@ -1012,7 +1055,7 @@ pub fn compose_round(conn: &Connection, input: &RoundInput) -> AppResult<Round> 
     let mut steps: Vec<Step> = vec![];
     let mut used: HashSet<i64> = HashSet::new();
     if def.format == Format::Minute {
-        steps.push(lesson::minute_step(&pool, &accepts, &mut rng));
+        steps.push(lesson::minute_step(&[], &pool, &accepts, &mut rng));
     }
     for m in order {
         if steps.len() >= count {

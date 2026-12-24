@@ -277,6 +277,19 @@ fn render(pattern: &str, card: &CardData, related_title: Option<&str>) -> Option
     Some(out)
 }
 
+/// The generic question in the words that fit the card type. The template keeps its key, so a
+/// question that already has reviews is still the same one.
+fn wording<'a>(t: &'a Template, card: &CardData) -> &'a str {
+    match (t.key.as_str(), card.type_key.as_str()) {
+        ("hi_short", "person") => "¿Quién fue «{title}»?",
+        ("hi_short", "concept" | "interpretation") => "¿Qué es «{title}»?",
+        ("hi_short", _) => "¿Qué fue «{title}»?",
+        ("hu_explain", "technique" | "wordplay" | "joke" | "punchline" | "callback") => &t.pattern,
+        ("hu_explain", _) => "Explica «{title}» con tus palabras",
+        _ => &t.pattern,
+    }
+}
+
 fn distractors(
     card: &CardData,
     all: &[CardData],
@@ -427,7 +440,8 @@ fn draft_for(
             return None;
         }
     }
-    let mut prompt = render(&t.pattern, card, related.first().map(|c| c.title.trim()))?;
+    let pattern = wording(t, card);
+    let mut prompt = render(pattern, card, related.first().map(|c| c.title.trim()))?;
     if let Some(s) = prompt_suffix {
         prompt = format!("{prompt}: {s}");
     }

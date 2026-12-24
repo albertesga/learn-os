@@ -933,3 +933,67 @@ fn answers_of_the_starter_cards_are_checked_fairly() {
         assert_eq!(verdict(title, target, given), expected, "{title}: {given}");
     }
 }
+
+#[test]
+fn a_session_asks_the_own_questions_of_its_cards_one_per_day() {
+    for d in ["history", "rhetoric", "humor"] {
+        let mut c = fresh_db();
+        let run = start(&mut c, &input(d, 12)).unwrap();
+        let prompts = load_prompts(&c, d).unwrap();
+        let recall = |run: &LessonRun| -> Vec<(i64, i64)> {
+            run.steps
+                .iter()
+                .filter(|s| s.phase == Phase::Recall)
+                .filter_map(|s| match s.record {
+                    Record::Review { prompt_id } => Some((s.item_ids[0], prompt_id)),
+                    _ => None,
+                })
+                .collect()
+        };
+        let first = recall(&run);
+        assert_eq!(first.len(), 4, "{d}");
+        assert!(
+            first.iter().all(|(_, p)| !prompts[p].from_template),
+            "{d}: the generic question is not used"
+        );
+        // Yesterday: started, and their first question is not due yet.
+        let now = db_now(&c).unwrap() - DAY;
+        answer_all(&mut c, &run, now);
+        finish(&mut c, run.session_id, Some(0)).unwrap();
+        // Another day: a question of those cards that has not been asked yet, once per session.
+        let run = start(&mut c, &input(d, 20)).unwrap();
+        let mut again: Vec<i64> = vec![];
+        for (item, p) in recall(&run) {
+            let own = prompts.get(&p).is_some_and(|i| !i.from_template);
+            if own && first.iter().any(|(i, q)| *i == item && *q != p) {
+                again.push(item);
+            }
+        }
+        assert!(!again.is_empty(), "{d}: its other questions come later");
+        let unique: HashSet<i64> = again.iter().copied().collect();
+        assert_eq!(unique.len(), again.len(), "{d}");
+    }
+}
+
+#[test]
+fn a_card_without_own_questions_gets_the_generic_one() {
+    let mut c = fresh_db();
+    add_module(&mut c, "humor", "hu-01-anatomy").unwrap();
+    c.execute_batch(
+        "UPDATE retrieval_prompt SET archived_at = '2026-01-01T00:00:00.000Z' WHERE template_key IS NULL;",
+    )
+    .unwrap();
+    let run = start(&mut c, &input("humor", 5)).unwrap();
+    let prompts = load_prompts(&c, "humor").unwrap();
+    let asked: Vec<i64> = run
+        .steps
+        .iter()
+        .filter(|s| s.phase == Phase::Recall)
+        .filter_map(|s| match s.record {
+            Record::Review { prompt_id } => Some(prompt_id),
+            _ => None,
+        })
+        .collect();
+    assert!(!asked.is_empty());
+    assert!(asked.iter().all(|p| prompts[p].from_template));
+}

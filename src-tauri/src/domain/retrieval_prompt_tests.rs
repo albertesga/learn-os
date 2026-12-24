@@ -390,3 +390,31 @@ fn an_answer_never_repeats_the_title_that_the_question_already_says() {
     assert_eq!(answer("regla de tres"), "Dos normales y una sorpresa.");
     assert_eq!(answer("Misdirection"), "Misdirection");
 }
+
+#[test]
+fn the_generic_question_fits_the_card_type() {
+    let ask = |key: &str, domain: &str, ty: &str| {
+        let mut t = tpl(
+            key,
+            Some(domain),
+            KnowledgeState::MeaningRecall,
+            QuestionType::ShortAnswer,
+        );
+        t.pattern = "Explica por qué funciona «{title}»".into();
+        t.answer_refs = vec!["short_definition".into()];
+        let c = with_general(card(1, ty, "X"), "short_definition", "Algo.");
+        let g = generate(&c, domain, std::slice::from_ref(&c), &[], &[t]);
+        g[0].draft.as_ref().unwrap().prompt.clone()
+    };
+    assert_eq!(ask("hi_short", "history", "person"), "¿Quién fue «X»?");
+    assert_eq!(ask("hi_short", "history", "concept"), "¿Qué es «X»?");
+    assert_eq!(ask("hi_short", "history", "event"), "¿Qué fue «X»?");
+    assert_eq!(
+        ask("hu_explain", "humor", "idea"),
+        "Explica «X» con tus palabras"
+    );
+    assert_eq!(
+        ask("hu_explain", "humor", "technique"),
+        "Explica por qué funciona «X»"
+    );
+}

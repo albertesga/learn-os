@@ -3,7 +3,7 @@ use tauri::State;
 
 use crate::db::knowledge::ItemSummary;
 use crate::db::knowledge_organization::{self as org, NodeInput, NodeUpdate, Tag, TreeNode};
-use crate::db::knowledge_search::{self as search, SearchQuery, SearchResult};
+use crate::db::knowledge_search::{self as search, LibraryArea, SearchQuery, SearchResult};
 use crate::db::DbState;
 use crate::error::AppResult;
 
@@ -13,6 +13,12 @@ pub async fn search_knowledge(
     query: SearchQuery,
 ) -> AppResult<SearchResult> {
     db.with(|c| search::search(c, &query))
+}
+
+/// Cards of each domain and how many are remembered, in progress or not started.
+#[tauri::command]
+pub async fn list_library_areas(db: State<'_, DbState>) -> AppResult<Vec<LibraryArea>> {
+    db.with(|c| search::library_areas(c))
 }
 
 #[tauri::command]

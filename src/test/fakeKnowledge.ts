@@ -196,6 +196,15 @@ export function installKnowledgeBackend(extra?: KnowledgeExtra) {
       }
       case 'list_recent_items':
         return [...items.values()].map((s) => summary(s.detail)).reverse();
+      case 'list_library_areas': {
+        const all = [...items.values()].map((s) => s.detail).filter((d) => !d.archivedAt);
+        return [
+          { domainId: 'english', name: 'Inglés' },
+          { domainId: 'history', name: 'Historia' },
+        ]
+          .map((a) => ({ ...a, total: all.filter((d) => d.content.domainId === a.domainId).length, remembered: 0, inProgress: 0 }))
+          .filter((a) => a.total > 0);
+      }
       case 'list_topics':
         return counted(topics.filter((t) => !t.archived), 'topicIds');
       case 'list_collections':

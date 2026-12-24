@@ -1,4 +1,6 @@
+import { Clapperboard } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
@@ -24,10 +26,12 @@ interface Props {
   initialSourceId?: number;
   onOpenItem?: (id: number) => void;
   onStartFocus?: (e: FocusEntry) => void;
+  /** Opens the form of a new video source. */
+  onAddVideo?: () => void;
 }
 
 /** Active video sessions: start one on a saved video, resume the open one, consolidate and follow up. */
-export function VideoSessionsHome({ initialSourceId, onOpenItem, onStartFocus }: Props) {
+export function VideoSessionsHome({ initialSourceId, onOpenItem, onStartFocus, onAddVideo }: Props) {
   const [view, setView] = useState<View>({ kind: 'home' });
   const home = () => setView({ kind: 'home' });
   if (view.kind === 'watch') {
@@ -42,6 +46,7 @@ export function VideoSessionsHome({ initialSourceId, onOpenItem, onStartFocus }:
   return (
     <Home
       initialSourceId={initialSourceId}
+      onAddVideo={onAddVideo}
       onOpen={(sessionId, sourceId) => setView({ kind: 'watch', sessionId, sourceId })}
       onConsolidate={(sessionId) => setView({ kind: 'consolidation', sessionId })}
       onFollowUp={(id) => setView({ kind: 'follow-up', id })}
@@ -51,11 +56,13 @@ export function VideoSessionsHome({ initialSourceId, onOpenItem, onStartFocus }:
 
 function Home({
   initialSourceId,
+  onAddVideo,
   onOpen,
   onConsolidate,
   onFollowUp,
 }: {
   initialSourceId?: number;
+  onAddVideo?: () => void;
   onOpen: (sessionId: number, sourceId: number) => void;
   onConsolidate: (sessionId: number) => void;
   onFollowUp: (id: number) => void;
@@ -65,7 +72,7 @@ function Home({
     <section className="space-y-6">
       <header>
         <h1 className="page-title">Vídeos</h1>
-        <p className="text-sm text-muted-foreground">Predice, recuerda y anota mientras ves.</p>
+        <p className="mt-2 text-lg text-muted-foreground">Predice, recuerda y anota mientras ves.</p>
       </header>
       <DueFollowUps onFollowUp={onFollowUp} />
       {open.isPending ? (
@@ -79,7 +86,7 @@ function Home({
           <Button onClick={() => onOpen(open.data!.id, open.data!.sourceId)}>Reanudar sesión</Button>
         </Card>
       ) : (
-        <StartForm initialSourceId={initialSourceId} onStarted={onOpen} />
+        <StartForm initialSourceId={initialSourceId} onAddVideo={onAddVideo} onStarted={onOpen} />
       )}
       <PendingVerification />
       <History onConsolidate={onConsolidate} />
@@ -162,7 +169,7 @@ function History({ onConsolidate }: { onConsolidate: (sessionId: number) => void
   );
 }
 
-function StartForm({ initialSourceId, onStarted }: { initialSourceId?: number; onStarted: (sessionId: number, sourceId: number) => void }) {
+function StartForm({ initialSourceId, onAddVideo, onStarted }: { initialSourceId?: number; onAddVideo?: () => void; onStarted: (sessionId: number, sourceId: number) => void }) {
   const sources = useLearningSources({ kind: 'video' });
   const profile = useLearningProfile();
   const [sourceId, setSourceId] = useState<number | null>(initialSourceId ?? null);
@@ -199,7 +206,11 @@ function StartForm({ initialSourceId, onStarted }: { initialSourceId?: number; o
 
   if (sources.isPending || profile.isPending) return <p className="text-muted-foreground">Cargando…</p>;
   if (videos.length === 0) {
-    return <p className="rounded-md border bg-muted p-4 text-sm">Aún no tienes fuentes de vídeo. Añade una en la sección Fuentes (tipo Vídeo) y vuelve aquí.</p>;
+    return (
+      <EmptyState icon={Clapperboard} title="Aún no has guardado vídeos" action={onAddVideo && <Button onClick={onAddVideo}>Añadir un vídeo</Button>}>
+        Guarda un documental o una charla y míralo con pausas para recordar lo que acabas de ver.
+      </EmptyState>
+    );
   }
   return (
     <form onSubmit={submit} className="max-w-2xl space-y-4" aria-label="Nueva sesión de vídeo">

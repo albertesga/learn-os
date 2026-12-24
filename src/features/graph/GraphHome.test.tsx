@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Graph, GraphFilter } from '@/lib/ipc/graph';
 import { fakeGraph } from '@/test/fakeGraph';
 import { GraphHome } from './GraphHome';
 
@@ -22,7 +23,7 @@ const catalog = [
   { id: 'rhetoric', name: 'Retórica', isBuiltin: true, options: [] },
 ];
 
-function setup(graph = fakeGraph()) {
+function setup(graph: Graph | ((filter: GraphFilter) => Graph) = fakeGraph(), topics: unknown[] = []) {
   const calls: { cmd: string; args: Record<string, unknown> }[] = [];
   mockIPC((cmd, args) => {
     calls.push({ cmd, args: (args ?? {}) as Record<string, unknown> });
@@ -30,7 +31,9 @@ function setup(graph = fakeGraph()) {
       case 'get_learning_profile':
         return { catalog, onboardingCompletedAt: '2026-12-01T00:00:00Z', domains: [], goals: [], preferences: {}, availability: [], sessions: [], budget: null, nickname: '', uiLanguage: 'es', onboardingStep: 6 };
       case 'get_graph':
-        return graph;
+        return typeof graph === 'function' ? graph((args as { filter: GraphFilter }).filter) : graph;
+      case 'list_topics':
+        return topics;
       case 'list_card_types':
         return [];
       case 'search_knowledge':
@@ -75,7 +78,8 @@ describe('grafo', () => {
   it('filtra por entre dominios y centra la vecindad enviando el filtro al backend', async () => {
     const calls = setup();
     const user = userEvent.setup();
-    await user.click(await screen.findByLabelText('Solo entre dominios'));
+    await user.click(await screen.findByRole('button', { name: 'Filtrar' }));
+    await user.click(screen.getByLabelText('Solo entre dominios'));
     await user.click(await screen.findByRole('button', { name: 'seleccionar fuente' }));
     await user.click(screen.getByRole('button', { name: 'Centrar vecindad' }));
     const last = [...calls].reverse().find((c) => c.cmd === 'get_graph');
@@ -104,9 +108,23 @@ describe('grafo', () => {
     });
   });
 
-  it('avisa cuando hay demasiados nodos y no dibuja nada', async () => {
-    setup(fakeGraph({ nodes: [], edges: [], truncated: true, totalNodes: 812 }));
-    expect(await screen.findByText(/Demasiados nodos \(812\)/)).toBeInTheDocument();
+  const big = fakeGraph({ nodes: [], edges: [], truncated: true, totalNodes: 812 });
+
+  it('si no cabe todo se abre en un tema, que se puede cambiar', async () => {
+    const topic = (id: number, name: string, itemCount: number) => ({ id, name, parentId: null, domainId: 'history', description: '', archived: false, itemCount });
+    const calls = setup((f) => (f.center ? fakeGraph() : big), [topic(4, 'Roma', 6), topic(5, 'Grecia', 9)]);
+    expect(await screen.findByTestId('graph-canvas')).toBeInTheDocument();
+    const centers = () => calls.filter((c) => c.cmd === 'get_graph').map((c) => (c.args.filter as GraphFilter).center);
+    expect(centers().at(-1)).toEqual({ kind: 'topic', id: 5 });
+    await userEvent.selectOptions(screen.getByLabelText('Tema'), 'Roma');
+    expect(centers().at(-1)).toEqual({ kind: 'topic', id: 4 });
+    await userEvent.click(await screen.findByRole('button', { name: 'Ver todo' }));
+    expect(await screen.findByText(/No cabe todo a la vez/)).toBeInTheDocument();
+  });
+
+  it('avisa cuando no cabe y no hay temas, y no dibuja nada', async () => {
+    setup(big);
+    expect(await screen.findByText(/No cabe todo a la vez \(812 elementos\)/)).toBeInTheDocument();
     expect(screen.queryByTestId('graph-canvas')).not.toBeInTheDocument();
   });
 });

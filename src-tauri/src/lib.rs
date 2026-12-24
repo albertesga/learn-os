@@ -84,6 +84,7 @@ pub fn run() {
             commands::knowledge::change_item_status,
             commands::knowledge::list_status_history,
             commands::organization::search_knowledge,
+            commands::organization::list_library_areas,
             commands::organization::list_topics,
             commands::organization::create_topic,
             commands::organization::update_topic,

@@ -52,8 +52,8 @@ export function ReviewSession({ items, origin = 'review', focusSessionId, onFini
       <Card className="space-y-3">
         <h2 className="text-lg font-semibold">Sesión terminada</h2>
         <p className="text-sm text-muted-foreground">
-          {done === 0 ? 'No has repasado ninguna pregunta.' : `Has repasado ${done} ${done === 1 ? 'pregunta' : 'preguntas'}.`} Lo que no cupo hoy sigue en
-          «Aplazados».
+          {done === 0 ? 'No has repasado ninguna pregunta.' : `Has repasado ${done} ${done === 1 ? 'pregunta' : 'preguntas'}.`} Lo que no cupo hoy queda
+          para otro día.
         </p>
         {last && <Correction last={last} onCorrect={doCorrect} pending={correct.isPending} error={correct.error} />}
         <Button onClick={() => onFinish(done)}>Volver</Button>

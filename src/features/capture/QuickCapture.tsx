@@ -17,6 +17,10 @@ export function isCaptureShortcut(e: { key: string; metaKey: boolean; ctrlKey: b
 }
 
 /** Rail button + window shortcut that open the quick capture dialog. Saving never leaves the current section. */
+const OPEN_EVENT = 'learn-os:capture';
+/** Opens the capture dialog from any screen, as the button of the rail and the shortcut do. */
+export const openCapture = () => window.dispatchEvent(new Event(OPEN_EVENT));
+
 export function QuickCapture() {
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -27,8 +31,13 @@ export function QuickCapture() {
         setOpen(true);
       }
     };
+    const onOpen = () => setOpen(true);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener(OPEN_EVENT, onOpen);
+    };
   }, []);
   useEffect(() => {
     if (!saved) return;

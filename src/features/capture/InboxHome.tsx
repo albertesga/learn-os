@@ -1,5 +1,6 @@
-import { Archive, ArchiveRestore, ArrowLeft, BookPlus, Clock, Copy, Layers, Plus, Trash2, Undo2 } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, BookPlus, Clock, Copy, Inbox, Layers, Plus, Trash2, Undo2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select } from '@/components/ui/field';
 import { Tabs } from '@/components/ui/tabs';
@@ -20,6 +21,7 @@ import { CardEditor } from '@/features/knowledge/CardEditor';
 import { formatDate } from '@/features/knowledge/format';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { CaptureFields } from './CaptureFields';
+import { openCapture } from './QuickCapture';
 import {
   useArchiveCapture,
   useCaptureDetail,
@@ -71,25 +73,29 @@ export function InboxHome({ onOpenItem, onOpenSource }: Props) {
     );
 
   const counts = list.data?.counts;
+  const label = (name: string, n?: number) => (n ? `${name} (${n})` : name);
   const tabs = [
-    { id: 'pending' as const, label: `Pendientes (${counts?.pending ?? 0})` },
-    { id: 'postponed' as const, label: `Pospuestas (${counts?.postponed ?? 0})` },
-    { id: 'processed' as const, label: `Procesadas (${counts?.processed ?? 0})` },
-    { id: 'archived' as const, label: `Archivadas (${counts?.archived ?? 0})` },
+    { id: 'pending' as const, label: label('Pendientes', counts?.pending) },
+    { id: 'postponed' as const, label: label('Pospuestas', counts?.postponed) },
+    { id: 'processed' as const, label: label('Procesadas', counts?.processed) },
+    { id: 'archived' as const, label: label('Archivadas', counts?.archived) },
   ];
   return (
     <section className="space-y-4">
       <h1 className="page-title">Por ordenar</h1>
-      <p className="text-sm text-muted-foreground">
-        Lo que capturas espera aquí, separado de tus tarjetas, hasta que lo organices. Nada de esto se practica todavía.
-      </p>
+      <p className="text-muted-foreground">Lo que capturas espera aquí hasta que lo organices. Nada de esto se practica todavía.</p>
       {view === 'pending' && <DuplicatesBanner onMerge={setMerging} />}
       {merging && <MergeDialog ids={merging} onClose={() => setMerging(null)} onDone={(id) => (setMerging(null), setSelected(id))} />}
       <Tabs label="Vistas de lo pendiente" tabs={tabs} value={view} onChange={setView} />
       {list.isError && <p role="alert" className="text-destructive">{list.error.message}</p>}
-      {list.data?.items.length === 0 && (
-        <p className="text-sm text-muted-foreground">{view === 'pending' ? 'No hay nada por ordenar. Pulsa «Capturar» o ⌘⇧K para guardar algo.' : 'Nada por aquí.'}</p>
-      )}
+      {list.data?.items.length === 0 &&
+        (view === 'pending' ? (
+          <EmptyState icon={Inbox} title="Nada por ordenar" action={<Button onClick={openCapture}>Capturar algo</Button>}>
+            Cuando oigas una expresión, leas un dato o se te ocurra una idea, guárdalo en dos segundos con ⌘⇧K. Aquí decides después si se convierte en tarjeta.
+          </EmptyState>
+        ) : (
+          <p className="text-muted-foreground">Nada por aquí.</p>
+        ))}
       <ul className="space-y-2" aria-label="Capturas">
         {list.data?.items.map((c) => (
           <li key={c.id}>

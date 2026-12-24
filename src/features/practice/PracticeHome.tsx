@@ -45,7 +45,7 @@ export function PracticeHome() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="page-title">Por metodología</h1>
+          <h1 className="page-title">Practicar por metodología</h1>
           <p className="text-sm text-muted-foreground">Intenta recordar o producir antes de ver la respuesta.</p>
         </div>
         <label className="text-sm">

@@ -61,7 +61,7 @@ describe('navegación', () => {
 
   // Every screen of the app, old names included, two presses away at most.
   it.each([
-    ['Practicar', ['Ejercicios', 'Repasar', 'Sesión a medida', 'Por metodología']],
+    ['Practicar', ['Ejercicios', 'Repasar', 'Sesión a medida']],
     ['Biblioteca', ['Tarjetas', 'Por ordenar', 'Fuentes', 'Vídeos', 'Mapa de conexiones']],
     ['Progreso', ['Objetivos', 'Evolución', 'Informes', 'Calendario']],
     ['Ajustes', ['Perfil', 'Tiempo y repaso', 'Métodos', 'Datos y copias']],

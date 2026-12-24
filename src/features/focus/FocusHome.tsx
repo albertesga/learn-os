@@ -1,3 +1,4 @@
+import { Play, SlidersHorizontal } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
@@ -6,8 +7,9 @@ import { useTopics } from '@/features/knowledge/useOrganization';
 import { flattenTree } from '@/features/knowledge/tree';
 import { useLearningProfile } from '@/features/onboarding/useProfile';
 import { localDateTime } from '@/features/practice/format';
+import { domainClass } from '@/lib/domainTheme';
 import { IpcError } from '@/lib/ipc/core';
-import { ORIGIN_LABELS, type DailyPlan, type FocusOrigin, type FocusSetup, type FocusStartInput } from '@/lib/ipc/focus';
+import { ORIGIN_LABELS, type DailyPlan, type FocusOrigin, type FocusSetup, type FocusStartInput, type PlanPreviewStage } from '@/lib/ipc/focus';
 import { cn } from '@/lib/utils';
 import { FocusSessionView } from './FocusSessionView';
 import { FocusSummaryView, minutesOf } from './FocusSummary';
@@ -63,21 +65,18 @@ function SummaryLoader({ id, onBack }: { id: number; onBack: () => void }) {
 function Home({ entry, onOpen, onSummary }: { entry?: FocusEntry; onOpen: (id: number) => void; onSummary: (id: number) => void }) {
   const open = useOpenSession();
   const plan = useDailyPlan();
-  const history = useFocusHistory();
-  const [fromPlan, setFromPlan] = useState<DailyPlan | null>(null);
-
   return (
-    <div className="space-y-6">
+    <div className="grid gap-6">
       <div>
         <h1 className="page-title">Sesión a medida</h1>
-        <p className="text-sm text-muted-foreground">Estudio profundo en un lugar tranquilo. Las etapas son opcionales.</p>
+        <p className="mt-2 text-lg text-muted-foreground">Estudio largo y sin distracciones, con las etapas que tú quieras.</p>
       </div>
 
       {open.data && (
         <Card role="region" aria-label="Sesión abierta" className="space-y-2">
           <CardTitle>{open.data.status === 'paused' ? 'Tienes una sesión en pausa' : 'Tienes una sesión en curso'}</CardTitle>
           <CardDescription>
-            {open.data.domainName} · {ORIGIN_LABELS[open.data.origin]} · {minutesOf(open.data.activeSeconds)} min dedicados de {open.data.plannedMinutes}
+            {open.data.domainName}, {minutesOf(open.data.activeSeconds)} min dedicados de {open.data.plannedMinutes}
           </CardDescription>
           <div>
             <Button onClick={() => onOpen(open.data!.id)}>{open.data.status === 'paused' ? 'Reanudar sesión' : 'Volver a la sesión'}</Button>
@@ -85,62 +84,41 @@ function Home({ entry, onOpen, onSummary }: { entry?: FocusEntry; onOpen: (id: n
         </Card>
       )}
 
-      {!open.data && plan.data && <PlanCard plan={plan.data} onUse={() => setFromPlan(plan.data)} />}
-
-      {!open.data && !open.isPending && (
-        <StartForm key={fromPlan ? 'plan' : 'manual'} entry={entry} plan={fromPlan?.status === 'ready' ? fromPlan : null} onStarted={onOpen} />
+      {!open.data && !open.isPending && !plan.isPending && (
+        // The plan of the day is the default; a card or a calendar entry brings its own.
+        <StartForm entry={entry} plan={!entry && plan.data?.status === 'ready' ? plan.data : null} onStarted={onOpen} />
       )}
-
-      <section className="space-y-2" aria-label="Historial">
-        <h2 className="text-lg font-semibold">Historial</h2>
-        {history.data?.length === 0 && <p className="text-sm text-muted-foreground">Aún no hay sesiones.</p>}
-        <ul className="space-y-2">
-          {history.data
-            ?.filter((h) => h.status === 'completed')
-            .map((h) => (
-              <li key={h.id}>
-                <button type="button" className="w-full rounded-md border bg-card p-3 text-left text-sm hover:bg-muted" onClick={() => onSummary(h.id)}>
-                  <span className="font-medium">{localDateTime(h.startedAt)}</span> · {h.domainName} · {ORIGIN_LABELS[h.origin]}
-                  {h.topicName ? ` «${h.topicName}»` : ''}
-                  {h.itemTitle ? ` «${h.itemTitle}»` : ''}
-                  <span className="block text-muted-foreground">
-                    Tiempo dedicado: {minutesOf(h.activeSeconds)} min · Aprendizaje demostrado: {h.results.reviewsSuccess} de {h.results.reviewsCompleted}{' '}
-                    recuperaciones y reconocimientos acertados, {h.results.productionsSuccess} producciones completas
-                  </span>
-                </button>
-              </li>
-            ))}
-        </ul>
-      </section>
+      {!entry && plan.data?.status === 'unavailable' && <p className="text-muted-foreground">{plan.data.reason}</p>}
+      <History onSummary={onSummary} />
     </div>
   );
 }
 
-function PlanCard({ plan, onUse }: { plan: DailyPlan; onUse: () => void }) {
-  if (plan.status === 'unavailable') {
-    return (
-      <Card role="region" aria-label="Plan diario">
-        <CardTitle>Plan diario</CardTitle>
-        <CardDescription>{plan.reason}</CardDescription>
-      </Card>
-    );
-  }
+function History({ onSummary }: { onSummary: (id: number) => void }) {
+  const history = useFocusHistory();
+  const done = history.data?.filter((h) => h.status === 'completed') ?? [];
+  if (done.length === 0) return null;
   return (
-    <Card role="region" aria-label="Plan diario" className="space-y-2">
-      <CardTitle>
-        Plan recomendado para hoy: {plan.domainName}, {plan.minutes} min
-      </CardTitle>
-      <ul className="list-disc pl-5 text-sm text-muted-foreground">
-        {plan.reasons.map((r) => (
-          <li key={r}>{r}</li>
+    <details>
+      <summary className="inline-block min-h-11 cursor-pointer py-2.5 font-semibold">Sesiones anteriores ({done.length})</summary>
+      <ul className="mt-2 grid gap-2">
+        {done.map((h) => (
+          <li key={h.id}>
+            <button type="button" className="w-full rounded-2xl bg-muted px-5 py-3 text-left hover:bg-border" onClick={() => onSummary(h.id)}>
+              <span className="font-semibold">
+                {h.domainName}
+                {h.topicName ? `, «${h.topicName}»` : ''}
+                {h.itemTitle ? `, «${h.itemTitle}»` : ''}
+              </span>
+              <span className="block text-[15px] text-muted-foreground">
+                {localDateTime(h.startedAt)}. Tiempo dedicado: {minutesOf(h.activeSeconds)} min. Demostrado: {h.results.reviewsSuccess} de {h.results.reviewsCompleted} aciertos y{' '}
+                {h.results.productionsSuccess} producciones completas.
+              </span>
+            </button>
+          </li>
         ))}
       </ul>
-      <div>
-        <Button variant="outline" size="sm" onClick={onUse}>
-          Usar este plan
-        </Button>
-      </div>
-    </Card>
+    </details>
   );
 }
 
@@ -162,11 +140,13 @@ function StartForm({ entry, plan, onStarted }: { entry?: FocusEntry; plan: Extra
   const [minutes, setMinutes] = useState<number | null>(plan?.minutes ?? entry?.minutes ?? null);
   const [custom, setCustom] = useState('');
   const [choices, setChoices] = useState<Record<string, StageChoice> | null>(null);
+  const [customise, setCustomise] = useState(false);
   const start = useStartSession();
 
   const total = minutes ?? setup.data?.defaultMinutes ?? 25;
   const stages = useMemo(() => setup.data?.stages ?? [], [setup.data]);
-  const picked = choices ?? defaultChoices(setup.data, plan?.stages);
+  // The stages of the plan belong to its domain.
+  const picked = choices ?? defaultChoices(setup.data, current === plan?.domainId ? plan?.stages : undefined);
 
   const input: FocusStartInput | null = current
     ? {
@@ -198,81 +178,125 @@ function StartForm({ entry, plan, onStarted }: { entry?: FocusEntry; plan: Extra
     if (o === 'card' && !entry?.itemId) return 'Abre una tarjeta en la Biblioteca y pulsa «Estudiar en una sesión».';
     if (o === 'card' && entry?.itemId && entry.domainId !== current) return 'La tarjeta es de otro dominio.';
     if (o === 'review_queue' && setup.data?.dueCount === 0) return 'No hay repasos vencidos en este dominio.';
-    if (o === 'daily_plan' && !plan) return 'Pulsa «Usar este plan» en el plan diario.';
+    if (o === 'daily_plan' && plan?.domainId !== current) return 'Hoy no hay un plan para este dominio.';
     return null;
   };
 
+  const chooseDomain = (id: string) => {
+    setDomainId(id);
+    setChoices(null);
+    setTopicId(null);
+    setOrigin(id === plan?.domainId ? 'daily_plan' : entry?.itemId && entry.domainId === id ? 'card' : 'domain');
+  };
+
   return (
-    <Card className="space-y-5" role="form" aria-label="Nueva sesión">
-      <CardTitle>Nueva sesión</CardTitle>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-sm">
-          <span className="mb-1 block font-medium">Dominio</span>
-          <select
-            className="w-full rounded-md border bg-card px-2 py-2"
-            value={current ?? ''}
-            onChange={(e) => {
-              setDomainId(e.target.value);
-              setChoices(null);
-              setTopicId(null);
-            }}
-          >
-            {domains.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <fieldset className="text-sm">
-          <legend className="mb-1 font-medium">Empezar desde</legend>
-          <div className="flex flex-wrap gap-x-3 gap-y-1">
-            {(['domain', 'topic', 'card', 'review_queue', 'objective', 'daily_plan'] as FocusOrigin[]).map((o) => {
-              const why = originDisabled(o);
-              return (
-                <label key={o} className={cn('flex items-center gap-1', why && 'text-muted-foreground')} title={why ?? undefined}>
-                  <input type="radio" name="origin" checked={origin === o} disabled={!!why} onChange={() => setOrigin(o)} />
-                  {ORIGIN_LABELS[o]}
-                  {o === 'review_queue' && setup.data ? ` (${setup.data.dueCount})` : ''}
-                </label>
-              );
-            })}
-          </div>
-          {origin === 'card' && entry?.itemId && <p className="mt-1 text-muted-foreground">Tarjeta: {entry.itemTitle}</p>}
-          {setup.data?.dueCount === 0 && <p className="mt-1 text-xs text-muted-foreground">Cola de repaso: {originDisabled('review_queue')}</p>}
-        </fieldset>
+    <form
+      aria-label="Nueva sesión"
+      className={cn('grid gap-6 rounded-3xl bg-domain-soft p-8', domainClass(current))}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (input && preview.data) start.mutate(input, { onSuccess: (s) => onStarted(s.id) });
+      }}
+    >
+      <div role="group" aria-label="Qué quieres estudiar" className="grid gap-3">
+        <h2 className="text-xl font-bold">Qué quieres estudiar</h2>
+        <div className="flex flex-wrap gap-2">
+          {domains.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              aria-pressed={d.id === current}
+              onClick={() => chooseDomain(d.id)}
+              className={cn('min-h-11 rounded-xl px-5 text-[15px] font-semibold', d.id === current ? 'bg-domain text-domain-on' : 'bg-background hover:bg-muted')}
+            >
+              {d.name}
+            </button>
+          ))}
+        </div>
+        {origin === 'card' && entry?.itemId && <p>Tarjeta: {entry.itemTitle}</p>}
+        {origin === 'daily_plan' && plan && (
+          <details>
+            <summary className="cursor-pointer">Es la propuesta de hoy. Ver por qué</summary>
+            <ul className="mt-2 list-disc pl-5">
+              {plan.reasons.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </details>
+        )}
       </div>
 
-      {(origin === 'topic' || origin === 'objective') && current && (
-        <TopicSelect domainId={current} value={topicId} onChange={setTopicId} optional={origin === 'objective'} />
-      )}
-      {origin === 'objective' && (
-        <Field label="Objetivo de aprendizaje" error={startError?.issues.find((i) => i.path === 'objective')?.message}>
-          {(id, d) => <Textarea id={id} aria-describedby={d} value={objective} onChange={(e) => setObjective(e.target.value)} />}
-        </Field>
-      )}
-
-      <fieldset className="space-y-2 text-sm">
-        <legend className="font-medium">Duración</legend>
+      <div role="group" aria-label="Cuánto tiempo" className="grid gap-3">
+        <h2 className="text-xl font-bold">Cuánto tiempo</h2>
         <div className="flex flex-wrap items-center gap-2">
-          {(setup.data?.presetMinutes ?? [15, 25, 45, 60]).map((m) => (
-            <Button
-              key={m}
-              size="sm"
-              variant={total === m && custom === '' ? 'default' : 'outline'}
-              aria-pressed={total === m && custom === ''}
-              onClick={() => {
-                setMinutes(m);
-                setCustom('');
-              }}
-            >
-              {m} min
-            </Button>
-          ))}
-          <label className="flex items-center gap-1">
-            Personalizada
+          {[...new Set([...(setup.data?.presetMinutes ?? [15, 25, 45, 60]), ...(custom === '' ? [total] : [])])]
+            .sort((a, b) => a - b)
+            .map((m) => {
+              const on = total === m && custom === '';
+              return (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    setMinutes(m);
+                    setCustom('');
+                  }}
+                  className={cn('min-h-11 rounded-xl px-5 text-[15px] font-semibold', on ? 'bg-domain text-domain-on' : 'bg-background hover:bg-muted')}
+                >
+                  {m} min
+                </button>
+              );
+            })}
+        </div>
+      </div>
+
+      {preview.data && <StageBar stages={preview.data} />}
+
+      {(previewError ?? startError) && (
+        <p role="alert" className="rounded-xl bg-background px-4 py-3 text-destructive">
+          {(startError ?? previewError)!.message}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" size="lg" disabled={!input || !preview.data || start.isPending}>
+          <Play className="fill-current" /> Empezar sesión
+        </Button>
+        <Button variant="ghost" aria-expanded={customise} className="hover:bg-background/60" onClick={() => setCustomise((v) => !v)}>
+          <SlidersHorizontal /> Personalizar
+        </Button>
+      </div>
+
+      {customise && (
+        <div className="grid gap-5 rounded-2xl bg-background p-6">
+          <fieldset>
+            <legend className="mb-2 font-semibold">Empezar desde</legend>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              {(['domain', 'topic', 'card', 'review_queue', 'objective', 'daily_plan'] as FocusOrigin[]).map((o) => {
+                const why = originDisabled(o);
+                return (
+                  <label key={o} className={cn('flex items-center gap-1.5', why && 'text-muted-foreground')} title={why ?? undefined}>
+                    <input type="radio" name="origin" checked={origin === o} disabled={!!why} onChange={() => setOrigin(o)} />
+                    {ORIGIN_LABELS[o]}
+                    {o === 'review_queue' && setup.data ? ` (${setup.data.dueCount})` : ''}
+                  </label>
+                );
+              })}
+            </div>
+            {setup.data?.dueCount === 0 && <p className="mt-1 text-sm text-muted-foreground">Cola de repaso: {originDisabled('review_queue')}</p>}
+          </fieldset>
+          {(origin === 'topic' || origin === 'objective') && current && (
+            <TopicSelect domainId={current} value={topicId} onChange={setTopicId} optional={origin === 'objective'} />
+          )}
+          {origin === 'objective' && (
+            <Field label="Objetivo de aprendizaje" error={startError?.issues.find((i) => i.path === 'objective')?.message}>
+              {(id, d) => <Textarea id={id} aria-describedby={d} value={objective} onChange={(e) => setObjective(e.target.value)} />}
+            </Field>
+          )}
+          <label className="flex items-center gap-2">
+            <span className="font-semibold">Otra duración</span>
             <Input
-              className="w-20"
+              className="w-24"
               type="number"
               min={setup.data?.minMinutes ?? 5}
               max={setup.data?.maxMinutes ?? 240}
@@ -284,74 +308,73 @@ function StartForm({ entry, plan, onStarted }: { entry?: FocusEntry; plan: Extra
                 setMinutes(Number.isFinite(n) ? n : null);
               }}
             />
+            min
           </label>
+          <fieldset className="space-y-2">
+            <legend className="mb-2 font-semibold">Etapas (ninguna es obligatoria)</legend>
+            <ul className="space-y-2">
+              {stages.map((s) => {
+                const c = picked[s.key];
+                const planned = preview.data?.find((p) => p.stage === s.key);
+                return (
+                  <li key={s.key} className="flex flex-wrap items-center gap-3 rounded-md border p-2 text-sm">
+                    <label className="flex min-w-40 items-center gap-2 font-medium">
+                      <input type="checkbox" checked={!!c?.on} onChange={(e) => setChoice(s.key, { on: e.target.checked })} />
+                      {s.label}
+                    </label>
+                    <span className="flex-1 text-xs text-muted-foreground">{s.description}</span>
+                    {s.offersMethods && c?.on && (
+                      <select
+                        aria-label={`Actividad de ${s.label}`}
+                        className="rounded-md border bg-card px-2 py-1"
+                        value={c.methodKey ?? ''}
+                        onChange={(e) => setChoice(s.key, { methodKey: e.target.value })}
+                      >
+                        {s.methods.map((m) => (
+                          <option key={m.key} value={m.key}>
+                            {m.label}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                    {c?.on && (
+                      <label className="flex items-center gap-1 text-xs">
+                        <Input
+                          className="w-16"
+                          type="number"
+                          min={1}
+                          aria-label={`Minutos de ${s.label}`}
+                          placeholder={planned ? String(planned.minutes) : ''}
+                          value={c.minutes}
+                          onChange={(e) => setChoice(s.key, { minutes: e.target.value })}
+                        />
+                        min
+                      </label>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </fieldset>
         </div>
-      </fieldset>
-
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">Etapas (ninguna es obligatoria)</legend>
-        <ul className="space-y-2">
-          {stages.map((s) => {
-            const c = picked[s.key];
-            const planned = preview.data?.find((p) => p.stage === s.key);
-            return (
-              <li key={s.key} className="flex flex-wrap items-center gap-3 rounded-md border p-2 text-sm">
-                <label className="flex min-w-40 items-center gap-2 font-medium">
-                  <input type="checkbox" checked={!!c?.on} onChange={(e) => setChoice(s.key, { on: e.target.checked })} />
-                  {s.label}
-                </label>
-                <span className="flex-1 text-xs text-muted-foreground">{s.description}</span>
-                {s.offersMethods && c?.on && (
-                  <select
-                    aria-label={`Actividad de ${s.label}`}
-                    className="rounded-md border bg-card px-2 py-1"
-                    value={c.methodKey ?? ''}
-                    onChange={(e) => setChoice(s.key, { methodKey: e.target.value })}
-                  >
-                    {s.methods.map((m) => (
-                      <option key={m.key} value={m.key}>
-                        {m.label}
-                      </option>
-                    ))}
-                  </select>
-                )}
-                {c?.on && (
-                  <label className="flex items-center gap-1 text-xs">
-                    <Input
-                      className="w-16"
-                      type="number"
-                      min={1}
-                      aria-label={`Minutos de ${s.label}`}
-                      placeholder={planned ? String(planned.minutes) : ''}
-                      value={c.minutes}
-                      onChange={(e) => setChoice(s.key, { minutes: e.target.value })}
-                    />
-                    min
-                  </label>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        {preview.data && (
-          <p className="text-xs text-muted-foreground" data-testid="plan-preview">
-            Reparto: {preview.data.map((p) => `${p.label} ${p.minutes} min`).join(' · ')}
-          </p>
-        )}
-      </fieldset>
-
-      {(previewError ?? startError) && (
-        <p role="alert" className="text-sm text-destructive">
-          {(startError ?? previewError)!.message}
-        </p>
       )}
-      <Button
-        disabled={!input || !preview.data || start.isPending}
-        onClick={() => input && start.mutate(input, { onSuccess: (s) => onStarted(s.id) })}
-      >
-        Empezar sesión
-      </Button>
-    </Card>
+    </form>
+  );
+}
+
+/** How the time is shared out: one part per stage, as wide as its minutes. */
+function StageBar({ stages }: { stages: PlanPreviewStage[] }) {
+  return (
+    <ol className="flex gap-1.5" data-testid="plan-preview" aria-label="Reparto del tiempo">
+      {stages.map((s) => (
+        <li key={s.position} className="grid min-w-0 content-start gap-1.5" style={{ flex: `${s.minutes} 1 0` }}>
+          <span aria-hidden className="h-3 rounded-full bg-domain" />
+          <span className="text-[15px] leading-tight">
+            <span className="font-semibold">{s.label}</span> {s.minutes} min
+          </span>
+        </li>
+      ))}
+    </ol>
   );
 }
 

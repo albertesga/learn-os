@@ -48,8 +48,9 @@ async function openFocus() {
 async function startQuickRetrieval() {
   const form = await screen.findByRole('form', { name: 'Nueva sesión' });
   await userEvent.click(within(form).getByRole('button', { name: '15 min' }));
+  await userEvent.click(within(form).getByRole('button', { name: 'Personalizar' }));
   for (const s of ['Calentamiento', 'Aplicación']) await userEvent.click(within(form).getByRole('checkbox', { name: s }));
-  expect(await within(form).findByTestId('plan-preview')).toHaveTextContent('Recuperación 7 min · Reflexión 8 min');
+  expect(await within(form).findByTestId('plan-preview')).toHaveTextContent('Recuperación 7 minReflexión 8 min');
   await userEvent.click(within(form).getByRole('button', { name: 'Empezar sesión' }));
   return screen.findByTestId('focus-session');
 }
@@ -119,27 +120,43 @@ describe('sesión Focus', () => {
     expect(await screen.findByText(/Quedan 2 etapa\(s\) sin hacer/)).toBeInTheDocument();
   });
 
-  it('la cola de repaso vacía no se puede elegir y el plan diario rellena el formulario', async () => {
-    install({
+  it('sin configurar nada empieza con el plan del día, y su motivo está a la vista', async () => {
+    const { focus } = install({
       plan: { status: 'ready', domainId: 'english', domainName: 'Inglés', minutes: 45, stages: ['input', 'retrieval', 'reflection'], reasons: ['Inglés: te quedan 90 min de 120 esta semana.'], dueCount: 0, newCount: 2 },
     });
     await openFocus();
     const form = await screen.findByRole('form', { name: 'Nueva sesión' });
-    expect(await within(form).findByRole('radio', { name: /Cola de repaso/ })).toBeDisabled();
-    const plan = screen.getByRole('region', { name: 'Plan diario' });
-    expect(plan).toHaveTextContent('te quedan 90 min');
-    await userEvent.click(within(plan).getByRole('button', { name: 'Usar este plan' }));
-    const f2 = await screen.findByRole('form', { name: 'Nueva sesión' });
-    expect(within(f2).getByRole('radio', { name: 'Plan diario' })).toBeChecked();
-    expect(within(f2).getByRole('button', { name: '45 min' })).toHaveAttribute('aria-pressed', 'true');
-    expect(within(f2).getByRole('checkbox', { name: 'Input' })).toBeChecked();
-    expect(within(f2).getByRole('checkbox', { name: 'Calentamiento' })).not.toBeChecked();
+    expect(within(form).getByText(/te quedan 90 min/)).toBeInTheDocument();
+    expect(within(form).getByRole('button', { name: '45 min' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(form).queryByRole('checkbox')).toBeNull();
+    await userEvent.click(within(form).getByRole('button', { name: 'Personalizar' }));
+    expect(within(form).getByRole('radio', { name: 'Plan diario' })).toBeChecked();
+    expect(within(form).getByRole('radio', { name: /Cola de repaso/ })).toBeDisabled();
+    expect(within(form).getByRole('checkbox', { name: 'Material nuevo' })).toBeChecked();
+    expect(within(form).getByRole('checkbox', { name: 'Calentamiento' })).not.toBeChecked();
+    await userEvent.click(within(form).getByRole('button', { name: 'Empezar sesión' }));
+    await screen.findByTestId('focus-session');
+    expect(focus.calls.find((c) => c.cmd === 'start_focus_session')!.args.input).toMatchObject({ origin: 'daily_plan', plannedMinutes: 45 });
+  });
+
+  it('al elegir otro dominio deja de usar el plan del día', async () => {
+    install({
+      plan: { status: 'ready', domainId: 'english', domainName: 'Inglés', minutes: 45, stages: ['input'], reasons: ['Inglés: te quedan 90 min.'], dueCount: 0, newCount: 2 },
+    });
+    await openFocus();
+    const form = await screen.findByRole('form', { name: 'Nueva sesión' });
+    await userEvent.click(within(form).getByRole('button', { name: 'Historia' }));
+    expect(within(form).queryByText(/te quedan 90 min/)).toBeNull();
+    await userEvent.click(within(form).getByRole('button', { name: 'Personalizar' }));
+    expect(within(form).getByRole('radio', { name: 'Dominio' })).toBeChecked();
+    expect(within(form).getByRole('radio', { name: 'Plan diario' })).toBeDisabled();
   });
 
   it('la duración fuera de rango se rechaza con el mensaje de Rust', async () => {
     install();
     await openFocus();
     const form = await screen.findByRole('form', { name: 'Nueva sesión' });
+    await userEvent.click(within(form).getByRole('button', { name: 'Personalizar' }));
     await userEvent.type(within(form).getByLabelText('Minutos personalizados'), '300');
     expect(await within(form).findByText('La duración debe estar entre 5 y 240 minutos')).toBeInTheDocument();
     expect(within(form).getByRole('button', { name: 'Empezar sesión' })).toBeDisabled();
@@ -186,8 +203,7 @@ describe('Focus desde una tarjeta', () => {
     await screen.findByRole('heading', { level: 1, name: 'Break the ice' });
     await userEvent.click(screen.getByRole('button', { name: 'Estudiar en una sesión' }));
     const form = await screen.findByRole('form', { name: 'Nueva sesión' });
-    expect(within(form).getByRole('radio', { name: 'Tarjeta' })).toBeChecked();
-    expect(within(form).getByText('Tarjeta: Break the ice')).toBeInTheDocument();
+    expect(await within(form).findByText('Tarjeta: Break the ice')).toBeInTheDocument();
     await userEvent.click(within(form).getByRole('button', { name: 'Empezar sesión' }));
     await screen.findByTestId('focus-session');
     expect(focus.calls.find((c) => c.cmd === 'start_focus_session')!.args.input).toMatchObject({ origin: 'card', itemId: expect.any(Number) });

@@ -3,6 +3,7 @@ import {
   createCollection,
   createTopic,
   listCollections,
+  listLibraryAreas,
   listRecentItems,
   listTags,
   listTopics,
@@ -21,6 +22,7 @@ import { KNOWLEDGE_KEY } from './useKnowledge';
 export const useSearch = (query: SearchQuery, enabled = true) =>
   useQuery({ queryKey: [...KNOWLEDGE_KEY, 'search', query], queryFn: () => searchKnowledge(query), enabled });
 export const useRecent = () => useQuery({ queryKey: [...KNOWLEDGE_KEY, 'recent'], queryFn: () => listRecentItems(20) });
+export const useLibraryAreas = () => useQuery({ queryKey: [...KNOWLEDGE_KEY, 'areas'], queryFn: listLibraryAreas });
 export const useTopics = () => useQuery({ queryKey: [...KNOWLEDGE_KEY, 'topics'], queryFn: () => listTopics(false) });
 export const useCollections = () => useQuery({ queryKey: [...KNOWLEDGE_KEY, 'collections'], queryFn: () => listCollections(false) });
 export const useTags = () => useQuery({ queryKey: [...KNOWLEDGE_KEY, 'tags'], queryFn: listTags });

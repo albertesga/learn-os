@@ -519,3 +519,74 @@ fn the_same_page_cited_by_several_cards_is_one_source() {
     assert_eq!(sources, 1);
     assert!(citations >= 14, "{citations}");
 }
+
+#[test]
+fn bundled_sources_stay_apart_until_the_user_works_on_them() {
+    use crate::db::sources::{self, SourceFilter, SourceScope};
+    let mut conn = fresh();
+    import(&mut conn, &module_sel("rhetoric", &["rh-04-fallacies"]));
+    let list = |conn: &Connection, scope| {
+        sources::list_sources(
+            conn,
+            &SourceFilter {
+                scope: Some(scope),
+                limit: Some(500),
+                ..Default::default()
+            },
+        )
+        .unwrap()
+    };
+    let bundled = list(&conn, SourceScope::Bundled);
+    assert!(!bundled.is_empty());
+    assert!(list(&conn, SourceScope::Own).is_empty());
+
+    // Their own source, a summary in a bundled one and a citation from their own card: all are theirs.
+    let mut mine = bundled[0].source.input.clone();
+    mine.base.title = "Aristóteles, Retórica".into();
+    mine.base.url = String::new();
+    sources::create_source(&mut conn, &mine).unwrap();
+    let mut worked = bundled[0].source.input.clone();
+    worked.summary = "Una lista de errores al razonar".into();
+    sources::update_source(&mut conn, bundled[0].source.id, &worked).unwrap();
+    let own = list(&conn, SourceScope::Own);
+    assert_eq!(own.len(), 2);
+    assert_eq!(list(&conn, SourceScope::Bundled).len(), bundled.len() - 1);
+}
+
+#[test]
+fn areas_split_their_cards_in_three_parts() {
+    let mut conn = fresh();
+    import(&mut conn, &module_sel("history", &["hi-01-01"]));
+    import(&mut conn, &module_sel("humor", &["hu-01-anatomy"]));
+    let ids: Vec<i64> = conn
+        .prepare("SELECT id FROM knowledge_item WHERE domain_id = 'history' ORDER BY id")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .collect::<Result<_, _>>()
+        .unwrap();
+    study(&mut conn, &ids[..2]);
+    conn.execute(
+        "UPDATE knowledge_item SET status = 'retrieved' WHERE id = ?1",
+        [ids[0]],
+    )
+    .unwrap();
+    conn.execute(
+        "UPDATE knowledge_item SET archived_at = '2026-12-02T00:00:00Z' WHERE id = ?1",
+        [ids[2]],
+    )
+    .unwrap();
+    let areas = crate::db::knowledge_search::library_areas(&conn).unwrap();
+    assert_eq!(
+        areas
+            .iter()
+            .map(|a| a.domain_id.as_str())
+            .collect::<Vec<_>>(),
+        ["history", "humor"]
+    );
+    assert_eq!(
+        (areas[0].total, areas[0].remembered, areas[0].in_progress),
+        (ids.len() as u32 - 1, 1, 1)
+    );
+    assert_eq!((areas[1].remembered, areas[1].in_progress), (0, 0));
+}
